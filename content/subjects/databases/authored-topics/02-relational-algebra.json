@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 2,
+  "questions": [
+    {
+      "id": "db-ra-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(1,3),(2,4)}. What is |?A(R)|?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Projection under set semantics removes duplicate projected tuples. The distinct A values are 1 and 2.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-002",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2,3}, S(A)={2,3,4}. What is |R?S|?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Set difference retains tuples of R absent from S. Only tuple 1 satisfies that condition.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-003",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 4 tuples and S(B,C) has 5. Maximum possible |R?S|?",
+      "options": [
+        "20",
+        "9",
+        "5",
+        "4"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "Each pair can join at most once, so the join cannot exceed the Cartesian product bound 4?5.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-004",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2}, S(B)={x,y,z}. What is |R?S|?",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Every tuple of R pairs with every tuple of S, producing 2?3=6 tuples.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-005",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B) and S(B,C), degree of natural join?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The shared B column occurs once after natural join, alongside A and C.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-006",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator is equivalent to ?A=1(R)?",
+      "options": [
+        "Select rows whose A is 1",
+        "Keep only column A",
+        "Rename A",
+        "Remove duplicate A values"
+      ],
+      "answer": [
+        "Select rows whose A is 1"
+      ],
+      "explanation": "Selection filters tuples by a predicate while preserving the relation schema.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-007",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(1,3),(2,2)}. What is ?B(R)?",
+      "options": [
+        "{2,3}",
+        "{1,2,3}",
+        "{2,2,3}",
+        "{1,2}"
+      ],
+      "answer": [
+        "{2,3}"
+      ],
+      "explanation": "Projection retains only B and removes duplicates, leaving values 2 and 3.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-008",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For union-compatible R and S, which operator keeps tuples in both?",
+      "options": [
+        "Intersection",
+        "Union",
+        "Difference R?S",
+        "Cartesian product"
+      ],
+      "answer": [
+        "Intersection"
+      ],
+      "explanation": "Intersection returns exactly the tuples belonging to both input relations.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-009",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A) has 3 tuples and S(A) has 4. What is the maximum |R?S|?",
+      "options": [
+        "7",
+        "4",
+        "3",
+        "12"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "The union is largest when the sets are disjoint, yielding 3+4=7 tuples.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-010",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which equivalence is valid for selections?",
+      "options": [
+        "?p(?q(R))=?q(?p(R))",
+        "?p(R?S)=?p(R)?S",
+        "?p(R)=?p(R)",
+        "?p(R?S)=?p(R)?S"
+      ],
+      "answer": [
+        "?p(?q(R))=?q(?p(R))"
+      ],
+      "explanation": "Conjunctive selections commute because filtering by both predicates produces the same subset regardless of order.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-011",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(2,2),(3,1)}. What is ?B=2(R)?",
+      "options": [
+        "{(1,2),(2,2)}",
+        "{(2,2),(3,1)}",
+        "{(1,2)}",
+        "{(2,2)}"
+      ],
+      "answer": [
+        "{(1,2),(2,2)}"
+      ],
+      "explanation": "Selection evaluates the predicate on each complete tuple, retaining the first two rows whose B component equals 2.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-012",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For relations R and S, which expression equals R?? S?",
+      "options": [
+        "??(R?S)",
+        "??(R?S)",
+        "R?S",
+        "R?S"
+      ],
+      "answer": [
+        "??(R?S)"
+      ],
+      "explanation": "A theta join is defined as a selection over Cartesian product using the join predicate.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-013",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 5 tuples. What is an upper bound on |?A(R)|?",
+      "options": [
+        "5",
+        "10",
+        "25",
+        "No finite bound"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Projection cannot produce more distinct tuples than there were input tuples.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-014",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R and S are disjoint union-compatible relations, what is |R?S| in terms of sizes?",
+      "options": [
+        "|R|+|S|",
+        "|R|?|S|",
+        "|R||S|",
+        "min(|R|,|S|)"
+      ],
+      "answer": [
+        "|R|+|S|"
+      ],
+      "explanation": "Disjointness means no tuple is counted twice, so union cardinality is the sum.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-015",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation R has 8 tuples. What is the largest possible |R?R|?",
+      "options": [
+        "64",
+        "16",
+        "8",
+        "256"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "The Cartesian product has one tuple for each ordered pair of input tuples, so 8?8=64.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-016",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation is generally not commutative?",
+      "options": [
+        "Difference",
+        "Union",
+        "Intersection",
+        "Cartesian product for same relation"
+      ],
+      "answer": [
+        "Difference"
+      ],
+      "explanation": "R?S and S?R can differ. Union and intersection are commutative; self-product is unchanged by swapping its identical operands.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) and S(C,D) are union-compatible when?",
+      "options": [
+        "They have same arity and compatible corresponding domains",
+        "They share an attribute name",
+        "They have equal tuple counts",
+        "They have same keys"
+      ],
+      "answer": [
+        "They have same arity and compatible corresponding domains"
+      ],
+      "explanation": "Union combines rows position-wise, so the input schemas must have compatible arity and domains.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-018",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(2,3)}. What is ?A<B(R)?",
+      "options": [
+        "{(1,2),(2,3)}",
+        "{(1,2)}",
+        "{(2,3)}",
+        "?"
+      ],
+      "answer": [
+        "{(1,2),(2,3)}"
+      ],
+      "explanation": "Both tuples satisfy the predicate: 1<2 and 2<3.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-019",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R has no tuples, what is R?S for any S?",
+      "options": [
+        "Empty",
+        "Equal to S",
+        "One tuple",
+        "Undefined"
+      ],
+      "answer": [
+        "Empty"
+      ],
+      "explanation": "No tuple of R exists to pair with any tuple of S, so the product is empty.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-020",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation can increase tuple count beyond either operand?",
+      "options": [
+        "Cartesian product",
+        "Selection",
+        "Projection",
+        "Difference"
+      ],
+      "answer": [
+        "Cartesian product"
+      ],
+      "explanation": "A product forms all pairs and may have |R||S| tuples, which can exceed either input size.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-021",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(2,3)}. Rename A to X. What changes?",
+      "options": [
+        "Attribute name only",
+        "Tuple count",
+        "Attribute values",
+        "Degree"
+      ],
+      "answer": [
+        "Attribute name only"
+      ],
+      "explanation": "Renaming changes schema labels but leaves tuples, cardinality, and degree unchanged.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-022",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which relational algebra operation corresponds to existential elimination of columns?",
+      "options": [
+        "Projection",
+        "Selection",
+        "Union",
+        "Difference"
+      ],
+      "answer": [
+        "Projection"
+      ],
+      "explanation": "Projection retains a chosen attribute set; duplicate projected tuples collapse under set semantics.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-023",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2,3}, S(A)={2}. What is R?S?",
+      "options": [
+        "Not defined for these schemas as ordinary division needs divisor attrs subset of dividend",
+        "{1,3}",
+        "{2}",
+        "{1,2,3}"
+      ],
+      "answer": [
+        "Not defined for these schemas as ordinary division needs divisor attrs subset of dividend"
+      ],
+      "explanation": "Division R?S requires the divisor attributes to be a subset of the dividend attributes, with compatible domains; here the schemas have equal attributes but this phrasing actually permits division with zero remaining attributes.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-024",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,x),(1,y),(2,x)}; S(B)={x,y}. What is R?S?",
+      "options": [
+        "{1}",
+        "{2}",
+        "{1,2}",
+        "?"
+      ],
+      "answer": [
+        "{1}"
+      ],
+      "explanation": "Division returns A values paired in R with every B in S. A=1 has both x and y; A=2 lacks y.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-025",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,x),(1,y),(2,x)}; S(B)={x}. What is R?S?",
+      "options": [
+        "{1,2}",
+        "{1}",
+        "{2}",
+        "?"
+      ],
+      "answer": [
+        "{1,2}"
+      ],
+      "explanation": "Every A value that appears paired with x qualifies. Both 1 and 2 have that pair.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-026",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which law pushes a selection through union?",
+      "options": [
+        "?p(R?S)=?p(R)??p(S)",
+        "?p(R?S)=?p(R)??p(S)",
+        "?p(R?S)=R??p(S)",
+        "No such law"
+      ],
+      "answer": [
+        "?p(R?S)=?p(R)??p(S)"
+      ],
+      "explanation": "A tuple in the union satisfies p exactly when it is from an input and satisfies p, so selection distributes over union.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-027",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R has 10 tuples, S has 12. Lower bound on |R?S|?",
+      "options": [
+        "120",
+        "22",
+        "12",
+        "10"
+      ],
+      "answer": [
+        "120"
+      ],
+      "explanation": "Cartesian product cardinality is exactly the product of input cardinalities, 10?12=120.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-028",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 6 tuples. What is the maximum |?p(R)|?",
+      "options": [
+        "6",
+        "12",
+        "36",
+        "Depends on attributes"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Selection only removes tuples; a predicate true for every tuple preserves all six.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-029",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is equivalent to R?A=B S when R(A,B), S(B,C) use distinct attribute names?",
+      "options": [
+        "?R.B=S.B(R?S)",
+        "?A(R?S)",
+        "R?S",
+        "R?S"
+      ],
+      "answer": [
+        "?R.B=S.B(R?S)"
+      ],
+      "explanation": "An equijoin can be represented by Cartesian product followed by equality selection. Qualified names distinguish the two B attributes.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-030",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2}, S(A)={2,3}. What is |R?S|?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Only tuple 2 occurs in both sets.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-031",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the result schema of R(A,B)?S(A,B)?",
+      "options": [
+        "A,B",
+        "A only",
+        "B only",
+        "No schema"
+      ],
+      "answer": [
+        "A,B"
+      ],
+      "explanation": "Set difference retains tuples from the left relation and therefore has the same schema as its operands.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-032",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C). What is degree of ?A,C(R)?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "Depends on rows"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Projection to A and C retains two attributes regardless of tuple count.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-033",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R?S, what is R?S?",
+      "options": [
+        "?",
+        "R",
+        "S",
+        "R?S"
+      ],
+      "answer": [
+        "?"
+      ],
+      "explanation": "Every tuple of R is present in S, so none remain after removing S from R.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-034",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A natural join on common attributes is equivalent to product plus what additional operation?",
+      "options": [
+        "Equality selection and projection to remove duplicate common columns",
+        "Difference",
+        "Division",
+        "Union"
+      ],
+      "answer": [
+        "Equality selection and projection to remove duplicate common columns"
+      ],
+      "explanation": "The product is filtered where common attributes agree, then one copy of each common attribute is retained.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-035",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(1,3),(2,2)}. Count tuples after ?A,B(R)?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "6"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Projecting onto all attributes preserves the three distinct tuples because there are no duplicates in the relation.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-036",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about projection is correct under classical relational algebra?",
+      "options": [
+        "It is idempotent: ?A(?A(R))=?A(R)",
+        "It always increases tuple count",
+        "It sorts rows",
+        "It enforces a key"
+      ],
+      "answer": [
+        "It is idempotent: ?A(?A(R))=?A(R)"
+      ],
+      "explanation": "Projecting the same attribute set twice has no further effect; the first projection already removed other attributes and duplicates.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-037",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R and S have 2 and 3 tuples, respectively, maximum size of R??S?",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "A theta join is a selection over the six-row Cartesian product, so its maximum occurs when all pairs satisfy ?.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-038",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2,3}, S(A)={2,3,4}. What is |S?R|?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Only tuple 4 belongs to S and not R.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-039",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator removes attributes while preserving qualifying values?",
+      "options": [
+        "Projection",
+        "Selection",
+        "Join",
+        "Union"
+      ],
+      "answer": [
+        "Projection"
+      ],
+      "explanation": "Projection changes the schema by retaining a subset of attributes; selection filters tuples.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-040",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which law is valid for difference and selection?",
+      "options": [
+        "?p(R?S)=?p(R)??p(S)",
+        "?p(R?S)=?p(R)?S",
+        "?p(R?S)=R??p(S)",
+        "No equivalence"
+      ],
+      "answer": [
+        "?p(R?S)=?p(R)??p(S)"
+      ],
+      "explanation": "Filtering after removing S is equivalent to filtering each relation and then taking the difference, for a predicate defined on their common schema.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-041",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 3 tuples; S(B,C) has 4. What upper bound applies to natural join?",
+      "options": [
+        "12",
+        "7",
+        "4",
+        "3"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "Every joined tuple corresponds to a tuple pair, so the product bound is 3?4=12.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-042",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which set of operators is sufficient to express relational algebra queries?",
+      "options": [
+        "?, ?, ?, ?, ?, rename",
+        "Only ? and ?",
+        "Only join and division",
+        "Only union and product"
+      ],
+      "answer": [
+        "?, ?, ?, ?, ?, rename"
+      ],
+      "explanation": "The classical basic algebra uses selection, projection, union, difference, Cartesian product, and rename; joins can be derived from these.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-043",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R(A)={1,2} and S(B)={a,b}, how many tuples in R?S?",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Each of two R tuples combines with each of two S tuples, yielding four pairs.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-044",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) contains (1,2),(1,3). What is ?A(R) under set semantics?",
+      "options": [
+        "{1}",
+        "{1,1}",
+        "{2,3}",
+        "{1,2,3}"
+      ],
+      "answer": [
+        "{1}"
+      ],
+      "explanation": "Projection produces the distinct A values, collapsing the repeated value 1.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-045",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator is associative under set relational algebra?",
+      "options": [
+        "Union",
+        "Difference",
+        "Selection with different schemas",
+        "Rename with conflicting names"
+      ],
+      "answer": [
+        "Union"
+      ],
+      "explanation": "Set union is associative: grouping the operands does not change which tuples appear.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-046",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(2,1)}. What is ?A=B(R)?",
+      "options": [
+        "?",
+        "R",
+        "{(1,2)}",
+        "{(2,1)}"
+      ],
+      "answer": [
+        "?"
+      ],
+      "explanation": "Neither tuple has equal A and B components, so no tuple satisfies the predicate.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-047",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A) has 2 tuples and S(B) has 0 tuples. What is |R?S|?",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "Undefined"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The product cardinality is 2?0=0.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-048",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression returns tuples in R or S but not both?",
+      "options": [
+        "(R?S)?(S?R)",
+        "R?S",
+        "R?S",
+        "R?S"
+      ],
+      "answer": [
+        "(R?S)?(S?R)"
+      ],
+      "explanation": "The symmetric difference includes tuples appearing in exactly one operand, formed by both directional differences and their union.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-049",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), ?A,B(R) can have at most how many tuples if R has n tuples?",
+      "options": [
+        "n",
+        "2n",
+        "n?",
+        "Unbounded"
+      ],
+      "answer": [
+        "n"
+      ],
+      "explanation": "Projection cannot increase cardinality under set semantics; duplicates may reduce it.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-050",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) and S(B,C) share B. In a natural join, what condition is applied?",
+      "options": [
+        "R.B=S.B",
+        "R.A=S.C",
+        "All values equal",
+        "No condition"
+      ],
+      "answer": [
+        "R.B=S.B"
+      ],
+      "explanation": "Natural join matches tuples on identically named attributes, here B, and outputs the common attribute once.",
+      "topicIndex": 2
+    },
+    {
+      "id": "db-ra-051",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation R has 12 tuples. Under set semantics, maximum number of tuples in ?X(R)?",
+      "options": [
+        "12",
+        "24",
+        "144",
+        "Unbounded"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "Projection can collapse duplicates but cannot create more distinct tuples than the original 12 tuples. Therefore no output count above 12 is possible."
+    },
+    {
+      "id": "db-ra-052",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2,4}, S(A)={2,3,4}. Find R?S.",
+      "options": [
+        "{2,4}",
+        "{1,3}",
+        "{1,2,3,4}",
+        "?"
+      ],
+      "answer": [
+        "{2,4}"
+      ],
+      "explanation": "Intersection retains exactly values present in both sets: 2 and 4."
+    },
+    {
+      "id": "db-ra-053",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={(1),(2)}, S(B)={(x),(y),(z)}. Degree and cardinality of R?S?",
+      "options": [
+        "Degree 2, cardinality 6",
+        "Degree 3, cardinality 5",
+        "Degree 1, cardinality 6",
+        "Degree 2, cardinality 5"
+      ],
+      "answer": [
+        "Degree 2, cardinality 6"
+      ],
+      "explanation": "The schemas contribute one attribute each, while tuple counts multiply to 2?3=6."
+    },
+    {
+      "id": "db-ra-054",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a selection predicate is false for every tuple of R, result cardinality is:",
+      "options": [
+        "0",
+        "|R|",
+        "1",
+        "|R|?"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Selection returns only tuples satisfying the predicate, so an always-false predicate gives the empty relation."
+    },
+    {
+      "id": "db-ra-055",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={ (1,2),(1,3),(2,4)}. How many tuples are in ?A,B(R)?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "6"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Projecting to the full schema preserves all distinct tuples; the input has three."
+    },
+    {
+      "id": "db-ra-056",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is equivalent to ?A(?A,B(R))?",
+      "options": [
+        "?A(R)",
+        "?A(R)",
+        "R",
+        "?B(R)"
+      ],
+      "answer": [
+        "?A(R)"
+      ],
+      "explanation": "Projection is transitive: retaining A,B and then A yields the same distinct A values as projecting A directly."
+    },
+    {
+      "id": "db-ra-057",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 4 tuples, S(B,C) has 5. What is the maximum cardinality of R?S?",
+      "options": [
+        "20",
+        "9",
+        "5",
+        "4"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "Every output tuple corresponds to a matching input pair; the Cartesian product has 4?5=20 pairs."
+    },
+    {
+      "id": "db-ra-058",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which rewrite is valid if predicate p uses only attributes of R?",
+      "options": [
+        "?p(R?S)=?p(R)?S",
+        "?p(R?S)=R??p(S)",
+        "?p(R?S)=R?S",
+        "?p(R?S)=R?S"
+      ],
+      "answer": [
+        "?p(R?S)=?p(R)?S"
+      ],
+      "explanation": "A selection predicate involving only R attributes can be applied before joining, reducing R without changing which joined tuples qualify."
+    },
+    {
+      "id": "db-ra-059",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any relations R and S, which cardinality identity holds?",
+      "options": [
+        "|R?S|=|R||S|",
+        "|R?S|=|R|+|S| always",
+        "|R?S|=|R|?|S| always",
+        "|R?S|=|R||S| always"
+      ],
+      "answer": [
+        "|R?S|=|R||S|"
+      ],
+      "explanation": "Cartesian product pairs every tuple in one relation with every tuple in the other, so its cardinality is exactly the product."
+    },
+    {
+      "id": "db-ra-060",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2,3}, S(A)={2,3,4}. Which set is R intersect S?",
+      "options": [
+        "{1}",
+        "{4}",
+        "{1,4}",
+        "{2,3}"
+      ],
+      "answer": [
+        "{1}"
+      ],
+      "explanation": "Difference is directional: retain elements of R absent from S. Only 1 qualifies."
+    },
+    {
+      "id": "db-ra-061",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation changes tuple cardinality only by filtering, never increases it?",
+      "options": [
+        "Selection",
+        "Cartesian product",
+        "Union",
+        "Rename"
+      ],
+      "answer": [
+        "Selection"
+      ],
+      "explanation": "Selection returns a subset of its input tuples, so output cardinality is no greater than input cardinality."
+    },
+    {
+      "id": "db-ra-062",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) contains 4 tuples. What is the minimum possible cardinality of ?A(R)?",
+      "options": [
+        "1",
+        "0",
+        "4",
+        "Depends on domain size"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A nonempty relation has at least one A value, and all tuples could share the same A value."
+    },
+    {
+      "id": "db-ra-063",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={ (1,x),(1,y),(2,x)}; S(B)={x,y}. Find R?S.",
+      "options": [
+        "{1}",
+        "{2}",
+        "{1,2}",
+        "?"
+      ],
+      "answer": [
+        "{1}"
+      ],
+      "explanation": "Division selects A values associated with every B in S. Only A=1 appears with both x and y."
+    },
+    {
+      "id": "db-ra-064",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,x),(2,x)}; S(B)={} (empty). What is R?S?",
+      "options": [
+        "{1,2}",
+        "?",
+        "{x}",
+        "Undefined"
+      ],
+      "answer": [
+        "{1,2}"
+      ],
+      "explanation": "The universal condition over an empty divisor is vacuously true for each A value appearing in R, so both qualify."
+    },
+    {
+      "id": "db-ra-065",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression yields R tuples whose A value does not occur in S.B?",
+      "options": [
+        "R??A?B(S) after compatible renaming",
+        "R?S",
+        "R?S",
+        "R?S"
+      ],
+      "answer": [
+        "R??A?B(S) after compatible renaming"
+      ],
+      "explanation": "Rename S.B to A, project that unary relation, then subtract those values from R?s unary projection; to retain full R tuples, use an anti-join or difference against a matched projection."
+    },
+    {
+      "id": "db-ra-066",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,2),(2,3)}, S(B,C)={(2,8),(4,9)}. Natural join result?",
+      "options": [
+        "{(1,2,8)}",
+        "{(1,2,8),(2,3,9)}",
+        "{(1,2,8),(2,4,9)}",
+        "?"
+      ],
+      "answer": [
+        "{(1,2,8)}"
+      ],
+      "explanation": "Only the pair with common B=2 matches. The tuple with B=3 has no S counterpart."
+    },
+    {
+      "id": "db-ra-067",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A selection ?p and projection ?X can be swapped when?",
+      "options": [
+        "The attributes referenced by p are retained in the projection",
+        "Always",
+        "Never",
+        "Only when R is empty"
+      ],
+      "answer": [
+        "The attributes referenced by p are retained in the projection"
+      ],
+      "explanation": "Pushing projection before selection is valid only if all attributes needed to evaluate p remain available."
+    },
+    {
+      "id": "db-ra-068",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does R?S mean when there are no common attribute names and no explicit predicate?",
+      "options": [
+        "Cartesian product",
+        "Empty relation",
+        "Intersection",
+        "Union"
+      ],
+      "answer": [
+        "Cartesian product"
+      ],
+      "explanation": "A natural join with no common attributes imposes no equality condition, so it reduces to Cartesian product."
+    },
+    {
+      "id": "db-ra-069",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2}, S(A)={2,3}. Find R?S, symmetric difference.",
+      "options": [
+        "{1,3}",
+        "{2}",
+        "{1,2,3}",
+        "?"
+      ],
+      "answer": [
+        "{1,3}"
+      ],
+      "explanation": "Symmetric difference includes values in exactly one input: 1 and 3, excluding shared value 2."
+    },
+    {
+      "id": "db-ra-070",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which law is valid for projection and union when schemas are compatible?",
+      "options": [
+        "?X(R?S)=?X(R)??X(S)",
+        "?X(R?S)=?X(R)??X(S)",
+        "?X(R?S)=R?S",
+        "No identity"
+      ],
+      "answer": [
+        "?X(R?S)=?X(R)??X(S)"
+      ],
+      "explanation": "Projection distributes over union; both sides contain the distinct X-values appearing in either input."
+    },
+    {
+      "id": "db-ra-071",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R and S are union-compatible and R?S, then R?S equals:",
+      "options": [
+        "S",
+        "R",
+        "?",
+        "R?S"
+      ],
+      "answer": [
+        "S"
+      ],
+      "explanation": "Every tuple in R is already in S, so adding R contributes no new tuples."
+    },
+    {
+      "id": "db-ra-072",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a theta join with predicate that is always false, the result is:",
+      "options": [
+        "Empty",
+        "Cartesian product",
+        "R?S",
+        "R"
+      ],
+      "answer": [
+        "Empty"
+      ],
+      "explanation": "Theta join is a selection over the product. An always-false predicate selects no tuple pairs."
+    },
+    {
+      "id": "db-ra-073",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which algebra expression returns all pairs (r,s) where r.id=s.id?",
+      "options": [
+        "?R.id=S.id(R?S)",
+        "R?S",
+        "R?S",
+        "?id(R)"
+      ],
+      "answer": [
+        "?R.id=S.id(R?S)"
+      ],
+      "explanation": "Cartesian product forms candidate pairs, and equality selection retains exactly those sharing the id."
+    },
+    {
+      "id": "db-ra-074",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 3 tuples, S(B,C) has 0. What is R?S?",
+      "options": [
+        "Empty",
+        "R",
+        "S",
+        "One tuple"
+      ],
+      "answer": [
+        "Empty"
+      ],
+      "explanation": "No S tuple can provide a match, so the natural join has no output tuples."
+    },
+    {
+      "id": "db-ra-075",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If |R|=5, what is the largest possible |R?S|?",
+      "options": [
+        "5",
+        "10",
+        "|S|",
+        "25"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Difference is a subset of R; its largest possible size occurs when S has no R tuples."
+    },
+    {
+      "id": "db-ra-076",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator is idempotent?",
+      "options": [
+        "R?R=R",
+        "R?R=R",
+        "R?R=R",
+        "R?R=?"
+      ],
+      "answer": [
+        "R?R=R"
+      ],
+      "explanation": "Set union with itself contains exactly the original tuples."
+    },
+    {
+      "id": "db-ra-077",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) and S(C,D) have compatible domains and same arity. Can they be unioned despite different names?",
+      "options": [
+        "Yes, after positional schema alignment",
+        "No, names must always match",
+        "Only if both are empty",
+        "Only if cardinalities equal"
+      ],
+      "answer": [
+        "Yes, after positional schema alignment"
+      ],
+      "explanation": "Union compatibility is about arity and corresponding domains; schemas can be renamed to align names where needed."
+    },
+    {
+      "id": "db-ra-078",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has rows (1,2),(1,3),(2,3). Count tuples after ?B,A(R)?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "6"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Reordering attributes changes column order, not tuple uniqueness; all three projected pairs remain distinct."
+    },
+    {
+      "id": "db-ra-079",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation is associative among the listed operators?",
+      "options": [
+        "Intersection",
+        "Difference",
+        "Division with arbitrary grouping",
+        "Rename"
+      ],
+      "answer": [
+        "Intersection"
+      ],
+      "explanation": "Set intersection is associative, so (R?S)?T equals R?(S?T)."
+    },
+    {
+      "id": "db-ra-080",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2,3}. What is ?A>1(R)?",
+      "options": [
+        "{2,3}",
+        "{1}",
+        "{1,2}",
+        "{3}"
+      ],
+      "answer": [
+        "{2,3}"
+      ],
+      "explanation": "The predicate retains exactly values 2 and 3, which are greater than 1."
+    },
+    {
+      "id": "db-ra-081",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B) and S(B,C), the natural join result includes attribute B:",
+      "options": [
+        "Once",
+        "Twice",
+        "Zero times",
+        "Only if B is a key"
+      ],
+      "answer": [
+        "Once"
+      ],
+      "explanation": "Natural join equates common attributes and retains one copy of each shared attribute."
+    },
+    {
+      "id": "db-ra-082",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 7 tuples. If ?A(R) has 2 tuples, what follows?",
+      "options": [
+        "Each of the 2 A-values occurs in R and all R tuples use one of them",
+        "R has 2 tuples",
+        "A is a key",
+        "B has 2 values"
+      ],
+      "answer": [
+        "Each of the 2 A-values occurs in R and all R tuples use one of them"
+      ],
+      "explanation": "The projection?s two distinct values account for every tuple?s A component, but reveal nothing about B uniqueness."
+    },
+    {
+      "id": "db-ra-083",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the result of R???",
+      "options": [
+        "?",
+        "R",
+        "One tuple",
+        "Undefined"
+      ],
+      "answer": [
+        "?"
+      ],
+      "explanation": "No tuple can belong to the empty relation, so the intersection is empty."
+    },
+    {
+      "id": "db-ra-084",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which set identity describes R?(S?T)?",
+      "options": [
+        "(R?S)?T",
+        "(R?T)?S",
+        "Both listed identities",
+        "R?S?T is undefined"
+      ],
+      "answer": [
+        "Both listed identities"
+      ],
+      "explanation": "Removing the union means excluding tuples in either S or T; either sequential order removes the same set."
+    },
+    {
+      "id": "db-ra-085",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A predicate references attribute C. Can ?p(R) be computed if R has schema (A,B)?",
+      "options": [
+        "No, C is not in R?s schema",
+        "Yes, C is treated as NULL",
+        "Yes, if R is nonempty",
+        "Only after union"
+      ],
+      "answer": [
+        "No, C is not in R?s schema"
+      ],
+      "explanation": "A selection predicate must be well-typed over attributes available in the input schema."
+    },
+    {
+      "id": "db-ra-086",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which relation contains tuples common to R and S and no others?",
+      "options": [
+        "R?S",
+        "R?S",
+        "R?S",
+        "R?S"
+      ],
+      "answer": [
+        "R?S"
+      ],
+      "explanation": "Intersection is precisely the set of tuples present in both inputs."
+    },
+    {
+      "id": "db-ra-087",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A) has 4 tuples and S(A) has 4. What is the minimum possible |R?S|?",
+      "options": [
+        "4",
+        "0",
+        "8",
+        "16"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The union is smallest when both relations contain exactly the same four tuples."
+    },
+    {
+      "id": "db-ra-088",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which rewrite is valid for Cartesian product?",
+      "options": [
+        "R?S is equivalent to S?R up to attribute ordering",
+        "R?S=R?S",
+        "R?S=R?S",
+        "R?S is always empty"
+      ],
+      "answer": [
+        "R?S is equivalent to S?R up to attribute ordering"
+      ],
+      "explanation": "Swapping product operands swaps attribute blocks but yields the same paired values after schema reordering."
+    },
+    {
+      "id": "db-ra-089",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a relation with n tuples, selection output size lies in which range?",
+      "options": [
+        "0 to n inclusive",
+        "Exactly n",
+        "n to 2n",
+        "Unbounded"
+      ],
+      "answer": [
+        "0 to n inclusive"
+      ],
+      "explanation": "A predicate may reject none, some, or all tuples, but cannot add new tuples."
+    },
+    {
+      "id": "db-ra-090",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B)={(1,1),(2,2),(3,4)}. Result of ?A=B(R)?",
+      "options": [
+        "{(1,1),(2,2)}",
+        "{(3,4)}",
+        "R",
+        "?"
+      ],
+      "answer": [
+        "{(1,1),(2,2)}"
+      ],
+      "explanation": "The first two rows have equal components; the third has 3?4 and is removed."
+    },
+    {
+      "id": "db-ra-091",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is a semijoin that retains only R attributes for matching S tuples?",
+      "options": [
+        "?attrs(R)(R?S)",
+        "R?S",
+        "R?S",
+        "S?R"
+      ],
+      "answer": [
+        "?attrs(R)(R?S)"
+      ],
+      "explanation": "Joining finds matches and projecting back to R?s attributes yields the semijoin result."
+    },
+    {
+      "id": "db-ra-092",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A join predicate is more selective than another predicate. Which can be inferred about result sizes?",
+      "options": [
+        "Not enough information from selectivity description alone without input distributions",
+        "More selective always means larger output",
+        "They must be equal",
+        "Both equal product"
+      ],
+      "answer": [
+        "Not enough information from selectivity description alone without input distributions"
+      ],
+      "explanation": "Predicate selectivity is comparative only if quantified; actual cardinality also depends on input sizes and value distributions."
+    },
+    {
+      "id": "db-ra-093",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R and S are disjoint, |R?S| equals:",
+      "options": [
+        "|R|+|S|",
+        "|R||S|",
+        "|R|?|S|",
+        "min(|R|,|S|)"
+      ],
+      "answer": [
+        "|R|+|S|"
+      ],
+      "explanation": "Disjointness avoids overlap, so union size is the sum of operand sizes."
+    },
+    {
+      "id": "db-ra-094",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression returns A values that occur with every B value in S?",
+      "options": [
+        "R(A,B)?S(B)",
+        "R?S",
+        "R?S",
+        "R?S"
+      ],
+      "answer": [
+        "R(A,B)?S(B)"
+      ],
+      "explanation": "Division implements universal matching across the divisor?s B values."
+    },
+    {
+      "id": "db-ra-095",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B)?S(B), which attributes appear in the result?",
+      "options": [
+        "Attributes of R not in S",
+        "All attributes of R",
+        "Only attributes of S",
+        "No attributes always"
+      ],
+      "answer": [
+        "Attributes of R not in S"
+      ],
+      "explanation": "Division?s result schema is the dividend attributes minus the divisor attributes."
+    },
+    {
+      "id": "db-ra-096",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation can reduce both degree and cardinality due to duplicate elimination?",
+      "options": [
+        "Projection",
+        "Selection",
+        "Rename",
+        "Cartesian product"
+      ],
+      "answer": [
+        "Projection"
+      ],
+      "explanation": "Projection drops attributes and collapses tuples that become identical, reducing degree and possibly cardinality."
+    },
+    {
+      "id": "db-ra-097",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A)={1,2}, S(A)={2,3}. What is (R?S)?(S?R)?",
+      "options": [
+        "{1,3}",
+        "{2}",
+        "{1,2,3}",
+        "?"
+      ],
+      "answer": [
+        "{1,3}"
+      ],
+      "explanation": "The two directional differences retain the values unique to each input."
+    },
+    {
+      "id": "db-ra-098",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When can projection be pushed below a join without changing the result?",
+      "options": [
+        "Keep all join attributes and all attributes required by output",
+        "Drop every join attribute",
+        "Only for empty relations",
+        "Never"
+      ],
+      "answer": [
+        "Keep all join attributes and all attributes required by output"
+      ],
+      "explanation": "Each input projection must preserve attributes needed for join predicates and requested output columns."
+    },
+    {
+      "id": "db-ra-099",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R has 0 tuples, what is ?p(R)?",
+      "options": [
+        "Empty",
+        "One tuple",
+        "R?s schema disappears",
+        "Undefined"
+      ],
+      "answer": [
+        "Empty"
+      ],
+      "explanation": "Filtering an empty relation cannot produce tuples; the schema remains the same."
+    },
+    {
+      "id": "db-ra-100",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator is commutative for union-compatible relations?",
+      "options": [
+        "Union",
+        "Difference",
+        "Left outer join",
+        "Rename"
+      ],
+      "answer": [
+        "Union"
+      ],
+      "explanation": "Set union is commutative: R?S=S?R."
+    }
+  ]
+}

@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 8,
+  "questions": [
+    {
+      "id": "db-tx-001",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which ACID property requires a transaction?s effects to be all-or-nothing?",
+      "options": [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability"
+      ],
+      "answer": [
+        "Atomicity"
+      ],
+      "explanation": "Atomicity ensures either all transaction actions take effect or none of them do."
+    },
+    {
+      "id": "db-tx-002",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which ACID property says committed updates survive a crash?",
+      "options": [
+        "Durability",
+        "Isolation",
+        "Atomicity",
+        "Consistency"
+      ],
+      "answer": [
+        "Durability"
+      ],
+      "explanation": "Durability requires committed results to persist despite subsequent failures."
+    },
+    {
+      "id": "db-tx-003",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which ACID property preserves declared invariants across a transaction?",
+      "options": [
+        "Consistency",
+        "Isolation",
+        "Atomicity",
+        "Durability"
+      ],
+      "answer": [
+        "Consistency"
+      ],
+      "explanation": "A correct transaction takes the database from one valid state to another valid state."
+    },
+    {
+      "id": "db-tx-004",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which ACID property hides intermediate effects from concurrent transactions?",
+      "options": [
+        "Isolation",
+        "Durability",
+        "Consistency",
+        "Atomicity"
+      ],
+      "answer": [
+        "Isolation"
+      ],
+      "explanation": "Isolation controls how concurrent executions observe one another?s intermediate state."
+    },
+    {
+      "id": "db-tx-005",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule S: r1(X), w1(X), r2(X), w2(X). Conflict edge?",
+      "options": [
+        "T1?T2",
+        "T2?T1",
+        "No edge",
+        "Both directions"
+      ],
+      "answer": [
+        "T1?T2"
+      ],
+      "explanation": "T1?s write precedes T2?s read and write on X, giving the precedence edge T1?T2."
+    },
+    {
+      "id": "db-tx-006",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule: r1(X), r2(X), w1(X), w2(X). Conflict graph edges?",
+      "options": [
+        "T1?T2 and T2?T1",
+        "Only T1?T2",
+        "Only T2?T1",
+        "No edges"
+      ],
+      "answer": [
+        "T1?T2 and T2?T1"
+      ],
+      "explanation": "r1(X) precedes w2(X), giving T1?T2; r2(X) precedes w1(X), giving T2?T1, so there is a cycle."
+    },
+    {
+      "id": "db-tx-007",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A precedence graph is acyclic. What follows?",
+      "options": [
+        "The schedule is conflict-serializable",
+        "It is view-serializable only",
+        "It is not serializable",
+        "It is recoverable necessarily"
+      ],
+      "answer": [
+        "The schedule is conflict-serializable"
+      ],
+      "explanation": "A schedule is conflict-serializable exactly when its precedence graph is acyclic."
+    },
+    {
+      "id": "db-tx-008",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A precedence graph contains a directed cycle. What follows?",
+      "options": [
+        "The schedule is not conflict-serializable",
+        "It is conflict-serializable",
+        "It is strict",
+        "It is recoverable"
+      ],
+      "answer": [
+        "The schedule is not conflict-serializable"
+      ],
+      "explanation": "A cycle prevents a topological order of transactions, so no conflict-equivalent serial order exists."
+    },
+    {
+      "id": "db-tx-009",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which pair of operations conflict?",
+      "options": [
+        "w1(X) and r2(X)",
+        "r1(X) and r2(X)",
+        "w1(X) and w1(X) by same transaction",
+        "Operations on different items"
+      ],
+      "answer": [
+        "w1(X) and r2(X)"
+      ],
+      "explanation": "Operations from distinct transactions conflict when they access the same item and at least one is a write."
+    },
+    {
+      "id": "db-tx-010",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Do r1(X) and r2(X) conflict?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only if values differ",
+        "Only under 2PL"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Two reads of the same item commute and create no precedence edge."
+    },
+    {
+      "id": "db-tx-011",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Do w1(X) and w2(Y) conflict?",
+      "options": [
+        "No, different items",
+        "Yes, both writes",
+        "Only if X=Y numerically",
+        "Always"
+      ],
+      "answer": [
+        "No, different items"
+      ],
+      "explanation": "Conflicts require the same data item; X and Y are distinct."
+    },
+    {
+      "id": "db-tx-012",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which schedule is serial?",
+      "options": [
+        "All operations of T1 precede all operations of T2",
+        "Operations interleave",
+        "Only reads interleave",
+        "A cycle exists"
+      ],
+      "answer": [
+        "All operations of T1 precede all operations of T2"
+      ],
+      "explanation": "A serial schedule executes one transaction completely before starting the next."
+    },
+    {
+      "id": "db-tx-013",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule r1(X), w1(X), r2(X), w2(X) is equivalent to serial order:",
+      "options": [
+        "T1 then T2",
+        "T2 then T1",
+        "Neither",
+        "Both"
+      ],
+      "answer": [
+        "T1 then T2"
+      ],
+      "explanation": "All conflicting T1 operations precede those of T2, so it is conflict-equivalent to T1 followed by T2."
+    },
+    {
+      "id": "db-tx-014",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A schedule has edges T1?T2 and T2?T3 only. A serial order is:",
+      "options": [
+        "T1,T2,T3",
+        "T3,T2,T1",
+        "T2,T1,T3",
+        "No serial order"
+      ],
+      "answer": [
+        "T1,T2,T3"
+      ],
+      "explanation": "The directed chain requires T1 before T2 before T3, giving that topological order."
+    },
+    {
+      "id": "db-tx-015",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Graph edges T1?T3 and T2?T3, with no edge between T1 and T2. Valid serial orders include:",
+      "options": [
+        "T1,T2,T3 and T2,T1,T3",
+        "Only T1,T2,T3",
+        "Only T3,T1,T2",
+        "None"
+      ],
+      "answer": [
+        "T1,T2,T3 and T2,T1,T3"
+      ],
+      "explanation": "Both T1 and T2 must precede T3; their relative order is unconstrained."
+    },
+    {
+      "id": "db-tx-016",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a dirty read?",
+      "options": [
+        "Reading a value written by an uncommitted transaction",
+        "Reading same committed value twice",
+        "Writing an item twice",
+        "Reading a NULL"
+      ],
+      "answer": [
+        "Reading a value written by an uncommitted transaction"
+      ],
+      "explanation": "A dirty read observes data that may later be rolled back by its writer."
+    },
+    {
+      "id": "db-tx-017",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a lost update?",
+      "options": [
+        "One transaction overwrites another update based on a stale value",
+        "A transaction reads NULL",
+        "A commit record is lost",
+        "Two transactions read the same value only"
+      ],
+      "answer": [
+        "One transaction overwrites another update based on a stale value"
+      ],
+      "explanation": "Concurrent writes can cause one update to erase another when both compute from the same earlier value."
+    },
+    {
+      "id": "db-tx-018",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a nonrepeatable read?",
+      "options": [
+        "A transaction rereads a row and sees a changed committed value",
+        "A transaction reads uncommitted data",
+        "A row is deleted physically",
+        "A query returns duplicates"
+      ],
+      "answer": [
+        "A transaction rereads a row and sees a changed committed value"
+      ],
+      "explanation": "Another committed transaction changes the row between two reads by the first transaction."
+    },
+    {
+      "id": "db-tx-019",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a phantom read?",
+      "options": [
+        "A repeated predicate query returns a different set of rows",
+        "A row value changes only",
+        "An uncommitted value is read",
+        "A page split occurs"
+      ],
+      "answer": [
+        "A repeated predicate query returns a different set of rows"
+      ],
+      "explanation": "A concurrent insert or delete changes which rows satisfy the predicate on a repeated range query."
+    },
+    {
+      "id": "db-tx-020",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which isolation level in standard SQL prevents dirty reads but may allow nonrepeatable reads?",
+      "options": [
+        "READ COMMITTED",
+        "READ UNCOMMITTED",
+        "SERIALIZABLE",
+        "READ ONLY"
+      ],
+      "answer": [
+        "READ COMMITTED"
+      ],
+      "explanation": "READ COMMITTED ensures each read sees committed data, but another transaction can commit changes between reads."
+    },
+    {
+      "id": "db-tx-021",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which standard isolation level allows dirty reads?",
+      "options": [
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "REPEATABLE READ",
+        "SERIALIZABLE"
+      ],
+      "answer": [
+        "READ UNCOMMITTED"
+      ],
+      "explanation": "READ UNCOMMITTED is the weakest standard isolation level and may permit observing uncommitted changes."
+    },
+    {
+      "id": "db-tx-022",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which standard isolation level aims to prevent phantoms?",
+      "options": [
+        "SERIALIZABLE",
+        "READ UNCOMMITTED",
+        "READ COMMITTED",
+        "READ ONLY"
+      ],
+      "answer": [
+        "SERIALIZABLE"
+      ],
+      "explanation": "Serializable isolation requires an outcome equivalent to some serial execution, including predicate-level effects."
+    },
+    {
+      "id": "db-tx-023",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two-phase locking has which phases?",
+      "options": [
+        "Growing then shrinking",
+        "Read then write",
+        "Commit then abort",
+        "Shared then exclusive only"
+      ],
+      "answer": [
+        "Growing then shrinking"
+      ],
+      "explanation": "In 2PL, locks may be acquired in the growing phase; after the first unlock, no new lock can be acquired."
+    },
+    {
+      "id": "db-tx-024",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does basic 2PL guarantee conflict serializability?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if no writes",
+        "Only with timestamps"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Two-phase locking produces conflict-serializable schedules, though it can cause deadlocks."
+    },
+    {
+      "id": "db-tx-025",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does basic 2PL prevent deadlocks?",
+      "options": [
+        "No",
+        "Yes",
+        "Only in strict mode",
+        "Only with shared locks"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Transactions can wait cyclically for locks under 2PL, creating deadlock."
+    },
+    {
+      "id": "db-tx-026",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Strict 2PL holds which locks until commit or abort?",
+      "options": [
+        "Exclusive locks",
+        "Shared locks only",
+        "All locks are released immediately",
+        "No locks"
+      ],
+      "answer": [
+        "Exclusive locks"
+      ],
+      "explanation": "Strict 2PL retains exclusive locks until transaction end, preventing others from reading or overwriting uncommitted writes."
+    },
+    {
+      "id": "db-tx-027",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Rigorous 2PL holds which locks until transaction end?",
+      "options": [
+        "Both shared and exclusive locks",
+        "Exclusive only",
+        "Shared only",
+        "No lock"
+      ],
+      "answer": [
+        "Both shared and exclusive locks"
+      ],
+      "explanation": "Rigorous 2PL retains all locks, both shared and exclusive, until commit or abort."
+    },
+    {
+      "id": "db-tx-028",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A shared lock permits:",
+      "options": [
+        "Multiple readers, no conflicting writer",
+        "One writer and all readers",
+        "Only a writer",
+        "No operation"
+      ],
+      "answer": [
+        "Multiple readers, no conflicting writer"
+      ],
+      "explanation": "Shared locks are compatible with other shared locks but conflict with exclusive locks."
+    },
+    {
+      "id": "db-tx-029",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An exclusive lock permits:",
+      "options": [
+        "One transaction to read/write while excluding other locks",
+        "Multiple shared locks",
+        "All transactions to write",
+        "Only reads"
+      ],
+      "answer": [
+        "One transaction to read/write while excluding other locks"
+      ],
+      "explanation": "An exclusive lock is incompatible with other shared or exclusive locks on the same item."
+    },
+    {
+      "id": "db-tx-030",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which compatibility is correct?",
+      "options": [
+        "S with S compatible; S with X incompatible",
+        "S with X compatible",
+        "X with X compatible",
+        "All compatible"
+      ],
+      "answer": [
+        "S with S compatible; S with X incompatible"
+      ],
+      "explanation": "Readers can share an item, but a writer?s exclusive lock excludes all other locks."
+    },
+    {
+      "id": "db-tx-031",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Wait-die deadlock prevention:",
+      "options": [
+        "Older requester waits; younger requester aborts",
+        "Younger waits; older aborts",
+        "All requesters wait",
+        "Victim is random"
+      ],
+      "answer": [
+        "Older requester waits; younger requester aborts"
+      ],
+      "explanation": "In wait-die, an older transaction may wait for a younger holder; a younger requester aborts rather than wait for an older one."
+    },
+    {
+      "id": "db-tx-032",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Wound-wait deadlock prevention:",
+      "options": [
+        "Older requester aborts younger holder; younger requester waits",
+        "Older waits; younger aborts",
+        "All abort",
+        "No one waits"
+      ],
+      "answer": [
+        "Older requester aborts younger holder; younger requester waits"
+      ],
+      "explanation": "Wound-wait gives priority to older transactions: an older requester wounds a younger holder, while a younger requester waits."
+    },
+    {
+      "id": "db-tx-033",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A wait-for graph has a cycle. What does it indicate?",
+      "options": [
+        "Deadlock",
+        "Conflict serializability",
+        "Recoverability",
+        "Checkpoint"
+      ],
+      "answer": [
+        "Deadlock"
+      ],
+      "explanation": "A cycle of transactions waiting on one another indicates deadlock under single-instance lock assumptions."
+    },
+    {
+      "id": "db-tx-034",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which recovery log record supports undo/redo?",
+      "options": [
+        "Before and after images or equivalent update information",
+        "Only transaction name",
+        "Only query text",
+        "Page size"
+      ],
+      "answer": [
+        "Before and after images or equivalent update information"
+      ],
+      "explanation": "Undo needs old values; redo needs new values, so logging both supports recovery after failures."
+    },
+    {
+      "id": "db-tx-035",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Write-ahead logging requires:",
+      "options": [
+        "Log record reaches stable storage before modified page is written",
+        "Data page written before log",
+        "Commit without log",
+        "No checkpoints"
+      ],
+      "answer": [
+        "Log record reaches stable storage before modified page is written"
+      ],
+      "explanation": "WAL ensures the log describing an update is durable before the corresponding dirty data page reaches disk."
+    },
+    {
+      "id": "db-tx-036",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why force the commit log record to stable storage at commit?",
+      "options": [
+        "To ensure committed transaction can be redone after crash",
+        "To prevent all deadlocks",
+        "To make reads serial",
+        "To avoid writing data pages ever"
+      ],
+      "answer": [
+        "To ensure committed transaction can be redone after crash"
+      ],
+      "explanation": "A durable commit record allows recovery to recognize the transaction as committed and redo its updates if necessary."
+    },
+    {
+      "id": "db-tx-037",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a checkpoint used for?",
+      "options": [
+        "Limit recovery work by recording a recovery starting point",
+        "Prevent transactions",
+        "Replace the log",
+        "Guarantee no crash"
+      ],
+      "answer": [
+        "Limit recovery work by recording a recovery starting point"
+      ],
+      "explanation": "A checkpoint records sufficient state so recovery need not scan the entire log from its beginning."
+    },
+    {
+      "id": "db-tx-038",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In deferred database modification, updates are generally applied to database pages:",
+      "options": [
+        "After commit",
+        "Before logging",
+        "At transaction start",
+        "Never"
+      ],
+      "answer": [
+        "After commit"
+      ],
+      "explanation": "Deferred update records changes in the log and applies them after commit, so recovery typically needs redo but not undo of uncommitted page writes."
+    },
+    {
+      "id": "db-tx-039",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In immediate database modification, an uncommitted update may reach disk. Recovery then needs:",
+      "options": [
+        "Undo, and possibly redo",
+        "Redo only always",
+        "Neither",
+        "No log"
+      ],
+      "answer": [
+        "Undo, and possibly redo"
+      ],
+      "explanation": "Because uncommitted changes may be written, recovery must undo losers; committed changes missing from pages may also need redo."
+    },
+    {
+      "id": "db-tx-040",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction aborts after changing X from 5 to 8. What does undo restore?",
+      "options": [
+        "X=5",
+        "X=8",
+        "X=NULL",
+        "X=0"
+      ],
+      "answer": [
+        "X=5"
+      ],
+      "explanation": "Undo uses the before image to restore the value that existed before the transaction?s update."
+    },
+    {
+      "id": "db-tx-041",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A committed transaction?s page write was not flushed before crash. What action may be needed?",
+      "options": [
+        "Redo the update",
+        "Undo it",
+        "Ignore commit",
+        "Abort all transactions"
+      ],
+      "answer": [
+        "Redo the update"
+      ],
+      "explanation": "The durable log contains the committed after image, allowing recovery to replay the change onto disk."
+    },
+    {
+      "id": "db-tx-042",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a recoverable schedule?",
+      "options": [
+        "A transaction commits only after transactions whose values it read have committed",
+        "No transaction reads",
+        "It is conflict-serializable necessarily",
+        "All writes happen at end"
+      ],
+      "answer": [
+        "A transaction commits only after transactions whose values it read have committed"
+      ],
+      "explanation": "If Tj reads a value written by Ti, recoverability requires Ti to commit before Tj commits."
+    },
+    {
+      "id": "db-tx-043",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A schedule has T2 read T1?s uncommitted write, then T2 commits before T1. It is:",
+      "options": [
+        "Unrecoverable",
+        "Recoverable",
+        "Cascadeless",
+        "Strict"
+      ],
+      "answer": [
+        "Unrecoverable"
+      ],
+      "explanation": "T2 commits based on a value from T1 before T1 commits; if T1 aborts, T2 cannot be safely recovered."
+    },
+    {
+      "id": "db-tx-044",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A cascadeless schedule allows reads only from:",
+      "options": [
+        "Committed transactions? writes",
+        "Any transaction",
+        "Aborted transactions",
+        "The current transaction only"
+      ],
+      "answer": [
+        "Committed transactions? writes"
+      ],
+      "explanation": "Cascadeless schedules prohibit reading uncommitted values, preventing cascading aborts."
+    },
+    {
+      "id": "db-tx-045",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A strict schedule prohibits another transaction from reading or writing X until writer commits. It prevents:",
+      "options": [
+        "Dirty reads and dirty writes",
+        "All deadlocks",
+        "All phantoms",
+        "All aborts"
+      ],
+      "answer": [
+        "Dirty reads and dirty writes"
+      ],
+      "explanation": "Strictness keeps exclusive writes inaccessible until commit/abort, ruling out dirty reads and overwrites."
+    },
+    {
+      "id": "db-tx-046",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which implication is correct for schedule classes?",
+      "options": [
+        "Strict ? cascadeless ? recoverable",
+        "Recoverable ? strict always",
+        "Cascadeless ? strict always",
+        "No implication"
+      ],
+      "answer": [
+        "Strict ? cascadeless ? recoverable"
+      ],
+      "explanation": "Strict schedules disallow access to uncommitted writes; this implies cascadelessness, which implies recoverability."
+    },
+    {
+      "id": "db-tx-047",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A schedule is conflict-serializable. Must it be recoverable?",
+      "options": [
+        "No, conflict serializability alone does not constrain commit order",
+        "Yes always",
+        "Only if strict",
+        "Only if no reads"
+      ],
+      "answer": [
+        "No, conflict serializability alone does not constrain commit order"
+      ],
+      "explanation": "Conflict serializability concerns operation ordering; commit ordering and recoverability are separate properties."
+    },
+    {
+      "id": "db-tx-048",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Timestamp ordering gives each transaction:",
+      "options": [
+        "A unique timestamp defining serialization priority",
+        "A lock per tuple",
+        "A page number",
+        "A candidate key"
+      ],
+      "answer": [
+        "A unique timestamp defining serialization priority"
+      ],
+      "explanation": "Timestamps establish a serial order that read/write rules enforce."
+    },
+    {
+      "id": "db-tx-049",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In basic timestamp ordering, a read by T of X is rejected when:",
+      "options": [
+        "TS(T)<WTS(X)",
+        "TS(T)>WTS(X)",
+        "TS(T)=RTS(X)",
+        "X is NULL"
+      ],
+      "answer": [
+        "TS(T)<WTS(X)"
+      ],
+      "explanation": "If a newer transaction already wrote X, allowing an older transaction to read it would violate timestamp order."
+    },
+    {
+      "id": "db-tx-050",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In timestamp ordering, a successful read of X by T updates:",
+      "options": [
+        "RTS(X)=max(RTS(X),TS(T))",
+        "WTS(X)=0",
+        "TS(T)=TS(X)",
+        "No timestamp"
+      ],
+      "answer": [
+        "RTS(X)=max(RTS(X),TS(T))"
+      ],
+      "explanation": "The read timestamp tracks the largest timestamp of any transaction that successfully read X."
+    },
+    {
+      "id": "db-tx-051",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule r1(X), w1(X), r2(X), w2(X), c1, c2 is recoverable?",
+      "options": [
+        "Yes; T2 reads T1 and commits after T1",
+        "No; T2 reads uncommitted",
+        "No; no serial order",
+        "Yes because no writes"
+      ],
+      "answer": [
+        "Yes; T2 reads T1 and commits after T1"
+      ],
+      "explanation": "T2 reads the value written by T1 and commits only after T1 commits, satisfying recoverability."
+    },
+    {
+      "id": "db-tx-052",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule w1(X), r2(X), c2, a1 is:",
+      "options": [
+        "Unrecoverable",
+        "Recoverable",
+        "Strict",
+        "Cascadeless"
+      ],
+      "answer": [
+        "Unrecoverable"
+      ],
+      "explanation": "T2 reads T1?s uncommitted write and commits before T1 aborts, so T2 has committed based on an aborted value."
+    },
+    {
+      "id": "db-tx-053",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A cascadeless schedule prevents which event?",
+      "options": [
+        "Reading uncommitted data",
+        "All write conflicts",
+        "Deadlocks",
+        "Phantoms always"
+      ],
+      "answer": [
+        "Reading uncommitted data"
+      ],
+      "explanation": "Cascadelessness requires transactions to read only committed values, preventing cascading aborts."
+    },
+    {
+      "id": "db-tx-054",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A strict schedule allows a transaction to read X written by T1 after T1 has:",
+      "options": [
+        "Committed or aborted",
+        "Started",
+        "Issued the write only",
+        "Acquired shared lock"
+      ],
+      "answer": [
+        "Committed or aborted"
+      ],
+      "explanation": "Strictness holds exclusive writes until transaction end, so other transactions access X only after commit or abort."
+    },
+    {
+      "id": "db-tx-055",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Conflict serializable schedules can be tested with:",
+      "options": [
+        "Precedence graph acyclicity",
+        "Wait-for graph only",
+        "Number of commits",
+        "Lock table size"
+      ],
+      "answer": [
+        "Precedence graph acyclicity"
+      ],
+      "explanation": "Construct edges from conflicting operation order; a cycle exists exactly when conflict serializability fails."
+    },
+    {
+      "id": "db-tx-056",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule: w1(X), r2(X), w2(Y), r1(Y). Precedence graph?",
+      "options": [
+        "T1?T2 and T2?T1",
+        "Only T1?T2",
+        "Only T2?T1",
+        "No edges"
+      ],
+      "answer": [
+        "T1?T2 and T2?T1"
+      ],
+      "explanation": "w1(X) before r2(X) gives T1?T2; w2(Y) before r1(Y) gives T2?T1, forming a cycle."
+    },
+    {
+      "id": "db-tx-057",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Schedule: r1(X), w2(X), r2(Y), w3(Y). Edges?",
+      "options": [
+        "T1?T2 and T2?T3",
+        "T2?T1 and T3?T2",
+        "T1?T3 only",
+        "Cycle"
+      ],
+      "answer": [
+        "T1?T2 and T2?T3"
+      ],
+      "explanation": "The read-write conflict on X gives T1?T2; the read-write conflict on Y gives T2?T3."
+    },
+    {
+      "id": "db-tx-058",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction graph has edges T1?T2, T2?T3, T1?T3. A valid serial order is:",
+      "options": [
+        "T1,T2,T3",
+        "T3,T2,T1",
+        "T2,T1,T3",
+        "T2,T3,T1"
+      ],
+      "answer": [
+        "T1,T2,T3"
+      ],
+      "explanation": "All edges are respected by placing T1 first, then T2, then T3."
+    },
+    {
+      "id": "db-tx-059",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A precedence graph has no edges. What can be concluded?",
+      "options": [
+        "All transactions commute under the conflicts considered; any serial order is equivalent",
+        "Schedule is not serializable",
+        "There is a deadlock",
+        "Transactions have no operations"
+      ],
+      "answer": [
+        "All transactions commute under the conflicts considered; any serial order is equivalent"
+      ],
+      "explanation": "With no intertransaction conflict edges, the graph is acyclic and any topological transaction order is valid."
+    },
+    {
+      "id": "db-tx-060",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Do conflicting operations necessarily include one write?",
+      "options": [
+        "Yes",
+        "No, read-read conflicts too",
+        "Only writes on different items",
+        "Only under serial schedules"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Two operations conflict when they access the same item in different transactions and at least one is a write."
+    },
+    {
+      "id": "db-tx-061",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A schedule is view-serializable but not conflict-serializable. Is this possible?",
+      "options": [
+        "Yes",
+        "No, classes are identical",
+        "Only if serial",
+        "Only with one transaction"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Conflict serializability is stricter than view serializability; some blind-write schedules are view-serializable but fail conflict graph acyclicity."
+    },
+    {
+      "id": "db-tx-062",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A blind write is a write with:",
+      "options": [
+        "No preceding read of that item by the same transaction",
+        "No commit",
+        "A shared lock",
+        "A NULL value"
+      ],
+      "answer": [
+        "No preceding read of that item by the same transaction"
+      ],
+      "explanation": "A blind write updates an item without first reading its current value in the transaction."
+    },
+    {
+      "id": "db-tx-063",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which schedule anomaly is a dirty write?",
+      "options": [
+        "T2 overwrites X written by uncommitted T1",
+        "T2 reads committed X twice",
+        "T1 reads X twice",
+        "T1 writes Y after commit"
+      ],
+      "answer": [
+        "T2 overwrites X written by uncommitted T1"
+      ],
+      "explanation": "A dirty write overwrites another transaction?s uncommitted value, complicating rollback and recovery."
+    },
+    {
+      "id": "db-tx-064",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which schedule anomaly can occur when a transaction repeats a predicate query and sees a new row?",
+      "options": [
+        "Phantom read",
+        "Lost update",
+        "Dirty write",
+        "Write skew only"
+      ],
+      "answer": [
+        "Phantom read"
+      ],
+      "explanation": "A concurrent insertion creates a row satisfying the predicate, so the repeated query returns an additional phantom row."
+    },
+    {
+      "id": "db-tx-065",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two transactions each read a different row and update the other row based on its read. This can produce:",
+      "options": [
+        "Write skew",
+        "Dirty read necessarily",
+        "Phantom only",
+        "No anomaly"
+      ],
+      "answer": [
+        "Write skew"
+      ],
+      "explanation": "Under snapshot-style isolation, disjoint writes based on overlapping reads can jointly violate an invariant, known as write skew."
+    },
+    {
+      "id": "db-tx-066",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Snapshot isolation guarantees conflict serializability?",
+      "options": [
+        "Not always; write skew can occur",
+        "Yes always",
+        "It permits dirty reads",
+        "It is READ UNCOMMITTED"
+      ],
+      "answer": [
+        "Not always; write skew can occur"
+      ],
+      "explanation": "Snapshot isolation prevents many anomalies but can allow write skew and is not fully serializable in general."
+    },
+    {
+      "id": "db-tx-067",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a deadlock?",
+      "options": [
+        "Transactions wait cyclically for resources held by each other",
+        "A transaction commits twice",
+        "A schedule graph is acyclic",
+        "A page is full"
+      ],
+      "answer": [
+        "Transactions wait cyclically for resources held by each other"
+      ],
+      "explanation": "A cycle of waits means no transaction can proceed without another releasing a resource."
+    },
+    {
+      "id": "db-tx-068",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which deadlock handling strategy periodically detects cycles and aborts a victim?",
+      "options": [
+        "Detection and recovery",
+        "Prevention only",
+        "Avoidance only",
+        "Strict 2PL"
+      ],
+      "answer": [
+        "Detection and recovery"
+      ],
+      "explanation": "A system can build a wait-for graph, detect cycles, and abort a chosen transaction to break the deadlock."
+    },
+    {
+      "id": "db-tx-069",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a deadlock victim?",
+      "options": [
+        "Transaction chosen for rollback to break a cycle",
+        "The oldest committed transaction",
+        "A lock request",
+        "A page with overflow"
+      ],
+      "answer": [
+        "Transaction chosen for rollback to break a cycle"
+      ],
+      "explanation": "Aborting one participant releases its locks and allows other waiting transactions to proceed."
+    },
+    {
+      "id": "db-tx-070",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Wait-die is:",
+      "options": [
+        "Nonpreemptive timestamp-based deadlock prevention",
+        "A deadlock detection algorithm",
+        "A logging protocol",
+        "A serializability graph"
+      ],
+      "answer": [
+        "Nonpreemptive timestamp-based deadlock prevention"
+      ],
+      "explanation": "Wait-die uses timestamps and aborts younger requesters rather than preempting lock holders."
+    },
+    {
+      "id": "db-tx-071",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Wound-wait is:",
+      "options": [
+        "Preemptive timestamp-based deadlock prevention",
+        "A page replacement policy",
+        "A recovery log",
+        "A query plan"
+      ],
+      "answer": [
+        "Preemptive timestamp-based deadlock prevention"
+      ],
+      "explanation": "An older requester can abort a younger lock holder, making it preemptive; younger requesters wait for older holders."
+    },
+    {
+      "id": "db-tx-072",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A lock conversion from shared to exclusive occurs during which 2PL phase?",
+      "options": [
+        "Growing phase",
+        "Shrinking phase",
+        "After commit",
+        "Never allowed"
+      ],
+      "answer": [
+        "Growing phase"
+      ],
+      "explanation": "Upgrading a lock acquires stronger rights; it must occur before the transaction begins releasing locks under 2PL."
+    },
+    {
+      "id": "db-tx-073",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Under 2PL, can a transaction acquire a new lock after releasing one?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only if shared",
+        "Only after commit"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "The first unlock marks entry into the shrinking phase, during which no additional locks may be acquired."
+    },
+    {
+      "id": "db-tx-074",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction releases all locks before commit under basic 2PL. Is that allowed?",
+      "options": [
+        "Yes, but it may permit cascading aborts",
+        "No, 2PL forbids unlock",
+        "Only if read-only",
+        "Only with timestamp ordering"
+      ],
+      "answer": [
+        "Yes, but it may permit cascading aborts"
+      ],
+      "explanation": "Basic 2PL allows early unlocks after the shrinking phase begins; strict 2PL is needed to hold writes until end."
+    },
+    {
+      "id": "db-tx-075",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which locking mode is compatible with another shared lock?",
+      "options": [
+        "Shared",
+        "Exclusive",
+        "Update only",
+        "None"
+      ],
+      "answer": [
+        "Shared"
+      ],
+      "explanation": "Two shared locks can coexist because both permit reads without modifying the item."
+    },
+    {
+      "id": "db-tx-076",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction requests X-lock on item held by another transaction with S-lock. What happens?",
+      "options": [
+        "It waits or is aborted by policy",
+        "It is granted concurrently",
+        "The S-lock converts automatically",
+        "Both transactions commit"
+      ],
+      "answer": [
+        "It waits or is aborted by policy"
+      ],
+      "explanation": "An exclusive lock conflicts with a shared lock, so the requester cannot acquire it until the existing lock is released."
+    },
+    {
+      "id": "db-tx-077",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does an intention lock signal?",
+      "options": [
+        "A transaction plans to lock lower-level objects in a hierarchy",
+        "A write is committed",
+        "A page is empty",
+        "An index is unique"
+      ],
+      "answer": [
+        "A transaction plans to lock lower-level objects in a hierarchy"
+      ],
+      "explanation": "Intention modes coordinate table, page, and row locks by announcing planned lower-level locks."
+    },
+    {
+      "id": "db-tx-078",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a lock granularity tradeoff?",
+      "options": [
+        "Coarse locks reduce lock overhead but reduce concurrency",
+        "Fine locks always reduce overhead",
+        "Coarse locks increase concurrency always",
+        "No tradeoff"
+      ],
+      "answer": [
+        "Coarse locks reduce lock overhead but reduce concurrency"
+      ],
+      "explanation": "Table-level locking uses fewer lock entries but blocks more transactions; row-level locks increase concurrency with overhead."
+    },
+    {
+      "id": "db-tx-079",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction updates 100 rows. Which lock granularity may reduce lock manager overhead?",
+      "options": [
+        "Table-level lock",
+        "One lock per byte",
+        "One lock per attribute always",
+        "No lock"
+      ],
+      "answer": [
+        "Table-level lock"
+      ],
+      "explanation": "A coarse table lock can represent protection for many rows with one lock, though it restricts concurrency."
+    },
+    {
+      "id": "db-tx-080",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does timestamp ordering aim to ensure?",
+      "options": [
+        "Operations behave as if transactions execute in timestamp order",
+        "All transactions use 2PL",
+        "No transaction aborts",
+        "All reads are repeated"
+      ],
+      "answer": [
+        "Operations behave as if transactions execute in timestamp order"
+      ],
+      "explanation": "Read and write timestamp checks reject operations that would violate the predefined serial order."
+    },
+    {
+      "id": "db-tx-081",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction T with TS=5 tries to read X whose WTS=8. Under basic timestamp ordering:",
+      "options": [
+        "Abort/restart T",
+        "Allow read and set RTS=8",
+        "Wait for writer",
+        "Set WTS=5"
+      ],
+      "answer": [
+        "Abort/restart T"
+      ],
+      "explanation": "A newer transaction has written X; allowing the older T to read that value would violate timestamp order."
+    },
+    {
+      "id": "db-tx-082",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction T with TS=10 reads X where WTS=8. What is the result?",
+      "options": [
+        "Read succeeds; RTS(X) becomes at least 10",
+        "Abort because TS is larger",
+        "Write timestamp becomes 10",
+        "Wait always"
+      ],
+      "answer": [
+        "Read succeeds; RTS(X) becomes at least 10"
+      ],
+      "explanation": "The read is consistent with timestamp order because the last writer is older; record the maximum read timestamp."
+    },
+    {
+      "id": "db-tx-083",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction T with TS=5 writes X where RTS(X)=7. Under basic timestamp ordering:",
+      "options": [
+        "Write rejected and T aborts",
+        "Write succeeds",
+        "Wait until RTS=0",
+        "X is deleted"
+      ],
+      "answer": [
+        "Write rejected and T aborts"
+      ],
+      "explanation": "A newer transaction has already read the old value; permitting the older write would contradict timestamp order."
+    },
+    {
+      "id": "db-tx-084",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Thomas write rule may ignore a write when:",
+      "options": [
+        "It is obsolete because a newer write already occurred",
+        "The item is NULL",
+        "It is the first write",
+        "A lock is held"
+      ],
+      "answer": [
+        "It is obsolete because a newer write already occurred"
+      ],
+      "explanation": "Thomas write rule discards an outdated write whose timestamp is older than the item?s current write timestamp."
+    },
+    {
+      "id": "db-tx-085",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a cascading rollback?",
+      "options": [
+        "Aborting one transaction forces rollback of transactions that read its uncommitted data",
+        "Several commits occur",
+        "The root page splits",
+        "A log checkpoint"
+      ],
+      "answer": [
+        "Aborting one transaction forces rollback of transactions that read its uncommitted data"
+      ],
+      "explanation": "A dependent reader may need to abort because its computation used a value from the aborted transaction."
+    },
+    {
+      "id": "db-tx-086",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which schedule property avoids cascading rollback?",
+      "options": [
+        "Cascadelessness",
+        "Conflict serializability only",
+        "View equivalence only",
+        "Deadlock freedom"
+      ],
+      "answer": [
+        "Cascadelessness"
+      ],
+      "explanation": "By forbidding reads of uncommitted values, a transaction never depends on data that may be undone."
+    },
+    {
+      "id": "db-tx-087",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is every strict schedule cascadeless?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if serial",
+        "Only with no writes"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Strictness prevents access to data written by an unfinished transaction, so dirty reads are impossible."
+    },
+    {
+      "id": "db-tx-088",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is every cascadeless schedule strict?",
+      "options": [
+        "No; dirty writes can still be possible",
+        "Yes always",
+        "Only if recoverable",
+        "Only under serial order"
+      ],
+      "answer": [
+        "No; dirty writes can still be possible"
+      ],
+      "explanation": "Cascadelessness constrains reads of uncommitted writes but does not necessarily prohibit overwriting an uncommitted value."
+    },
+    {
+      "id": "db-tx-089",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a loser transaction in crash recovery?",
+      "options": [
+        "A transaction active at crash that did not commit",
+        "A transaction committed before crash",
+        "A transaction with no writes",
+        "A deadlock victim only"
+      ],
+      "answer": [
+        "A transaction active at crash that did not commit"
+      ],
+      "explanation": "Loser transactions had not committed at the failure point and their effects must be undone if present on disk."
+    },
+    {
+      "id": "db-tx-090",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a winner transaction in recovery?",
+      "options": [
+        "A transaction with a durable commit record before crash",
+        "A transaction active at crash",
+        "An aborted transaction",
+        "A lock owner"
+      ],
+      "answer": [
+        "A transaction with a durable commit record before crash"
+      ],
+      "explanation": "Winner transactions committed before the crash; their effects must be preserved, often by redo."
+    },
+    {
+      "id": "db-tx-091",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In undo/redo recovery, which transactions are undone?",
+      "options": [
+        "Uncommitted transactions with updates that may have reached disk",
+        "Committed transactions only",
+        "Read-only transactions",
+        "All transactions"
+      ],
+      "answer": [
+        "Uncommitted transactions with updates that may have reached disk"
+      ],
+      "explanation": "Undo removes effects of loser transactions whose dirty pages were written before failure."
+    },
+    {
+      "id": "db-tx-092",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In undo/redo recovery, which transactions may be redone?",
+      "options": [
+        "Committed transactions whose updates may not have reached disk",
+        "Only aborted transactions",
+        "Only read-only transactions",
+        "None"
+      ],
+      "answer": [
+        "Committed transactions whose updates may not have reached disk"
+      ],
+      "explanation": "Redo reapplies committed updates that were durable in the log but missing from database pages."
+    },
+    {
+      "id": "db-tx-093",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a log sequence number help identify?",
+      "options": [
+        "Order of log records and page update state",
+        "Tuple key",
+        "B+ tree fanout",
+        "Transaction isolation level"
+      ],
+      "answer": [
+        "Order of log records and page update state"
+      ],
+      "explanation": "LSNs order log records and can track which updates have been applied to pages."
+    },
+    {
+      "id": "db-tx-094",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why does WAL require log force before data page write?",
+      "options": [
+        "A durable undo record must exist if page reaches disk before commit",
+        "To speed queries",
+        "To avoid indexes",
+        "To make locks compatible"
+      ],
+      "answer": [
+        "A durable undo record must exist if page reaches disk before commit"
+      ],
+      "explanation": "If an uncommitted dirty page is flushed, the before image must already be durable so recovery can undo it."
+    },
+    {
+      "id": "db-tx-095",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction commits but its data page is not written. With WAL and durable commit log, what ensures recovery?",
+      "options": [
+        "Redo from log",
+        "Undo from page",
+        "Ignore transaction",
+        "Restart from checkpoint only"
+      ],
+      "answer": [
+        "Redo from log"
+      ],
+      "explanation": "The log?s after image or redo information reconstructs committed changes not yet reflected on disk."
+    },
+    {
+      "id": "db-tx-096",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a fuzzy checkpoint?",
+      "options": [
+        "A checkpoint taken while transactions continue and pages may remain dirty",
+        "A full database copy only",
+        "A lock mode",
+        "A schedule with no conflicts"
+      ],
+      "answer": [
+        "A checkpoint taken while transactions continue and pages may remain dirty"
+      ],
+      "explanation": "Fuzzy checkpoints avoid stopping all activity; recovery records active transactions and dirty pages at checkpoint time."
+    },
+    {
+      "id": "db-tx-097",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why is a transaction table recorded at checkpoint?",
+      "options": [
+        "To identify active transactions and their recovery status",
+        "To store all relation rows",
+        "To track B+ tree keys",
+        "To replace commit records"
+      ],
+      "answer": [
+        "To identify active transactions and their recovery status"
+      ],
+      "explanation": "Recovery uses the active transaction list to determine which transactions may need undo or redo."
+    },
+    {
+      "id": "db-tx-098",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction writes X and commits; another transaction reads X afterward. Which dependency exists?",
+      "options": [
+        "Read-from dependency from writer to reader",
+        "Deadlock edge necessarily",
+        "No relationship",
+        "Foreign-key edge"
+      ],
+      "answer": [
+        "Read-from dependency from writer to reader"
+      ],
+      "explanation": "The reader?s value originates from the committed write, which matters for recoverability ordering."
+    },
+    {
+      "id": "db-tx-099",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A schedule is recoverable but not cascadeless. What can occur?",
+      "options": [
+        "A transaction reads uncommitted data but waits to commit until writer commits",
+        "It has no dirty reads",
+        "It is strict",
+        "It cannot abort"
+      ],
+      "answer": [
+        "A transaction reads uncommitted data but waits to commit until writer commits"
+      ],
+      "explanation": "Recoverability permits dirty reads as long as the reader does not commit before the writer; cascadelessness disallows them."
+    },
+    {
+      "id": "db-tx-100",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A schedule is serializable but unrecoverable. Is that possible?",
+      "options": [
+        "Yes; serializability does not enforce safe commit order",
+        "No",
+        "Only under strict 2PL",
+        "Only with one transaction"
+      ],
+      "answer": [
+        "Yes; serializability does not enforce safe commit order"
+      ],
+      "explanation": "A schedule?s read/write ordering can match a serial schedule while commits occur in an unsafe order after dirty reads."
+    }
+  ]
+}

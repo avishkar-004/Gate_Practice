@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 7,
+  "questions": [
+    {
+      "id": "db-index-001",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree has maximum fanout 100 and height 3 edges from root to leaf. Maximum leaf pages if full?",
+      "options": [
+        "1,000,000",
+        "10,000",
+        "100",
+        "1,000"
+      ],
+      "answer": [
+        "1,000,000"
+      ],
+      "explanation": "A height of three edges gives four levels; the root can reach 100^3 leaves, or one million, under this convention."
+    },
+    {
+      "id": "db-index-002",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree has root, internal level, and leaves, with fanout 50 at each internal node. Maximum leaf pages?",
+      "options": [
+        "2,500",
+        "50",
+        "125,000",
+        "100"
+      ],
+      "answer": [
+        "2,500"
+      ],
+      "explanation": "Two fanout steps from root to leaf level yield 50?50=2500 leaves."
+    },
+    {
+      "id": "db-index-003",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An internal B+ tree node can hold at most 99 separator keys. Its maximum child pointers?",
+      "options": [
+        "100",
+        "99",
+        "98",
+        "101"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "An internal node with n separator keys has n+1 child pointers, so 100 keys? Given 99 keys, maximum pointers are 100."
+    },
+    {
+      "id": "db-index-004",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree node has 4 key entries. How many child pointers does an internal node have?",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "An internal search node with k keys separates k+1 key ranges and has k+1 child pointers."
+    },
+    {
+      "id": "db-index-005",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Where are all data entries or record pointers found in a B+ tree?",
+      "options": [
+        "Leaves",
+        "Root only",
+        "Every internal node only",
+        "Overflow directory"
+      ],
+      "answer": [
+        "Leaves"
+      ],
+      "explanation": "B+ trees keep data entries at the leaves; internal nodes guide searches."
+    },
+    {
+      "id": "db-index-006",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the key range property of leaves at the same level?",
+      "options": [
+        "They are linked in sorted order",
+        "They are unordered",
+        "They contain only child pointers",
+        "They duplicate the root"
+      ],
+      "answer": [
+        "They are linked in sorted order"
+      ],
+      "explanation": "Leaf links support efficient sequential traversal for range queries."
+    },
+    {
+      "id": "db-index-007",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Search in a B+ tree of height h typically requires how many node visits?",
+      "options": [
+        "O(h)",
+        "O(n)",
+        "O(log n) scans of leaves always",
+        "O(n?)"
+      ],
+      "answer": [
+        "O(h)"
+      ],
+      "explanation": "A search follows one root-to-leaf path, visiting a number of nodes proportional to tree height."
+    },
+    {
+      "id": "db-index-008",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If B+ tree fanout is 100 and it stores about 1,000,000 leaf entries, approximate tree levels?",
+      "options": [
+        "4 levels",
+        "2 levels",
+        "10 levels",
+        "1,000,000 levels"
+      ],
+      "answer": [
+        "4 levels"
+      ],
+      "explanation": "A root and intermediate nodes can reach about 100^3 leaves; around four levels including leaves suffice for one million entries."
+    },
+    {
+      "id": "db-index-009",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why does a B+ tree have high fanout on disk?",
+      "options": [
+        "Nodes are sized to fit disk pages and contain many keys/pointers",
+        "Keys are one bit",
+        "It stores no pointers",
+        "It avoids all comparisons"
+      ],
+      "answer": [
+        "Nodes are sized to fit disk pages and contain many keys/pointers"
+      ],
+      "explanation": "A page-sized node packs many separators and child pointers, reducing tree height and disk I/Os."
+    },
+    {
+      "id": "db-index-010",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree internal node has fanout 4 and min nonroot fanout ceil(4/2). Minimum children?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Under the common order/fanout convention, a nonroot internal node has at least half the maximum children, rounded up: 2."
+    },
+    {
+      "id": "db-index-011",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree with maximum 5 children has what minimum children for a nonroot internal node?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Using ceil(5/2), a nonroot internal node must have at least 3 children."
+    },
+    {
+      "id": "db-index-012",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A leaf can hold at most 4 entries. What is its minimum occupancy after insertion/deletion balancing, excluding root?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A nonroot leaf must be at least half full, so ceil(4/2)=2 entries under the standard occupancy convention."
+    },
+    {
+      "id": "db-index-013",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree leaf has max 5 entries. Minimum entries in a nonroot leaf?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The minimum occupancy is ceil(5/2)=3 entries for an odd capacity of five."
+    },
+    {
+      "id": "db-index-014",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In B+ tree search for key 23, separators are 10,20,30. Which child interval contains 23?",
+      "options": [
+        "Between 20 and 30",
+        "Below 10",
+        "Between 10 and 20",
+        "Above 30"
+      ],
+      "answer": [
+        "Between 20 and 30"
+      ],
+      "explanation": "The key exceeds separator 20 but is below 30, so the corresponding child covers that interval."
+    },
+    {
+      "id": "db-index-015",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What happens when a B+ tree leaf overflows on insertion?",
+      "options": [
+        "Split leaf and propagate separator as needed",
+        "Discard largest key",
+        "Rebuild entire tree necessarily",
+        "Merge with root always"
+      ],
+      "answer": [
+        "Split leaf and propagate separator as needed"
+      ],
+      "explanation": "The overflowing leaf is divided into two nodes, and a separator is inserted into its parent; overflow may propagate upward."
+    },
+    {
+      "id": "db-index-016",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a root overflows during split propagation, what is done?",
+      "options": [
+        "Create a new root, increasing height",
+        "Delete root",
+        "Merge all leaves",
+        "Leave it overfull"
+      ],
+      "answer": [
+        "Create a new root, increasing height"
+      ],
+      "explanation": "Splitting the old root creates two children and a new root above them, increasing tree height by one."
+    },
+    {
+      "id": "db-index-017",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why do B+ tree leaf splits usually preserve range-search efficiency?",
+      "options": [
+        "Leaves remain linked in key order",
+        "The root stores every record",
+        "All keys are hashed",
+        "Splits remove separators"
+      ],
+      "answer": [
+        "Leaves remain linked in key order"
+      ],
+      "explanation": "The leaf sibling links are updated to preserve the ordered sequence across split pages."
+    },
+    {
+      "id": "db-index-018",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree deletion leaves a nonroot node below minimum occupancy. Common remedies are:",
+      "options": [
+        "Redistribute with sibling or merge",
+        "Delete root always",
+        "Rehash whole tree",
+        "Ignore underflow"
+      ],
+      "answer": [
+        "Redistribute with sibling or merge"
+      ],
+      "explanation": "A node can borrow an entry from a sibling with surplus or merge with a sibling and adjust parent separators."
+    },
+    {
+      "id": "db-index-019",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When can a B+ tree root have fewer children than the nonroot minimum?",
+      "options": [
+        "Root is a special case; it may have fewer, subject to tree rules",
+        "Never",
+        "Only when leaf",
+        "Always zero"
+      ],
+      "answer": [
+        "Root is a special case; it may have fewer, subject to tree rules"
+      ],
+      "explanation": "The root has relaxed occupancy constraints; if it has a single child after deletion, it can be replaced by that child."
+    },
+    {
+      "id": "db-index-020",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree root has one child after deletion. What simplification is possible?",
+      "options": [
+        "Promote its only child to root",
+        "Split the root",
+        "Add a dummy key",
+        "Hash the root"
+      ],
+      "answer": [
+        "Promote its only child to root"
+      ],
+      "explanation": "Removing a one-child root shortens the tree by one level without changing search order."
+    },
+    {
+      "id": "db-index-021",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a clustered index?",
+      "options": [
+        "An index whose order corresponds to physical data order",
+        "An index on every column",
+        "An index stored only in RAM",
+        "A hash function"
+      ],
+      "answer": [
+        "An index whose order corresponds to physical data order"
+      ],
+      "explanation": "A clustered index determines or closely follows the physical ordering of the data records."
+    },
+    {
+      "id": "db-index-022",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why is a table commonly limited to one clustered ordering?",
+      "options": [
+        "Rows can have only one primary physical order at a time",
+        "Only one index can exist",
+        "Keys must be unique",
+        "B+ trees forbid multiple indexes"
+      ],
+      "answer": [
+        "Rows can have only one primary physical order at a time"
+      ],
+      "explanation": "A single file cannot simultaneously be physically ordered by two different keys, though many secondary indexes may exist."
+    },
+    {
+      "id": "db-index-023",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A dense index has one entry for every data record. For N records, entries approximately?",
+      "options": [
+        "N",
+        "Number of data blocks",
+        "log N",
+        "1"
+      ],
+      "answer": [
+        "N"
+      ],
+      "explanation": "A dense index includes an index entry for each record or search-key occurrence, so its size scales with N."
+    },
+    {
+      "id": "db-index-024",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sparse index on an ordered file often has one entry per:",
+      "options": [
+        "Data block",
+        "Tuple attribute",
+        "Database",
+        "Transaction"
+      ],
+      "answer": [
+        "Data block"
+      ],
+      "explanation": "Sparse indexes may store one key per block, pointing to the first or boundary key in that block."
+    },
+    {
+      "id": "db-index-025",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which requires the underlying data file to be ordered on the index key?",
+      "options": [
+        "Sparse index",
+        "Dense secondary index always",
+        "Hash index",
+        "Bitmap index"
+      ],
+      "answer": [
+        "Sparse index"
+      ],
+      "explanation": "Sparse index entries delimit ranges in the ordered file; without ordering, keys between entries are not localized."
+    },
+    {
+      "id": "db-index-026",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A secondary index is built on a nonordering attribute. It is typically:",
+      "options": [
+        "Dense",
+        "Sparse by block without ordering",
+        "A clustered file",
+        "A foreign key"
+      ],
+      "answer": [
+        "Dense"
+      ],
+      "explanation": "Since records are not physically ordered by the secondary attribute, entries generally need to locate each matching record or key value."
+    },
+    {
+      "id": "db-index-027",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A nonunique index key maps to many records. A common leaf representation is:",
+      "options": [
+        "Key plus list/bucket of record pointers",
+        "One pointer only and discard duplicates",
+        "Only a Boolean",
+        "Root copy"
+      ],
+      "answer": [
+        "Key plus list/bucket of record pointers"
+      ],
+      "explanation": "A nonunique search key can reference multiple records, represented by a pointer list or bucket structure."
+    },
+    {
+      "id": "db-index-028",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree index is especially effective for:",
+      "options": [
+        "Equality and range queries",
+        "Only equality queries",
+        "Only full scans",
+        "Only updates"
+      ],
+      "answer": [
+        "Equality and range queries"
+      ],
+      "explanation": "The tree supports logarithmic search and linked ordered leaves for range scans."
+    },
+    {
+      "id": "db-index-029",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A hash index is generally poor for which operation?",
+      "options": [
+        "Range query",
+        "Exact equality query",
+        "Point lookup",
+        "Key match"
+      ],
+      "answer": [
+        "Range query"
+      ],
+      "explanation": "Hash buckets do not preserve ordering, so range predicates cannot efficiently follow adjacent keys."
+    },
+    {
+      "id": "db-index-030",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B-tree differs from B+ tree because B-tree may store data entries:",
+      "options": [
+        "In internal nodes as well as leaves",
+        "Only at leaves",
+        "Only in root",
+        "Outside the tree"
+      ],
+      "answer": [
+        "In internal nodes as well as leaves"
+      ],
+      "explanation": "B-trees can store records or record pointers in internal nodes; B+ trees keep data entries at leaves."
+    },
+    {
+      "id": "db-index-031",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a B+ tree, internal keys are primarily:",
+      "options": [
+        "Separators directing search to child pages",
+        "All data records",
+        "Leaf links only",
+        "Transaction timestamps"
+      ],
+      "answer": [
+        "Separators directing search to child pages"
+      ],
+      "explanation": "Internal keys partition key ranges and guide descent; actual data entries are located in leaves."
+    },
+    {
+      "id": "db-index-032",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why are B+ tree leaves linked?",
+      "options": [
+        "To scan consecutive keys without returning to the root",
+        "To enforce referential integrity",
+        "To reduce key size",
+        "To perform hashing"
+      ],
+      "answer": [
+        "To scan consecutive keys without returning to the root"
+      ],
+      "explanation": "After locating the first range key, linked leaves provide sequential traversal across the rest of the range."
+    },
+    {
+      "id": "db-index-033",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree with height 4 and one page read per level has point-search I/O cost about:",
+      "options": [
+        "4 page reads",
+        "2 reads",
+        "16 reads",
+        "1,000 reads"
+      ],
+      "answer": [
+        "4 page reads"
+      ],
+      "explanation": "A point lookup follows a single path through four levels, requiring about one page access per level absent caching."
+    },
+    {
+      "id": "db-index-034",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If root page is cached, a B+ tree of height 4 needs how many uncached node reads for point search?",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "16"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The cached root eliminates one disk read; the remaining three levels are accessed on the path."
+    },
+    {
+      "id": "db-index-035",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is fanout?",
+      "options": [
+        "Number of child pointers in an internal node",
+        "Number of rows in table",
+        "Number of leaf links",
+        "Number of indexes"
+      ],
+      "answer": [
+        "Number of child pointers in an internal node"
+      ],
+      "explanation": "Fanout measures how many child subtrees an internal node can reference."
+    },
+    {
+      "id": "db-index-036",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page can hold 200 pointer entries. What does larger fanout generally do to tree height?",
+      "options": [
+        "Reduces it",
+        "Increases it",
+        "No effect",
+        "Makes it linear"
+      ],
+      "answer": [
+        "Reduces it"
+      ],
+      "explanation": "Higher branching factor covers more leaves per level, so fewer levels are needed for a given number of entries."
+    },
+    {
+      "id": "db-index-037",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a composite B+ tree index on (A,B) order by?",
+      "options": [
+        "A first, then B among equal A values",
+        "B first, then A",
+        "A and B independently",
+        "Neither"
+      ],
+      "answer": [
+        "A first, then B among equal A values"
+      ],
+      "explanation": "Composite keys are lexicographically ordered by the leading column A, then B within equal A groups."
+    },
+    {
+      "id": "db-index-038",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query can use a B+ tree index on (A,B) most directly?",
+      "options": [
+        "A=5 AND B>7",
+        "B=7 only",
+        "B>7 only always",
+        "C=2"
+      ],
+      "answer": [
+        "A=5 AND B>7"
+      ],
+      "explanation": "The leading attribute A is constrained by equality, allowing a range scan on B within that A prefix."
+    },
+    {
+      "id": "db-index-039",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why may an index on (A,B) be less useful for predicate B=7 alone?",
+      "options": [
+        "Leading A is unconstrained",
+        "B cannot be compared",
+        "Composite indexes are not searchable",
+        "B must be unique"
+      ],
+      "answer": [
+        "Leading A is unconstrained"
+      ],
+      "explanation": "The lexicographic ordering groups by A first, so B values are not globally contiguous when A is unrestricted."
+    },
+    {
+      "id": "db-index-040",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An index is covering for a query when:",
+      "options": [
+        "It contains all columns needed by the query",
+        "It has no root",
+        "It is clustered",
+        "It contains every table row physically"
+      ],
+      "answer": [
+        "It contains all columns needed by the query"
+      ],
+      "explanation": "A covering index can answer the query from index pages alone without fetching base table records."
+    },
+    {
+      "id": "db-index-041",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the I/O advantage of a covering index?",
+      "options": [
+        "Avoids base data-page fetches for needed columns",
+        "Eliminates index traversal",
+        "Makes tree height zero",
+        "Avoids all comparisons"
+      ],
+      "answer": [
+        "Avoids base data-page fetches for needed columns"
+      ],
+      "explanation": "When required values are present in the index, matching base table pages need not be read."
+    },
+    {
+      "id": "db-index-042",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bitmap index is particularly effective for attributes with:",
+      "options": [
+        "Low cardinality",
+        "Unique high-cardinality keys only",
+        "Long text values",
+        "No values"
+      ],
+      "answer": [
+        "Low cardinality"
+      ],
+      "explanation": "Bitmap indexes compactly represent membership for a small number of distinct values and support Boolean combinations."
+    },
+    {
+      "id": "db-index-043",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A dense index has 10,000 entries and each page stores 100 entries. Index pages needed?",
+      "options": [
+        "100",
+        "10",
+        "1,000",
+        "10,000"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "Ten thousand entries at 100 per page require 100 pages, ignoring upper index levels."
+    },
+    {
+      "id": "db-index-044",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A two-level index has 100 leaf index pages, with fanout 20 at upper level. How many root entries/pages needed?",
+      "options": [
+        "5 child pointers, one root page",
+        "20 root pages",
+        "100 root pages",
+        "1"
+      ],
+      "answer": [
+        "5 child pointers, one root page"
+      ],
+      "explanation": "One root with five pointers can reference all 100 leaf pages if each pointer covers 20 pages."
+    },
+    {
+      "id": "db-index-045",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree leaf capacity is 8 entries. After split on overflow, entries are commonly divided into:",
+      "options": [
+        "Two leaves with roughly half each",
+        "One leaf empty",
+        "Eight and one",
+        "All moved to root"
+      ],
+      "answer": [
+        "Two leaves with roughly half each"
+      ],
+      "explanation": "A split distributes entries between two leaves to satisfy occupancy bounds, typically near evenly."
+    },
+    {
+      "id": "db-index-046",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "During leaf split, which key is commonly copied up to the parent?",
+      "options": [
+        "Smallest key in the new right leaf",
+        "Largest key in left leaf only always",
+        "A random key",
+        "Every leaf key"
+      ],
+      "answer": [
+        "Smallest key in the new right leaf"
+      ],
+      "explanation": "Many B+ tree conventions propagate a copy of the first key in the new right leaf as the separator."
+    },
+    {
+      "id": "db-index-047",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a separator key do in an internal B+ node?",
+      "options": [
+        "Direct values below/above it to child ranges",
+        "Store the full tuple",
+        "Link sibling leaves",
+        "Track free bytes"
+      ],
+      "answer": [
+        "Direct values below/above it to child ranges"
+      ],
+      "explanation": "Separator values partition search-key space and determine which child pointer to follow."
+    },
+    {
+      "id": "db-index-048",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which insertion can cause tree height to grow?",
+      "options": [
+        "A split propagates through the root",
+        "Any insert into a nonfull leaf",
+        "A leaf link update",
+        "Search for a missing key"
+      ],
+      "answer": [
+        "A split propagates through the root"
+      ],
+      "explanation": "Height increases only when the root itself splits and a new root is created above it."
+    },
+    {
+      "id": "db-index-049",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a secondary index leaf often store for each key?",
+      "options": [
+        "Record identifier(s)",
+        "Entire database",
+        "Only child pointers",
+        "SQL query plan"
+      ],
+      "answer": [
+        "Record identifier(s)"
+      ],
+      "explanation": "A secondary index maps search-key values to record identifiers, possibly multiple identifiers for duplicates."
+    },
+    {
+      "id": "db-index-050",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If index key values are unique, what may a leaf entry point to?",
+      "options": [
+        "One record identifier",
+        "Only a page directory",
+        "All records",
+        "A transaction"
+      ],
+      "answer": [
+        "One record identifier"
+      ],
+      "explanation": "A unique key identifies at most one record, so its index entry can reference one record location."
+    },
+    {
+      "id": "db-index-051",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree internal node has fanout at most 200. Minimum nonroot fanout?",
+      "options": [
+        "100",
+        "99",
+        "101",
+        "200"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "Under the common convention, nonroot internal nodes have at least half the maximum number of children: 200/2=100."
+    },
+    {
+      "id": "db-index-052",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree leaf holds up to 101 entries. Minimum occupancy under half-full rule?",
+      "options": [
+        "51",
+        "50",
+        "100",
+        "101"
+      ],
+      "answer": [
+        "51"
+      ],
+      "explanation": "The minimum is ceil(101/2)=51 entries for a nonroot leaf."
+    },
+    {
+      "id": "db-index-053",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A node capacity is 6 keys. How many child pointers can an internal node hold when full?",
+      "options": [
+        "7",
+        "6",
+        "5",
+        "12"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "An internal node with six separator keys has seven children, one more pointer than keys."
+    },
+    {
+      "id": "db-index-054",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree has root fanout 100 and leaf capacity 100; how many entries can two levels represent if root points directly to leaves?",
+      "options": [
+        "10,000",
+        "200",
+        "100",
+        "1,000,000"
+      ],
+      "answer": [
+        "10,000"
+      ],
+      "explanation": "One root can address 100 leaves, each holding 100 entries, for 10,000 total entries."
+    },
+    {
+      "id": "db-index-055",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A range search finds first leaf in a tree with height h and then scans L leaves. Approximate node reads absent caching?",
+      "options": [
+        "h+L?1",
+        "hL",
+        "L only always",
+        "2^h"
+      ],
+      "answer": [
+        "h+L?1"
+      ],
+      "explanation": "The initial descent reads h nodes including the first leaf; following L?1 sibling leaves adds L?1 reads."
+    },
+    {
+      "id": "db-index-056",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which update can propagate separator changes without node split?",
+      "options": [
+        "Deleting the first key from a leaf may update parent separator",
+        "Inserting into a nonfull leaf always increases height",
+        "Changing a nonkey attribute",
+        "Scanning a range"
+      ],
+      "answer": [
+        "Deleting the first key from a leaf may update parent separator"
+      ],
+      "explanation": "When a separator represents a child?s smallest key, deleting that key can require updating the parent even without underflow."
+    },
+    {
+      "id": "db-index-057",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree deletion removes a key from a leaf that remains above minimum occupancy. What is needed?",
+      "options": [
+        "Remove the leaf entry; update separator if boundary key changed",
+        "Merge the entire tree",
+        "Rebuild all indexes",
+        "Nothing can be deleted"
+      ],
+      "answer": [
+        "Remove the leaf entry; update separator if boundary key changed"
+      ],
+      "explanation": "No redistribution is needed when occupancy remains valid, though a parent boundary separator may need adjustment."
+    },
+    {
+      "id": "db-index-058",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why can a B+ tree support duplicate search-key values?",
+      "options": [
+        "Leaf entries can store repeated keys or a key with a pointer list",
+        "Internal keys must be unique globally",
+        "Duplicates are prohibited by tree structure",
+        "It converts duplicates to NULL"
+      ],
+      "answer": [
+        "Leaf entries can store repeated keys or a key with a pointer list"
+      ],
+      "explanation": "Nonunique indexes represent multiple records per value through repeated entries or a pointer bucket/list."
+    },
+    {
+      "id": "db-index-059",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the main difference between primary and secondary index in a common classification?",
+      "options": [
+        "Primary index uses ordering key; secondary index is on a nonordering field",
+        "Primary index is always hash",
+        "Secondary index must be unique",
+        "Primary index has no leaves"
+      ],
+      "answer": [
+        "Primary index uses ordering key; secondary index is on a nonordering field"
+      ],
+      "explanation": "A primary index is associated with the file?s ordering field, while a secondary index provides an alternate access path."
+    },
+    {
+      "id": "db-index-060",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An index is clustered on a nonunique attribute. What do equal-key records tend to do?",
+      "options": [
+        "Occupy nearby data pages",
+        "Have unique values",
+        "Be stored only in the root",
+        "Be hashed to unrelated pages"
+      ],
+      "answer": [
+        "Occupy nearby data pages"
+      ],
+      "explanation": "A clustered organization groups records with similar search-key values physically, improving locality."
+    },
+    {
+      "id": "db-index-061",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A nonclustered index range query returns 40% of table rows. Why might a table scan be faster?",
+      "options": [
+        "Many scattered record fetches cause high random I/O",
+        "Index traversal is impossible",
+        "Range predicates cannot use B+ trees",
+        "The index has no root"
+      ],
+      "answer": [
+        "Many scattered record fetches cause high random I/O"
+      ],
+      "explanation": "When many matches are scattered, fetching data pages through the index can cost more than a sequential scan."
+    },
+    {
+      "id": "db-index-062",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does index selectivity measure intuitively?",
+      "options": [
+        "How strongly a predicate reduces the candidate rows",
+        "Tree height only",
+        "Page size",
+        "Number of columns"
+      ],
+      "answer": [
+        "How strongly a predicate reduces the candidate rows"
+      ],
+      "explanation": "Highly selective predicates match a small fraction of rows, often making an index more attractive."
+    },
+    {
+      "id": "db-index-063",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which key typically has high selectivity?",
+      "options": [
+        "A unique employee ID",
+        "A Boolean active flag",
+        "A two-value gender code",
+        "A status with three values"
+      ],
+      "answer": [
+        "A unique employee ID"
+      ],
+      "explanation": "A unique identifier matches at most one row, making it highly selective."
+    },
+    {
+      "id": "db-index-064",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bitmap index on status has 4 distinct values and 1,000,000 rows. How many bitmaps conceptually?",
+      "options": [
+        "4",
+        "1,000,000",
+        "250,000",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A bitmap index typically has one bitmap per distinct value, so four distinct statuses yield four bitmaps."
+    },
+    {
+      "id": "db-index-065",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why can bitmap indexes be efficient for AND predicates on low-cardinality fields?",
+      "options": [
+        "Bitwise AND combines row-membership vectors",
+        "They sort rows physically",
+        "They store full tuples",
+        "They avoid all disk I/O"
+      ],
+      "answer": [
+        "Bitwise AND combines row-membership vectors"
+      ],
+      "explanation": "Each bitmap marks rows matching one value; Boolean operations combine candidate row sets efficiently."
+    },
+    {
+      "id": "db-index-066",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a drawback of bitmap indexes in write-heavy workloads?",
+      "options": [
+        "Updates may require modifying bitmap structures and can have contention",
+        "They cannot answer equality queries",
+        "They require a B+ tree always",
+        "They duplicate every data page"
+      ],
+      "answer": [
+        "Updates may require modifying bitmap structures and can have contention"
+      ],
+      "explanation": "Frequent changes can make bitmap maintenance costly, so bitmap indexes are often favored for read-heavy analytical workloads."
+    },
+    {
+      "id": "db-index-067",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A composite index is (dept,salary). Which query benefits from the leftmost prefix?",
+      "options": [
+        "dept=4",
+        "salary=50000 only",
+        "salary>50000 only",
+        "name='Lee'"
+      ],
+      "answer": [
+        "dept=4"
+      ],
+      "explanation": "The leading dept column can be used directly to locate its contiguous key range."
+    },
+    {
+      "id": "db-index-068",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which index on (A,B,C) can efficiently support A=1 AND C=3 without constraining B?",
+      "options": [
+        "It can use A to locate a range, then may filter C within it",
+        "It cannot use any index component",
+        "It uses C globally first",
+        "It always returns one row"
+      ],
+      "answer": [
+        "It can use A to locate a range, then may filter C within it"
+      ],
+      "explanation": "The leading A prefix supports a seek; lack of B constraint prevents a single contiguous narrow range on C."
+    },
+    {
+      "id": "db-index-069",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a B+ tree, if all leaf pages are linked, what is range scan I/O after initial seek?",
+      "options": [
+        "Sequential leaf-page accesses",
+        "Repeated root-to-leaf searches for each key",
+        "One page total",
+        "Full index rebuild"
+      ],
+      "answer": [
+        "Sequential leaf-page accesses"
+      ],
+      "explanation": "Sibling pointers allow scanning adjacent leaf pages without restarting from the root."
+    },
+    {
+      "id": "db-index-070",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tree has 1,000,000 distinct keys and fanout 100. Approximate number of levels?",
+      "options": [
+        "4",
+        "6",
+        "100",
+        "1,000,000"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A 100-way tree with four levels can address approximately 100^3 leaf pages, enough for this scale depending on leaf capacity."
+    },
+    {
+      "id": "db-index-071",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the root special case in a B+ tree occupancy rule?",
+      "options": [
+        "It may have fewer children than nonroot nodes",
+        "It must always be half full",
+        "It cannot be a leaf",
+        "It must have maximum fanout"
+      ],
+      "answer": [
+        "It may have fewer children than nonroot nodes"
+      ],
+      "explanation": "The root has relaxed minimum occupancy; a root leaf can even hold the entire small tree."
+    },
+    {
+      "id": "db-index-072",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree consists of one root that is also a leaf. What does this indicate?",
+      "options": [
+        "The tree is small enough to fit in one leaf page",
+        "It is invalid",
+        "It has height 2",
+        "It has no keys"
+      ],
+      "answer": [
+        "The tree is small enough to fit in one leaf page"
+      ],
+      "explanation": "For a small index, a single leaf can serve as both root and leaf level."
+    },
+    {
+      "id": "db-index-073",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does bulk loading a B+ tree typically do?",
+      "options": [
+        "Sort entries and build leaves and parents bottom-up",
+        "Insert random entries one at a time only",
+        "Hash all keys",
+        "Delete empty leaves"
+      ],
+      "answer": [
+        "Sort entries and build leaves and parents bottom-up"
+      ],
+      "explanation": "Bulk loading exploits sorted input to fill leaf pages efficiently and construct upper levels in batches."
+    },
+    {
+      "id": "db-index-074",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why can bulk loading produce a more compact tree than repeated random inserts?",
+      "options": [
+        "It avoids repeated split work and can control page occupancy",
+        "It eliminates keys",
+        "It removes leaf links",
+        "It uses no index pages"
+      ],
+      "answer": [
+        "It avoids repeated split work and can control page occupancy"
+      ],
+      "explanation": "Sorted bulk construction fills pages deliberately and builds parent levels once, avoiding many incremental splits."
+    },
+    {
+      "id": "db-index-075",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A leaf split creates a new right leaf. Which pointer updates are required for a doubly linked leaf chain?",
+      "options": [
+        "Update left/right sibling links around both leaves",
+        "Only root pointer",
+        "Only data record pointers",
+        "No links"
+      ],
+      "answer": [
+        "Update left/right sibling links around both leaves"
+      ],
+      "explanation": "The old leaf, new right leaf, and former next leaf must have consistent forward and backward sibling links."
+    },
+    {
+      "id": "db-index-076",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A range predicate asks A between 10 and 20. Which B+ tree feature helps?",
+      "options": [
+        "Ordered leaves",
+        "Hash bucket",
+        "Bitmap only",
+        "Root occupancy"
+      ],
+      "answer": [
+        "Ordered leaves"
+      ],
+      "explanation": "The search descends to the first qualifying key and follows leaf links through the bounded range."
+    },
+    {
+      "id": "db-index-077",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree index stores key and RID. What is RID?",
+      "options": [
+        "Record identifier locating the data row",
+        "Relation integrity dependency",
+        "Root index depth",
+        "Range indicator"
+      ],
+      "answer": [
+        "Record identifier locating the data row"
+      ],
+      "explanation": "A record identifier is a pointer or locator to the corresponding data record or page-slot."
+    },
+    {
+      "id": "db-index-078",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What can a clustered B+ tree leaf contain in a clustered index design?",
+      "options": [
+        "Data records or pointers to nearby data pages",
+        "Only hash values",
+        "Only table names",
+        "Transaction locks"
+      ],
+      "answer": [
+        "Data records or pointers to nearby data pages"
+      ],
+      "explanation": "Clustered leaf entries may hold or point to data arranged in key order, enabling locality for range access."
+    },
+    {
+      "id": "db-index-079",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An index page size doubles while key/pointer sizes stay fixed. Typical effect?",
+      "options": [
+        "Fanout rises and tree height may fall",
+        "Fanout halves",
+        "Height must rise",
+        "No effect on structure"
+      ],
+      "answer": [
+        "Fanout rises and tree height may fall"
+      ],
+      "explanation": "More entries fit in each internal node, increasing branching factor and potentially reducing height."
+    },
+    {
+      "id": "db-index-080",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree contains a root plus one internal level and leaves. If fanout is 50 and leaves hold 100 entries, max leaf-entry capacity?",
+      "options": [
+        "250,000",
+        "5,000",
+        "100,000",
+        "2,500"
+      ],
+      "answer": [
+        "250,000"
+      ],
+      "explanation": "The root can address 50 internal nodes, each with 50 leaf children, giving 2500 leaves; at 100 entries each, 250,000 entries."
+    },
+    {
+      "id": "db-index-081",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the main advantage of a sparse primary index over dense index?",
+      "options": [
+        "Smaller index size",
+        "Works without sorted data",
+        "One entry per record",
+        "Handles arbitrary range better always"
+      ],
+      "answer": [
+        "Smaller index size"
+      ],
+      "explanation": "A sparse index stores fewer entries, often one per block, reducing space at the cost of scanning within a block."
+    },
+    {
+      "id": "db-index-082",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a disadvantage of sparse index lookup compared with dense?",
+      "options": [
+        "May require scanning within the referenced data block",
+        "Requires more index pages",
+        "Cannot locate a key",
+        "Must be unique"
+      ],
+      "answer": [
+        "May require scanning within the referenced data block"
+      ],
+      "explanation": "The index points to a range or block, so the exact record may require a local scan."
+    },
+    {
+      "id": "db-index-083",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a multilevel index?",
+      "options": [
+        "An index built over another index to reduce search I/O",
+        "An index with multiple columns only",
+        "A set of unrelated tables",
+        "A hash collision chain"
+      ],
+      "answer": [
+        "An index built over another index to reduce search I/O"
+      ],
+      "explanation": "Upper index levels summarize lower-level pages, enabling logarithmic traversal to the leaf or data block."
+    },
+    {
+      "id": "db-index-084",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A dense index has 1,000 entries per index page and 1,000,000 entries total. Leaf index pages?",
+      "options": [
+        "1,000",
+        "100",
+        "10,000",
+        "1,000,000"
+      ],
+      "answer": [
+        "1,000"
+      ],
+      "explanation": "One million entries divided by 1,000 entries per page require 1,000 leaf index pages."
+    },
+    {
+      "id": "db-index-085",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If each upper index page points to 1,000 lower pages, how many upper pages are needed for 1,000 leaf pages?",
+      "options": [
+        "1",
+        "2",
+        "1,000",
+        "10"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "One upper page can reference all 1,000 leaf pages at the given fanout."
+    },
+    {
+      "id": "db-index-086",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why can a B+ tree have better range performance than a hash index?",
+      "options": [
+        "Leaf entries are sorted and linked",
+        "It has fewer keys always",
+        "It stores no pointers",
+        "It is a heap"
+      ],
+      "answer": [
+        "Leaf entries are sorted and linked"
+      ],
+      "explanation": "Ordered leaf traversal visits keys sequentially over a range, which hashing does not provide."
+    },
+    {
+      "id": "db-index-087",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which search requires traversing to the leftmost leaf and scanning all leaves?",
+      "options": [
+        "Find minimum key or full ordered scan",
+        "Exact equality at middle key",
+        "Hash lookup",
+        "Foreign key check only"
+      ],
+      "answer": [
+        "Find minimum key or full ordered scan"
+      ],
+      "explanation": "The leftmost leaf contains the smallest keys, and linked traversal provides full key order."
+    },
+    {
+      "id": "db-index-088",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree deletion causes a merge that reduces root to one child. What happens to height?",
+      "options": [
+        "It decreases by one",
+        "It increases",
+        "It is unchanged necessarily",
+        "Tree becomes hashed"
+      ],
+      "answer": [
+        "It decreases by one"
+      ],
+      "explanation": "The root can be removed and its only child promoted, shrinking the height."
+    },
+    {
+      "id": "db-index-089",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why are B+ tree internal keys duplicated in leaves in some designs?",
+      "options": [
+        "Separators are copies; actual data entries remain in leaves",
+        "Because data records are also in root",
+        "To prevent duplicate values",
+        "To implement SQL DISTINCT"
+      ],
+      "answer": [
+        "Separators are copies; actual data entries remain in leaves"
+      ],
+      "explanation": "A separator key may be copied from a leaf boundary while the full data entry remains in the leaf."
+    },
+    {
+      "id": "db-index-090",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a key benefit of keeping all data entries at leaves?",
+      "options": [
+        "Uniform root-to-data search depth",
+        "No internal pages needed",
+        "All searches one I/O",
+        "No duplicate keys"
+      ],
+      "answer": [
+        "Uniform root-to-data search depth"
+      ],
+      "explanation": "Every point lookup reaches a leaf, giving consistent path length and predictable access behavior."
+    },
+    {
+      "id": "db-index-091",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An equality query matches 1% of rows via a nonclustered index. What may dominate cost?",
+      "options": [
+        "Fetching scattered data pages",
+        "Scanning all leaf pages always",
+        "No index traversal",
+        "Sorting every table row"
+      ],
+      "answer": [
+        "Fetching scattered data pages"
+      ],
+      "explanation": "Even a selective index may incur random data-page I/Os for matches distributed across the file."
+    },
+    {
+      "id": "db-index-092",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a covering index benefit for SELECT A,B WHERE A=5 if index contains A,B?",
+      "options": [
+        "Avoids fetching base rows for B",
+        "Avoids evaluating A",
+        "Makes A unique",
+        "Eliminates all tree pages"
+      ],
+      "answer": [
+        "Avoids fetching base rows for B"
+      ],
+      "explanation": "The index contains both filter and output attributes, so the result can be produced directly from index entries."
+    },
+    {
+      "id": "db-index-093",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which index property means data rows are stored in search-key order?",
+      "options": [
+        "Clustered",
+        "Dense",
+        "Unique",
+        "Bitmap"
+      ],
+      "answer": [
+        "Clustered"
+      ],
+      "explanation": "A clustered index reflects the physical ordering of records by the indexed search key."
+    },
+    {
+      "id": "db-index-094",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can multiple nonclustered indexes exist on one table?",
+      "options": [
+        "Yes",
+        "No, only one index total",
+        "Only if table empty",
+        "Only bitmap"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Many secondary access paths can coexist even though only one physical clustering order is possible."
+    },
+    {
+      "id": "db-index-095",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree?s leaf capacity rises while number of records is fixed. Likely tree effect?",
+      "options": [
+        "Fewer leaf pages and potentially lower height",
+        "More levels necessarily",
+        "No structural effect",
+        "All keys move to root"
+      ],
+      "answer": [
+        "Fewer leaf pages and potentially lower height"
+      ],
+      "explanation": "More entries per leaf reduce the number of leaves needed and may reduce upper-level pages or tree height."
+    },
+    {
+      "id": "db-index-096",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If key comparisons are cheap but disk I/O expensive, which design goal matters most?",
+      "options": [
+        "High fanout and few page reads",
+        "More tree levels",
+        "One key per page",
+        "Repeated full scans"
+      ],
+      "answer": [
+        "High fanout and few page reads"
+      ],
+      "explanation": "A high branching factor minimizes the number of disk pages traversed for each search."
+    },
+    {
+      "id": "db-index-097",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation typically updates a B+ tree but does not change its height?",
+      "options": [
+        "Insert into a nonfull leaf",
+        "Split the root",
+        "Delete until root contraction",
+        "Rebuild index"
+      ],
+      "answer": [
+        "Insert into a nonfull leaf"
+      ],
+      "explanation": "A simple insertion into available leaf capacity requires no split and leaves tree height unchanged."
+    },
+    {
+      "id": "db-index-098",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When is a B+ tree index scan likely preferable to a table scan for a range?",
+      "options": [
+        "When the range is selective or clustered",
+        "When nearly every row is scattered and needed",
+        "Never",
+        "Only on empty table"
+      ],
+      "answer": [
+        "When the range is selective or clustered"
+      ],
+      "explanation": "Selective results or clustered layout limit page fetches; broad scattered ranges can make a sequential scan cheaper."
+    },
+    {
+      "id": "db-index-099",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A B+ tree supports keys 1..100. Search for key 101 reaches:",
+      "options": [
+        "Appropriate rightmost leaf and reports absent",
+        "Root only and reports present",
+        "Leftmost leaf always",
+        "Hash overflow"
+      ],
+      "answer": [
+        "Appropriate rightmost leaf and reports absent"
+      ],
+      "explanation": "Search follows separators to the rightmost range; the leaf confirms no entry for 101."
+    },
+    {
+      "id": "db-index-100",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which index can represent a nonunique search key with many matching rows compactly?",
+      "options": [
+        "B+ tree leaf key with a record-pointer list",
+        "Unique primary-key constraint only",
+        "Root separator with no leaf entry",
+        "Hash function without buckets"
+      ],
+      "answer": [
+        "B+ tree leaf key with a record-pointer list"
+      ],
+      "explanation": "A nonunique index can store one key value with a posting list or bucket of record identifiers for all matching rows."
+    }
+  ]
+}

@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 3,
+  "questions": [
+    {
+      "id": "db-trc-001",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "TRC formula {t | R(t)} returns what?",
+      "options": [
+        "All tuples t satisfying R(t)",
+        "Attributes of R",
+        "Only the first R tuple",
+        "The schema of R"
+      ],
+      "answer": [
+        "All tuples t satisfying R(t)"
+      ],
+      "explanation": "A tuple calculus query denotes the set of tuples for which its formula is true."
+    },
+    {
+      "id": "db-trc-002",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?s?S (s.B=t.A) express?",
+      "options": [
+        "There exists an S tuple matching t.A",
+        "Every S tuple matches t.A",
+        "No S tuple matches",
+        "t belongs to S"
+      ],
+      "answer": [
+        "There exists an S tuple matching t.A"
+      ],
+      "explanation": "Existential quantification requires at least one tuple s in S satisfying the equality."
+    },
+    {
+      "id": "db-trc-003",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?s?S P(s) mean when S is empty?",
+      "options": [
+        "True",
+        "False",
+        "Undefined",
+        "True only if P is arithmetic"
+      ],
+      "answer": [
+        "True"
+      ],
+      "explanation": "Universal statements over an empty domain are vacuously true; there is no counterexample tuple."
+    },
+    {
+      "id": "db-trc-004",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query returns employees whose salary exceeds every salary in Dept. Which quantifier pattern applies?",
+      "options": [
+        "?d?Dept: e.salary>d.salary",
+        "?d?Dept: e.salary>d.salary",
+        "??d: e.salary<d.salary is unrelated",
+        "No quantifier needed"
+      ],
+      "answer": [
+        "?d?Dept: e.salary>d.salary"
+      ],
+      "explanation": "To exceed every department salary, the comparison must hold for each tuple in Dept."
+    },
+    {
+      "id": "db-trc-005",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express ?has no matching enrollment? in safe TRC?",
+      "options": [
+        "??e?Enroll (e.sid=s.sid)",
+        "?e?Enroll (e.sid=s.sid)",
+        "?e?Enroll (e.sid=s.sid)",
+        "s?Enroll"
+      ],
+      "answer": [
+        "??e?Enroll (e.sid=s.sid)"
+      ],
+      "explanation": "Negating existence of a matching enrollment captures absence of any such tuple."
+    },
+    {
+      "id": "db-trc-006",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tuple variable t is range-restricted by R(t). What does that achieve?",
+      "options": [
+        "Limits t to tuples in finite relation R",
+        "Makes t a constant",
+        "Requires R be empty",
+        "Sorts t"
+      ],
+      "answer": [
+        "Limits t to tuples in finite relation R"
+      ],
+      "explanation": "A relational atom binds the variable to a finite relation, which is central to safe query evaluation."
+    },
+    {
+      "id": "db-trc-007",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is unsafe in unrestricted domain relational calculus?",
+      "options": [
+        "{t | t.A=t.A}",
+        "{t | R(t)}",
+        "{t | R(t)?t.A=5}",
+        "{t | R(t)??s(S(s)?s.B=t.A)}"
+      ],
+      "answer": [
+        "{t | t.A=t.A}"
+      ],
+      "explanation": "The tautology can range over the entire infinite domain because t is not restricted by a database relation."
+    },
+    {
+      "id": "db-trc-008",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the usual safety condition for a returned tuple variable?",
+      "options": [
+        "Its values are constrained to active-domain values by positive relational atoms",
+        "It is unconstrained",
+        "It must be existentially quantified",
+        "It must be numeric"
+      ],
+      "answer": [
+        "Its values are constrained to active-domain values by positive relational atoms"
+      ],
+      "explanation": "Safety prevents a query from generating arbitrary values outside the finite active domain of the database."
+    },
+    {
+      "id": "db-trc-009",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Formula ?e(Enroll(e)?e.sid=s.sid) is true for a student s when?",
+      "options": [
+        "At least one enrollment has that sid",
+        "Every enrollment has that sid",
+        "No enrollment exists",
+        "s is an enrollment"
+      ],
+      "answer": [
+        "At least one enrollment has that sid"
+      ],
+      "explanation": "The existential variable e needs one witness in Enroll with matching sid."
+    },
+    {
+      "id": "db-trc-010",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "To express ?all courses taken by x are offered by department D,? which structure is appropriate?",
+      "options": [
+        "?c(Takes(x,c)?OfferedBy(c,D))",
+        "?c(Takes(x,c)?OfferedBy(c,D))",
+        "?c(Takes(x,c)?OfferedBy(c,D))",
+        "??c OfferedBy(c,D)"
+      ],
+      "answer": [
+        "?c(Takes(x,c)?OfferedBy(c,D))"
+      ],
+      "explanation": "The implication restricts the universal claim to courses actually taken by x."
+    },
+    {
+      "id": "db-trc-011",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which logical equivalence is valid?",
+      "options": [
+        "??x P(x) ? ?x ?P(x)",
+        "?x P(x) ? ?x P(x)",
+        "?x P(x) ? ?x ?P(x)",
+        "??x P(x) ? ?x ?P(x)"
+      ],
+      "answer": [
+        "??x P(x) ? ?x ?P(x)"
+      ],
+      "explanation": "There is no x satisfying P exactly when every x fails P, by quantifier negation."
+    },
+    {
+      "id": "db-trc-012",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The active domain contains values {1,2}. For safe formula x?R, where R contains only (1), possible x results?",
+      "options": [
+        "Only 1",
+        "1 and 2",
+        "All integers",
+        "No values"
+      ],
+      "answer": [
+        "Only 1"
+      ],
+      "explanation": "The relational atom restricts x to the values appearing in tuples of R, here just 1."
+    },
+    {
+      "id": "db-trc-013",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which construct expresses that a student has at least two distinct courses?",
+      "options": [
+        "?c1?c2(Takes(s,c1)?Takes(s,c2)?c1?c2)",
+        "?c Takes(s,c)",
+        "?c Takes(s,c)",
+        "??c Takes(s,c)"
+      ],
+      "answer": [
+        "?c1?c2(Takes(s,c1)?Takes(s,c2)?c1?c2)"
+      ],
+      "explanation": "Two existential witnesses plus inequality ensure at least two different courses, not merely two witnesses to the same course."
+    },
+    {
+      "id": "db-trc-014",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express ?every student has some advisor??",
+      "options": [
+        "?s(Student(s)??a(Advisor(a)?Assigned(s,a)))",
+        "?s?a Assigned(s,a)",
+        "?s?a Assigned(s,a)",
+        "??a Advisor(a)"
+      ],
+      "answer": [
+        "?s(Student(s)??a(Advisor(a)?Assigned(s,a)))"
+      ],
+      "explanation": "The implication restricts the universal quantifier to students, and the inner existential supplies an advisor for each."
+    },
+    {
+      "id": "db-trc-015",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)??S(x)) mean?",
+      "options": [
+        "Some R tuple is not in S",
+        "Every R tuple is in S",
+        "S is empty",
+        "R equals S"
+      ],
+      "answer": [
+        "Some R tuple is not in S"
+      ],
+      "explanation": "A witness belongs to R and fails membership in S, corresponding to nonempty R?S."
+    },
+    {
+      "id": "db-trc-016",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is equivalent to ?every R tuple is in S??",
+      "options": [
+        "??x(R(x)??S(x))",
+        "?x(R(x)?S(x))",
+        "?x(R(x)?S(x))",
+        "??x R(x)"
+      ],
+      "answer": [
+        "??x(R(x)??S(x))"
+      ],
+      "explanation": "Containment fails precisely when there exists a tuple in R but not S; negating that counterexample gives the universal inclusion."
+    },
+    {
+      "id": "db-trc-017",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How represent a join of R and S in tuple calculus?",
+      "options": [
+        "?r?R?s?S with required join predicate",
+        "?r?R?s?S",
+        "R(t)?S(t)",
+        "?R(t)"
+      ],
+      "answer": [
+        "?r?R?s?S with required join predicate"
+      ],
+      "explanation": "A joined result has witnesses from both input relations whose values satisfy the join condition."
+    },
+    {
+      "id": "db-trc-018",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tuple calculus query is safe when?",
+      "options": [
+        "Its result is finite and drawn from the active domain under finite input",
+        "It returns all possible tuples over infinite domains",
+        "It omits all relational atoms",
+        "It is always false"
+      ],
+      "answer": [
+        "Its result is finite and drawn from the active domain under finite input"
+      ],
+      "explanation": "Safety guarantees finite, database-bounded results, avoiding unrestricted domain enumeration."
+    },
+    {
+      "id": "db-trc-019",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula expresses no tuple in R has A=7?",
+      "options": [
+        "??r(R(r)?r.A=7)",
+        "?r(R(r)?r.A=7)",
+        "?r(r.A=7)",
+        "R(7)"
+      ],
+      "answer": [
+        "??r(R(r)?r.A=7)"
+      ],
+      "explanation": "The negated existential states that there is no R witness with A equal to 7."
+    },
+    {
+      "id": "db-trc-020",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For empty relation R, which is true?",
+      "options": [
+        "??r R(r)",
+        "?r R(r)",
+        "?r(R(r)?P(r)) is false",
+        "R has a witness"
+      ],
+      "answer": [
+        "??r R(r)"
+      ],
+      "explanation": "No tuple can witness membership in an empty relation, so the existential is false and its negation true."
+    },
+    {
+      "id": "db-trc-021",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query returns tuples in R having a matching tuple in S?",
+      "options": [
+        "{r | R(r)??s(S(s)?match(r,s))}",
+        "{r | R(r)??s S(s)}",
+        "{r | ?s S(s)}",
+        "{r | ?R(r)}"
+      ],
+      "answer": [
+        "{r | R(r)??s(S(s)?match(r,s))}"
+      ],
+      "explanation": "The formula requires an R tuple and an existential S witness satisfying the match predicate."
+    },
+    {
+      "id": "db-trc-022",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a formula ?x(P(x)?Q(x)), why use implication?",
+      "options": [
+        "To restrict the claim to x satisfying P",
+        "To require both P and Q for every domain value",
+        "To make query unsafe",
+        "To assert existence"
+      ],
+      "answer": [
+        "To restrict the claim to x satisfying P"
+      ],
+      "explanation": "Implication is true when P is false, so the universal assertion imposes Q only on P objects."
+    },
+    {
+      "id": "db-trc-023",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the negation of ?x(P(x)?Q(x))?",
+      "options": [
+        "?x(P(x)??Q(x))",
+        "?x(P(x)??Q(x))",
+        "?x(Q(x)?P(x))",
+        "??x P(x)"
+      ],
+      "answer": [
+        "?x(P(x)??Q(x))"
+      ],
+      "explanation": "A universal implication fails exactly when a counterexample has P true and Q false."
+    },
+    {
+      "id": "db-trc-024",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can relational calculus express relational algebra queries?",
+      "options": [
+        "Yes; safe relational calculus and relational algebra have equivalent expressive power",
+        "No, calculus is strictly weaker",
+        "Only when relations have keys",
+        "Only for selections"
+      ],
+      "answer": [
+        "Yes; safe relational calculus and relational algebra have equivalent expressive power"
+      ],
+      "explanation": "Codd?s theorem states equivalence between relational algebra and safe relational calculus for relational queries."
+    },
+    {
+      "id": "db-trc-025",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula expresses ?there exists a course with no enrollment??",
+      "options": [
+        "?c(Course(c)???e(Enroll(e)?e.cid=c.cid))",
+        "?c(Course(c)??e Enroll(e))",
+        "??c Course(c)",
+        "?e Enroll(e)"
+      ],
+      "answer": [
+        "?c(Course(c)???e(Enroll(e)?e.cid=c.cid))"
+      ],
+      "explanation": "The outer witness is a course; the inner negated existential excludes any enrollment matching that course."
+    },
+    {
+      "id": "db-trc-026",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A variable appears only in a negated relational atom. Why can this threaten safety?",
+      "options": [
+        "It is not bounded to a finite positive relation range",
+        "It forces the relation to be empty",
+        "It makes the formula equivalent to join",
+        "It ensures finiteness"
+      ],
+      "answer": [
+        "It is not bounded to a finite positive relation range"
+      ],
+      "explanation": "Negation alone does not bind a variable to database values, so its possible domain may be infinite."
+    },
+    {
+      "id": "db-trc-027",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)?S(x)) express?",
+      "options": [
+        "R?S",
+        "S?R",
+        "R?S=?",
+        "R?S"
+      ],
+      "answer": [
+        "R?S"
+      ],
+      "explanation": "Every tuple in R also satisfies S, which is exactly set inclusion."
+    },
+    {
+      "id": "db-trc-028",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express exactly one matching tuple?",
+      "options": [
+        "?x(P(x)??y(P(y)?y=x))",
+        "?x P(x)",
+        "?x P(x)",
+        "??x P(x)"
+      ],
+      "answer": [
+        "?x(P(x)??y(P(y)?y=x))"
+      ],
+      "explanation": "The existential provides a witness, and the universal clause rules out any distinct second witness."
+    },
+    {
+      "id": "db-trc-029",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation Student(sid) has values {1,2}. Which safe query returns students with sid<2?",
+      "options": [
+        "{s | Student(s)?s.sid<2}",
+        "{s | s.sid<2}",
+        "{s | ?x x.sid<2}",
+        "{s | ?Student(s)}"
+      ],
+      "answer": [
+        "{s | Student(s)?s.sid<2}"
+      ],
+      "explanation": "The Student atom binds s to database tuples, making the comparison safe and restricting output to sid 1."
+    },
+    {
+      "id": "db-trc-030",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(P(x)?Q(x)) assert?",
+      "options": [
+        "At least one object satisfies both P and Q",
+        "All P objects satisfy Q",
+        "No object satisfies P",
+        "Every object satisfies both"
+      ],
+      "answer": [
+        "At least one object satisfies both P and Q"
+      ],
+      "explanation": "One shared witness must make both predicates true."
+    },
+    {
+      "id": "db-trc-031",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is equivalent to ??x P(x)?",
+      "options": [
+        "?x?P(x)",
+        "?x?P(x)",
+        "??x?P(x)",
+        "?xP(x)"
+      ],
+      "answer": [
+        "?x?P(x)"
+      ],
+      "explanation": "A universal claim is false exactly when there exists a counterexample."
+    },
+    {
+      "id": "db-trc-032",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A TRC output tuple t is required to be an existing Student tuple. Which formula includes that restriction?",
+      "options": [
+        "Student(t)?condition(t)",
+        "condition(t) only",
+        "?Student(t)?condition(t)",
+        "?s Student(s)"
+      ],
+      "answer": [
+        "Student(t)?condition(t)"
+      ],
+      "explanation": "The relation predicate anchors t to a student tuple and supports safe finite output."
+    },
+    {
+      "id": "db-trc-033",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express a student who took every course in Required?",
+      "options": [
+        "?c(Required(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid))",
+        "?c Required(c)",
+        "?c Enroll(c)",
+        "??e Enroll(e)"
+      ],
+      "answer": [
+        "?c(Required(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid))"
+      ],
+      "explanation": "For each required course, an enrollment witness must exist linking it to the student."
+    },
+    {
+      "id": "db-trc-034",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In ?x(P(x)?Q(x)), if no object satisfies P, the formula is:",
+      "options": [
+        "True",
+        "False",
+        "Undefined",
+        "Equivalent to ?x Q(x)"
+      ],
+      "answer": [
+        "True"
+      ],
+      "explanation": "The implication is true for every x when P is always false; this is vacuous truth."
+    },
+    {
+      "id": "db-trc-035",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition makes {t | R(t)??S(t)} safe?",
+      "options": [
+        "t is bounded by positive atom R(t)",
+        "S is empty",
+        "t ranges over all integers",
+        "No condition can"
+      ],
+      "answer": [
+        "t is bounded by positive atom R(t)"
+      ],
+      "explanation": "The positive relational atom restricts t to the finite tuples of R before testing absence from S."
+    },
+    {
+      "id": "db-trc-036",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express that a person has at least one friend and no self-friendship?",
+      "options": [
+        "?y Friend(x,y)??Friend(x,x)",
+        "?y Friend(x,y)",
+        "??y Friend(x,y)",
+        "Friend(x,x)"
+      ],
+      "answer": [
+        "?y Friend(x,y)??Friend(x,x)"
+      ],
+      "explanation": "The first conjunct requires a friend witness; the second excludes the tuple relating x to itself."
+    },
+    {
+      "id": "db-trc-037",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query condition uses universal quantification correctly for a ?top salary? employee?",
+      "options": [
+        "??e2(Employee(e2)?e2.salary>e.salary)",
+        "?e2(e.salary>e2.salary)",
+        "?e2 e.salary>e2.salary without binding Employee",
+        "?Employee(e)"
+      ],
+      "answer": [
+        "??e2(Employee(e2)?e2.salary>e.salary)"
+      ],
+      "explanation": "No employee has a salary greater than e. This expresses maximal salary while preserving ties among top earners."
+    },
+    {
+      "id": "db-trc-038",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "To express ?all rows of R satisfy P,? use:",
+      "options": [
+        "?r(R(r)?P(r))",
+        "?r(R(r)?P(r))",
+        "?r(R(r)?P(r))",
+        "??r P(r)"
+      ],
+      "answer": [
+        "?r(R(r)?P(r))"
+      ],
+      "explanation": "The implication scopes the property to rows in R. The formula also holds vacuously when R is empty."
+    },
+    {
+      "id": "db-trc-039",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)?S(x)) represent?",
+      "options": [
+        "R?S is nonempty",
+        "R?S",
+        "R?S is empty",
+        "R?S is empty"
+      ],
+      "answer": [
+        "R?S is nonempty"
+      ],
+      "explanation": "A tuple satisfying both membership predicates is a witness in the intersection."
+    },
+    {
+      "id": "db-trc-040",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A calculus formula returns a value not present in any database tuple. What issue may result?",
+      "options": [
+        "Unsafe, potentially infinite result",
+        "It is always valid and finite",
+        "It enforces a key",
+        "It is equivalent to projection"
+      ],
+      "answer": [
+        "Unsafe, potentially infinite result"
+      ],
+      "explanation": "Without active-domain restrictions, formulas may generate arbitrary domain values and fail to yield a finite computable query."
+    },
+    {
+      "id": "db-trc-041",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which pair is a quantifier-negation law?",
+      "options": [
+        "??xP ? ?x?P",
+        "??xP ? ?x?P",
+        "??xP ? ?x?P",
+        "??xP ? ?xP"
+      ],
+      "answer": [
+        "??xP ? ?x?P"
+      ],
+      "explanation": "Negating existence changes the quantifier to universal and negates the predicate."
+    },
+    {
+      "id": "db-trc-042",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express a customer who ordered at least one item from every category?",
+      "options": [
+        "?c(Category(c)??o(Order(o)?match(o,c)))",
+        "?c?o match(o,c)",
+        "?c?o Category(o)",
+        "??c Category(c)"
+      ],
+      "answer": [
+        "?c(Category(c)??o(Order(o)?match(o,c)))"
+      ],
+      "explanation": "For each category, the formula demands an order witness associated with that category; this is the calculus form of division."
+    },
+    {
+      "id": "db-trc-043",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is safe for tuples r from R satisfying no matching S?",
+      "options": [
+        "R(r)???s(S(s)?match(r,s))",
+        "?S(r)",
+        "r=r",
+        "?s ?S(s)"
+      ],
+      "answer": [
+        "R(r)???s(S(s)?match(r,s))"
+      ],
+      "explanation": "The positive R atom bounds the output variable, and the negated existential tests absence of a match."
+    },
+    {
+      "id": "db-trc-044",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P is false for every domain object, what is ?xP(x)?",
+      "options": [
+        "False",
+        "True",
+        "Both true and false",
+        "Undefined"
+      ],
+      "answer": [
+        "False"
+      ],
+      "explanation": "An existential statement requires a witness. If none satisfies P, it is false."
+    },
+    {
+      "id": "db-trc-045",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A student s must have no failing grade. Which formula applies?",
+      "options": [
+        "??g(Grade(g)?g.sid=s.sid?g.value<pass)",
+        "?g Grade(g)",
+        "?g Grade(g)?g.value<pass",
+        "?Student(s)"
+      ],
+      "answer": [
+        "??g(Grade(g)?g.sid=s.sid?g.value<pass)"
+      ],
+      "explanation": "Absence of any matching grade below the threshold states that s has no failing grade."
+    },
+    {
+      "id": "db-trc-046",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(P(x)?Q(x)) require?",
+      "options": [
+        "Every domain object satisfies both P and Q",
+        "Every P object satisfies Q",
+        "Some object satisfies both",
+        "No object satisfies P"
+      ],
+      "answer": [
+        "Every domain object satisfies both P and Q"
+      ],
+      "explanation": "Unlike implication, conjunction requires P and Q for every object in the quantifier domain."
+    },
+    {
+      "id": "db-trc-047",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query uses ?x(R(x)?S(x)) with x returned. Why may it be unsafe?",
+      "options": [
+        "Disjunction may not bind x to a finite output range in every branch",
+        "It is always safe",
+        "Existential variables cannot appear in disjunction",
+        "It forces empty output"
+      ],
+      "answer": [
+        "Disjunction may not bind x to a finite output range in every branch"
+      ],
+      "explanation": "For output variables, every satisfying branch must constrain values to the active domain; an unbounded branch can create unsafe results."
+    },
+    {
+      "id": "db-trc-048",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula says there are at least three distinct tuples satisfying P?",
+      "options": [
+        "?x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)",
+        "?xP(x)",
+        "?xP(x)",
+        "??xP(x)"
+      ],
+      "answer": [
+        "?x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)"
+      ],
+      "explanation": "Three witnesses are required, and pairwise inequality ensures they are distinct."
+    },
+    {
+      "id": "db-trc-049",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express R?S using calculus?",
+      "options": [
+        "{t | R(t)??S(t)}",
+        "{t | R(t)?S(t)}",
+        "{t | R(t)?S(t)}",
+        "{t | ?s R(s)}"
+      ],
+      "answer": [
+        "{t | R(t)??S(t)}"
+      ],
+      "explanation": "Set difference consists of tuples in R for which the membership predicate for S is false."
+    },
+    {
+      "id": "db-trc-050",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does {t | R(t)??s(S(s)?s.B=t.A)} compute?",
+      "options": [
+        "R tuples with a matching S tuple",
+        "All tuples of S",
+        "R?S",
+        "A projection only"
+      ],
+      "answer": [
+        "R tuples with a matching S tuple"
+      ],
+      "explanation": "The existential match condition filters R tuples to those whose A value is found as B in some S tuple."
+    },
+    {
+      "id": "db-trc-051",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states a tuple t is in R and has no matching tuple in S?",
+      "options": [
+        "R(t)???s(S(s)?match(t,s))",
+        "R(t)??s S(s)",
+        "?R(t)",
+        "?s R(t)"
+      ],
+      "answer": [
+        "R(t)???s(S(s)?match(t,s))"
+      ],
+      "explanation": "The positive atom bounds t to R; the negated existential excludes any S tuple satisfying the match."
+    },
+    {
+      "id": "db-trc-052",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How state every manager supervises at least one employee?",
+      "options": [
+        "?m(Manager(m)??e(Employee(e)?Supervises(m,e)))",
+        "?m?e Supervises(m,e)",
+        "?m?e Supervises(m,e)",
+        "??e Employee(e)"
+      ],
+      "answer": [
+        "?m(Manager(m)??e(Employee(e)?Supervises(m,e)))"
+      ],
+      "explanation": "The implication restricts the universal claim to manager tuples, and the existential provides a supervised employee."
+    },
+    {
+      "id": "db-trc-053",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states some employee earns more than every employee in dept d?",
+      "options": [
+        "?e(Employee(e)?e.dept=d??f(Employee(f)?e.salary>f.salary))",
+        "?e?f e.salary>f.salary",
+        "?e?f e.salary>f.salary",
+        "??e Employee(e)"
+      ],
+      "answer": [
+        "?e(Employee(e)?e.dept=d??f(Employee(f)?e.salary>f.salary))"
+      ],
+      "explanation": "The existential selects an employee in department d; the universal implication compares that employee to every employee."
+    },
+    {
+      "id": "db-trc-054",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)??y S(y)) assert?",
+      "options": [
+        "Every R object has at least one S witness",
+        "Every S object is R",
+        "There is no R object",
+        "One y works for all x necessarily"
+      ],
+      "answer": [
+        "Every R object has at least one S witness"
+      ],
+      "explanation": "For each x satisfying R, some y satisfying S exists. The witness may differ for different x."
+    },
+    {
+      "id": "db-trc-055",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?y?x(P(x)?Q(x,y)) require?",
+      "options": [
+        "One y works for every P object",
+        "Each P object may have its own y",
+        "No y exists",
+        "Every x is P"
+      ],
+      "answer": [
+        "One y works for every P object"
+      ],
+      "explanation": "The existential quantifier is outside the universal, so a single witness y must satisfy all relevant x."
+    },
+    {
+      "id": "db-trc-056",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula says every course has at least one enrolled student?",
+      "options": [
+        "?c(Course(c)??s(Student(s)?Enroll(s,c)))",
+        "?c?s Enroll(s,c)",
+        "?c?s Enroll(s,c)",
+        "??s Student(s)"
+      ],
+      "answer": [
+        "?c(Course(c)??s(Student(s)?Enroll(s,c)))"
+      ],
+      "explanation": "Each course tuple must have an enrollment witness linked to a student."
+    },
+    {
+      "id": "db-trc-057",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x?y(P(x)?Q(y)) mean?",
+      "options": [
+        "There exists x such that if P(x), Q holds for every y",
+        "Every P x has some Q y",
+        "There exists a pair satisfying both",
+        "No Q exists"
+      ],
+      "answer": [
+        "There exists x such that if P(x), Q holds for every y"
+      ],
+      "explanation": "The universal quantifier ranges over y after one x is selected; implication makes the condition vacuous if P(x) is false."
+    },
+    {
+      "id": "db-trc-058",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express ?there is no pair of distinct employees with the same email??",
+      "options": [
+        "??e1?e2(Employee(e1)?Employee(e2)?e1?e2?e1.email=e2.email)",
+        "?e1?e2 sameEmail",
+        "?e email= email",
+        "?Employee(e)"
+      ],
+      "answer": [
+        "??e1?e2(Employee(e1)?Employee(e2)?e1?e2?e1.email=e2.email)"
+      ],
+      "explanation": "Negating existence of two distinct employees sharing email expresses uniqueness of email values."
+    },
+    {
+      "id": "db-trc-059",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which calculus expression represents projection onto A from R(A,B)?",
+      "options": [
+        "{t.A | ?r(R(r)?t.A=r.A)}",
+        "{t | R(t)?t.B}",
+        "{t | ?r R(r)}",
+        "{r | ?R(r)}"
+      ],
+      "answer": [
+        "{t.A | ?r(R(r)?t.A=r.A)}"
+      ],
+      "explanation": "The existential tuple r witnesses membership in R, and the output keeps only its A value."
+    },
+    {
+      "id": "db-trc-060",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A safe query requires output attributes to be bounded by:",
+      "options": [
+        "Values in the active domain of database relations",
+        "The infinite universe",
+        "NULL only",
+        "Candidate keys only"
+      ],
+      "answer": [
+        "Values in the active domain of database relations"
+      ],
+      "explanation": "Active-domain safety restricts output values to those present in the finite input relations."
+    },
+    {
+      "id": "db-trc-061",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does {t | ?R(t)} generally define a safe query over an infinite domain?",
+      "options": [
+        "No, it may include infinitely many tuples",
+        "Yes, it is finite",
+        "Only if R is empty",
+        "It is always empty"
+      ],
+      "answer": [
+        "No, it may include infinitely many tuples"
+      ],
+      "explanation": "Negating membership alone does not restrict t to database values, so the complement may be infinite."
+    },
+    {
+      "id": "db-trc-062",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express employees who work on every project?",
+      "options": [
+        "?p(Project(p)??w(Works(w)?w.eid=e.eid?w.pid=p.pid))",
+        "?p Project(p)",
+        "?p Works(p)",
+        "??w Works(w)"
+      ],
+      "answer": [
+        "?p(Project(p)??w(Works(w)?w.eid=e.eid?w.pid=p.pid))"
+      ],
+      "explanation": "For each project, the formula requires a matching Works tuple for employee e, expressing universal participation."
+    },
+    {
+      "id": "db-trc-063",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a counterexample to ?x(P(x)?Q(x))?",
+      "options": [
+        "An x with P true and Q false",
+        "An x with P false",
+        "An x with both true",
+        "No x"
+      ],
+      "answer": [
+        "An x with P true and Q false"
+      ],
+      "explanation": "An implication fails only when its antecedent is true and consequent false."
+    },
+    {
+      "id": "db-trc-064",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a query asks for people who have both a degree and a certification, use:",
+      "options": [
+        "Person(p)??d Degree(d,p)??c Cert(c,p)",
+        "Person(p)?Degree(p)",
+        "?Degree(p)",
+        "?d Degree(d,p)"
+      ],
+      "answer": [
+        "Person(p)??d Degree(d,p)??c Cert(c,p)"
+      ],
+      "explanation": "Two existential witnesses independently establish that the person has at least one degree and at least one certification."
+    },
+    {
+      "id": "db-trc-065",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express people with a degree but no certification?",
+      "options": [
+        "Person(p)??d Degree(d,p)???c Cert(c,p)",
+        "Person(p)??d Degree(d,p)??c Cert(c,p)",
+        "?c Cert(c,p)",
+        "?Person(p)"
+      ],
+      "answer": [
+        "Person(p)??d Degree(d,p)???c Cert(c,p)"
+      ],
+      "explanation": "The formula requires a degree witness and negates existence of any certification witness."
+    },
+    {
+      "id": "db-trc-066",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula describes an employee who works on at least one project but not all projects?",
+      "options": [
+        "?p(Project(p)?Works(e,p))??q(Project(q)??Works(e,q))",
+        "?p(Project(p)?Works(e,p))",
+        "??p Works(e,p)",
+        "?p Works(e,p) only"
+      ],
+      "answer": [
+        "?p(Project(p)?Works(e,p))??q(Project(q)??Works(e,q))"
+      ],
+      "explanation": "The first existential guarantees at least one worked-on project; the second supplies a project not worked on."
+    },
+    {
+      "id": "db-trc-067",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why is ?x(P(x)?Q(x)) not equivalent to ?x(P(x)?Q(x))?",
+      "options": [
+        "The first requires P or Q for every x; the second only constrains P objects",
+        "They are equivalent always",
+        "The second requires P and Q",
+        "The first is existential"
+      ],
+      "answer": [
+        "The first requires P or Q for every x; the second only constrains P objects"
+      ],
+      "explanation": "Disjunction is true when either predicate holds, while implication is vacuously true whenever P is false."
+    },
+    {
+      "id": "db-trc-068",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can safe TRC use negation?",
+      "options": [
+        "Yes, when variables are range-restricted by positive relational atoms",
+        "No, negation is forbidden",
+        "Only over empty relations",
+        "Only in output tuple"
+      ],
+      "answer": [
+        "Yes, when variables are range-restricted by positive relational atoms"
+      ],
+      "explanation": "Negation is allowed in safe formulas when positive atoms bound the variables to finite database ranges."
+    },
+    {
+      "id": "db-trc-069",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the meaning of ?x(R(x)??y(S(y)?x=y))?",
+      "options": [
+        "An R tuple is the only tuple in S",
+        "R is empty",
+        "S is a subset of R",
+        "Every R tuple is S"
+      ],
+      "answer": [
+        "An R tuple is the only tuple in S"
+      ],
+      "explanation": "The selected x belongs to R, and every S tuple equals x; this does not forbid other R tuples."
+    },
+    {
+      "id": "db-trc-070",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express R is a subset of S using tuple calculus?",
+      "options": [
+        "?t(R(t)?S(t))",
+        "?t(R(t)?S(t))",
+        "?t(R(t)?S(t))",
+        "??t S(t)"
+      ],
+      "answer": [
+        "?t(R(t)?S(t))"
+      ],
+      "explanation": "Every tuple belonging to R must also satisfy membership in S."
+    },
+    {
+      "id": "db-trc-071",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express R and S are disjoint?",
+      "options": [
+        "??t(R(t)?S(t))",
+        "?t(R(t)?S(t))",
+        "?t(R(t)?S(t))",
+        "R(t)?S(t)"
+      ],
+      "answer": [
+        "??t(R(t)?S(t))"
+      ],
+      "explanation": "Disjointness means there is no tuple that belongs to both relations."
+    },
+    {
+      "id": "db-trc-072",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula says there are at most two tuples satisfying P?",
+      "options": [
+        "??x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)",
+        "?x?y P(x)?P(y)",
+        "?x P(x)",
+        "??x P(x)"
+      ],
+      "answer": [
+        "??x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)"
+      ],
+      "explanation": "At most two means no three pairwise distinct witnesses satisfy P."
+    },
+    {
+      "id": "db-trc-073",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the negation of ?x(P(x)?Q(x))?",
+      "options": [
+        "?x(?P(x)??Q(x))",
+        "?x(?P(x)??Q(x))",
+        "?x(P(x)?Q(x))",
+        "??xP(x)"
+      ],
+      "answer": [
+        "?x(?P(x)??Q(x))"
+      ],
+      "explanation": "Negate the existential into a universal and negate the conjunction using De Morgan?s law."
+    },
+    {
+      "id": "db-trc-074",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In TRC, a free variable in the output tuple is:",
+      "options": [
+        "A variable whose satisfying assignments determine output values",
+        "Always existentially quantified",
+        "A database relation",
+        "A constant"
+      ],
+      "answer": [
+        "A variable whose satisfying assignments determine output values"
+      ],
+      "explanation": "Free variables are not bound by quantifiers; their satisfying bindings form the query result."
+    },
+    {
+      "id": "db-trc-075",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bound variable?s scope ends at:",
+      "options": [
+        "The formula governed by its quantifier",
+        "The entire database",
+        "The next relation only",
+        "The output schema"
+      ],
+      "answer": [
+        "The formula governed by its quantifier"
+      ],
+      "explanation": "Quantifier scope determines where the variable is bound; outside that scope it is not governed by that quantifier."
+    },
+    {
+      "id": "db-trc-076",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)?P(x)) become if R is empty?",
+      "options": [
+        "False",
+        "True",
+        "Unknown",
+        "Unsafe necessarily"
+      ],
+      "answer": [
+        "False"
+      ],
+      "explanation": "No tuple can satisfy R(x), so there is no existential witness regardless of P."
+    },
+    {
+      "id": "db-trc-077",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)?P(x)) become if R is empty?",
+      "options": [
+        "True",
+        "False",
+        "Unknown",
+        "Unsafe necessarily"
+      ],
+      "answer": [
+        "True"
+      ],
+      "explanation": "With no R tuples, no counterexample to the implication exists; the statement is vacuously true."
+    },
+    {
+      "id": "db-trc-078",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express an order exists for a customer but no order is shipped?",
+      "options": [
+        "?o(Order(o)?o.cid=c.cid)???s(Shipment(s)?s.cid=c.cid)",
+        "?o Order(o)",
+        "??o Order(o)",
+        "?s Shipment(s)"
+      ],
+      "answer": [
+        "?o(Order(o)?o.cid=c.cid)???s(Shipment(s)?s.cid=c.cid)"
+      ],
+      "explanation": "The first conjunct requires an order; the second excludes any shipment associated with the customer."
+    },
+    {
+      "id": "db-trc-079",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula means there is a student who enrolled in every course?",
+      "options": [
+        "?s(Student(s)??c(Course(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid)))",
+        "?s?c Enroll(s,c)",
+        "?c?s Enroll(s,c)",
+        "??s Student(s)"
+      ],
+      "answer": [
+        "?s(Student(s)??c(Course(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid)))"
+      ],
+      "explanation": "The existential chooses a student; for each course, an enrollment witness must link that student to it."
+    },
+    {
+      "id": "db-trc-080",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the result of ?x(P(x)?Q(x)) if Q is true for every x?",
+      "options": [
+        "True",
+        "False",
+        "True only if P nonempty",
+        "Unknown"
+      ],
+      "answer": [
+        "True"
+      ],
+      "explanation": "Every implication has a true consequent, so the universal statement is true for all x."
+    },
+    {
+      "id": "db-trc-081",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(P(x)?Q(x)) assert?",
+      "options": [
+        "Some object satisfies P or Q, possibly both",
+        "Some object satisfies both",
+        "Every object satisfies one",
+        "No object satisfies either"
+      ],
+      "answer": [
+        "Some object satisfies P or Q, possibly both"
+      ],
+      "explanation": "The existential needs a witness for at least one side of the disjunction."
+    },
+    {
+      "id": "db-trc-082",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states every R tuple has a distinct S match?",
+      "options": [
+        "?r(R(r)??s(S(s)?match(r,s)?s?r))",
+        "?r?s match(r,s)",
+        "?r R(r)",
+        "??s S(s)"
+      ],
+      "answer": [
+        "?r(R(r)??s(S(s)?match(r,s)?s?r))"
+      ],
+      "explanation": "For each R tuple, an S witness must satisfy the match predicate and be unequal to r."
+    },
+    {
+      "id": "db-trc-083",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What distinguishes ?x?y P(x,y) from ?y?x P(x,y)?",
+      "options": [
+        "Nothing; existential quantifiers commute",
+        "They are always different",
+        "The first is universal",
+        "The second is unsafe"
+      ],
+      "answer": [
+        "Nothing; existential quantifiers commute"
+      ],
+      "explanation": "Nested existential quantifiers over the same domains can be reordered without changing truth."
+    },
+    {
+      "id": "db-trc-084",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can ?x?y P(x,y) generally be reordered to ?y?x P(x,y)?",
+      "options": [
+        "No; witnesses may depend on x",
+        "Yes, quantifiers commute",
+        "Only for empty domains",
+        "Only with equality"
+      ],
+      "answer": [
+        "No; witnesses may depend on x"
+      ],
+      "explanation": "In the first formula, y may vary with x; the second requires one y to work for all x, which is stronger."
+    },
+    {
+      "id": "db-trc-085",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query uses universal quantification to express a minimum salary employee?",
+      "options": [
+        "??e2(Employee(e2)?e2.salary<e.salary)",
+        "?e2 e.salary<e2.salary",
+        "?e2 e.salary<e2.salary",
+        "?Employee(e)"
+      ],
+      "answer": [
+        "??e2(Employee(e2)?e2.salary<e.salary)"
+      ],
+      "explanation": "No employee has a lower salary than e. This returns all tied minimum-salary employees."
+    },
+    {
+      "id": "db-trc-086",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a formula with only positive relational atoms and comparisons usually ensure?",
+      "options": [
+        "Variables can be bounded to finite active-domain values",
+        "It must return infinite output",
+        "It cannot use joins",
+        "It excludes all NULLs"
+      ],
+      "answer": [
+        "Variables can be bounded to finite active-domain values"
+      ],
+      "explanation": "Positive relational atoms bind variables to tuples in finite input relations; comparisons filter those values."
+    },
+    {
+      "id": "db-trc-087",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express an item that appears in every order?",
+      "options": [
+        "?o(Order(o)??l(Line(l)?l.oid=o.oid?l.item=i.item))",
+        "?o Order(o)",
+        "?o Line(o)",
+        "??l Line(l)"
+      ],
+      "answer": [
+        "?o(Order(o)??l(Line(l)?l.oid=o.oid?l.item=i.item))"
+      ],
+      "explanation": "For each order, a line witness must contain the item, expressing occurrence across all orders."
+    },
+    {
+      "id": "db-trc-088",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If there are no orders, does ?item appears in every order? hold in classical logic?",
+      "options": [
+        "Yes, vacuously",
+        "No",
+        "Unknown",
+        "Only if item table empty"
+      ],
+      "answer": [
+        "Yes, vacuously"
+      ],
+      "explanation": "The universal statement has no counterexample when the set of orders is empty."
+    },
+    {
+      "id": "db-trc-089",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What additional condition expresses at least one order as well as presence in every order?",
+      "options": [
+        "?o Order(o) ? universal presence condition",
+        "Only universal condition",
+        "??o Order(o)",
+        "No condition can"
+      ],
+      "answer": [
+        "?o Order(o) ? universal presence condition"
+      ],
+      "explanation": "The universal condition alone is vacuously true for an empty Orders relation; the existential conjunct requires nonemptiness."
+    },
+    {
+      "id": "db-trc-090",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula returns people who know everyone in relation Person?",
+      "options": [
+        "?q(Person(q)?Knows(p,q))",
+        "?q Knows(p,q)",
+        "?q Knows(q,p)",
+        "??q Person(q)"
+      ],
+      "answer": [
+        "?q(Person(q)?Knows(p,q))"
+      ],
+      "explanation": "The implication ranges the universal condition over Person tuples, requiring p to know each one."
+    },
+    {
+      "id": "db-trc-091",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ?x(R(x)??y(S(y)?x.A=y.B)) compute?",
+      "options": [
+        "R tuples with at least one S value matching A to B",
+        "All tuples of R and S",
+        "R?S",
+        "Only S tuples"
+      ],
+      "answer": [
+        "R tuples with at least one S value matching A to B"
+      ],
+      "explanation": "The nested witness y from S must match the A component of the R tuple x."
+    },
+    {
+      "id": "db-trc-092",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A safe query has a negated atom ?S(t). What must also constrain t?",
+      "options": [
+        "A positive relational atom such as R(t)",
+        "Nothing",
+        "A universal quantifier only",
+        "A SQL NULL"
+      ],
+      "answer": [
+        "A positive relational atom such as R(t)"
+      ],
+      "explanation": "The positive atom bounds t to a finite relation; the negated atom then tests absence within that bounded range."
+    },
+    {
+      "id": "db-trc-093",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula says exactly the R tuples are S tuples?",
+      "options": [
+        "?t(R(t)?S(t))",
+        "?t(R(t)?S(t))",
+        "?t(R(t)?S(t))",
+        "??t R(t)"
+      ],
+      "answer": [
+        "?t(R(t)?S(t))"
+      ],
+      "explanation": "Biconditional requires both inclusions: every R tuple is S and every S tuple is R."
+    },
+    {
+      "id": "db-trc-094",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How express a person has exactly one spouse tuple?",
+      "options": [
+        "?s(Spouse(p,s)??t(Spouse(p,t)?t=s))",
+        "?s Spouse(p,s)",
+        "?s Spouse(p,s)",
+        "??s Spouse(p,s)"
+      ],
+      "answer": [
+        "?s(Spouse(p,s)??t(Spouse(p,t)?t=s))"
+      ],
+      "explanation": "The existential provides one spouse and the universal implication rules out any distinct second spouse."
+    },
+    {
+      "id": "db-trc-095",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query expresses at least one but not exactly one matching row?",
+      "options": [
+        "?xP(x)??y?z(P(y)?P(z)?y?z)",
+        "?xP(x)",
+        "?xP(x)",
+        "??xP(x)"
+      ],
+      "answer": [
+        "?xP(x)??y?z(P(y)?P(z)?y?z)"
+      ],
+      "explanation": "The first conjunct ensures at least one; the second ensures at least two distinct witnesses, so the count is not exactly one."
+    },
+    {
+      "id": "db-trc-096",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does a free variable need a positive relational atom for safe output?",
+      "options": [
+        "Its values must be finitely range-restricted, commonly by a positive relational atom",
+        "No variables need restriction",
+        "It must be a constant",
+        "It must be universal"
+      ],
+      "answer": [
+        "Its values must be finitely range-restricted, commonly by a positive relational atom"
+      ],
+      "explanation": "Safety requires a finite active-domain bound for output values; positive relation atoms are the standard binding mechanism."
+    },
+    {
+      "id": "db-trc-097",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula means there is a path of length two from a to c using Path edges?",
+      "options": [
+        "?b(Path(a,b)?Path(b,c))",
+        "Path(a,c)",
+        "?b Path(a,b)",
+        "??b Path(a,b)"
+      ],
+      "answer": [
+        "?b(Path(a,b)?Path(b,c))"
+      ],
+      "explanation": "The existential intermediate node b witnesses the two consecutive edges a?b and b?c."
+    },
+    {
+      "id": "db-trc-098",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In {t | R(t)???s S(s)}, what binds the output variable t?",
+      "options": [
+        "Positive R(t) atom",
+        "Negation only",
+        "The existential s",
+        "No condition"
+      ],
+      "answer": [
+        "Positive R(t) atom"
+      ],
+      "explanation": "The positive relational predicate restricts t to tuples in R; the negated existential then tests nonmembership in S."
+    },
+    {
+      "id": "db-trc-099",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states every R tuple has some different R tuple?",
+      "options": [
+        "?x(R(x)??y(R(y)?y?x))",
+        "?x R(x)",
+        "?x R(x)",
+        "??x R(x)"
+      ],
+      "answer": [
+        "?x(R(x)??y(R(y)?y?x))"
+      ],
+      "explanation": "Each tuple x in R must have an R witness y distinct from x; the formula is false for a singleton R."
+    },
+    {
+      "id": "db-trc-100",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ??x(R(x)?P(x)) mean?",
+      "options": [
+        "No R tuple satisfies P",
+        "Every R tuple satisfies P",
+        "Some R tuple satisfies P",
+        "R is empty necessarily"
+      ],
+      "answer": [
+        "No R tuple satisfies P"
+      ],
+      "explanation": "The negated existential rules out any witness that belongs to R and satisfies P; R itself may still contain tuples."
+    }
+  ]
+}

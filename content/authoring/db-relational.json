@@ -1,0 +1,1661 @@
+{
+  "topicIndex": 1,
+  "questions": [
+    {
+      "id": "db-rel-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In relation R(A,B,C,D), the only candidate keys are AB and AC. How many superkeys does R have?",
+      "options": [
+        "6",
+        "4",
+        "8",
+        "10"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Supersets of AB: 4; supersets of AC: 4; supersets containing ABC are counted twice: 2. Inclusion-exclusion gives 4+4-2=6."
+    },
+    {
+      "id": "db-rel-002",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has candidate keys {A} and {B,C} over attributes A,B,C,D. How many superkeys are there?",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "16"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Supersets of A number 2^3=8. Supersets of BC number 2^2=4. Their intersection supersets ABC number 2, so total=8+4-2=10."
+    },
+    {
+      "id": "db-rel-003",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A superkey K is minimal if no proper subset of K is a superkey. What is such a minimal superkey called?",
+      "options": [
+        "Candidate key",
+        "Foreign key",
+        "Prime attribute",
+        "Domain key"
+      ],
+      "answer": [
+        "Candidate key"
+      ],
+      "explanation": "A candidate key is a minimal superkey; it uniquely identifies tuples and has no redundant attribute."
+    },
+    {
+      "id": "db-rel-004",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement distinguishes a primary key from candidate keys?",
+      "options": [
+        "A primary key is one candidate key selected for implementation",
+        "A primary key may contain duplicate values",
+        "Every candidate key is a foreign key",
+        "A relation may have no candidate key"
+      ],
+      "answer": [
+        "A primary key is one candidate key selected for implementation"
+      ],
+      "explanation": "A schema can have multiple candidate keys; one is designated primary, while the others remain alternate keys."
+    },
+    {
+      "id": "db-rel-005",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation instance currently has unique values in attribute A. Does this prove A is a candidate key of the relation schema?",
+      "options": [
+        "No; the uniqueness may be accidental in this instance",
+        "Yes, uniqueness in any instance is sufficient",
+        "Yes, if A is not NULL in the sample",
+        "No; candidate keys are only for foreign keys"
+      ],
+      "answer": [
+        "No; the uniqueness may be accidental in this instance"
+      ],
+      "explanation": "Uniqueness in one finite instance may be accidental. A candidate key is a schema-level constraint that must hold in every legal instance, so additional constraints are needed to establish it."
+    },
+    {
+      "id": "db-rel-006",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A key attribute is declared PRIMARY KEY in SQL. Which properties follow?",
+      "options": [
+        "Uniqueness and NOT NULL",
+        "Uniqueness but NULL is allowed",
+        "NOT NULL but duplicates are allowed",
+        "Neither property"
+      ],
+      "answer": [
+        "Uniqueness and NOT NULL"
+      ],
+      "explanation": "A primary key constraint requires each row?s key value to be unique and every key component to be non-NULL."
+    },
+    {
+      "id": "db-rel-007",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Relation R(A,B,C) has candidate keys A and BC. Which statements are true?",
+      "options": [
+        "A is a superkey",
+        "BC is a superkey",
+        "B alone must be a superkey",
+        "AC is a superkey"
+      ],
+      "answer": [
+        "A is a superkey",
+        "BC is a superkey",
+        "AC is a superkey"
+      ],
+      "explanation": "Every candidate key is a superkey, and any superset of a superkey is also a superkey. B alone is not implied to be one."
+    },
+    {
+      "id": "db-rel-008",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation has candidate key (StudentID, CourseID). Which pair of constraints is necessary for this key?",
+      "options": [
+        "The pair is unique and both components are non-NULL",
+        "Only StudentID is unique",
+        "CourseID may be NULL for some rows",
+        "The pair must reference another table"
+      ],
+      "answer": [
+        "The pair is unique and both components are non-NULL"
+      ],
+      "explanation": "A composite primary key must uniquely identify each tuple, and every component is non-NULL."
+    },
+    {
+      "id": "db-rel-009",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A foreign key may reference which target columns under standard relational constraints?",
+      "options": [
+        "A candidate key or primary key",
+        "Any non-unique attribute without restriction",
+        "Only a nullable attribute",
+        "Only an integer attribute"
+      ],
+      "answer": [
+        "A candidate key or primary key"
+      ],
+      "explanation": "Referential integrity requires referenced values to identify a target tuple, so the referenced columns must be a key (or be declared unique)."
+    },
+    {
+      "id": "db-rel-010",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A child row has a NULL foreign-key value. Under ordinary MATCH SIMPLE semantics, what does referential integrity require?",
+      "options": [
+        "No matching parent row is required for that NULL reference",
+        "A parent row with NULL key must exist",
+        "NULL must equal a parent key",
+        "The child row must be deleted"
+      ],
+      "answer": [
+        "No matching parent row is required for that NULL reference"
+      ],
+      "explanation": "A NULL foreign key represents an absent reference and is not required to match a parent tuple."
+    },
+    {
+      "id": "db-rel-011",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A parent key value is referenced by rows in CHILD. What happens if the parent row is deleted under RESTRICT/NO ACTION?",
+      "options": [
+        "The delete is rejected while referencing child rows remain",
+        "All child rows are automatically deleted",
+        "The child foreign keys become zero",
+        "The parent deletion always succeeds"
+      ],
+      "answer": [
+        "The delete is rejected while referencing child rows remain"
+      ],
+      "explanation": "RESTRICT/NO ACTION prevents removing a referenced key unless dependent rows are handled first."
+    },
+    {
+      "id": "db-rel-012",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which action deletes dependent child rows when a referenced parent row is deleted?",
+      "options": [
+        "ON DELETE CASCADE",
+        "ON DELETE SET DEFAULT",
+        "ON UPDATE RESTRICT",
+        "CHECK"
+      ],
+      "answer": [
+        "ON DELETE CASCADE"
+      ],
+      "explanation": "Cascade propagates the delete to rows whose foreign key references the deleted parent."
+    },
+    {
+      "id": "db-rel-013",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a parent key is updated and the child FK uses ON UPDATE CASCADE, what occurs?",
+      "options": [
+        "Referencing child keys are changed to the new parent key",
+        "Child tuples are deleted",
+        "Update is rejected unconditionally",
+        "Only the child primary key changes"
+      ],
+      "answer": [
+        "Referencing child keys are changed to the new parent key"
+      ],
+      "explanation": "ON UPDATE CASCADE propagates the new referenced key value to dependent foreign keys."
+    },
+    {
+      "id": "db-rel-014",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A column Age has CHECK(Age >= 0). Which insertion violates this constraint?",
+      "options": [
+        "Age = -1",
+        "Age = 0",
+        "Age = 18",
+        "Age = NULL in SQL CHECK semantics"
+      ],
+      "answer": [
+        "Age = -1"
+      ],
+      "explanation": "The predicate is false for -1. A CHECK generally rejects FALSE; UNKNOWN due to NULL is not rejected by the check itself unless NOT NULL is also specified."
+    },
+    {
+      "id": "db-rel-015",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation schema specifies attribute Salary with domain DECIMAL(8,2). What does the domain constrain?",
+      "options": [
+        "Permitted values and representation for Salary",
+        "Uniqueness of Salary",
+        "Number of tuples",
+        "Foreign-key target"
+      ],
+      "answer": [
+        "Permitted values and representation for Salary"
+      ],
+      "explanation": "An attribute domain restricts the set/type/format of values that can appear in that column."
+    },
+    {
+      "id": "db-rel-016",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which constraint enforces that every value in Employee.DeptID references an existing department?",
+      "options": [
+        "Foreign-key constraint",
+        "CHECK(DeptID > 0) alone",
+        "UNIQUE(DeptID) alone",
+        "DEFAULT constraint"
+      ],
+      "answer": [
+        "Foreign-key constraint"
+      ],
+      "explanation": "A foreign key enforces referential integrity by requiring each non-NULL department identifier to match a referenced key."
+    },
+    {
+      "id": "db-rel-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table has UNIQUE(Email) and permits NULL. Which statement is standard SQL behavior in many systems?",
+      "options": [
+        "Duplicate non-NULL emails are rejected; NULL uniqueness treatment is DBMS-dependent",
+        "Every row must have a unique non-NULL email",
+        "Email becomes the primary key",
+        "UNIQUE also checks an email format"
+      ],
+      "answer": [
+        "Duplicate non-NULL emails are rejected; NULL uniqueness treatment is DBMS-dependent"
+      ],
+      "explanation": "UNIQUE enforces uniqueness of non-NULL values, while treatment of multiple NULLs depends on SQL semantics/DBMS; it does not imply NOT NULL."
+    },
+    {
+      "id": "db-rel-018",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table declares both PRIMARY KEY(A,B) and UNIQUE(A). What follows?",
+      "options": [
+        "A alone is also a candidate key if it is non-NULL",
+        "B must be unique",
+        "The constraints conflict necessarily",
+        "A may contain duplicates"
+      ],
+      "answer": [
+        "A alone is also a candidate key if it is non-NULL"
+      ],
+      "explanation": "UNIQUE(A) plus NOT NULL if separately ensured makes A a key; PRIMARY KEY(A,B) is then nonminimal and redundant."
+    },
+    {
+      "id": "db-rel-019",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A tuple violates a foreign key but satisfies every local CHECK. Is the database instance valid?",
+      "options": [
+        "No, because referential integrity is violated",
+        "Yes, CHECK constraints are sufficient",
+        "Yes, if the foreign key is not a primary key",
+        "Only if the child tuple is duplicated"
+      ],
+      "answer": [
+        "No, because referential integrity is violated"
+      ],
+      "explanation": "A legal relational instance must satisfy all declared constraints, including both local checks and inter-table references."
+    },
+    {
+      "id": "db-rel-020",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In SQL three-valued logic, what is TRUE AND UNKNOWN?",
+      "options": [
+        "UNKNOWN",
+        "TRUE",
+        "FALSE",
+        "NULL is converted to TRUE"
+      ],
+      "answer": [
+        "UNKNOWN"
+      ],
+      "explanation": "SQL uses three-valued logic: TRUE AND UNKNOWN evaluates to UNKNOWN, which is filtered out by WHERE."
+    },
+    {
+      "id": "db-rel-021",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In SQL, what does `WHERE commission = NULL` evaluate to for any row?",
+      "options": [
+        "UNKNOWN, so it does not select rows",
+        "TRUE exactly when commission is NULL",
+        "FALSE for all non-NULL rows and TRUE for NULL rows",
+        "A syntax error in all SQL systems"
+      ],
+      "answer": [
+        "UNKNOWN, so it does not select rows"
+      ],
+      "explanation": "NULL comparisons with = yield UNKNOWN; use IS NULL to test for NULL explicitly."
+    },
+    {
+      "id": "db-rel-022",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A row satisfies CHECK(x > 0) with x=NULL. What is the typical SQL outcome absent NOT NULL?",
+      "options": [
+        "The CHECK does not reject UNKNOWN",
+        "The row is rejected because x is not positive",
+        "NULL is treated as zero",
+        "The constraint becomes a foreign key"
+      ],
+      "answer": [
+        "The CHECK does not reject UNKNOWN"
+      ],
+      "explanation": "A CHECK rejects a FALSE predicate; UNKNOWN generally passes, so NOT NULL is needed to prohibit NULL."
+    },
+    {
+      "id": "db-rel-023",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are consequences of a PRIMARY KEY constraint on composite columns (A,B)?",
+      "options": [
+        "Neither A nor B alone is required to be unique",
+        "Both A and B are individually NOT NULL",
+        "The pair is unique",
+        "The pair may contain NULL if another row differs"
+      ],
+      "answer": [
+        "Neither A nor B alone is required to be unique",
+        "Both A and B are individually NOT NULL",
+        "The pair is unique"
+      ],
+      "explanation": "A composite primary key requires uniqueness of the pair and NOT NULL for each component. It does not require either component to be individually unique."
+    },
+    {
+      "id": "db-rel-024",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation has a candidate key {A,B}. Is {A,B,C} also a superkey?",
+      "options": [
+        "Yes",
+        "No, superkeys must be minimal",
+        "Only if C is a foreign key",
+        "Only if C is NOT NULL"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Any superset of a superkey remains a superkey because it still contains the attributes that uniquely identify tuples."
+    },
+    {
+      "id": "db-rel-025",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A UNIQUE nullable column TrackingNo is not declared NOT NULL. Is it necessarily a candidate key?",
+      "options": [
+        "No; a candidate key cannot contain NULL",
+        "Yes, UNIQUE implies NOT NULL",
+        "No, UNIQUE cannot identify tuples",
+        "Only if it is a foreign key"
+      ],
+      "answer": [
+        "No; a candidate key cannot contain NULL"
+      ],
+      "explanation": "Candidate keys are non-null minimal superkeys; UNIQUE alone may permit NULL."
+    },
+    {
+      "id": "db-rel-026",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A table has CHECK(EndDate >= StartDate). Which non-NULL row fails it?",
+      "options": [
+        "EndDate is earlier than StartDate",
+        "Dates are equal",
+        "EndDate is later than StartDate",
+        "StartDate is today"
+      ],
+      "answer": [
+        "EndDate is earlier than StartDate"
+      ],
+      "explanation": "The predicate is false only when the end precedes the start."
+    },
+    {
+      "id": "db-rel-027",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A composite foreign key references parent key (A,B). What must a complete non-NULL child pair do?",
+      "options": [
+        "Match both A and B in the same parent tuple",
+        "Match A and B independently in any rows",
+        "Match A only",
+        "Be unique in the child"
+      ],
+      "answer": [
+        "Match both A and B in the same parent tuple"
+      ],
+      "explanation": "Referential integrity applies to the pair as a unit; both values must match one referenced tuple."
+    },
+    {
+      "id": "db-rel-028",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a domain constraint?",
+      "options": [
+        "Grade is one of A, B, C, D, F",
+        "StudentID is unique",
+        "DeptID references DEPARTMENT",
+        "Each row has a primary key"
+      ],
+      "answer": [
+        "Grade is one of A, B, C, D, F"
+      ],
+      "explanation": "A domain constraint restricts allowed values of an attribute."
+    },
+    {
+      "id": "db-rel-029",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can two identical tuples occur in a mathematical relation under set semantics?",
+      "options": [
+        "No",
+        "Yes, if inserted at different times",
+        "Only when an attribute is NULL",
+        "Only without a primary key"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Relations are sets of tuples, so duplicates are not distinct members."
+    },
+    {
+      "id": "db-rel-030",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A SQL table has no key and no DISTINCT operation. May it contain duplicate rows?",
+      "options": [
+        "Yes, absent constraints preventing duplicates",
+        "No, SQL always uses set semantics",
+        "Only if duplicates are adjacent",
+        "Only if some column is NULL"
+      ],
+      "answer": [
+        "Yes, absent constraints preventing duplicates"
+      ],
+      "explanation": "SQL tables generally have bag behavior unless keys or query operations eliminate duplicates."
+    },
+    {
+      "id": "db-rel-031",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which constraints can be checked from a single row or relation without looking up another table?",
+      "options": [
+        "CHECK, NOT NULL and PRIMARY KEY",
+        "Only FOREIGN KEY",
+        "Only CASCADE",
+        "Only DEFAULT"
+      ],
+      "answer": [
+        "CHECK, NOT NULL and PRIMARY KEY"
+      ],
+      "explanation": "CHECK and NOT NULL are row-local; primary-key uniqueness is checked within the relation."
+    },
+    {
+      "id": "db-rel-032",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A NOT NULL column has a default of zero. What happens if an INSERT omits it?",
+      "options": [
+        "The DBMS supplies zero",
+        "Makes the column unique",
+        "Rejects the omitted value",
+        "References another table"
+      ],
+      "answer": [
+        "The DBMS supplies zero"
+      ],
+      "explanation": "DEFAULT supplies a value for an omitted column; it does not imply uniqueness or referential integrity."
+    },
+    {
+      "id": "db-rel-033",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A composite primary key is (A,B). May A be NULL in a legal row?",
+      "options": [
+        "No",
+        "Yes, if B is unique",
+        "Yes, if A is not a foreign key",
+        "Only when B is zero"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Every component of a primary key is NOT NULL."
+    },
+    {
+      "id": "db-rel-034",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In relation PREREQ(CourseID, RequiredCourseID), both columns reference COURSE.CourseID. Why are there two foreign keys?",
+      "options": [
+        "They represent two distinct roles of COURSE",
+        "Only one can reference a relation",
+        "The second is a primary key",
+        "Foreign keys cannot share a target"
+      ],
+      "answer": [
+        "They represent two distinct roles of COURSE"
+      ],
+      "explanation": "A recursive relationship has two role-specific references to the same entity relation."
+    },
+    {
+      "id": "db-rel-035",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A tuple violates NOT NULL but satisfies its foreign keys. Is the instance legal?",
+      "options": [
+        "No, all declared constraints must hold",
+        "Yes, foreign keys take precedence",
+        "Yes, if the column has a default",
+        "Only if there are duplicate tuples"
+      ],
+      "answer": [
+        "No, all declared constraints must hold"
+      ],
+      "explanation": "A legal state satisfies every declared constraint, including not-null and referential integrity."
+    },
+    {
+      "id": "db-rel-036",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a candidate key?",
+      "options": [
+        "A minimal attribute set that uniquely identifies tuples in every legal instance",
+        "Any column unique in current data",
+        "A foreign key that is not nullable",
+        "A set of non-null columns only"
+      ],
+      "answer": [
+        "A minimal attribute set that uniquely identifies tuples in every legal instance"
+      ],
+      "explanation": "Candidate keys are schema-level minimal superkeys, not accidental uniqueness in one sample."
+    },
+    {
+      "id": "db-rel-037",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A column A is UNIQUE and NOT NULL. What is A, if it is a single attribute?",
+      "options": [
+        "A candidate key",
+        "A foreign key necessarily",
+        "A non-key attribute",
+        "A partial key only"
+      ],
+      "answer": [
+        "A candidate key"
+      ],
+      "explanation": "Uniqueness makes A a superkey and, as a single attribute, it is minimal."
+    },
+    {
+      "id": "db-rel-038",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When does a non-NULL foreign-key value satisfy referential integrity?",
+      "options": [
+        "It equals a referenced candidate or primary key value",
+        "It is positive",
+        "It is unique among child rows",
+        "It appears in every parent tuple"
+      ],
+      "answer": [
+        "It equals a referenced candidate or primary key value"
+      ],
+      "explanation": "A non-NULL child reference must match a key value in the referenced relation."
+    },
+    {
+      "id": "db-rel-039",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which insertion checks follow from PRIMARY KEY(P), FOREIGN KEY(F), CHECK(X>0)?",
+      "options": [
+        "P unique and non-NULL",
+        "F references an existing key when non-NULL",
+        "X>0 is satisfied unless the check is UNKNOWN",
+        "P may duplicate if F is valid"
+      ],
+      "answer": [
+        "P unique and non-NULL",
+        "F references an existing key when non-NULL",
+        "X>0 is satisfied unless the check is UNKNOWN"
+      ],
+      "explanation": "Each constraint is checked independently: primary-key, referential and check conditions all apply."
+    },
+    {
+      "id": "db-rel-040",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a relation schema declares no key, what still follows from relational set semantics?",
+      "options": [
+        "Tuples are still a set in the mathematical model",
+        "Duplicate tuples become distinct",
+        "Every attribute becomes a key",
+        "The schema is invalid"
+      ],
+      "answer": [
+        "Tuples are still a set in the mathematical model"
+      ],
+      "explanation": "The mathematical relational model defines a set of tuples regardless of whether a key is declared. SQL implementations may allow duplicates."
+    },
+    {
+      "id": "db-rel-041",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How should SQL test whether ManagerID is NULL?",
+      "options": [
+        "ManagerID IS NULL",
+        "ManagerID = NULL",
+        "ManagerID == NULL",
+        "ManagerID IN NULL"
+      ],
+      "answer": [
+        "ManagerID IS NULL"
+      ],
+      "explanation": "NULL is not tested by equality; IS NULL is the predicate for a missing value."
+    },
+    {
+      "id": "db-rel-042",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A NOT NULL column has DEFAULT 0. What happens if an insert omits it?",
+      "options": [
+        "The default value 0 is supplied",
+        "NULL is stored",
+        "The row is rejected",
+        "The insert is skipped"
+      ],
+      "answer": [
+        "The default value 0 is supplied"
+      ],
+      "explanation": "The default supplies zero for an omitted value, satisfying NOT NULL."
+    },
+    {
+      "id": "db-rel-043",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which composite foreign-key child tuple definitely violates the parent reference?",
+      "options": [
+        "A complete non-NULL pair absent from the parent key set",
+        "A pair present in the parent table",
+        "A permitted all-NULL reference",
+        "A row with an unrelated nullable column"
+      ],
+      "answer": [
+        "A complete non-NULL pair absent from the parent key set"
+      ],
+      "explanation": "A non-NULL composite reference must match an existing key pair."
+    },
+    {
+      "id": "db-rel-044",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation has three candidate keys. How many are selected as its primary key?",
+      "options": [
+        "One",
+        "All three",
+        "Two",
+        "None can be selected"
+      ],
+      "answer": [
+        "One"
+      ],
+      "explanation": "A schema designates one candidate key as the primary key; the others are alternate keys."
+    },
+    {
+      "id": "db-rel-045",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For CHECK(Salary > 0), what is the typical result when Salary is NULL and NOT NULL is absent?",
+      "options": [
+        "UNKNOWN, which does not reject the row",
+        "FALSE because NULL equals zero",
+        "TRUE because NULL is positive",
+        "A foreign-key violation"
+      ],
+      "answer": [
+        "UNKNOWN, which does not reject the row"
+      ],
+      "explanation": "SQL CHECK rejects FALSE; UNKNOWN usually passes, so NOT NULL is separately needed."
+    },
+    {
+      "id": "db-rel-046",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is not a relational integrity constraint category?",
+      "options": [
+        "Physical disk head position",
+        "Domain",
+        "Key",
+        "Referential integrity"
+      ],
+      "answer": [
+        "Physical disk head position"
+      ],
+      "explanation": "Disk-head position is a physical storage property, not a relational integrity rule."
+    },
+    {
+      "id": "db-rel-047",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What should portable applications assume about multiple NULLs under UNIQUE?",
+      "options": [
+        "NULL behavior varies; use NOT NULL if every row needs a unique value",
+        "All DBMSs reject the second NULL",
+        "UNIQUE implies NOT NULL",
+        "NULL values are parent keys"
+      ],
+      "answer": [
+        "NULL behavior varies; use NOT NULL if every row needs a unique value"
+      ],
+      "explanation": "UNIQUE does not imply NOT NULL, and DBMSs differ in how they treat multiple NULLs."
+    },
+    {
+      "id": "db-rel-048",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "ON UPDATE SET NULL is requested for a child foreign key. What must be true?",
+      "options": [
+        "The child column permits NULL",
+        "The parent key permits NULL",
+        "The child table has no primary key",
+        "The FK is unique"
+      ],
+      "answer": [
+        "The child column permits NULL"
+      ],
+      "explanation": "The update action writes NULL into dependent rows, so the child FK column must allow NULL."
+    },
+    {
+      "id": "db-rel-049",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation has primary key A and UNIQUE(B) NOT NULL. What is B?",
+      "options": [
+        "An alternate candidate key",
+        "A foreign key necessarily",
+        "A non-key attribute",
+        "A partial key only"
+      ],
+      "answer": [
+        "An alternate candidate key"
+      ],
+      "explanation": "B is unique and non-null, so it is also a candidate key; A is the selected primary key."
+    },
+    {
+      "id": "db-rel-050",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A child FK has ON DELETE CASCADE. What occurs when its referenced parent row is deleted?",
+      "options": [
+        "Referencing child rows are deleted",
+        "Child references become zero",
+        "The parent deletion is rejected",
+        "Only the child primary key changes"
+      ],
+      "answer": [
+        "Referencing child rows are deleted"
+      ],
+      "explanation": "Cascade propagates the parent deletion to rows that reference it."
+    },
+    {
+      "id": "db-rel-051",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C) has FDs A?B and B?C. Which statement is guaranteed?",
+      "options": [
+        "A is a key",
+        "A?C holds",
+        "C?A holds",
+        "B is a key"
+      ],
+      "answer": [
+        "A?C holds"
+      ],
+      "explanation": "Apply transitivity: A determines B and B determines C, hence A determines C. This does not imply that A determines every attribute."
+    },
+    {
+      "id": "db-rel-052",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For relation R(A,B), a declared primary key is A. Which property follows?",
+      "options": [
+        "A may contain NULL",
+        "A is unique and NOT NULL",
+        "B must be unique",
+        "Every value of A must occur in B"
+      ],
+      "answer": [
+        "A is unique and NOT NULL"
+      ],
+      "explanation": "A primary key selects one candidate key and imposes entity integrity: its values are unique and cannot be NULL."
+    },
+    {
+      "id": "db-rel-053",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In R(A,B,C), FDs are A?B and B?A. Which attributes are necessarily in the same candidate key choice?",
+      "options": [
+        "A and B are interchangeable for determining each other",
+        "C is determined by A",
+        "A?C",
+        "B?C"
+      ],
+      "answer": [
+        "A and B are interchangeable for determining each other"
+      ],
+      "explanation": "A and B have identical closures with respect to one another, but neither determines C from the stated dependencies."
+    },
+    {
+      "id": "db-rel-054",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A foreign key in child(Cid,Pid) references parent(Pid), where Pid is a key. Which child instance is valid?",
+      "options": [
+        "(1,9) when parent has no 9",
+        "(1,NULL) if nullable",
+        "(1,9) with duplicate child rows always forbidden",
+        "(1,9) when parent key 9 is duplicated"
+      ],
+      "answer": [
+        "(1,NULL) if nullable"
+      ],
+      "explanation": "A non-NULL foreign-key value must match a referenced key value. Under ordinary MATCH SIMPLE behavior, a nullable foreign key can be NULL."
+    },
+    {
+      "id": "db-rel-055",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has candidate keys A and B. Which statement about a superkey is true?",
+      "options": [
+        "Every superkey contains both A and B",
+        "A alone is a superkey",
+        "Only AB is a superkey",
+        "Neither A nor B is a superkey"
+      ],
+      "answer": [
+        "A alone is a superkey"
+      ],
+      "explanation": "A candidate key is a minimal superkey. Each candidate key is itself a superkey, while AB is also a superkey but not minimal."
+    },
+    {
+      "id": "db-rel-056",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation instance has two identical rows. Which relational-model statement applies?",
+      "options": [
+        "It is a valid set-valued relation",
+        "It violates set semantics",
+        "It is valid only if a key exists",
+        "It is valid if rows have NULL"
+      ],
+      "answer": [
+        "It violates set semantics"
+      ],
+      "explanation": "A classical relation is a set of tuples, so duplicate tuples are absent. SQL tables commonly use bag semantics unless DISTINCT or constraints remove duplicates."
+    },
+    {
+      "id": "db-rel-057",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let R(A,B) contain (1,2) and (1,3), with A declared a candidate key. What is true?",
+      "options": [
+        "The instance violates the key constraint",
+        "The instance is valid because B differs",
+        "It violates only referential integrity",
+        "It is valid if A is not primary"
+      ],
+      "answer": [
+        "The instance violates the key constraint"
+      ],
+      "explanation": "A candidate key must uniquely identify tuples. Two rows sharing A violate the key regardless of their B values."
+    },
+    {
+      "id": "db-rel-058",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which constraint expresses that every non-NULL value of R.F references a key value in S.K?",
+      "options": [
+        "Domain constraint",
+        "Foreign-key constraint",
+        "Tuple uniqueness constraint",
+        "Functional dependency only"
+      ],
+      "answer": [
+        "Foreign-key constraint"
+      ],
+      "explanation": "A foreign key enforces inclusion of referencing values among referenced key values, subject to the declared NULL and match rules."
+    },
+    {
+      "id": "db-rel-059",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation R(A,B,C) has key A and a CHECK(B>0). Which row behavior is ordinarily permitted by SQL?",
+      "options": [
+        "(1,NULL,3) may pass the CHECK",
+        "(1,-2,3) must pass",
+        "duplicate A values pass",
+        "NULL in A passes primary key"
+      ],
+      "answer": [
+        "(1,NULL,3) may pass the CHECK"
+      ],
+      "explanation": "SQL CHECK rejects FALSE; UNKNOWN generally does not violate the check. A NULL comparison yields UNKNOWN, while primary-key nullability is separately forbidden."
+    },
+    {
+      "id": "db-rel-060",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A UNIQUE constraint is placed on nullable column U in a SQL table. Which assertion is portable with respect to ordinary SQL semantics?",
+      "options": [
+        "Non-NULL U values cannot repeat",
+        "NULL must equal every other NULL",
+        "U cannot be NULL",
+        "U becomes a primary key"
+      ],
+      "answer": [
+        "Non-NULL U values cannot repeat"
+      ],
+      "explanation": "UNIQUE enforces uniqueness, while SQL treatment of multiple NULLs can vary by implementation. It does not itself make a column NOT NULL."
+    },
+    {
+      "id": "db-rel-061",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let R(A,B) and S(B,C). Under set relational algebra, what is the degree of R?S on the common B attribute?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "A natural join retains the shared B attribute once and includes A and C, giving attributes A,B,C."
+    },
+    {
+      "id": "db-rel-062",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For relations R(A) and S(B), what is the degree of R?S?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "Depends on tuple count"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Cartesian product concatenates the schemas of the two relations. Since there are no common names, both attributes remain."
+    },
+    {
+      "id": "db-rel-063",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition is required for R?S in classical relational algebra?",
+      "options": [
+        "R and S are union-compatible",
+        "R and S have equal tuple counts",
+        "R and S have a common key",
+        "R and S are disjoint"
+      ],
+      "answer": [
+        "R and S are union-compatible"
+      ],
+      "explanation": "Union compatibility requires matching arity and compatible corresponding domains; equal cardinality and disjointness are unnecessary."
+    },
+    {
+      "id": "db-rel-064",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R(A,B) has 4 tuples and S(B,C) has 7 tuples, what is an upper bound on |R?S|?",
+      "options": [
+        "28",
+        "11",
+        "7",
+        "4"
+      ],
+      "answer": [
+        "28"
+      ],
+      "explanation": "Each pair of tuples can contribute at most one joined tuple, so the Cartesian product bound is 4?7=28. Join predicates can only reduce this bound."
+    },
+    {
+      "id": "db-rel-065",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A domain constraint on attribute Age permits integers from 0 through 130. Which value violates it?",
+      "options": [
+        "?1",
+        "0",
+        "35",
+        "130"
+      ],
+      "answer": [
+        "?1"
+      ],
+      "explanation": "The stated domain is inclusive and nonnegative. ?1 falls outside it, while both endpoints are allowed."
+    },
+    {
+      "id": "db-rel-066",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about a relation schema and relation instance is correct?",
+      "options": [
+        "Schema describes attributes; instance is the current set of tuples",
+        "Instance defines attribute names permanently",
+        "Schema is the set of current rows",
+        "They are interchangeable terms"
+      ],
+      "answer": [
+        "Schema describes attributes; instance is the current set of tuples"
+      ],
+      "explanation": "The schema specifies the relation structure and constraints. An instance is the set of tuples present at a particular time."
+    },
+    {
+      "id": "db-rel-067",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), if A is a key, which dependency is implied by key semantics?",
+      "options": [
+        "A?BC",
+        "B?A",
+        "C?A",
+        "AB?C only"
+      ],
+      "answer": [
+        "A?BC"
+      ],
+      "explanation": "A key functionally determines every attribute of its relation. No reverse determination follows without additional constraints."
+    },
+    {
+      "id": "db-rel-068",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table has composite primary key (X,Y). Which row is disallowed by primary-key semantics?",
+      "options": [
+        "(NULL,4)",
+        "(1,4)",
+        "(1,5)",
+        "(2,4)"
+      ],
+      "answer": [
+        "(NULL,4)"
+      ],
+      "explanation": "Every component of a primary key is non-NULL, and the pair must be unique."
+    },
+    {
+      "id": "db-rel-069",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Under the relational model, an attribute value is drawn from what?",
+      "options": [
+        "Its declared domain",
+        "Any domain in the database",
+        "Only integer values",
+        "The set of existing keys"
+      ],
+      "answer": [
+        "Its declared domain"
+      ],
+      "explanation": "Each attribute has a domain that constrains permissible values. The domain may be a built-in or user-defined set."
+    },
+    {
+      "id": "db-rel-070",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has a foreign key referencing a candidate key that is not the primary key. Is this allowed?",
+      "options": [
+        "Yes, if the referenced columns are declared UNIQUE or otherwise candidate key",
+        "No, only primary keys can be referenced",
+        "Yes, without uniqueness",
+        "Only when both tables are empty"
+      ],
+      "answer": [
+        "Yes, if the referenced columns are declared UNIQUE or otherwise candidate key"
+      ],
+      "explanation": "Referential integrity targets a candidate key; SQL implementations commonly require the referenced columns to have a UNIQUE or primary-key constraint."
+    },
+    {
+      "id": "db-rel-071",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), suppose A?B and A?C. Which statement follows?",
+      "options": [
+        "A?BC",
+        "BC?A",
+        "B?C",
+        "C?B"
+      ],
+      "answer": [
+        "A?BC"
+      ],
+      "explanation": "By the union rule, dependencies with the same determinant combine: A determines both B and C."
+    },
+    {
+      "id": "db-rel-072",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has a key constraint on K and a foreign key F?T.K. Which is necessarily true?",
+      "options": [
+        "K values in T are unique",
+        "F values are unique",
+        "Every T row is referenced",
+        "F and K have same names"
+      ],
+      "answer": [
+        "K values in T are unique"
+      ],
+      "explanation": "The referenced columns form a key, so their values uniquely identify target tuples. Foreign-key values need not be unique or exhaustive."
+    },
+    {
+      "id": "db-rel-073",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let R(A,B) have tuples (1,2),(1,2). In set relational algebra, what is |R|?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "Undefined"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Duplicate tuples do not occur in a classical relation. If a SQL query produced these rows, its bag cardinality would be 2 until duplicates were removed."
+    },
+    {
+      "id": "db-rel-074",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation changes tuple values but preserves the relation schema?",
+      "options": [
+        "Update",
+        "Rename attribute",
+        "Add attribute",
+        "Drop relation"
+      ],
+      "answer": [
+        "Update"
+      ],
+      "explanation": "An update changes stored tuple values while retaining the relation?s attributes. Schema alteration changes the structure."
+    },
+    {
+      "id": "db-rel-075",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B) has 5 tuples; S(B,C) has 3 tuples. What is the maximum possible number of tuples in R?S?",
+      "options": [
+        "0 because schemas differ",
+        "At most 3",
+        "At most 8",
+        "Exactly 5"
+      ],
+      "answer": [
+        "0 because schemas differ"
+      ],
+      "explanation": "Intersection requires union-compatible relations. These schemas have different arities and are not union-compatible, so the operation is undefined (represented here by no valid tuple count)."
+    },
+    {
+      "id": "db-rel-076",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A key constraint on (A,B) is satisfied by rows (1,2),(1,3). Which claim is correct?",
+      "options": [
+        "The composite key is satisfied because pairs differ",
+        "It is violated because A repeats",
+        "It is violated because B repeats only if B repeats",
+        "Cannot tell without C"
+      ],
+      "answer": [
+        "The composite key is satisfied because pairs differ"
+      ],
+      "explanation": "A composite key requires uniqueness of the complete pair. Repeating A alone is allowed when the other component differs."
+    },
+    {
+      "id": "db-rel-077",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A referenced key is deleted while child rows still point to it, and no delete action is specified. What should a referential-integrity-preserving DBMS do?",
+      "options": [
+        "Reject the deletion",
+        "Silently delete all child rows",
+        "Set all child values to zero",
+        "Duplicate the referenced row"
+      ],
+      "answer": [
+        "Reject the deletion"
+      ],
+      "explanation": "With the default restrictive/no-action behavior, deletion is rejected while dependent references remain. Explicit CASCADE or SET NULL actions change this behavior."
+    },
+    {
+      "id": "db-rel-078",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R has 0 tuples and schema (A,B), what is its degree and cardinality?",
+      "options": [
+        "Degree 2, cardinality 0",
+        "Degree 0, cardinality 2",
+        "Both 0",
+        "Both 2"
+      ],
+      "answer": [
+        "Degree 2, cardinality 0"
+      ],
+      "explanation": "Degree counts attributes and cardinality counts tuples. An empty relation can still have a nonempty schema."
+    },
+    {
+      "id": "db-rel-079",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which set of constraints guarantees that each employee row refers to an existing department or has no department assigned?",
+      "options": [
+        "Nullable DeptId foreign key",
+        "NOT NULL DeptId without FK",
+        "UNIQUE DeptId",
+        "CHECK DeptId>0 only"
+      ],
+      "answer": [
+        "Nullable DeptId foreign key"
+      ],
+      "explanation": "The foreign key guarantees any non-NULL department identifier exists. Allowing NULL represents no assignment; NOT NULL would prohibit that case."
+    },
+    {
+      "id": "db-rel-080",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C) satisfies A?B and B?C. If two rows agree on A, what must be equal?",
+      "options": [
+        "B and C",
+        "Only B",
+        "Only C",
+        "Neither attribute"
+      ],
+      "answer": [
+        "B and C"
+      ],
+      "explanation": "Equal A values force equal B values by A?B, and those equal B values force equal C values by B?C."
+    },
+    {
+      "id": "db-rel-081",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which describes a minimal key?",
+      "options": [
+        "A superkey with no proper subset that is a superkey",
+        "Any unique column",
+        "A foreign key",
+        "A set of attributes that appears in every row"
+      ],
+      "answer": [
+        "A superkey with no proper subset that is a superkey"
+      ],
+      "explanation": "Minimality means no proper subset still determines all attributes. Such a minimal superkey is a candidate key."
+    },
+    {
+      "id": "db-rel-082",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A foreign key column contains value 0. Which conclusion follows?",
+      "options": [
+        "It is valid only if a referenced key value 0 exists",
+        "0 always means NULL",
+        "It is valid regardless of parent rows",
+        "It violates every foreign key"
+      ],
+      "answer": [
+        "It is valid only if a referenced key value 0 exists"
+      ],
+      "explanation": "Zero is an ordinary value unless the domain or application assigns special meaning. A non-NULL value must match the referenced key."
+    },
+    {
+      "id": "db-rel-083",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Under SQL bag semantics, which query modifier removes duplicate result rows?",
+      "options": [
+        "DISTINCT",
+        "ORDER BY",
+        "GROUP BY without aggregates",
+        "WHERE"
+      ],
+      "answer": [
+        "DISTINCT"
+      ],
+      "explanation": "SELECT DISTINCT eliminates duplicate result rows. ORDER BY changes presentation order and WHERE filters rows, but neither generally removes duplicates."
+    },
+    {
+      "id": "db-rel-084",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which relational-model property makes tuple order irrelevant?",
+      "options": [
+        "Relations are sets, not sequences",
+        "Every relation has a primary key",
+        "Attributes are sorted",
+        "Tuples are physically contiguous"
+      ],
+      "answer": [
+        "Relations are sets, not sequences"
+      ],
+      "explanation": "Mathematical relations have no tuple ordering. SQL results require ORDER BY when a particular output order is needed."
+    },
+    {
+      "id": "db-rel-085",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C) has key AB. Which statement is guaranteed?",
+      "options": [
+        "AB?C",
+        "A?C",
+        "B?C",
+        "C?AB"
+      ],
+      "answer": [
+        "AB?C"
+      ],
+      "explanation": "The key determines every attribute, including C. Since it is composite, neither component alone is guaranteed to determine C."
+    },
+    {
+      "id": "db-rel-086",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A child table has two rows with the same non-NULL foreign-key value. Is this permitted?",
+      "options": [
+        "Yes, unless a separate uniqueness constraint forbids it",
+        "No, foreign keys are always unique",
+        "Only if parent has duplicate keys",
+        "Only if value is NULL"
+      ],
+      "answer": [
+        "Yes, unless a separate uniqueness constraint forbids it"
+      ],
+      "explanation": "A foreign key enforces inclusion, not uniqueness. Multiple child rows may refer to the same parent row."
+    },
+    {
+      "id": "db-rel-087",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which integrity rule is specifically enforced by a NOT NULL constraint?",
+      "options": [
+        "An attribute has no missing NULL value",
+        "An attribute is unique",
+        "An attribute references a parent",
+        "An attribute is positive"
+      ],
+      "answer": [
+        "An attribute has no missing NULL value"
+      ],
+      "explanation": "NOT NULL prevents NULL values in that column. Uniqueness, referential integrity, and range checks require other constraints."
+    },
+    {
+      "id": "db-rel-088",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R(A,B) and S(A,B) are union-compatible, what can be said about R?S?",
+      "options": [
+        "It contains tuples appearing in either relation, without duplicates",
+        "It contains only tuples common to both",
+        "It concatenates columns",
+        "It pairs every tuple of R with every tuple of S"
+      ],
+      "answer": [
+        "It contains tuples appearing in either relation, without duplicates"
+      ],
+      "explanation": "Set union combines the tuples from either input and retains each tuple once, requiring compatible schemas."
+    },
+    {
+      "id": "db-rel-089",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A declared UNIQUE constraint covers (A,B). Which rows can coexist?",
+      "options": [
+        "(1,2) and (1,3)",
+        "(1,2) and (1,2)",
+        "No two rows may share A",
+        "No two rows may share B"
+      ],
+      "answer": [
+        "(1,2) and (1,3)"
+      ],
+      "explanation": "Uniqueness applies to the pair, so equal A values are allowed when B differs. Repeating the same pair is forbidden, with NULL behavior subject to SQL rules."
+    },
+    {
+      "id": "db-rel-090",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation?s candidate keys are {A} and {B,C}. How many prime attributes does it have?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Prime attributes are those appearing in at least one candidate key. A, B, and C all appear, for a total of three."
+    },
+    {
+      "id": "db-rel-091",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement distinguishes a superkey from a candidate key?",
+      "options": [
+        "A candidate key is minimal; a superkey need not be",
+        "A superkey is always smaller",
+        "A candidate key may fail uniqueness",
+        "They differ only in SQL syntax"
+      ],
+      "answer": [
+        "A candidate key is minimal; a superkey need not be"
+      ],
+      "explanation": "Both uniquely identify tuples, but candidate keys are minimal. A superkey may include unnecessary attributes."
+    },
+    {
+      "id": "db-rel-092",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table?s primary key is a composite pair (A,B). Which is a valid reason two rows may share A?",
+      "options": [
+        "Their B values differ",
+        "Their C values differ but B matches",
+        "A is nullable",
+        "The table has no foreign keys"
+      ],
+      "answer": [
+        "Their B values differ"
+      ],
+      "explanation": "Uniqueness is tested on the full primary-key tuple. Differences in a non-key attribute do not rescue duplicate (A,B) pairs."
+    },
+    {
+      "id": "db-rel-093",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which assertion about functional dependencies is correct?",
+      "options": [
+        "They constrain every legal relation instance, not just one accidental snapshot",
+        "They are inferred from one pair of tuples only",
+        "They describe physical storage order",
+        "They require values to be numeric"
+      ],
+      "answer": [
+        "They constrain every legal relation instance, not just one accidental snapshot"
+      ],
+      "explanation": "An FD is a schema-level constraint intended to hold in all legal instances. A finite sample may suggest, but cannot establish, the dependency."
+    },
+    {
+      "id": "db-rel-094",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X?Y and X?Z, and W is any attribute set, which dependency follows by augmentation?",
+      "options": [
+        "XW?YW",
+        "Y?XW",
+        "W?YZ",
+        "XZ?W"
+      ],
+      "answer": [
+        "XW?YW"
+      ],
+      "explanation": "Augmentation allows adding the same attributes to both sides of an FD. From X?Y, infer XW?YW."
+    },
+    {
+      "id": "db-rel-095",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation permits multiple NULLs in an ordinary nullable column with no constraints. Which claim is valid?",
+      "options": [
+        "NULL is not an ordinary comparable key value",
+        "All NULLs are equal under SQL =",
+        "NULL means zero",
+        "NULL must reference a parent"
+      ],
+      "answer": [
+        "NULL is not an ordinary comparable key value"
+      ],
+      "explanation": "SQL NULL represents unknown or missing information and ordinary equality comparisons with NULL yield UNKNOWN rather than TRUE."
+    },
+    {
+      "id": "db-rel-096",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The database declares a domain as the set {Red, Green, Blue}. Which value is inadmissible?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Green",
+        "Blue"
+      ],
+      "answer": [
+        "Yellow"
+      ],
+      "explanation": "A domain restricts values to its declared set. Yellow is not among the three permitted values."
+    },
+    {
+      "id": "db-rel-097",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two relations have schemas R(A,B) and S(B,A). Are they union-compatible solely by having the same attribute names?",
+      "options": [
+        "Not necessarily; corresponding positions and domains must align",
+        "Always",
+        "Only if their tuple counts match",
+        "Never"
+      ],
+      "answer": [
+        "Not necessarily; corresponding positions and domains must align"
+      ],
+      "explanation": "Classical union compatibility requires matching arity and compatible corresponding domains. Attribute-name alignment alone does not establish positional compatibility."
+    },
+    {
+      "id": "db-rel-098",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A UNIQUE index is created on nullable column X. Which statement is safest across SQL implementations?",
+      "options": [
+        "Check the DBMS NULL uniqueness rule; non-NULL duplicates are disallowed",
+        "NULL behavior is identical everywhere",
+        "It implies X is NOT NULL",
+        "It implies X is a foreign key"
+      ],
+      "answer": [
+        "Check the DBMS NULL uniqueness rule; non-NULL duplicates are disallowed"
+      ],
+      "explanation": "SQL implementations differ in how UNIQUE treats multiple NULLs. The constraint does not imply NOT NULL or a foreign-key relationship."
+    },
+    {
+      "id": "db-rel-099",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table has a candidate key K and a separate unique attribute U. What is necessarily true?",
+      "options": [
+        "Both K and U identify rows uniquely in legal instances",
+        "U is necessarily the primary key",
+        "K must contain U",
+        "U cannot be NULL in SQL"
+      ],
+      "answer": [
+        "Both K and U identify rows uniquely in legal instances"
+      ],
+      "explanation": "A uniqueness constraint on U makes its non-NULL values unique, while K is already a key. NULL semantics and primary-key selection are separate."
+    },
+    {
+      "id": "db-rel-100",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has 6 distinct tuples over attributes A,B,C. How many tuples are in its projection onto A under set semantics?",
+      "options": [
+        "At most 6",
+        "Exactly 6",
+        "At least 6",
+        "Always 0"
+      ],
+      "answer": [
+        "At most 6"
+      ],
+      "explanation": "Projection removes duplicate projected tuples under set relational algebra, so its cardinality cannot exceed the input relation?s cardinality."
+    }
+  ]
+}

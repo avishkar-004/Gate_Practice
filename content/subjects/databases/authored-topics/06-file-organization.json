@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 6,
+  "questions": [
+    {
+      "id": "db-file-001",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 10,000 records and blocking factor 100. How many data blocks are needed?",
+      "options": [
+        "100",
+        "10",
+        "1,000",
+        "10,100"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "The number of blocks is ceil(records/blocking factor)=ceil(10000/100)=100."
+    },
+    {
+      "id": "db-file-002",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 1,001 records with blocking factor 100. Blocks needed?",
+      "options": [
+        "11",
+        "10",
+        "100",
+        "1,001"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "The final block is partially filled, so ceil(1001/100)=11 blocks are required."
+    },
+    {
+      "id": "db-file-003",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A disk page is 4 KiB and each fixed record is 100 bytes. Ignoring headers, blocking factor?",
+      "options": [
+        "40",
+        "41",
+        "39",
+        "4"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "4096/100 gives 40 complete records per page; the remaining 96 bytes cannot fit another record."
+    },
+    {
+      "id": "db-file-004",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 900 records, 90 records per block. Sequential scan I/O cost?",
+      "options": [
+        "10 block reads",
+        "900 block reads",
+        "90 block reads",
+        "1 block read"
+      ],
+      "answer": [
+        "10 block reads"
+      ],
+      "explanation": "A sequential scan reads every data block once: 900/90=10."
+    },
+    {
+      "id": "db-file-005",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an unordered heap file of B blocks, successful equality search average cost under uniform placement is approximately:",
+      "options": [
+        "B/2 block reads",
+        "log2 B",
+        "1 block read",
+        "B?"
+      ],
+      "answer": [
+        "B/2 block reads"
+      ],
+      "explanation": "On average, a matching record is found halfway through a sequential scan when records are uniformly located and no index is used."
+    },
+    {
+      "id": "db-file-006",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Unsuccessful equality search in an unordered heap file with B blocks costs:",
+      "options": [
+        "B block reads",
+        "B/2",
+        "1",
+        "log B"
+      ],
+      "answer": [
+        "B block reads"
+      ],
+      "explanation": "Without an index or ordering, every block may contain the target, so all B blocks must be scanned."
+    },
+    {
+      "id": "db-file-007",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sorted file is searched by binary search over B blocks. Approximate block reads?",
+      "options": [
+        "ceil(log2 B)",
+        "B",
+        "B/2",
+        "sqrt(B)"
+      ],
+      "answer": [
+        "ceil(log2 B)"
+      ],
+      "explanation": "Binary search halves the remaining block range each access, requiring logarithmic block reads."
+    },
+    {
+      "id": "db-file-008",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Range query on a sorted file for k consecutive qualifying records typically costs:",
+      "options": [
+        "Locate first block then scan qualifying blocks",
+        "Scan file backward only",
+        "One random I/O always",
+        "B?"
+      ],
+      "answer": [
+        "Locate first block then scan qualifying blocks"
+      ],
+      "explanation": "Ordering supports locating the range boundary efficiently, after which contiguous qualifying blocks are read sequentially."
+    },
+    {
+      "id": "db-file-009",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which file organization is simplest for inserts but poor for equality search without an index?",
+      "options": [
+        "Heap",
+        "Sorted sequential",
+        "Clustered B+ tree",
+        "Hash index"
+      ],
+      "answer": [
+        "Heap"
+      ],
+      "explanation": "Heap files append records efficiently but have no ordering to guide searches, often requiring scans."
+    },
+    {
+      "id": "db-file-010",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which organization is especially effective for equality search but not range search?",
+      "options": [
+        "Hash file",
+        "Sorted file",
+        "Heap file",
+        "B+ tree"
+      ],
+      "answer": [
+        "Hash file"
+      ],
+      "explanation": "Hashing maps equality keys to buckets; it does not preserve key order for range traversal."
+    },
+    {
+      "id": "db-file-011",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A hash bucket overflows. What is a common handling method?",
+      "options": [
+        "Overflow page or chain",
+        "Rebuild entire table always",
+        "Discard record",
+        "Sort every bucket"
+      ],
+      "answer": [
+        "Overflow page or chain"
+      ],
+      "explanation": "Overflow chains/pages preserve records that do not fit in the primary bucket, though long chains hurt performance."
+    },
+    {
+      "id": "db-file-012",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What causes a hash collision?",
+      "options": [
+        "Distinct search keys map to the same bucket",
+        "A record has NULL",
+        "Two records have same full key only",
+        "A page is full"
+      ],
+      "answer": [
+        "Distinct search keys map to the same bucket"
+      ],
+      "explanation": "A collision occurs when different key values produce the same hash address."
+    },
+    {
+      "id": "db-file-013",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has 5,000 records, 50 records per block. How many blocks if packed?",
+      "options": [
+        "100",
+        "50",
+        "250",
+        "5,000"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "Packed storage needs 5000/50=100 blocks."
+    },
+    {
+      "id": "db-file-014",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 2 KiB page stores 64-byte records with 32-byte page header. Blocking factor?",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "64"
+      ],
+      "answer": [
+        "31"
+      ],
+      "explanation": "Usable bytes are 2048?32=2016, and floor(2016/64)=31 records fit."
+    },
+    {
+      "id": "db-file-015",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why can variable-length records complicate blocking factor?",
+      "options": [
+        "Records do not have a constant size",
+        "They cannot be stored on disk",
+        "They are always larger than a page",
+        "They require hashing"
+      ],
+      "answer": [
+        "Records do not have a constant size"
+      ],
+      "explanation": "Page capacity varies with individual record lengths and slot/fragmentation overhead, so one fixed blocking factor may not apply."
+    },
+    {
+      "id": "db-file-016",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In slotted-page organization, what does the slot directory store?",
+      "options": [
+        "Offsets or metadata locating records within the page",
+        "The full database catalog",
+        "Only primary keys",
+        "Index root pages"
+      ],
+      "answer": [
+        "Offsets or metadata locating records within the page"
+      ],
+      "explanation": "The directory separates logical record identifiers from physical byte positions, allowing records to move within a page."
+    },
+    {
+      "id": "db-file-017",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why use a record identifier based on page ID and slot number?",
+      "options": [
+        "It identifies a record location within a slotted page",
+        "It guarantees global key uniqueness",
+        "It stores the record contents",
+        "It sorts rows"
+      ],
+      "answer": [
+        "It identifies a record location within a slotted page"
+      ],
+      "explanation": "A page-slot pair provides a physical locator for a record within the storage file."
+    },
+    {
+      "id": "db-file-018",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page has 8 KiB; records of 200 bytes and page overhead 192 bytes. Maximum records?",
+      "options": [
+        "40",
+        "41",
+        "39",
+        "32"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "Available space is 8192?192=8000 bytes, fitting exactly 40 records of 200 bytes."
+    },
+    {
+      "id": "db-file-019",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file contains 240 blocks, each with 40 records. Total records?",
+      "options": [
+        "9,600",
+        "6,000",
+        "280",
+        "240"
+      ],
+      "answer": [
+        "9,600"
+      ],
+      "explanation": "Multiply blocks by records per block: 240?40=9600."
+    },
+    {
+      "id": "db-file-020",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is internal fragmentation in fixed-size record pages?",
+      "options": [
+        "Unused space within allocated blocks due to packing limits",
+        "Overflow pages only",
+        "Deleted file metadata",
+        "Duplicate keys"
+      ],
+      "answer": [
+        "Unused space within allocated blocks due to packing limits"
+      ],
+      "explanation": "Internal fragmentation is allocated page space that cannot hold another record or remains unused."
+    },
+    {
+      "id": "db-file-021",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is external fragmentation in variable-length storage?",
+      "options": [
+        "Free space split into noncontiguous regions",
+        "Unused bytes at end of a record",
+        "Duplicate blocks",
+        "Index fanout"
+      ],
+      "answer": [
+        "Free space split into noncontiguous regions"
+      ],
+      "explanation": "External fragmentation occurs when free space is scattered, making it difficult to satisfy larger contiguous allocations."
+    },
+    {
+      "id": "db-file-022",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sorted file has B=128 blocks. Binary search worst-case block accesses approximately?",
+      "options": [
+        "7",
+        "8",
+        "64",
+        "128"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Since 2^7=128, seven halvings identify the target block under the idealized binary-search model."
+    },
+    {
+      "id": "db-file-023",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A multilevel index has fanout 100 and covers 1,000,000 data blocks. Approximate index levels including root?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "100"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "A root can address 100 second-level pages, which address 10,000 lower pages, enough to cover one million entries in three levels."
+    },
+    {
+      "id": "db-file-024",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the main advantage of sequential file organization for range scans?",
+      "options": [
+        "Nearby key values are stored near one another",
+        "Every lookup is one I/O",
+        "It avoids all updates",
+        "It supports no duplicates"
+      ],
+      "answer": [
+        "Nearby key values are stored near one another"
+      ],
+      "explanation": "Physical order by search key lets a range query read matching records in nearby blocks."
+    },
+    {
+      "id": "db-file-025",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation is expensive for a sorted sequential file?",
+      "options": [
+        "Insert requiring shifts or overflow management",
+        "Sequential range scan",
+        "Binary search",
+        "Reading first record"
+      ],
+      "answer": [
+        "Insert requiring shifts or overflow management"
+      ],
+      "explanation": "Maintaining physical order can require moving records or managing overflow areas when inserting into a full region."
+    },
+    {
+      "id": "db-file-026",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A heap file has an auxiliary index on key K. Equality search cost is dominated by:",
+      "options": [
+        "Index traversal plus data-page access",
+        "Full scan always",
+        "Sorting all records",
+        "Number of columns"
+      ],
+      "answer": [
+        "Index traversal plus data-page access"
+      ],
+      "explanation": "The index locates a matching record pointer, followed by access to its data page; exact cost depends on index type and caching."
+    },
+    {
+      "id": "db-file-027",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file?s blocking factor increases while record count is fixed. What happens to data block count?",
+      "options": [
+        "It does not increase and usually decreases",
+        "It increases",
+        "It stays exactly the same",
+        "It becomes record count"
+      ],
+      "answer": [
+        "It does not increase and usually decreases"
+      ],
+      "explanation": "Larger block capacity requires no more pages for the same records and may reduce the page count."
+    },
+    {
+      "id": "db-file-028",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For records spanning blocks, what storage technique is used?",
+      "options": [
+        "Spanned records",
+        "Hash collision",
+        "Dense index",
+        "Clustering"
+      ],
+      "answer": [
+        "Spanned records"
+      ],
+      "explanation": "A spanned organization allows a record to cross page boundaries, avoiding wasted tail space at the cost of more complex access."
+    },
+    {
+      "id": "db-file-029",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a nonspanned file organization?",
+      "options": [
+        "Each record must fit entirely within one block",
+        "Records always cross pages",
+        "Records are stored only in RAM",
+        "Every page has one record"
+      ],
+      "answer": [
+        "Each record must fit entirely within one block"
+      ],
+      "explanation": "Nonspanned records are never split across blocks, which simplifies retrieval but can waste space."
+    },
+    {
+      "id": "db-file-030",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fixed-length record is 128 bytes and page size 4096 bytes. Blocking factor absent overhead?",
+      "options": [
+        "32",
+        "31",
+        "33",
+        "16"
+      ],
+      "answer": [
+        "32"
+      ],
+      "explanation": "4096/128=32 records fit exactly in one page."
+    },
+    {
+      "id": "db-file-031",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 12,000 records, 120 per block, and a full scan reads each block once. I/O count?",
+      "options": [
+        "100",
+        "120",
+        "12,000",
+        "10"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "The file has 12000/120=100 blocks, all read in a full scan."
+    },
+    {
+      "id": "db-file-032",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An unsorted heap file has 100 blocks. To find one known record by scan, worst-case block reads?",
+      "options": [
+        "100",
+        "50",
+        "10",
+        "1"
+      ],
+      "answer": [
+        "100"
+      ],
+      "explanation": "The target may be in the last block, requiring a scan of all 100 blocks."
+    },
+    {
+      "id": "db-file-033",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sorted file has 100 blocks. Successful equality search by binary search then one data read needs about:",
+      "options": [
+        "ceil(log2 100)+1",
+        "100",
+        "50",
+        "1"
+      ],
+      "answer": [
+        "ceil(log2 100)+1"
+      ],
+      "explanation": "Binary search finds the block in logarithmic probes; one additional read may fetch the data record if not already in that block."
+    },
+    {
+      "id": "db-file-034",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which structure stores records ordered by a search key and can be primary organization?",
+      "options": [
+        "Clustered data file",
+        "Unordered heap only",
+        "Hash bucket",
+        "Bitmap only"
+      ],
+      "answer": [
+        "Clustered data file"
+      ],
+      "explanation": "A clustered organization places related records physically near one another according to a chosen search key."
+    },
+    {
+      "id": "db-file-035",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a benefit of clustering records by a frequently joined attribute?",
+      "options": [
+        "Related records may require fewer page accesses",
+        "It guarantees no duplicates",
+        "It eliminates all indexes",
+        "It prevents updates"
+      ],
+      "answer": [
+        "Related records may require fewer page accesses"
+      ],
+      "explanation": "Grouping related records can improve locality for joins and range retrievals on the clustering attribute."
+    },
+    {
+      "id": "db-file-036",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which factor does not affect the number of blocks for fixed-size records?",
+      "options": [
+        "SQL query text length",
+        "Record count",
+        "Record size",
+        "Block size"
+      ],
+      "answer": [
+        "SQL query text length"
+      ],
+      "explanation": "Storage block count depends on record count, record size, block capacity, and overhead, not on the text of a query."
+    },
+    {
+      "id": "db-file-037",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page directory points to pages with free space. Which operation benefits most?",
+      "options": [
+        "Insert variable-length record",
+        "Binary search key",
+        "Aggregate COUNT",
+        "Foreign-key validation"
+      ],
+      "answer": [
+        "Insert variable-length record"
+      ],
+      "explanation": "A free-space directory helps locate pages with enough room for variable-size inserts without scanning every page."
+    },
+    {
+      "id": "db-file-038",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why are deletes in a heap file often inexpensive?",
+      "options": [
+        "They can mark a slot deleted without shifting later records",
+        "They require rewriting all pages",
+        "They always reorder keys",
+        "They must rebuild indexes"
+      ],
+      "answer": [
+        "They can mark a slot deleted without shifting later records"
+      ],
+      "explanation": "A heap file has no sorted order to preserve, so deletion can mark a record?s slot free with limited movement."
+    },
+    {
+      "id": "db-file-039",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What can lead to overflow blocks in a sorted file?",
+      "options": [
+        "Insertions into full blocks between existing keys",
+        "Sequential scanning",
+        "A query projection",
+        "A primary key constraint"
+      ],
+      "answer": [
+        "Insertions into full blocks between existing keys"
+      ],
+      "explanation": "Maintaining order may use overflow pages when the correct target block has no free space."
+    },
+    {
+      "id": "db-file-040",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file is organized by hash on K. Which query is poorly supported by that organization?",
+      "options": [
+        "K BETWEEN 20 AND 50",
+        "K=30",
+        "K=42",
+        "K=17"
+      ],
+      "answer": [
+        "K BETWEEN 20 AND 50"
+      ],
+      "explanation": "Hashing does not order keys, so range predicates usually require scanning many buckets or a separate index."
+    },
+    {
+      "id": "db-file-041",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about a dense index is true?",
+      "options": [
+        "It has an index entry for every search-key value or record, depending on design",
+        "It has one entry per data block only",
+        "It is always smaller than sparse",
+        "It cannot find records"
+      ],
+      "answer": [
+        "It has an index entry for every search-key value or record, depending on design"
+      ],
+      "explanation": "A dense index provides an entry for each search-key value or record, enabling direct location at larger space cost."
+    },
+    {
+      "id": "db-file-042",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sparse index can be used when the data file is:",
+      "options": [
+        "Ordered on the search key",
+        "Unordered only",
+        "Empty only",
+        "Hashed only"
+      ],
+      "answer": [
+        "Ordered on the search key"
+      ],
+      "explanation": "Sparse entries point to ranges or block boundaries, which requires ordered data so a target can be found within the indicated region."
+    },
+    {
+      "id": "db-file-043",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a major cost of storing records in a sorted file?",
+      "options": [
+        "Updates may require preserving physical order",
+        "No range scan capability",
+        "Every search is linear",
+        "Pages cannot be read sequentially"
+      ],
+      "answer": [
+        "Updates may require preserving physical order"
+      ],
+      "explanation": "Insertions and key updates can trigger record movement or overflow handling to maintain sorted order."
+    },
+    {
+      "id": "db-file-044",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many records fit in a page with 8192-byte size, 128-byte header, and 252-byte records?",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "33"
+      ],
+      "answer": [
+        "31"
+      ],
+      "explanation": "Usable bytes are 8064; floor(8064/252)=32 exactly? 252?32=8064, so 32 records fit."
+    },
+    {
+      "id": "db-file-045",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A database page is 4096 bytes, header 64, record 100. Correct blocking factor?",
+      "options": [
+        "40",
+        "41",
+        "39",
+        "32"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "Usable bytes are 4032; floor(4032/100)=40 records."
+    },
+    {
+      "id": "db-file-046",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the purpose of a free-space map?",
+      "options": [
+        "Track pages with available capacity",
+        "Map keys to sorted order",
+        "Store transaction locks",
+        "Replace the catalog"
+      ],
+      "answer": [
+        "Track pages with available capacity"
+      ],
+      "explanation": "A free-space map summarizes page availability to help inserts find a page with sufficient room."
+    },
+    {
+      "id": "db-file-047",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which organization is appropriate when records are frequently retrieved in key ranges and updates are moderate?",
+      "options": [
+        "Sorted file or B+ tree organization",
+        "Heap without index",
+        "Hash file only",
+        "Random page placement"
+      ],
+      "answer": [
+        "Sorted file or B+ tree organization"
+      ],
+      "explanation": "Ordered layouts support range retrieval efficiently; B+ trees also handle dynamic updates better than a static sorted file."
+    },
+    {
+      "id": "db-file-048",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a page I/O model count?",
+      "options": [
+        "Transfers of disk pages between storage and memory",
+        "CPU instructions only",
+        "Tuples compared only",
+        "SQL statements"
+      ],
+      "answer": [
+        "Transfers of disk pages between storage and memory"
+      ],
+      "explanation": "Database I/O cost is commonly measured in page reads and writes, the expensive movement between disk and memory."
+    },
+    {
+      "id": "db-file-049",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A full scan reads B pages, each containing f tuples. How many tuples are processed?",
+      "options": [
+        "Bf",
+        "B+f",
+        "B/f",
+        "f"
+      ],
+      "answer": [
+        "Bf"
+      ],
+      "explanation": "Each of B pages contains f tuples, so the scan processes B?f tuples."
+    },
+    {
+      "id": "db-file-050",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a record is larger than a page, which is necessary?",
+      "options": [
+        "Record spanning or overflow storage",
+        "A higher blocking factor",
+        "No disk storage",
+        "Hashing"
+      ],
+      "answer": [
+        "Record spanning or overflow storage"
+      ],
+      "explanation": "A record larger than one page must be split across pages or represented through an overflow mechanism."
+    },
+    {
+      "id": "db-file-051",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 730 records and blocking factor 48. How many blocks?",
+      "options": [
+        "16",
+        "15",
+        "48",
+        "730"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "Fifteen blocks hold 720 records, so one additional partially filled block is needed."
+    },
+    {
+      "id": "db-file-052",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 1,000 records with 25 records per block. What is utilization if 40 blocks are allocated?",
+      "options": [
+        "100%",
+        "80%",
+        "50%",
+        "25%"
+      ],
+      "answer": [
+        "100%"
+      ],
+      "explanation": "The required block count is exactly 1000/25=40, so all allocated data capacity is used."
+    },
+    {
+      "id": "db-file-053",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page has 4096 bytes, header 64 bytes, record 126 bytes. Blocking factor?",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "33"
+      ],
+      "answer": [
+        "31"
+      ],
+      "explanation": "Usable page space is 4032 bytes; floor(4032/126)=32 records? 126?32=4032, so 32 fit."
+    },
+    {
+      "id": "db-file-054",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sequential scan reads 250 pages at 8 ms per page, ignoring seek overhead. Time?",
+      "options": [
+        "2,000 ms",
+        "250 ms",
+        "31.25 ms",
+        "8 ms"
+      ],
+      "answer": [
+        "2,000 ms"
+      ],
+      "explanation": "Reading 250 pages at 8 ms each takes 250?8=2000 ms under the stated simplified model."
+    },
+    {
+      "id": "db-file-055",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An unordered file has 1,000 pages and a target record is equally likely in any position. Average successful scan page reads?",
+      "options": [
+        "500.5",
+        "1,000",
+        "250",
+        "10"
+      ],
+      "answer": [
+        "500.5"
+      ],
+      "explanation": "For a uniformly located target with one record per ordered scan position, average reads are (1+1000)/2=500.5."
+    },
+    {
+      "id": "db-file-056",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When searching for a key in a heap file with many matching records, why may the full file be scanned?",
+      "options": [
+        "Matches may occur anywhere and there is no ordering/index",
+        "Heap files forbid predicates",
+        "The key cannot be compared",
+        "Pages are compressed"
+      ],
+      "answer": [
+        "Matches may occur anywhere and there is no ordering/index"
+      ],
+      "explanation": "Without an access path, the system cannot know whether later pages contain additional matches."
+    },
+    {
+      "id": "db-file-057",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sorted file has 1,024 blocks. Binary search needs at most about how many block probes?",
+      "options": [
+        "10",
+        "32",
+        "512",
+        "1,024"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Since 2^10=1024, ten binary decisions identify a block in the idealized model."
+    },
+    {
+      "id": "db-file-058",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the primary benefit of a heap file for bulk loading?",
+      "options": [
+        "Records can be appended without maintaining key order",
+        "It makes range queries logarithmic",
+        "It eliminates page writes",
+        "It guarantees clustered keys"
+      ],
+      "answer": [
+        "Records can be appended without maintaining key order"
+      ],
+      "explanation": "Heap organization avoids the work of placing each inserted record in sorted position."
+    },
+    {
+      "id": "db-file-059",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A hash function maps K values to 17 buckets. Which fact follows?",
+      "options": [
+        "Different K values may collide",
+        "Every bucket has equal occupancy",
+        "There are only 17 possible K values",
+        "Range search is ordered"
+      ],
+      "answer": [
+        "Different K values may collide"
+      ],
+      "explanation": "A many-to-one hash mapping can send distinct values to the same bucket."
+    },
+    {
+      "id": "db-file-060",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Extendible hashing uses a directory indexed by:",
+      "options": [
+        "A prefix of hash bits",
+        "The full record contents",
+        "Page number only",
+        "Sorted key rank"
+      ],
+      "answer": [
+        "A prefix of hash bits"
+      ],
+      "explanation": "The directory uses global-depth hash prefixes to select a bucket pointer."
+    },
+    {
+      "id": "db-file-061",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In extendible hashing, global depth d means the directory has how many entries?",
+      "options": [
+        "2^d",
+        "d?",
+        "2d",
+        "d"
+      ],
+      "answer": [
+        "2^d"
+      ],
+      "explanation": "A d-bit directory prefix has 2^d possible bit patterns and therefore entries."
+    },
+    {
+      "id": "db-file-062",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bucket split occurs in extendible hashing when:",
+      "options": [
+        "A bucket overflows and has insufficient local depth relative to global depth",
+        "A query uses range search",
+        "The table becomes empty",
+        "Every insert"
+      ],
+      "answer": [
+        "A bucket overflows and has insufficient local depth relative to global depth"
+      ],
+      "explanation": "If local depth equals global depth, the directory may need doubling before splitting; otherwise only the bucket is split."
+    },
+    {
+      "id": "db-file-063",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Linear hashing expands gradually by:",
+      "options": [
+        "Splitting buckets incrementally without doubling a directory",
+        "Rebuilding all pages at each insert",
+        "Sorting all keys",
+        "Adding one index level every time"
+      ],
+      "answer": [
+        "Splitting buckets incrementally without doubling a directory"
+      ],
+      "explanation": "Linear hashing uses a split pointer to expand buckets incrementally as the file grows."
+    },
+    {
+      "id": "db-file-064",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a bucket overflow chain primarily affect?",
+      "options": [
+        "Lookup cost may increase due to extra page reads",
+        "Key ordering improves",
+        "Record count decreases",
+        "Page size changes"
+      ],
+      "answer": [
+        "Lookup cost may increase due to extra page reads"
+      ],
+      "explanation": "Long overflow chains require more page accesses during search and can degrade hash performance."
+    },
+    {
+      "id": "db-file-065",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sorted file has 100 blocks; range query begins after binary search at block 60 and spans 8 blocks. Approximate reads?",
+      "options": [
+        "log2(100)+8",
+        "100",
+        "8 only always",
+        "800"
+      ],
+      "answer": [
+        "log2(100)+8"
+      ],
+      "explanation": "Locate the starting region with logarithmic probes, then read the eight contiguous range blocks."
+    },
+    {
+      "id": "db-file-066",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which organization best supports insertion in arbitrary key order with low placement cost?",
+      "options": [
+        "Heap",
+        "Static sorted file",
+        "Sequential file",
+        "Sparse index only"
+      ],
+      "answer": [
+        "Heap"
+      ],
+      "explanation": "A heap can place new records in available space without shifting records to preserve key order."
+    },
+    {
+      "id": "db-file-067",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page can hold 50 records; file has 2,501 records. How many pages are needed if unspanned?",
+      "options": [
+        "51",
+        "50",
+        "2,501",
+        "1"
+      ],
+      "answer": [
+        "51"
+      ],
+      "explanation": "Fifty pages hold 2,500 records and one more page is needed for the remaining record."
+    },
+    {
+      "id": "db-file-068",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For spanned records, what can happen to a record crossing a page boundary?",
+      "options": [
+        "It requires reading multiple pages to retrieve",
+        "It becomes smaller",
+        "It cannot be retrieved",
+        "It is automatically indexed"
+      ],
+      "answer": [
+        "It requires reading multiple pages to retrieve"
+      ],
+      "explanation": "The record?s pieces occupy more than one page, so retrieval may need to fetch each involved page."
+    },
+    {
+      "id": "db-file-069",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does page compaction do?",
+      "options": [
+        "Moves live records together to consolidate free space",
+        "Sorts by key necessarily",
+        "Creates a primary index",
+        "Deletes all rows"
+      ],
+      "answer": [
+        "Moves live records together to consolidate free space"
+      ],
+      "explanation": "Compaction can collect fragmented free bytes into a contiguous region within the page."
+    },
+    {
+      "id": "db-file-070",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page has 800 bytes free in two 400-byte holes. Can a 600-byte contiguous record fit without compaction?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if indexed",
+        "Only if page is sorted"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Total free space is sufficient, but neither contiguous hole can fit 600 bytes until compaction combines them."
+    },
+    {
+      "id": "db-file-071",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why store variable-length records with a slot directory?",
+      "options": [
+        "Records can move without changing their logical slot identifiers",
+        "It guarantees fixed record size",
+        "It stores indexes in order",
+        "It prevents deletes"
+      ],
+      "answer": [
+        "Records can move without changing their logical slot identifiers"
+      ],
+      "explanation": "The directory maps stable slot numbers to current byte offsets, decoupling logical location from physical placement."
+    },
+    {
+      "id": "db-file-072",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 600 pages, 80 records per page. Number of records?",
+      "options": [
+        "48,000",
+        "7,500",
+        "680",
+        "600"
+      ],
+      "answer": [
+        "48,000"
+      ],
+      "explanation": "Multiply 600 pages by 80 records per page."
+    },
+    {
+      "id": "db-file-073",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If record size doubles while block size and count stay fixed, what happens approximately to page count?",
+      "options": [
+        "It approximately doubles",
+        "It halves",
+        "No change",
+        "It becomes zero"
+      ],
+      "answer": [
+        "It approximately doubles"
+      ],
+      "explanation": "Each page holds roughly half as many records, so the same number of records requires about twice as many pages."
+    },
+    {
+      "id": "db-file-074",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which workload favors a clustered file organization?",
+      "options": [
+        "Many range scans and joins on the clustering attribute",
+        "Random inserts across unrelated keys only",
+        "No reads",
+        "Only table creation"
+      ],
+      "answer": [
+        "Many range scans and joins on the clustering attribute"
+      ],
+      "explanation": "Clustering improves locality for operations that retrieve nearby key values or related rows."
+    },
+    {
+      "id": "db-file-075",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the main limitation of a primary sorted organization when there are frequent inserts?",
+      "options": [
+        "Maintaining order can cause movement or overflow",
+        "It cannot support scans",
+        "It cannot store duplicate nonkeys",
+        "It uses no pages"
+      ],
+      "answer": [
+        "Maintaining order can cause movement or overflow"
+      ],
+      "explanation": "Insertions must preserve ordering, potentially shifting data or adding overflow structures."
+    },
+    {
+      "id": "db-file-076",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sparse index has entries for some key values. How can it find a key between entries?",
+      "options": [
+        "Use the preceding index entry and scan the ordered data range",
+        "Hash the key",
+        "Search all index entries only",
+        "It cannot"
+      ],
+      "answer": [
+        "Use the preceding index entry and scan the ordered data range"
+      ],
+      "explanation": "In a sorted data file, a sparse entry marks a block or range; the target lies after the greatest indexed key not exceeding it."
+    },
+    {
+      "id": "db-file-077",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What workload benefits from sequentially stored blocks?",
+      "options": [
+        "Full table scan",
+        "Single random lookup only",
+        "No data access",
+        "Schema modification"
+      ],
+      "answer": [
+        "Full table scan"
+      ],
+      "explanation": "Sequential layout reduces seek overhead when all pages are read in order."
+    },
+    {
+      "id": "db-file-078",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the block transfer component in I/O cost?",
+      "options": [
+        "Time to transfer a page between disk and memory",
+        "CPU time to compare keys",
+        "Time to parse SQL",
+        "Network latency"
+      ],
+      "answer": [
+        "Time to transfer a page between disk and memory"
+      ],
+      "explanation": "The block transfer time is the time required to read or write a page once positioned."
+    },
+    {
+      "id": "db-file-079",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is seek time in magnetic disk access?",
+      "options": [
+        "Time for disk arm to position at the required track",
+        "Page transfer duration",
+        "CPU cache miss",
+        "Index traversal time"
+      ],
+      "answer": [
+        "Time for disk arm to position at the required track"
+      ],
+      "explanation": "Seek time measures mechanical movement of the disk arm to the target track."
+    },
+    {
+      "id": "db-file-080",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Average rotational latency on a disk rotating at 7,200 RPM is approximately:",
+      "options": [
+        "4.17 ms",
+        "8.33 ms",
+        "1 ms",
+        "7,200 ms"
+      ],
+      "answer": [
+        "4.17 ms"
+      ],
+      "explanation": "One rotation takes 60/7200 seconds=8.33 ms; average wait is half a rotation, about 4.17 ms."
+    },
+    {
+      "id": "db-file-081",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A disk rotates at 10,000 RPM. Approximate average rotational latency?",
+      "options": [
+        "3 ms",
+        "6 ms",
+        "10 ms",
+        "1 ms"
+      ],
+      "answer": [
+        "3 ms"
+      ],
+      "explanation": "One revolution takes 60/10000 seconds=6 ms, so average latency is half, approximately 3 ms."
+    },
+    {
+      "id": "db-file-082",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which part dominates a random disk I/O more often than a sequential transfer?",
+      "options": [
+        "Seek and rotational delay",
+        "Arithmetic operation",
+        "Tuple comparison",
+        "Query parsing"
+      ],
+      "answer": [
+        "Seek and rotational delay"
+      ],
+      "explanation": "Random access incurs positioning and rotational delays, often larger than transferring a small page."
+    },
+    {
+      "id": "db-file-083",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A scan reads 100 contiguous pages; each transfer is 0.1 ms and one seek costs 5 ms. Ignoring rotation, cost?",
+      "options": [
+        "15 ms",
+        "510 ms",
+        "10 ms",
+        "5 ms"
+      ],
+      "answer": [
+        "15 ms"
+      ],
+      "explanation": "One initial seek costs 5 ms, and 100 page transfers cost 10 ms, totaling 15 ms under the assumptions."
+    },
+    {
+      "id": "db-file-084",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which page layout supports slot reuse after deleting a record?",
+      "options": [
+        "Slotted page with free slot entry",
+        "Sorted sequential only",
+        "Hash directory",
+        "Dense index"
+      ],
+      "answer": [
+        "Slotted page with free slot entry"
+      ],
+      "explanation": "A deleted slot can be marked free and reused for another record without changing the page format."
+    },
+    {
+      "id": "db-file-085",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a record header typically used for?",
+      "options": [
+        "Store metadata such as length or status",
+        "Store all related pages",
+        "Replace primary key constraints",
+        "Guarantee ordering"
+      ],
+      "answer": [
+        "Store metadata such as length or status"
+      ],
+      "explanation": "Record headers may contain length, flags, or other metadata needed to interpret variable records."
+    },
+    {
+      "id": "db-file-086",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a file has 81 blocks and a full scan processes 2 blocks per millisecond, scan time is:",
+      "options": [
+        "40.5 ms",
+        "162 ms",
+        "81 ms",
+        "2 ms"
+      ],
+      "answer": [
+        "40.5 ms"
+      ],
+      "explanation": "At two blocks per millisecond, 81 blocks take 81/2=40.5 ms."
+    },
+    {
+      "id": "db-file-087",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A data file uses 200-byte records on 4,096-byte blocks without header. Blocking factor?",
+      "options": [
+        "20",
+        "21",
+        "19",
+        "200"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "Floor(4096/200)=20 complete records fit, using 4,000 bytes."
+    },
+    {
+      "id": "db-file-088",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An overflow page is linked to a primary bucket. Searching for a missing key may require:",
+      "options": [
+        "Scanning the bucket chain",
+        "One page always",
+        "Binary search",
+        "Reading every table page always"
+      ],
+      "answer": [
+        "Scanning the bucket chain"
+      ],
+      "explanation": "Without knowing where the key would occur in the chain, all relevant bucket and overflow pages may need inspection."
+    },
+    {
+      "id": "db-file-089",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A heap page is 90% full. What does that imply for insertion?",
+      "options": [
+        "It may accept a small record if enough contiguous/free space exists",
+        "It must split",
+        "It is sorted",
+        "It has no deleted slots"
+      ],
+      "answer": [
+        "It may accept a small record if enough contiguous/free space exists"
+      ],
+      "explanation": "Occupancy percentage alone does not determine fit; the record size and free-space layout also matter."
+    },
+    {
+      "id": "db-file-090",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about utilization is correct?",
+      "options": [
+        "It is the fraction of page capacity occupied by records",
+        "It equals blocking factor always",
+        "It measures key uniqueness",
+        "It is the number of pages"
+      ],
+      "answer": [
+        "It is the fraction of page capacity occupied by records"
+      ],
+      "explanation": "Utilization measures used storage relative to total available page capacity."
+    },
+    {
+      "id": "db-file-091",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A page is 75% utilized and has 4,096 bytes usable. Approximate free bytes?",
+      "options": [
+        "1,024",
+        "3,072",
+        "4,096",
+        "256"
+      ],
+      "answer": [
+        "1,024"
+      ],
+      "explanation": "At 75% utilization, 25% remains free: 0.25?4096=1024 bytes."
+    },
+    {
+      "id": "db-file-092",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which data organization inherently supports efficient ordered range traversal?",
+      "options": [
+        "Sorted file",
+        "Hash file",
+        "Heap file",
+        "Unordered overflow chain"
+      ],
+      "answer": [
+        "Sorted file"
+      ],
+      "explanation": "Records are stored in search-key order, making consecutive range values accessible by sequential traversal."
+    },
+    {
+      "id": "db-file-093",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is one disadvantage of a single static hash function as the file grows?",
+      "options": [
+        "Overflow chains can grow and performance degrade",
+        "It creates sorted ranges",
+        "It prevents collisions",
+        "It requires a B+ tree"
+      ],
+      "answer": [
+        "Overflow chains can grow and performance degrade"
+      ],
+      "explanation": "A fixed bucket count may become insufficient as records grow, creating long overflow chains."
+    },
+    {
+      "id": "db-file-094",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A database system chooses a page size. Larger pages often:",
+      "options": [
+        "Reduce number of I/Os for scans but may transfer unnecessary data for point lookups",
+        "Always reduce all costs",
+        "Eliminate fragmentation",
+        "Make every query faster"
+      ],
+      "answer": [
+        "Reduce number of I/Os for scans but may transfer unnecessary data for point lookups"
+      ],
+      "explanation": "Larger pages amortize I/O overhead for sequential access, but point queries may read more irrelevant bytes."
+    },
+    {
+      "id": "db-file-095",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does physical record ordering determine?",
+      "options": [
+        "Which records share or follow one another on storage",
+        "Logical schema names",
+        "SQL truth values",
+        "FD closure"
+      ],
+      "answer": [
+        "Which records share or follow one another on storage"
+      ],
+      "explanation": "Physical organization controls record placement and locality, separate from the logical relational schema."
+    },
+    {
+      "id": "db-file-096",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many blocks for 10,000 records if blocking factor is 128?",
+      "options": [
+        "79",
+        "78",
+        "80",
+        "10,000"
+      ],
+      "answer": [
+        "79"
+      ],
+      "explanation": "78 blocks hold 9,984 records, leaving 16 for a final 79th block."
+    },
+    {
+      "id": "db-file-097",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 4 KiB page has 64 bytes overhead; record size is 129 bytes. Blocking factor?",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "33"
+      ],
+      "answer": [
+        "31"
+      ],
+      "explanation": "Usable bytes are 4032; 31?129=3999 while 32?129=4128, so 31 fit."
+    },
+    {
+      "id": "db-file-098",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A file has 3,201 records and a blocking factor of 64. How many blocks are needed?",
+      "options": [
+        "51",
+        "50",
+        "64",
+        "3,201"
+      ],
+      "answer": [
+        "51"
+      ],
+      "explanation": "Fifty blocks hold 3,200 records; the remaining record requires one more block."
+    },
+    {
+      "id": "db-file-099",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 4 KiB block has 128 bytes of metadata and stores 99-byte records. Blocking factor?",
+      "options": [
+        "40",
+        "41",
+        "39",
+        "42"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "Usable space is 3968 bytes; floor(3968/99)=40 records fit, since 41 would require 4059 bytes."
+    },
+    {
+      "id": "db-file-100",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which property separates logical key order from physical file order?",
+      "options": [
+        "An index can provide key lookup without requiring table rows to be stored in key order",
+        "A heap has no pages",
+        "A foreign key sorts records",
+        "SQL always stores rows ordered"
+      ],
+      "answer": [
+        "An index can provide key lookup without requiring table rows to be stored in key order"
+      ],
+      "explanation": "A secondary index maps search keys to record locations while the underlying data file may remain unordered."
+    }
+  ]
+}

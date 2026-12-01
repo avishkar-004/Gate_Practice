@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 4,
+  "questions": [
+    {
+      "id": "db-sql-001",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table T has 5 rows. What does SELECT COUNT(*) FROM T return?",
+      "options": [
+        "5",
+        "Number of non-NULL values in first column",
+        "Number of distinct rows",
+        "NULL"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "COUNT(*) counts rows, including rows containing NULL values."
+    },
+    {
+      "id": "db-sql-002",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In SQL, which predicate selects rows where x is NULL?",
+      "options": [
+        "x IS NULL",
+        "x = NULL",
+        "x == NULL",
+        "x IN NULL"
+      ],
+      "answer": [
+        "x IS NULL"
+      ],
+      "explanation": "NULL is tested with IS NULL because comparisons using = NULL evaluate UNKNOWN."
+    },
+    {
+      "id": "db-sql-003",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A WHERE predicate evaluates to UNKNOWN for a row. Is that row returned?",
+      "options": [
+        "No",
+        "Yes",
+        "Only with DISTINCT",
+        "Only if grouped"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "WHERE retains rows for which the condition is TRUE; FALSE and UNKNOWN are filtered out."
+    },
+    {
+      "id": "db-sql-004",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Table R(A) contains values 1,1,2,NULL. What does COUNT(A) return?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "COUNT(column) counts non-NULL values, so the two 1s and one 2 are counted."
+    },
+    {
+      "id": "db-sql-005",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the same R(A), what does COUNT(DISTINCT A) return under standard NULL exclusion?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The distinct non-NULL values are 1 and 2; COUNT excludes NULL."
+    },
+    {
+      "id": "db-sql-006",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which clause filters groups after aggregation?",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "FROM",
+        "ORDER BY"
+      ],
+      "answer": [
+        "HAVING"
+      ],
+      "explanation": "HAVING applies conditions to groups, often involving aggregate results."
+    },
+    {
+      "id": "db-sql-007",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which clause filters input rows before grouping?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "SELECT",
+        "ORDER BY"
+      ],
+      "answer": [
+        "WHERE"
+      ],
+      "explanation": "WHERE is evaluated on rows before grouping and aggregate evaluation."
+    },
+    {
+      "id": "db-sql-008",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a group has x values 2, 5, NULL, what is AVG(x)?",
+      "options": [
+        "3.5",
+        "7/3",
+        "NULL",
+        "2.333"
+      ],
+      "answer": [
+        "3.5"
+      ],
+      "explanation": "AVG ignores NULL and computes (2+5)/2=3.5."
+    },
+    {
+      "id": "db-sql-009",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query uses SELECT dept, COUNT(*) FROM Emp. What clause is required for a valid grouped result?",
+      "options": [
+        "GROUP BY dept",
+        "ORDER BY dept",
+        "HAVING dept",
+        "DISTINCT dept"
+      ],
+      "answer": [
+        "GROUP BY dept"
+      ],
+      "explanation": "Every selected nonaggregated column must be grouped or otherwise valid under the SQL grouping rules."
+    },
+    {
+      "id": "db-sql-010",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which join retains every row from the left table, with NULLs for unmatched right columns?",
+      "options": [
+        "LEFT OUTER JOIN",
+        "INNER JOIN",
+        "CROSS JOIN",
+        "NATURAL JOIN"
+      ],
+      "answer": [
+        "LEFT OUTER JOIN"
+      ],
+      "explanation": "A left outer join preserves all left rows and fills right-side columns with NULL when no match exists."
+    },
+    {
+      "id": "db-sql-011",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A LEFT JOIN is followed by WHERE R.x=5 on the right table. What happens to unmatched left rows?",
+      "options": [
+        "They are removed because NULL=5 is UNKNOWN",
+        "They are retained",
+        "They become matched",
+        "They are duplicated"
+      ],
+      "answer": [
+        "They are removed because NULL=5 is UNKNOWN"
+      ],
+      "explanation": "For unmatched rows, R.x is NULL and the WHERE comparison is UNKNOWN, so the row is filtered out."
+    },
+    {
+      "id": "db-sql-012",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition preserves unmatched left rows while restricting matched right rows to status=5?",
+      "options": [
+        "Put R.status=5 in the ON clause",
+        "Put it in WHERE",
+        "Use GROUP BY",
+        "Use DISTINCT"
+      ],
+      "answer": [
+        "Put R.status=5 in the ON clause"
+      ],
+      "explanation": "The ON condition controls matching; unmatched left rows are still emitted by the outer join."
+    },
+    {
+      "id": "db-sql-013",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Given A={1,2} and B={2,3}, what does A UNION B return?",
+      "options": [
+        "1,2,3",
+        "2 only",
+        "1,2,2,3",
+        "No rows"
+      ],
+      "answer": [
+        "1,2,3"
+      ],
+      "explanation": "UNION removes duplicates, producing each distinct value once."
+    },
+    {
+      "id": "db-sql-014",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which SQL operator preserves duplicates between query results?",
+      "options": [
+        "UNION ALL",
+        "UNION",
+        "INTERSECT",
+        "EXCEPT"
+      ],
+      "answer": [
+        "UNION ALL"
+      ],
+      "explanation": "UNION ALL concatenates result bags without duplicate elimination."
+    },
+    {
+      "id": "db-sql-015",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a scalar subquery returns two rows where one value is expected, what generally happens?",
+      "options": [
+        "Cardinality error",
+        "First row chosen always",
+        "Rows are averaged",
+        "The subquery becomes a set"
+      ],
+      "answer": [
+        "Cardinality error"
+      ],
+      "explanation": "A scalar subquery must return at most one row; multiple rows cause a cardinality violation in standard semantics."
+    },
+    {
+      "id": "db-sql-016",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does x IN (subquery) express?",
+      "options": [
+        "x equals at least one returned value",
+        "x equals every returned value",
+        "x is NULL",
+        "Subquery must return one row"
+      ],
+      "answer": [
+        "x equals at least one returned value"
+      ],
+      "explanation": "IN tests membership in the subquery result, equivalent to an equality comparison with some result value."
+    },
+    {
+      "id": "db-sql-017",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A NOT IN subquery result contains NULL. What is a key risk?",
+      "options": [
+        "Predicate may evaluate UNKNOWN for nonmatching x, eliminating rows",
+        "It behaves exactly like NOT EXISTS",
+        "It returns all rows",
+        "It raises an error always"
+      ],
+      "answer": [
+        "Predicate may evaluate UNKNOWN for nonmatching x, eliminating rows"
+      ],
+      "explanation": "With NULL in the set, three-valued logic can make NOT IN UNKNOWN for values with no match; NOT EXISTS often expresses intended anti-matching more robustly."
+    },
+    {
+      "id": "db-sql-018",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query idiom tests whether at least one matching row exists?",
+      "options": [
+        "EXISTS (SELECT 1 ... WHERE match)",
+        "COUNT(*)=0",
+        "NOT IN (...)",
+        "DISTINCT"
+      ],
+      "answer": [
+        "EXISTS (SELECT 1 ... WHERE match)"
+      ],
+      "explanation": "EXISTS is true when the correlated subquery returns one or more rows."
+    },
+    {
+      "id": "db-sql-019",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query idiom tests that there is no matching row?",
+      "options": [
+        "NOT EXISTS (SELECT 1 ... WHERE match)",
+        "EXISTS (...)",
+        "IN (...)",
+        "COUNT(*)>0"
+      ],
+      "answer": [
+        "NOT EXISTS (SELECT 1 ... WHERE match)"
+      ],
+      "explanation": "NOT EXISTS negates the existence test and is true when no qualifying row is returned."
+    },
+    {
+      "id": "db-sql-020",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An aggregate SUM(x) is applied to an empty input group. What is its standard result?",
+      "options": [
+        "NULL",
+        "0",
+        "1",
+        "Error"
+      ],
+      "answer": [
+        "NULL"
+      ],
+      "explanation": "Except COUNT, standard aggregate functions generally return NULL on an empty input; SUM has no input values to add."
+    },
+    {
+      "id": "db-sql-021",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does COUNT(*) return on an empty input?",
+      "options": [
+        "0",
+        "NULL",
+        "1",
+        "Error"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "COUNT returns the number of rows, so an empty input has count zero."
+    },
+    {
+      "id": "db-sql-022",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression counts distinct non-NULL customer IDs?",
+      "options": [
+        "COUNT(DISTINCT customer_id)",
+        "COUNT(customer_id)",
+        "COUNT(*)",
+        "SUM(customer_id)"
+      ],
+      "answer": [
+        "COUNT(DISTINCT customer_id)"
+      ],
+      "explanation": "DISTINCT removes repeated values before COUNT, and COUNT(column) excludes NULL."
+    },
+    {
+      "id": "db-sql-023",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table has rows (x=1),(x=1),(x=NULL). What does SELECT DISTINCT x return?",
+      "options": [
+        "1 and NULL",
+        "1 only",
+        "two copies of 1",
+        "No rows"
+      ],
+      "answer": [
+        "1 and NULL"
+      ],
+      "explanation": "DISTINCT removes duplicate result values; NULL may appear as one distinct result value, though equality tests on it remain UNKNOWN."
+    },
+    {
+      "id": "db-sql-024",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which ORDER BY result is guaranteed without specifying NULLS FIRST/LAST?",
+      "options": [
+        "Ordering of non-NULL values, while NULL placement may depend on DBMS",
+        "NULL always first",
+        "NULL always last",
+        "No ordering at all"
+      ],
+      "answer": [
+        "Ordering of non-NULL values, while NULL placement may depend on DBMS"
+      ],
+      "explanation": "ORDER BY defines sort order, but default placement of NULLs can vary among DBMS products."
+    },
+    {
+      "id": "db-sql-025",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An UPDATE statement has no WHERE clause. What rows does it target?",
+      "options": [
+        "All rows in the table",
+        "No rows",
+        "Only rows with NULL",
+        "Only first row"
+      ],
+      "answer": [
+        "All rows in the table"
+      ],
+      "explanation": "Without a WHERE condition, UPDATE applies its assignments to every row in the target table."
+    },
+    {
+      "id": "db-sql-026",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement removes all rows while retaining a table definition?",
+      "options": [
+        "DELETE FROM T",
+        "DROP TABLE T",
+        "ALTER TABLE T",
+        "CREATE TABLE T"
+      ],
+      "answer": [
+        "DELETE FROM T"
+      ],
+      "explanation": "DELETE without WHERE removes rows but preserves the table schema; DROP removes the table object."
+    },
+    {
+      "id": "db-sql-027",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which constraint prevents duplicate non-NULL values and may permit NULL depending on DBMS rules?",
+      "options": [
+        "UNIQUE",
+        "CHECK only",
+        "FOREIGN KEY only",
+        "DEFAULT"
+      ],
+      "answer": [
+        "UNIQUE"
+      ],
+      "explanation": "UNIQUE enforces uniqueness; NULL handling can differ by SQL implementation, and NOT NULL is separate."
+    },
+    {
+      "id": "db-sql-028",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a CHECK constraint do when its expression evaluates UNKNOWN due to NULL?",
+      "options": [
+        "Typically it does not reject the row",
+        "Always rejects",
+        "Converts NULL to zero",
+        "Deletes the row"
+      ],
+      "answer": [
+        "Typically it does not reject the row"
+      ],
+      "explanation": "SQL CHECK rejects FALSE; UNKNOWN is generally accepted, so NOT NULL must be declared separately if required."
+    },
+    {
+      "id": "db-sql-029",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A foreign key specifies ON DELETE CASCADE. What happens when the referenced parent row is deleted?",
+      "options": [
+        "Referencing child rows are deleted",
+        "Child key becomes 0",
+        "Deletion always rejected",
+        "Parent is duplicated"
+      ],
+      "answer": [
+        "Referencing child rows are deleted"
+      ],
+      "explanation": "CASCADE propagates the delete to rows referencing the deleted parent key."
+    },
+    {
+      "id": "db-sql-030",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the default behavior of ORDER BY column when no direction is specified?",
+      "options": [
+        "Ascending",
+        "Descending",
+        "Random",
+        "Insertion order"
+      ],
+      "answer": [
+        "Ascending"
+      ],
+      "explanation": "SQL uses ascending order by default when ASC or DESC is omitted."
+    },
+    {
+      "id": "db-sql-031",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query returns the third highest distinct salary?",
+      "options": [
+        "Use DENSE_RANK ordered by salary DESC and select rank 3",
+        "Use COUNT(*)",
+        "Use MIN salary",
+        "ORDER BY salary LIMIT 3"
+      ],
+      "answer": [
+        "Use DENSE_RANK ordered by salary DESC and select rank 3"
+      ],
+      "explanation": "DENSE_RANK assigns the same rank to ties and advances by one distinct salary level; filtering rank 3 returns the third distinct level."
+    },
+    {
+      "id": "db-sql-032",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why can SELECT name, MAX(salary) without GROUP BY be invalid in standard SQL?",
+      "options": [
+        "name is neither aggregated nor grouped",
+        "MAX requires ORDER BY",
+        "name cannot be selected",
+        "Only because table is empty"
+      ],
+      "answer": [
+        "name is neither aggregated nor grouped"
+      ],
+      "explanation": "A nonaggregated selected column must be grouped; otherwise one output value for name is ambiguous."
+    },
+    {
+      "id": "db-sql-033",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A correlated subquery references outer row e. What does that mean?",
+      "options": [
+        "Its evaluation depends on the current outer tuple",
+        "It executes only once independent of outer rows",
+        "It cannot use EXISTS",
+        "It is a join"
+      ],
+      "answer": [
+        "Its evaluation depends on the current outer tuple"
+      ],
+      "explanation": "A correlated subquery contains a reference to an outer query variable and is logically evaluated with that binding."
+    },
+    {
+      "id": "db-sql-034",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which clause determines grouping keys?",
+      "options": [
+        "GROUP BY",
+        "HAVING",
+        "WHERE",
+        "LIMIT"
+      ],
+      "answer": [
+        "GROUP BY"
+      ],
+      "explanation": "GROUP BY partitions input rows by expressions into groups for aggregate computation."
+    },
+    {
+      "id": "db-sql-035",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the effect of NULL in arithmetic expression 5+NULL?",
+      "options": [
+        "NULL",
+        "5",
+        "0",
+        "Error always"
+      ],
+      "answer": [
+        "NULL"
+      ],
+      "explanation": "Arithmetic involving NULL generally yields NULL because the value is unknown."
+    },
+    {
+      "id": "db-sql-036",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In SQL three-valued logic, TRUE AND UNKNOWN evaluates to:",
+      "options": [
+        "UNKNOWN",
+        "TRUE",
+        "FALSE",
+        "NULL string"
+      ],
+      "answer": [
+        "UNKNOWN"
+      ],
+      "explanation": "Conjunction is unknown when one operand is true and the other is unknown."
+    },
+    {
+      "id": "db-sql-037",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In SQL three-valued logic, FALSE AND UNKNOWN evaluates to:",
+      "options": [
+        "FALSE",
+        "UNKNOWN",
+        "TRUE",
+        "NULL string"
+      ],
+      "answer": [
+        "FALSE"
+      ],
+      "explanation": "A false conjunct makes the whole conjunction false regardless of the other operand."
+    },
+    {
+      "id": "db-sql-038",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does CASE WHEN p THEN a ELSE b END choose when p is UNKNOWN?",
+      "options": [
+        "ELSE b",
+        "THEN a",
+        "NULL always",
+        "Error"
+      ],
+      "answer": [
+        "ELSE b"
+      ],
+      "explanation": "A searched CASE branch is chosen only when its condition is TRUE; UNKNOWN does not satisfy WHEN."
+    },
+    {
+      "id": "db-sql-039",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which join can generate every combination of rows from two tables?",
+      "options": [
+        "CROSS JOIN",
+        "INNER JOIN with key predicate",
+        "LEFT JOIN",
+        "SEMI JOIN"
+      ],
+      "answer": [
+        "CROSS JOIN"
+      ],
+      "explanation": "CROSS JOIN produces the Cartesian product of the two input tables."
+    },
+    {
+      "id": "db-sql-040",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If table A has 4 rows and B has 6, how many rows does A CROSS JOIN B produce?",
+      "options": [
+        "24",
+        "10",
+        "6",
+        "4"
+      ],
+      "answer": [
+        "24"
+      ],
+      "explanation": "The Cartesian product contains one pair for each combination: 4?6=24."
+    },
+    {
+      "id": "db-sql-041",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which SQL construct is appropriate for ?salary greater than every salary in department 7??",
+      "options": [
+        "salary > ALL (subquery)",
+        "salary > ANY (subquery)",
+        "salary IN (subquery)",
+        "salary IS NULL"
+      ],
+      "answer": [
+        "salary > ALL (subquery)"
+      ],
+      "explanation": "ALL requires the comparison to hold for every returned value; ANY would require only one."
+    },
+    {
+      "id": "db-sql-042",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does x > ANY (subquery) mean?",
+      "options": [
+        "x is greater than at least one returned value",
+        "x is greater than all returned values",
+        "x is not equal to any",
+        "x is NULL"
+      ],
+      "answer": [
+        "x is greater than at least one returned value"
+      ],
+      "explanation": "ANY is existential: the comparison must hold for at least one value in the result."
+    },
+    {
+      "id": "db-sql-043",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How can duplicate rows be removed from query output?",
+      "options": [
+        "SELECT DISTINCT",
+        "SELECT UNIQUE ROWS is standard everywhere",
+        "ORDER BY",
+        "HAVING"
+      ],
+      "answer": [
+        "SELECT DISTINCT"
+      ],
+      "explanation": "DISTINCT performs duplicate elimination on the selected result columns."
+    },
+    {
+      "id": "db-sql-044",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does GROUP BY guarantee output order?",
+      "options": [
+        "No; ORDER BY is needed",
+        "Yes, ascending",
+        "Yes, insertion order",
+        "Only with COUNT"
+      ],
+      "answer": [
+        "No; ORDER BY is needed"
+      ],
+      "explanation": "Grouping organizes rows for aggregation but does not guarantee the order of output groups."
+    },
+    {
+      "id": "db-sql-045",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a RIGHT OUTER JOIN preserve?",
+      "options": [
+        "All rows from the right input",
+        "All rows from left only",
+        "Only matching rows",
+        "All Cartesian pairs"
+      ],
+      "answer": [
+        "All rows from the right input"
+      ],
+      "explanation": "A right outer join preserves every row from its right operand, padding unmatched left columns with NULL."
+    },
+    {
+      "id": "db-sql-046",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which predicate matches rows where x is either 2 or 4?",
+      "options": [
+        "x IN (2,4)",
+        "x BETWEEN 2 AND 4",
+        "x=2 AND x=4",
+        "x LIKE 2"
+      ],
+      "answer": [
+        "x IN (2,4)"
+      ],
+      "explanation": "IN tests membership in the listed set; BETWEEN would also include 3 for numeric values."
+    },
+    {
+      "id": "db-sql-047",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does BETWEEN 2 AND 4 include for numeric x?",
+      "options": [
+        "2, 3, and 4",
+        "Only 3",
+        "Values greater than 2 and less than 4",
+        "2 and 4 only"
+      ],
+      "answer": [
+        "2, 3, and 4"
+      ],
+      "explanation": "BETWEEN is inclusive at both endpoints and is equivalent to x>=2 AND x<=4."
+    },
+    {
+      "id": "db-sql-048",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression tests whether a value is not NULL?",
+      "options": [
+        "x IS NOT NULL",
+        "x <> NULL",
+        "NOT x=NULL",
+        "x != NULL"
+      ],
+      "answer": [
+        "x IS NOT NULL"
+      ],
+      "explanation": "NULL tests use IS NOT NULL; inequality comparisons with NULL evaluate UNKNOWN."
+    },
+    {
+      "id": "db-sql-049",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query has WHERE salary>100 AND dept=3. Which rows qualify?",
+      "options": [
+        "Only rows where both predicates are TRUE",
+        "Rows where either is TRUE",
+        "Rows where one is UNKNOWN",
+        "All rows"
+      ],
+      "answer": [
+        "Only rows where both predicates are TRUE"
+      ],
+      "explanation": "AND requires both conditions to evaluate TRUE for WHERE to retain the row."
+    },
+    {
+      "id": "db-sql-050",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation combines rows from two SELECT statements and keeps duplicates?",
+      "options": [
+        "UNION ALL",
+        "UNION",
+        "INTERSECT",
+        "EXCEPT"
+      ],
+      "answer": [
+        "UNION ALL"
+      ],
+      "explanation": "UNION ALL retains all occurrences, including duplicates from either query."
+    },
+    {
+      "id": "db-sql-051",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A table has 3 rows with scores 10, NULL, 20. What is AVG(score)?",
+      "options": [
+        "15",
+        "10",
+        "30",
+        "NULL"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "AVG ignores NULL, so it computes (10+20)/2=15."
+    },
+    {
+      "id": "db-sql-052",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does COUNT(*) count after a LEFT JOIN when an unmatched left row is present?",
+      "options": [
+        "The preserved joined row",
+        "Only non-NULL right values",
+        "Zero rows",
+        "Only distinct keys"
+      ],
+      "answer": [
+        "The preserved joined row"
+      ],
+      "explanation": "COUNT(*) counts rows in the join result, including null-extended unmatched rows."
+    },
+    {
+      "id": "db-sql-053",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How count matched right-side records after a LEFT JOIN for each left row?",
+      "options": [
+        "COUNT(right.nonnull_key)",
+        "COUNT(*)",
+        "SUM(*)",
+        "COUNT(DISTINCT NULL)"
+      ],
+      "answer": [
+        "COUNT(right.nonnull_key)"
+      ],
+      "explanation": "A non-NULL right key is counted only for matched rows; the NULL-extended unmatched row is excluded by COUNT(column)."
+    },
+    {
+      "id": "db-sql-054",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In SQL, what is the result of NULL = NULL?",
+      "options": [
+        "UNKNOWN",
+        "TRUE",
+        "FALSE",
+        "0"
+      ],
+      "answer": [
+        "UNKNOWN"
+      ],
+      "explanation": "NULL represents unknown; ordinary equality involving NULL yields UNKNOWN, even when both operands are NULL."
+    },
+    {
+      "id": "db-sql-055",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which truth value is selected by WHERE x<>5 when x is NULL?",
+      "options": [
+        "Not selected because result is UNKNOWN",
+        "Selected",
+        "Raises error",
+        "Treated as x=0"
+      ],
+      "answer": [
+        "Not selected because result is UNKNOWN"
+      ],
+      "explanation": "NULL<>5 evaluates UNKNOWN. WHERE retains only TRUE rows."
+    },
+    {
+      "id": "db-sql-056",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a NOT EXISTS correlated query, what does the inner correlation compare?",
+      "options": [
+        "Inner row attributes to the current outer row",
+        "Two inner rows",
+        "Aggregate values only",
+        "The table name"
+      ],
+      "answer": [
+        "Inner row attributes to the current outer row"
+      ],
+      "explanation": "A correlated predicate references values from the current outer tuple and tests whether an inner match exists."
+    },
+    {
+      "id": "db-sql-057",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query returns departments with no employees?",
+      "options": [
+        "NOT EXISTS correlated employee query",
+        "EXISTS correlated employee query",
+        "INNER JOIN employee",
+        "COUNT(*)>0"
+      ],
+      "answer": [
+        "NOT EXISTS correlated employee query"
+      ],
+      "explanation": "A department qualifies when no employee tuple matches its department identifier."
+    },
+    {
+      "id": "db-sql-058",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why is NOT EXISTS usually safer than NOT IN for nullable subquery values?",
+      "options": [
+        "NOT EXISTS avoids NULL poisoning of membership comparison",
+        "It always runs faster",
+        "It sorts output",
+        "It removes duplicates"
+      ],
+      "answer": [
+        "NOT EXISTS avoids NULL poisoning of membership comparison"
+      ],
+      "explanation": "NOT IN can evaluate UNKNOWN when the set includes NULL; NOT EXISTS tests row existence using the correlation predicate."
+    },
+    {
+      "id": "db-sql-059",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query uses GROUP BY dept, role. How many grouping keys define each group?",
+      "options": [
+        "The pair (dept,role)",
+        "Only dept",
+        "Only role",
+        "One aggregate value"
+      ],
+      "answer": [
+        "The pair (dept,role)"
+      ],
+      "explanation": "Rows belong to the same group only when they agree on both listed grouping expressions."
+    },
+    {
+      "id": "db-sql-060",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which value does COUNT(DISTINCT x) return if all x values are NULL?",
+      "options": [
+        "0",
+        "1",
+        "NULL",
+        "Number of rows"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "COUNT ignores NULL values, leaving no non-NULL distinct values to count."
+    },
+    {
+      "id": "db-sql-061",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which value does SUM(x) return if all rows have x=NULL?",
+      "options": [
+        "NULL",
+        "0",
+        "Number of rows",
+        "Error"
+      ],
+      "answer": [
+        "NULL"
+      ],
+      "explanation": "SUM ignores NULL inputs and returns NULL when no non-NULL values contribute."
+    },
+    {
+      "id": "db-sql-062",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does COALESCE(x,0) return when x is NULL?",
+      "options": [
+        "0",
+        "NULL",
+        "Error",
+        "x from another row"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "COALESCE returns the first non-NULL argument, so 0 is selected."
+    },
+    {
+      "id": "db-sql-063",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A scalar subquery returns zero rows in a scalar expression. What is its value?",
+      "options": [
+        "NULL",
+        "0",
+        "Error",
+        "Empty set object"
+      ],
+      "answer": [
+        "NULL"
+      ],
+      "explanation": "A scalar subquery with no rows yields NULL; more than one row causes a cardinality error."
+    },
+    {
+      "id": "db-sql-064",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator checks whether a scalar subquery returns at least one row?",
+      "options": [
+        "EXISTS",
+        "ALL",
+        "BETWEEN",
+        "LIKE"
+      ],
+      "answer": [
+        "EXISTS"
+      ],
+      "explanation": "EXISTS evaluates to true when its subquery produces at least one row, regardless of selected values."
+    },
+    {
+      "id": "db-sql-065",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does x=ANY(S) mean when S has values 2,3 and x=3?",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "Error"
+      ],
+      "answer": [
+        "TRUE"
+      ],
+      "explanation": "ANY is existential; one returned value, 3, satisfies the equality."
+    },
+    {
+      "id": "db-sql-066",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does x>ALL(S) mean for S={2,4} and x=5?",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "NULL"
+      ],
+      "answer": [
+        "TRUE"
+      ],
+      "explanation": "5 is greater than every value in the set, satisfying ALL."
+    },
+    {
+      "id": "db-sql-067",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an empty subquery result, x=ANY(S) is:",
+      "options": [
+        "FALSE",
+        "TRUE",
+        "UNKNOWN",
+        "NULL"
+      ],
+      "answer": [
+        "FALSE"
+      ],
+      "explanation": "ANY is existential, and an empty set has no witness satisfying the comparison."
+    },
+    {
+      "id": "db-sql-068",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an empty subquery result, x>ALL(S) is:",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "Error"
+      ],
+      "answer": [
+        "TRUE"
+      ],
+      "explanation": "ALL is universal and holds vacuously over an empty set."
+    },
+    {
+      "id": "db-sql-069",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does a window function generally preserve compared with GROUP BY?",
+      "options": [
+        "One output row per input row",
+        "Only one row per group",
+        "No rows",
+        "Only distinct rows"
+      ],
+      "answer": [
+        "One output row per input row"
+      ],
+      "explanation": "Window functions compute over related rows while retaining individual input rows in the result."
+    },
+    {
+      "id": "db-sql-070",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which clause defines a window partition?",
+      "options": [
+        "PARTITION BY",
+        "GROUP BY only",
+        "HAVING",
+        "WHERE"
+      ],
+      "answer": [
+        "PARTITION BY"
+      ],
+      "explanation": "PARTITION BY divides rows into independent windows for a window function."
+    },
+    {
+      "id": "db-sql-071",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In RANK() over scores 100,90,90,80, what rank does 80 receive descending?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "RANK assigns tied values the same rank and leaves a gap; the two 90s rank 2, so 80 ranks 4."
+    },
+    {
+      "id": "db-sql-072",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In DENSE_RANK() over scores 100,90,90,80 descending, what rank does 80 receive?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "DENSE_RANK does not leave gaps after ties: 100 is rank 1, 90 rank 2, and 80 rank 3."
+    },
+    {
+      "id": "db-sql-073",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which clause filters rows after a window function is computed in systems supporting QUALIFY?",
+      "options": [
+        "QUALIFY",
+        "WHERE",
+        "GROUP BY",
+        "ON"
+      ],
+      "answer": [
+        "QUALIFY"
+      ],
+      "explanation": "QUALIFY filters results based on window-function expressions in SQL dialects that support it."
+    },
+    {
+      "id": "db-sql-074",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ROW_NUMBER() assign among tied ordering values?",
+      "options": [
+        "Distinct sequential numbers, with tie order unspecified absent a tie-breaker",
+        "The same rank",
+        "NULL to ties",
+        "A count per group"
+      ],
+      "answer": [
+        "Distinct sequential numbers, with tie order unspecified absent a tie-breaker"
+      ],
+      "explanation": "ROW_NUMBER assigns unique sequence numbers; ordering among peers is nondeterministic unless more sort keys break ties."
+    },
+    {
+      "id": "db-sql-075",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query selects top 2 rows with ties at the cutoff. Which window concept supports this?",
+      "options": [
+        "RANK or DENSE_RANK predicate",
+        "ROW_NUMBER only",
+        "COUNT(*) only",
+        "DISTINCT"
+      ],
+      "answer": [
+        "RANK or DENSE_RANK predicate"
+      ],
+      "explanation": "Ranking functions give tied values equal ranks, allowing all peers at a cutoff rank to be included."
+    },
+    {
+      "id": "db-sql-076",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement is true of GROUP BY with no grouping columns and an aggregate?",
+      "options": [
+        "It can produce one group over all input rows",
+        "It always produces one row even on empty input for every aggregate",
+        "It is invalid",
+        "It sorts input"
+      ],
+      "answer": [
+        "It can produce one group over all input rows"
+      ],
+      "explanation": "An aggregate query without GROUP BY aggregates the entire filtered input as one group; aggregate empty-input behavior varies by function result."
+    },
+    {
+      "id": "db-sql-077",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the effect of WHERE before GROUP BY?",
+      "options": [
+        "Rows failing WHERE are excluded from groups",
+        "Groups are filtered",
+        "Output is sorted",
+        "Duplicates are removed"
+      ],
+      "answer": [
+        "Rows failing WHERE are excluded from groups"
+      ],
+      "explanation": "WHERE filters source rows before aggregation and grouping."
+    },
+    {
+      "id": "db-sql-078",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the effect of HAVING COUNT(*)>1?",
+      "options": [
+        "Keep only groups containing more than one row",
+        "Keep source rows with non-NULL count",
+        "Sort groups",
+        "Join tables"
+      ],
+      "answer": [
+        "Keep only groups containing more than one row"
+      ],
+      "explanation": "HAVING evaluates an aggregate condition per group and removes groups whose count is not greater than one."
+    },
+    {
+      "id": "db-sql-079",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A query uses LEFT JOIN and places right-table filter in WHERE. When can it behave like INNER JOIN?",
+      "options": [
+        "When WHERE rejects NULL-extended rows",
+        "Never",
+        "Only with DISTINCT",
+        "When left table is empty"
+      ],
+      "answer": [
+        "When WHERE rejects NULL-extended rows"
+      ],
+      "explanation": "A right-side predicate in WHERE often evaluates UNKNOWN on unmatched rows, removing them and leaving only matched rows."
+    },
+    {
+      "id": "db-sql-080",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which join condition should be used when unmatched left records must remain?",
+      "options": [
+        "LEFT JOIN with right-side restriction in ON",
+        "INNER JOIN",
+        "CROSS JOIN",
+        "WHERE right.key IS NOT NULL"
+      ],
+      "answer": [
+        "LEFT JOIN with right-side restriction in ON"
+      ],
+      "explanation": "The ON clause limits matches while the outer join still emits unmatched left rows with NULL right columns."
+    },
+    {
+      "id": "db-sql-081",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Table T has duplicate rows. What does SELECT * FROM T return by default?",
+      "options": [
+        "Duplicates may remain",
+        "Duplicates always removed",
+        "Only one row",
+        "Error"
+      ],
+      "answer": [
+        "Duplicates may remain"
+      ],
+      "explanation": "SQL query results use bag semantics by default; duplicate elimination requires DISTINCT."
+    },
+    {
+      "id": "db-sql-082",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which query operator returns rows in the first query but not the second in standard SQL?",
+      "options": [
+        "EXCEPT",
+        "INTERSECT",
+        "UNION ALL",
+        "CROSS JOIN"
+      ],
+      "answer": [
+        "EXCEPT"
+      ],
+      "explanation": "EXCEPT computes set difference between compatible query results, eliminating duplicates unless EXCEPT ALL is used."
+    },
+    {
+      "id": "db-sql-083",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operator returns common rows from two compatible queries?",
+      "options": [
+        "INTERSECT",
+        "EXCEPT",
+        "UNION ALL",
+        "JOIN"
+      ],
+      "answer": [
+        "INTERSECT"
+      ],
+      "explanation": "INTERSECT retains values appearing in both query results."
+    },
+    {
+      "id": "db-sql-084",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What must be true for UNION operands?",
+      "options": [
+        "Same number of columns with compatible corresponding types",
+        "Same table name",
+        "Same row count",
+        "Same primary key"
+      ],
+      "answer": [
+        "Same number of columns with compatible corresponding types"
+      ],
+      "explanation": "Set-operation inputs must align in degree and corresponding data types."
+    },
+    {
+      "id": "db-sql-085",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition is true for SQL LIKE pattern A%?",
+      "options": [
+        "Matches strings beginning with A",
+        "Matches strings ending in A",
+        "Matches exactly A",
+        "Matches one arbitrary character"
+      ],
+      "answer": [
+        "Matches strings beginning with A"
+      ],
+      "explanation": "Percent matches any sequence of characters, including the empty sequence, after the literal A."
+    },
+    {
+      "id": "db-sql-086",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does underscore _ mean in a LIKE pattern?",
+      "options": [
+        "Exactly one character",
+        "Any length string",
+        "A literal underscore always",
+        "A digit only"
+      ],
+      "answer": [
+        "Exactly one character"
+      ],
+      "explanation": "In LIKE patterns, underscore matches one arbitrary character, while percent matches zero or more."
+    },
+    {
+      "id": "db-sql-087",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A primary key is declared on columns (a,b). Which property is enforced?",
+      "options": [
+        "Both columns non-NULL and pair unique",
+        "Each column independently unique",
+        "Only a non-NULL",
+        "Pair may repeat if c differs"
+      ],
+      "answer": [
+        "Both columns non-NULL and pair unique"
+      ],
+      "explanation": "A composite primary key enforces uniqueness of the pair and NOT NULL on every component."
+    },
+    {
+      "id": "db-sql-088",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a FOREIGN KEY column contain duplicate values?",
+      "options": [
+        "Yes, unless separately constrained UNIQUE",
+        "No",
+        "Only if NULL",
+        "Only when parent key duplicates"
+      ],
+      "answer": [
+        "Yes, unless separately constrained UNIQUE"
+      ],
+      "explanation": "Foreign keys may repeat because many child rows can reference the same parent row."
+    },
+    {
+      "id": "db-sql-089",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ON UPDATE CASCADE do?",
+      "options": [
+        "Propagates referenced key changes to matching foreign keys",
+        "Deletes the parent row",
+        "Sets all values NULL",
+        "Rejects every update"
+      ],
+      "answer": [
+        "Propagates referenced key changes to matching foreign keys"
+      ],
+      "explanation": "CASCADE updates referencing values when the referenced key is changed."
+    },
+    {
+      "id": "db-sql-090",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A view is defined with SELECT DISTINCT. What does querying the view expose?",
+      "options": [
+        "The distinct rows from its defining query",
+        "Underlying duplicates always",
+        "Only schema",
+        "A materialized copy necessarily"
+      ],
+      "answer": [
+        "The distinct rows from its defining query"
+      ],
+      "explanation": "The view?s definition applies duplicate elimination; whether it is materialized is a separate implementation choice."
+    },
+    {
+      "id": "db-sql-091",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about a standard view is generally correct?",
+      "options": [
+        "It stores a query definition and presents derived rows",
+        "It always stores copied rows",
+        "It is a key",
+        "It prevents updates to base tables"
+      ],
+      "answer": [
+        "It stores a query definition and presents derived rows"
+      ],
+      "explanation": "A regular view is a named query; its rows are typically computed from underlying tables when queried."
+    },
+    {
+      "id": "db-sql-092",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which SQL statement changes table structure by adding column x?",
+      "options": [
+        "ALTER TABLE T ADD x datatype",
+        "UPDATE T SET x=...",
+        "INSERT INTO T",
+        "SELECT x FROM T"
+      ],
+      "answer": [
+        "ALTER TABLE T ADD x datatype"
+      ],
+      "explanation": "ALTER TABLE modifies schema, including adding a new column definition."
+    },
+    {
+      "id": "db-sql-093",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does INSERT INTO T(a,b) VALUES (1,2) specify?",
+      "options": [
+        "Values mapped to columns a and b",
+        "All columns in table necessarily",
+        "A query join",
+        "A schema change"
+      ],
+      "answer": [
+        "Values mapped to columns a and b"
+      ],
+      "explanation": "The explicit column list maps each provided value to its corresponding column position."
+    },
+    {
+      "id": "db-sql-094",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a column has DEFAULT 7 and INSERT omits it, what value is used?",
+      "options": [
+        "7",
+        "NULL always",
+        "0",
+        "No row inserted"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "An omitted column receives its declared default, if one exists and no overriding value is supplied."
+    },
+    {
+      "id": "db-sql-095",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which constraint expresses age must be at least 18?",
+      "options": [
+        "CHECK(age>=18)",
+        "UNIQUE(age)",
+        "FOREIGN KEY(age)",
+        "DEFAULT 18"
+      ],
+      "answer": [
+        "CHECK(age>=18)"
+      ],
+      "explanation": "CHECK evaluates a row-level predicate; values below 18 fail when the predicate is FALSE."
+    },
+    {
+      "id": "db-sql-096",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A CHECK(age>=18) sees age=NULL. What additional declaration is needed to forbid NULL?",
+      "options": [
+        "NOT NULL",
+        "UNIQUE",
+        "DEFAULT 18",
+        "FOREIGN KEY"
+      ],
+      "answer": [
+        "NOT NULL"
+      ],
+      "explanation": "CHECK generally accepts UNKNOWN, so NOT NULL is needed to prohibit NULL independently."
+    },
+    {
+      "id": "db-sql-097",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does ON DELETE SET NULL require of the child column?",
+      "options": [
+        "It must permit NULL",
+        "It must be a primary key",
+        "It must be integer",
+        "It must be unique"
+      ],
+      "answer": [
+        "It must permit NULL"
+      ],
+      "explanation": "The referential action writes NULL into the referencing column, so a NOT NULL constraint would conflict."
+    },
+    {
+      "id": "db-sql-098",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transaction deletes parent rows with no child references. What constraint result follows?",
+      "options": [
+        "Foreign-key integrity remains satisfied",
+        "All children are deleted necessarily",
+        "Foreign key is disabled",
+        "Keys become NULL"
+      ],
+      "answer": [
+        "Foreign-key integrity remains satisfied"
+      ],
+      "explanation": "Deleting an unreferenced parent does not leave a dangling child reference."
+    },
+    {
+      "id": "db-sql-099",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which clause orders results by salary from highest to lowest?",
+      "options": [
+        "ORDER BY salary DESC",
+        "GROUP BY salary DESC",
+        "WHERE salary DESC",
+        "HAVING salary DESC"
+      ],
+      "answer": [
+        "ORDER BY salary DESC"
+      ],
+      "explanation": "DESC specifies descending order for the result rows based on salary."
+    },
+    {
+      "id": "db-sql-100",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "SELECT DISTINCT a,b removes duplicates based on:",
+      "options": [
+        "The pair (a,b)",
+        "a only",
+        "b only",
+        "Entire source table key"
+      ],
+      "answer": [
+        "The pair (a,b)"
+      ],
+      "explanation": "Duplicate elimination compares the complete selected row, so both selected columns jointly define equality."
+    }
+  ]
+}

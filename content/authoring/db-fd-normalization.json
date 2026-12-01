@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 5,
+  "questions": [
+    {
+      "id": "db-fd-001",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B,B?C}, what is A+?",
+      "options": [
+        "ABC",
+        "AB",
+        "AC",
+        "A"
+      ],
+      "answer": [
+        "ABC"
+      ],
+      "explanation": "Starting with A, apply A?B and then B?C, yielding A,B,C."
+    },
+    {
+      "id": "db-fd-002",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B,B?C}, which dependency follows?",
+      "options": [
+        "A?C",
+        "C?A",
+        "B?A",
+        "C?B"
+      ],
+      "answer": [
+        "A?C"
+      ],
+      "explanation": "Transitivity applies because A determines B and B determines C."
+    },
+    {
+      "id": "db-fd-003",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C) has F={A?B,B?C}. Is A a candidate key?",
+      "options": [
+        "Yes",
+        "No, it misses C",
+        "No, it misses B",
+        "Cannot determine"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "A+ contains A,B,C, so A is a superkey; its single attribute makes it minimal."
+    },
+    {
+      "id": "db-fd-004",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B,B?A}, candidate keys of R(A,B,C)?",
+      "options": [
+        "AC and BC",
+        "A and B",
+        "AB only",
+        "ABC only"
+      ],
+      "answer": [
+        "AC and BC"
+      ],
+      "explanation": "Neither A nor B determines C, so add C. AC and BC each determine all attributes and are minimal."
+    },
+    {
+      "id": "db-fd-005",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is a superkey but not a candidate key when A is a candidate key of ABC?",
+      "options": [
+        "AB",
+        "A",
+        "No set",
+        "C"
+      ],
+      "answer": [
+        "AB"
+      ],
+      "explanation": "AB determines all attributes because it contains key A, but it is not minimal since A alone suffices."
+    },
+    {
+      "id": "db-fd-006",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A decomposition is lossless if:",
+      "options": [
+        "Joining its projections always reconstructs exactly the original relation",
+        "It preserves every FD only",
+        "It reduces table count",
+        "It removes all redundancy"
+      ],
+      "answer": [
+        "Joining its projections always reconstructs exactly the original relation"
+      ],
+      "explanation": "Losslessness means no spurious tuples are introduced and no original tuples are lost under natural join."
+    },
+    {
+      "id": "db-fd-007",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For binary decomposition R?R1,R2, a sufficient lossless-join condition under F is:",
+      "options": [
+        "(R1?R2)?R1 or (R1?R2)?R2",
+        "R1?R2=?",
+        "R1 and R2 have equal size",
+        "Every attribute is a key"
+      ],
+      "answer": [
+        "(R1?R2)?R1 or (R1?R2)?R2"
+      ],
+      "explanation": "The common attributes must functionally determine all of at least one component for a binary decomposition."
+    },
+    {
+      "id": "db-fd-008",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which normal form removes partial dependency of a nonprime attribute on part of a composite key?",
+      "options": [
+        "2NF",
+        "1NF",
+        "3NF",
+        "BCNF"
+      ],
+      "answer": [
+        "2NF"
+      ],
+      "explanation": "Second normal form prohibits nonprime attributes from depending on a proper subset of any candidate key."
+    },
+    {
+      "id": "db-fd-009",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), key AB, FD A?C. Which highest among 1NF/2NF is violated?",
+      "options": [
+        "2NF",
+        "1NF",
+        "No form",
+        "Only BCNF"
+      ],
+      "answer": [
+        "2NF"
+      ],
+      "explanation": "C is nonprime and depends on A, a proper subset of composite key AB, so 2NF is violated."
+    },
+    {
+      "id": "db-fd-010",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation is in 3NF when for every nontrivial X?A:",
+      "options": [
+        "X is a superkey or A is prime",
+        "X is a key always",
+        "A is nonprime",
+        "X is empty"
+      ],
+      "answer": [
+        "X is a superkey or A is prime"
+      ],
+      "explanation": "This is the standard 3NF condition, allowing a prime RHS even when the determinant is not a superkey."
+    },
+    {
+      "id": "db-fd-011",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "BCNF requires for every nontrivial FD X?Y that:",
+      "options": [
+        "X is a superkey",
+        "Y is prime",
+        "X is a candidate key exactly",
+        "Y is a key"
+      ],
+      "answer": [
+        "X is a superkey"
+      ],
+      "explanation": "BCNF requires every determinant of a nontrivial FD to be a superkey."
+    },
+    {
+      "id": "db-fd-012",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a relation be in 3NF but not BCNF?",
+      "options": [
+        "Yes",
+        "No, 3NF is stricter",
+        "Only with NULLs",
+        "Only with one attribute"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "3NF permits certain dependencies with prime RHS attributes even when the determinant is not a superkey; BCNF does not."
+    },
+    {
+      "id": "db-fd-013",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A minimal cover has what property on each RHS?",
+      "options": [
+        "A single attribute",
+        "Every attribute",
+        "A candidate key",
+        "No attribute"
+      ],
+      "answer": [
+        "A single attribute"
+      ],
+      "explanation": "The canonical minimal-cover process splits multiattribute right sides into singleton dependencies."
+    },
+    {
+      "id": "db-fd-014",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a minimal cover, why test extraneous attributes on the left side?",
+      "options": [
+        "Removing one may leave the same closure and simplify the dependency",
+        "To add new keys",
+        "To ensure all RHS are prime",
+        "To enforce 1NF"
+      ],
+      "answer": [
+        "Removing one may leave the same closure and simplify the dependency"
+      ],
+      "explanation": "A determinant attribute is extraneous if the reduced determinant still implies the RHS under the full FD set."
+    },
+    {
+      "id": "db-fd-015",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?BC}, an equivalent split form is:",
+      "options": [
+        "A?B and A?C",
+        "AB?C only",
+        "B?A and C?A",
+        "A?BC plus B?C"
+      ],
+      "answer": [
+        "A?B and A?C"
+      ],
+      "explanation": "The decomposition rule splits a multiattribute RHS while preserving equivalence."
+    },
+    {
+      "id": "db-fd-016",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which rule is Armstrong augmentation?",
+      "options": [
+        "If X?Y then XZ?YZ",
+        "If X?Y then Y?X",
+        "If X?Y and Y?Z then X?Z",
+        "If X?Y then X?X"
+      ],
+      "answer": [
+        "If X?Y then XZ?YZ"
+      ],
+      "explanation": "Augmentation adds the same attribute set to both sides of a valid dependency."
+    },
+    {
+      "id": "db-fd-017",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X?Y and Y?Z, which Armstrong rule yields X?Z?",
+      "options": [
+        "Transitivity",
+        "Reflexivity",
+        "Augmentation",
+        "Union"
+      ],
+      "answer": [
+        "Transitivity"
+      ],
+      "explanation": "Transitivity composes dependencies through the shared intermediate set Y."
+    },
+    {
+      "id": "db-fd-018",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which FD is always valid by reflexivity?",
+      "options": [
+        "AB?A",
+        "A?B",
+        "A?C",
+        "??A"
+      ],
+      "answer": [
+        "AB?A"
+      ],
+      "explanation": "Every attribute set determines each of its subsets, so AB?A holds for all relations."
+    },
+    {
+      "id": "db-fd-019",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "F={A?B, B?C, C?D}. What is A+?",
+      "options": [
+        "ABCD",
+        "ABC",
+        "ABD",
+        "A"
+      ],
+      "answer": [
+        "ABCD"
+      ],
+      "explanation": "Apply the chain A?B, B?C, and C?D to obtain every attribute."
+    },
+    {
+      "id": "db-fd-020",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C,D), F={A?B,C?D}. Is AC a candidate key?",
+      "options": [
+        "Yes",
+        "No, it misses B",
+        "No, it misses D",
+        "No, it misses both"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "AC+ includes A,C and derives B from A and D from C, covering the schema; neither A nor C alone is a key."
+    },
+    {
+      "id": "db-fd-021",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B}. Candidate key is AC. Is R in 2NF?",
+      "options": [
+        "Yes",
+        "No, A?B is partial dependency of nonprime B",
+        "No, C is prime",
+        "Cannot tell"
+      ],
+      "answer": [
+        "No, A?B is partial dependency of nonprime B"
+      ],
+      "explanation": "A is a proper subset of candidate key AC and determines nonprime B, violating 2NF."
+    },
+    {
+      "id": "db-fd-022",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), candidate keys AB and AC. Which attributes are prime?",
+      "options": [
+        "A,B,C",
+        "A only",
+        "B,C only",
+        "A,B only"
+      ],
+      "answer": [
+        "A,B,C"
+      ],
+      "explanation": "Prime attributes are those appearing in any candidate key; all three occur in AB or AC."
+    },
+    {
+      "id": "db-fd-023",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), F={A?B,B?C}, which decomposition is lossless?",
+      "options": [
+        "R1(A,B), R2(B,C)",
+        "R1(A,C), R2(B,C)",
+        "R1(A), R2(B,C)",
+        "None"
+      ],
+      "answer": [
+        "R1(A,B), R2(B,C)"
+      ],
+      "explanation": "The intersection is B, and B?C makes B a key of R2, satisfying the lossless binary decomposition test."
+    },
+    {
+      "id": "db-fd-024",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does decomposition into 3NF always permit dependency preservation?",
+      "options": [
+        "Yes, the synthesis algorithm can preserve a minimal cover",
+        "No",
+        "Only if BCNF",
+        "Only when lossless fails"
+      ],
+      "answer": [
+        "Yes, the synthesis algorithm can preserve a minimal cover"
+      ],
+      "explanation": "3NF synthesis creates relations for dependencies in a minimal cover and can ensure losslessness by adding a key relation if needed."
+    },
+    {
+      "id": "db-fd-025",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does every BCNF decomposition preserve all dependencies?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only for two attributes",
+        "Only with no keys"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "BCNF decomposition can lose dependency preservation, even though a standard decomposition algorithm guarantees losslessness."
+    },
+    {
+      "id": "db-fd-026",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does dependency preservation mean?",
+      "options": [
+        "Each FD can be checked on a component without joining relations",
+        "The decomposition is always BCNF",
+        "No tuple is lost",
+        "All relations have the same key"
+      ],
+      "answer": [
+        "Each FD can be checked on a component without joining relations"
+      ],
+      "explanation": "The projected dependencies collectively imply the original constraints, allowing enforcement without reconstructing the full relation."
+    },
+    {
+      "id": "db-fd-027",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation is in 1NF when attributes contain:",
+      "options": [
+        "Atomic values under the chosen domain model",
+        "Only integers",
+        "No NULLs",
+        "Only keys"
+      ],
+      "answer": [
+        "Atomic values under the chosen domain model"
+      ],
+      "explanation": "First normal form excludes repeating groups or non-atomic multivalued fields relative to the modeled domains."
+    },
+    {
+      "id": "db-fd-028",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={AB?C,C?B}. Candidate keys?",
+      "options": [
+        "AB and AC",
+        "AB only",
+        "AC only",
+        "A and C"
+      ],
+      "answer": [
+        "AB and AC"
+      ],
+      "explanation": "AB determines C; AC uses C?B to obtain B, so both are keys. Neither A nor C alone covers all attributes."
+    },
+    {
+      "id": "db-fd-029",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the previous relation, is C?B a BCNF violation?",
+      "options": [
+        "Yes, C is not a superkey",
+        "No, B is prime",
+        "No, C is a key",
+        "Cannot tell"
+      ],
+      "answer": [
+        "Yes, C is not a superkey"
+      ],
+      "explanation": "C+={C,B}, not all attributes, so C is not a superkey. The nontrivial FD violates BCNF."
+    },
+    {
+      "id": "db-fd-030",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), F={AB?C,A?B}, candidate key is:",
+      "options": [
+        "A",
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "A?B gives B, then AB?C; hence A determines all attributes and is minimal."
+    },
+    {
+      "id": "db-fd-031",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X+ includes every attribute of R, X is:",
+      "options": [
+        "A superkey",
+        "A prime attribute",
+        "A foreign key",
+        "A minimal cover"
+      ],
+      "answer": [
+        "A superkey"
+      ],
+      "explanation": "A superkey is any attribute set functionally determining the entire schema."
+    },
+    {
+      "id": "db-fd-032",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How determine whether attribute A is extraneous in X?Y?",
+      "options": [
+        "Check whether (X?{A})+ under F still contains Y",
+        "Check whether A+ contains X",
+        "Check whether Y is prime",
+        "Compare row counts"
+      ],
+      "answer": [
+        "Check whether (X?{A})+ under F still contains Y"
+      ],
+      "explanation": "If the reduced determinant closure still includes the RHS, A is unnecessary in that determinant."
+    },
+    {
+      "id": "db-fd-033",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B, B?C, A?C}, which dependency is redundant?",
+      "options": [
+        "A?C",
+        "A?B",
+        "B?C",
+        "None"
+      ],
+      "answer": [
+        "A?C"
+      ],
+      "explanation": "A?C follows transitively from A?B and B?C, so it can be removed without changing closure."
+    },
+    {
+      "id": "db-fd-034",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B,B?A}. Is decomposition R1(A,B), R2(B,C) lossless?",
+      "options": [
+        "Yes, common B determines R1 because B?A",
+        "No, common B determines neither",
+        "Only if C?B",
+        "Only if A is a key"
+      ],
+      "answer": [
+        "Yes, common B determines R1 because B?A"
+      ],
+      "explanation": "The intersection is B; B?A means B determines AB, one decomposed relation, satisfying the lossless criterion."
+    },
+    {
+      "id": "db-fd-035",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about keys and 3NF is correct?",
+      "options": [
+        "Every BCNF relation is in 3NF",
+        "Every 3NF relation is in BCNF",
+        "Every prime attribute is a key",
+        "A key cannot be composite"
+      ],
+      "answer": [
+        "Every BCNF relation is in 3NF"
+      ],
+      "explanation": "BCNF imposes the superkey determinant condition, which implies the weaker 3NF condition."
+    },
+    {
+      "id": "db-fd-036",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B,B?C}. Decompose on B?C into BC and AB. Is it lossless?",
+      "options": [
+        "Yes, common B determines BC",
+        "No, common B determines neither relation",
+        "Only if C?B",
+        "No, because schemas overlap"
+      ],
+      "answer": [
+        "Yes, common B determines BC"
+      ],
+      "explanation": "The common attribute is B and B?BC, so the intersection determines all attributes of the BC component."
+    },
+    {
+      "id": "db-fd-037",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is a spurious tuple after decomposition?",
+      "options": [
+        "A tuple introduced by joining decomposed projections that was not in the original",
+        "A tuple deleted by projection",
+        "A duplicate key",
+        "A NULL row"
+      ],
+      "answer": [
+        "A tuple introduced by joining decomposed projections that was not in the original"
+      ],
+      "explanation": "A lossy decomposition can produce extra combinations when the decomposed relations are joined."
+    },
+    {
+      "id": "db-fd-038",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has only single-attribute candidate keys. Can it violate 2NF?",
+      "options": [
+        "No partial dependency on a proper subset of a key is possible",
+        "Yes, always",
+        "Only if it has 3NF",
+        "Only with NULL"
+      ],
+      "answer": [
+        "No partial dependency on a proper subset of a key is possible"
+      ],
+      "explanation": "A single-attribute key has no nonempty proper subset, so the specific partial-key condition cannot occur."
+    },
+    {
+      "id": "db-fd-039",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B,B?C}; determine whether B?C violates 3NF if candidate key A.",
+      "options": [
+        "Yes, B not superkey and C nonprime",
+        "No, C prime",
+        "No, B key",
+        "Cannot tell"
+      ],
+      "answer": [
+        "Yes, B not superkey and C nonprime"
+      ],
+      "explanation": "B+={B,C} is not a superkey, and C is nonprime because the only candidate key is A; therefore 3NF is violated."
+    },
+    {
+      "id": "db-fd-040",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In 3NF synthesis, why include a relation containing a candidate key if none was generated?",
+      "options": [
+        "To ensure the decomposition is lossless",
+        "To make every FD trivial",
+        "To force BCNF",
+        "To reduce attribute count"
+      ],
+      "answer": [
+        "To ensure the decomposition is lossless"
+      ],
+      "explanation": "A key relation ensures that the synthesized decomposition contains a key of the original schema, supporting the lossless-join guarantee."
+    },
+    {
+      "id": "db-fd-041",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?BC, C?D}, after splitting RHS, which set is equivalent?",
+      "options": [
+        "A?B, A?C, C?D",
+        "A?BC only",
+        "A?C, D?C",
+        "A?B, C?A"
+      ],
+      "answer": [
+        "A?B, A?C, C?D"
+      ],
+      "explanation": "Splitting A?BC yields A?B and A?C; the independent dependency C?D remains."
+    },
+    {
+      "id": "db-fd-042",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X?Y and X?Z, which rule derives X?YZ?",
+      "options": [
+        "Union",
+        "Transitivity",
+        "Augmentation",
+        "Decomposition"
+      ],
+      "answer": [
+        "Union"
+      ],
+      "explanation": "The union rule combines dependencies with identical determinants and unions their right sides."
+    },
+    {
+      "id": "db-fd-043",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B, B?C}. Is decomposition AB and AC dependency preserving?",
+      "options": [
+        "No, B?C is not enforceable within either projection directly",
+        "Yes, both FDs local",
+        "Yes, because A is key",
+        "No, and it is lossy necessarily"
+      ],
+      "answer": [
+        "No, B?C is not enforceable within either projection directly"
+      ],
+      "explanation": "The projected schemas AB and AC do not contain B and C together, so the dependency B?C cannot be checked locally."
+    },
+    {
+      "id": "db-fd-044",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which dependency is trivial?",
+      "options": [
+        "AB?A",
+        "A?B",
+        "??A",
+        "B?AB"
+      ],
+      "answer": [
+        "AB?A"
+      ],
+      "explanation": "An FD is trivial when its RHS is a subset of its LHS; A is contained in AB."
+    },
+    {
+      "id": "db-fd-045",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If F implies X?Y, what does that mean?",
+      "options": [
+        "Every relation instance satisfying F also satisfies X?Y",
+        "One sample table happens to satisfy it",
+        "X and Y are candidate keys",
+        "X equals Y"
+      ],
+      "answer": [
+        "Every relation instance satisfying F also satisfies X?Y"
+      ],
+      "explanation": "Logical implication is schema-level: the dependency holds in all legal instances satisfying F."
+    },
+    {
+      "id": "db-fd-046",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C,D), F={A?B,C?D}. What is (AC)+?",
+      "options": [
+        "ABCD",
+        "ABC",
+        "ACD",
+        "AC"
+      ],
+      "answer": [
+        "ABCD"
+      ],
+      "explanation": "From AC, derive B using A?B and D using C?D, covering the schema."
+    },
+    {
+      "id": "db-fd-047",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A decomposition is dependency preserving but lossy. What follows?",
+      "options": [
+        "Dependencies can be checked locally, but join may add spurious tuples",
+        "Join always reconstructs exactly",
+        "It must be BCNF",
+        "No FD can hold"
+      ],
+      "answer": [
+        "Dependencies can be checked locally, but join may add spurious tuples"
+      ],
+      "explanation": "Dependency preservation concerns constraint enforcement; losslessness separately concerns exact reconstruction."
+    },
+    {
+      "id": "db-fd-048",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which normal form specifically addresses transitive dependency of nonprime attributes on keys?",
+      "options": [
+        "3NF",
+        "1NF",
+        "2NF only",
+        "None"
+      ],
+      "answer": [
+        "3NF"
+      ],
+      "explanation": "Third normal form prevents nonprime attributes from depending transitively on a candidate key through a non-key determinant."
+    },
+    {
+      "id": "db-fd-049",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Suppose key A, FDs A?B and B?C. Why is C transitively dependent on A?",
+      "options": [
+        "A?B and B?C with B not a superkey",
+        "C?B",
+        "A and C are keys",
+        "B is prime always"
+      ],
+      "answer": [
+        "A?B and B?C with B not a superkey"
+      ],
+      "explanation": "The dependency chain passes through non-key B; A determines C transitively rather than directly through a key determinant."
+    },
+    {
+      "id": "db-fd-050",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which closure test establishes that X is a candidate key?",
+      "options": [
+        "X+ contains all attributes and no proper subset of X does",
+        "X+ contains one attribute",
+        "X appears on an FD RHS",
+        "X is prime"
+      ],
+      "answer": [
+        "X+ contains all attributes and no proper subset of X does"
+      ],
+      "explanation": "A candidate key is a minimal superkey, so both full closure and subset minimality must be established."
+    },
+    {
+      "id": "db-fd-051",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), F={A?B,B?A,A?C}, candidate keys include:",
+      "options": [
+        "A and B",
+        "A only",
+        "B only",
+        "AB only"
+      ],
+      "answer": [
+        "A and B"
+      ],
+      "explanation": "A determines B and C; B determines A and then C, so each singleton A and B determines all attributes."
+    },
+    {
+      "id": "db-fd-052",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B,BC?D}, is C extraneous in BC?D?",
+      "options": [
+        "No; (B)+ does not derive D",
+        "Yes; B?D",
+        "Yes; C?D",
+        "Cannot tell"
+      ],
+      "answer": [
+        "No; (B)+ does not derive D"
+      ],
+      "explanation": "Removing C leaves B?D, which is not implied by the stated dependencies, so C is necessary."
+    },
+    {
+      "id": "db-fd-053",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={AB?C,A?C}, is B extraneous on the left of AB?C?",
+      "options": [
+        "Yes, A?C already holds",
+        "No, AB is a key",
+        "Only if C is prime",
+        "No"
+      ],
+      "answer": [
+        "Yes, A?C already holds"
+      ],
+      "explanation": "Because A alone determines C, B can be removed from the determinant without changing the dependency."
+    },
+    {
+      "id": "db-fd-054",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the closure of ? under F={??A,A?B}?",
+      "options": [
+        "AB",
+        "A only",
+        "B only",
+        "?"
+      ],
+      "answer": [
+        "AB"
+      ],
+      "explanation": "The empty set determines A directly, and A then determines B, so both are in the closure."
+    },
+    {
+      "id": "db-fd-055",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B}. Which attributes must occur in every candidate key?",
+      "options": [
+        "A and C",
+        "A only",
+        "C only",
+        "B and C"
+      ],
+      "answer": [
+        "A and C"
+      ],
+      "explanation": "Neither A nor C appears on any RHS, so both must be present in every key; AC then determines B."
+    },
+    {
+      "id": "db-fd-056",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An attribute not appearing on any FD RHS is:",
+      "options": [
+        "Required in every candidate key",
+        "Never part of a key",
+        "Always prime",
+        "Always nonprime"
+      ],
+      "answer": [
+        "Required in every candidate key"
+      ],
+      "explanation": "No dependency can derive such an attribute from other attributes, so every key must include it."
+    },
+    {
+      "id": "db-fd-057",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C,D), F={A?B,B?A,C?D}. How many candidate keys?",
+      "options": [
+        "Two: AC and BC",
+        "One: AC",
+        "Two: AB and CD",
+        "One: ABCD"
+      ],
+      "answer": [
+        "Two: AC and BC"
+      ],
+      "explanation": "C is required to derive C,D; either A or B supplies both A and B, yielding AC or BC as minimal keys."
+    },
+    {
+      "id": "db-fd-058",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the previous FDs, is A?B a BCNF violation?",
+      "options": [
+        "No, A is not a superkey? Actually A+={A,B}, so yes it violates",
+        "No, B is prime",
+        "Yes, A is a superkey",
+        "No, FD is trivial"
+      ],
+      "answer": [
+        "No, A is not a superkey? Actually A+={A,B}, so yes it violates"
+      ],
+      "explanation": "A+ does not contain C or D, so A is not a superkey. A?B is nontrivial and therefore violates BCNF."
+    },
+    {
+      "id": "db-fd-059",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={AB?C,C?B}. Is the relation in 3NF?",
+      "options": [
+        "Yes",
+        "No, C?B has nonprime RHS",
+        "No, AB is not key",
+        "Cannot tell"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Candidate keys are AB and AC, making B prime; C?B has a prime RHS, so it satisfies 3NF despite violating BCNF."
+    },
+    {
+      "id": "db-fd-060",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For R(A,B,C), F={AB?C,C?B}, which is a BCNF violation?",
+      "options": [
+        "C?B",
+        "AB?C",
+        "Both",
+        "Neither"
+      ],
+      "answer": [
+        "C?B"
+      ],
+      "explanation": "C+={B,C}, not all attributes; C is not a superkey, so the nontrivial dependency violates BCNF."
+    },
+    {
+      "id": "db-fd-061",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Given F={A?BC, B?C}, a minimal cover includes:",
+      "options": [
+        "A?B, B?C",
+        "A?BC, B?C",
+        "A?C, B?C",
+        "A?B, A?C"
+      ],
+      "answer": [
+        "A?B, B?C"
+      ],
+      "explanation": "Split A?BC. Then A?C is implied by A?B and B?C and can be removed, leaving the two dependencies."
+    },
+    {
+      "id": "db-fd-062",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the closure of AB for F={A?C,C?D,B?E}?",
+      "options": [
+        "ABCDE",
+        "ABCD",
+        "ABCE",
+        "AB"
+      ],
+      "answer": [
+        "ABCDE"
+      ],
+      "explanation": "From A derive C and D; from B derive E. Together with A,B this covers every listed attribute."
+    },
+    {
+      "id": "db-fd-063",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which set is a candidate key for R(A,B,C,D,E), F={A?C,C?D,B?E}?",
+      "options": [
+        "AB",
+        "A",
+        "BC",
+        "BD"
+      ],
+      "answer": [
+        "AB"
+      ],
+      "explanation": "AB derives C,D via A and E via B. A alone lacks B,E; removing either A or B from AB loses attributes, so AB is minimal."
+    },
+    {
+      "id": "db-fd-064",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has candidate keys A and BC. Which attributes are prime?",
+      "options": [
+        "A,B,C",
+        "A only",
+        "B,C",
+        "A,B"
+      ],
+      "answer": [
+        "A,B,C"
+      ],
+      "explanation": "Every attribute appearing in at least one candidate key is prime; the keys collectively contain A,B,C."
+    },
+    {
+      "id": "db-fd-065",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A nontrivial FD X?Y has X a superkey. Does it violate 3NF?",
+      "options": [
+        "No",
+        "Yes if Y is prime",
+        "Always",
+        "Only if X is composite"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "A superkey determinant satisfies the 3NF condition and the stronger BCNF condition."
+    },
+    {
+      "id": "db-fd-066",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B,B?C}. Decomposition into AB and BC is:",
+      "options": [
+        "Lossless and dependency preserving",
+        "Lossy and preserving",
+        "Lossless but not preserving",
+        "Neither"
+      ],
+      "answer": [
+        "Lossless and dependency preserving"
+      ],
+      "explanation": "The common B determines BC, giving losslessness; A?B is in AB and B?C is in BC, so both dependencies are local."
+    },
+    {
+      "id": "db-fd-067",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B,B?C}. Decomposition AC and BC preserves which original FD directly?",
+      "options": [
+        "B?C only",
+        "A?B only",
+        "Both",
+        "Neither"
+      ],
+      "answer": [
+        "B?C only"
+      ],
+      "explanation": "BC contains B?C. The determinant and dependent attribute for A?B are separated, so it is not directly projected onto either component."
+    },
+    {
+      "id": "db-fd-068",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a 3NF decomposition be both lossless and dependency preserving?",
+      "options": [
+        "Yes, synthesis guarantees these properties",
+        "No",
+        "Only if original is BCNF",
+        "Only if there is one relation"
+      ],
+      "answer": [
+        "Yes, synthesis guarantees these properties"
+      ],
+      "explanation": "The standard 3NF synthesis algorithm is designed to produce a lossless, dependency-preserving decomposition."
+    },
+    {
+      "id": "db-fd-069",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A BCNF decomposition algorithm repeatedly decomposes on violating FD X?Y. What property is guaranteed?",
+      "options": [
+        "Lossless join",
+        "Dependency preservation always",
+        "No redundancy",
+        "Unique decomposition"
+      ],
+      "answer": [
+        "Lossless join"
+      ],
+      "explanation": "The BCNF decomposition step is constructed to be lossless, although dependency preservation may be lost."
+    },
+    {
+      "id": "db-fd-070",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is a partial dependency when candidate key is AB?",
+      "options": [
+        "A?C where C is nonprime",
+        "AB?C",
+        "C?A",
+        "A?B"
+      ],
+      "answer": [
+        "A?C where C is nonprime"
+      ],
+      "explanation": "A is a proper subset of key AB, and C is nonprime; this is exactly a partial dependency causing 2NF violation."
+    },
+    {
+      "id": "db-fd-071",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If all candidate keys are single attribute, relation is automatically in:",
+      "options": [
+        "2NF, assuming 1NF",
+        "3NF",
+        "BCNF",
+        "All normal forms"
+      ],
+      "answer": [
+        "2NF, assuming 1NF"
+      ],
+      "explanation": "No key has a proper subset, so partial dependency cannot violate 2NF. Higher normal forms need separate checks."
+    },
+    {
+      "id": "db-fd-072",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has no nontrivial functional dependencies. What is its candidate key?",
+      "options": [
+        "All attributes together, if nonempty",
+        "Every singleton",
+        "No key ever",
+        "Any prime attribute"
+      ],
+      "answer": [
+        "All attributes together, if nonempty"
+      ],
+      "explanation": "With no nontrivial FDs, only the full attribute set determines every attribute; for a nonempty schema it is the minimal superkey."
+    },
+    {
+      "id": "db-fd-073",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is a superkey, what is X+?",
+      "options": [
+        "All attributes of the relation",
+        "Only X",
+        "Empty",
+        "Only RHS attributes"
+      ],
+      "answer": [
+        "All attributes of the relation"
+      ],
+      "explanation": "By definition, a superkey functionally determines every attribute in the schema."
+    },
+    {
+      "id": "db-fd-074",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation has key K and FD K?A. Is the FD trivial if A?K?",
+      "options": [
+        "No",
+        "Yes",
+        "Always",
+        "Only if A prime"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "The FD is nontrivial because its RHS attribute is not contained in the determinant."
+    },
+    {
+      "id": "db-fd-075",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the purpose of 4NF, beyond BCNF?",
+      "options": [
+        "Eliminate nontrivial multivalued dependency redundancy",
+        "Eliminate partial dependencies",
+        "Eliminate all FDs",
+        "Enforce atomic values"
+      ],
+      "answer": [
+        "Eliminate nontrivial multivalued dependency redundancy"
+      ],
+      "explanation": "Fourth normal form addresses independent multivalued facts that can create redundancy even when FDs satisfy BCNF."
+    },
+    {
+      "id": "db-fd-076",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In 4NF, for every nontrivial MVD X?Y, X must be:",
+      "options": [
+        "A superkey",
+        "A prime attribute",
+        "A foreign key",
+        "A singleton"
+      ],
+      "answer": [
+        "A superkey"
+      ],
+      "explanation": "4NF requires the determinant of every nontrivial multivalued dependency to be a superkey."
+    },
+    {
+      "id": "db-fd-077",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which decomposition addresses independent multivalued attributes Student??Hobby and Student??Language?",
+      "options": [
+        "Student-Hobby and Student-Language",
+        "Student-Hobby-Language only",
+        "Student only",
+        "No decomposition"
+      ],
+      "answer": [
+        "Student-Hobby and Student-Language"
+      ],
+      "explanation": "Separate relations avoid storing every hobby-language cross-product combination for a student."
+    },
+    {
+      "id": "db-fd-078",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B, B?C}, is A?BC implied?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if C?A",
+        "Only if B is key"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "A?B and transitivity give A?C; union combines A?B and A?C into A?BC."
+    },
+    {
+      "id": "db-fd-079",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For F={A?B, B?C}, is AC?B implied?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if C?A",
+        "Only if B is key"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "By augmentation of A?B with C, AC?BC, which implies AC?B by decomposition."
+    },
+    {
+      "id": "db-fd-080",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which dependency is implied by reflexivity alone?",
+      "options": [
+        "ABC?BC",
+        "A?B",
+        "??A",
+        "B?AC"
+      ],
+      "answer": [
+        "ABC?BC"
+      ],
+      "explanation": "BC is a subset of ABC, so the dependency follows directly from reflexivity."
+    },
+    {
+      "id": "db-fd-081",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A minimal cover has redundant FD X?A. What can be said?",
+      "options": [
+        "Removing it does not change F+",
+        "Removing it changes every key",
+        "It must be trivial",
+        "It is always a key"
+      ],
+      "answer": [
+        "Removing it does not change F+"
+      ],
+      "explanation": "Redundancy means the dependency is implied by the remaining set, preserving the closure."
+    },
+    {
+      "id": "db-fd-082",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does F+ denote?",
+      "options": [
+        "All functional dependencies logically implied by F",
+        "Only FDs explicitly listed",
+        "Candidate keys only",
+        "The attribute closure of one set"
+      ],
+      "answer": [
+        "All functional dependencies logically implied by F"
+      ],
+      "explanation": "The closure of an FD set is the set of every dependency derivable from it via Armstrong axioms."
+    },
+    {
+      "id": "db-fd-083",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a decomposition is lossless, what is guaranteed for every legal original instance?",
+      "options": [
+        "The natural join of projections reconstructs it exactly",
+        "All FDs are preserved",
+        "Every component is BCNF",
+        "No duplicate rows ever"
+      ],
+      "answer": [
+        "The natural join of projections reconstructs it exactly"
+      ],
+      "explanation": "Lossless join means decomposition and natural join preserve the original instance without spurious tuples."
+    },
+    {
+      "id": "db-fd-084",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B,B?C}. Decompose into AB and AC. Common attributes are:",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "AB"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "The intersection of schemas AB and AC is A. Since A?B, A determines AB, satisfying the binary lossless condition."
+    },
+    {
+      "id": "db-fd-085",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For previous AB and AC decomposition, is it lossless?",
+      "options": [
+        "Yes, A determines AB",
+        "No, A determines neither",
+        "Only if C?A",
+        "No, intersection empty"
+      ],
+      "answer": [
+        "Yes, A determines AB"
+      ],
+      "explanation": "The common attribute A functionally determines all attributes of AB, so the decomposition is lossless."
+    },
+    {
+      "id": "db-fd-086",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the canonical cover objective?",
+      "options": [
+        "Equivalent minimal FD set with singleton RHS and no extraneous or redundant parts",
+        "Largest possible FD set",
+        "Set of candidate keys",
+        "A lossless decomposition"
+      ],
+      "answer": [
+        "Equivalent minimal FD set with singleton RHS and no extraneous or redundant parts"
+      ],
+      "explanation": "A canonical cover preserves closure while simplifying the dependency set through splitting and redundancy removal."
+    },
+    {
+      "id": "db-fd-087",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In 3NF, a dependency X?A is acceptable with non-superkey X when:",
+      "options": [
+        "A is prime",
+        "A is nonprime",
+        "X is empty",
+        "A is a foreign key"
+      ],
+      "answer": [
+        "A is prime"
+      ],
+      "explanation": "The 3NF alternative to a superkey determinant permits a prime attribute on the right-hand side."
+    },
+    {
+      "id": "db-fd-088",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), keys AB and AC. Is B prime?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if B is key",
+        "Cannot tell"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "B belongs to candidate key AB, so it is prime even though it is not itself a key."
+    },
+    {
+      "id": "db-fd-089",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B, B?C}. What is B+?",
+      "options": [
+        "BC",
+        "ABC",
+        "B",
+        "AC"
+      ],
+      "answer": [
+        "BC"
+      ],
+      "explanation": "Starting from B, apply B?C; no dependency derives A."
+    },
+    {
+      "id": "db-fd-090",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can an attribute absent from all candidate keys be prime?",
+      "options": [
+        "No, by definition",
+        "Yes, always",
+        "Only in BCNF",
+        "Only if nullable"
+      ],
+      "answer": [
+        "No, by definition"
+      ],
+      "explanation": "Prime means belonging to at least one candidate key, so an attribute absent from all keys is nonprime."
+    },
+    {
+      "id": "db-fd-091",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A decomposition has a relation containing a candidate key and is 3NF synthesized. What key guarantee follows?",
+      "options": [
+        "A key of original schema is represented in some component",
+        "Every component has same key",
+        "All candidate keys are preserved",
+        "BCNF follows"
+      ],
+      "answer": [
+        "A key of original schema is represented in some component"
+      ],
+      "explanation": "The synthesis algorithm includes a key relation when needed to ensure the decomposition is lossless."
+    },
+    {
+      "id": "db-fd-092",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which FD violates BCNF in R(A,B,C) where keys are AC and BC?",
+      "options": [
+        "A?B",
+        "AC?B",
+        "BC?A",
+        "AB?C"
+      ],
+      "answer": [
+        "A?B"
+      ],
+      "explanation": "A+={A,B}, not the whole schema, so A is not a superkey; the nontrivial FD violates BCNF."
+    },
+    {
+      "id": "db-fd-093",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For that relation with keys AC and BC, does A?B violate 3NF?",
+      "options": [
+        "No, because B is prime",
+        "Yes, because A not key",
+        "Yes, B nonprime",
+        "No, because trivial"
+      ],
+      "answer": [
+        "No, because B is prime"
+      ],
+      "explanation": "B belongs to candidate key BC, so it is prime. 3NF permits the dependency even though A is not a superkey."
+    },
+    {
+      "id": "db-fd-094",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R decomposes to R1,R2 and common attributes form a key of both components, decomposition is:",
+      "options": [
+        "Lossless",
+        "Always dependency preserving",
+        "Always BCNF",
+        "Always lossy"
+      ],
+      "answer": [
+        "Lossless"
+      ],
+      "explanation": "If the intersection determines each component, the binary join cannot combine incompatible tuples into spurious rows."
+    },
+    {
+      "id": "db-fd-095",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the main distinction between lossless join and dependency preservation?",
+      "options": [
+        "Reconstruction correctness vs local constraint enforcement",
+        "They are identical",
+        "Both mean no redundancy",
+        "One applies only to SQL"
+      ],
+      "answer": [
+        "Reconstruction correctness vs local constraint enforcement"
+      ],
+      "explanation": "Losslessness concerns exact reconstruction of instances; dependency preservation concerns checking FDs on components without joining."
+    },
+    {
+      "id": "db-fd-096",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If F has A?B and A?C, does A?BC follow?",
+      "options": [
+        "Yes, by union",
+        "No",
+        "Only if B=C",
+        "Only if A key"
+      ],
+      "answer": [
+        "Yes, by union"
+      ],
+      "explanation": "The union rule combines dependencies with the same determinant into one dependency with combined RHS."
+    },
+    {
+      "id": "db-fd-097",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does 2NF require eliminating transitive dependencies?",
+      "options": [
+        "No, that is handled by 3NF",
+        "Yes, always",
+        "Only BCNF",
+        "It prohibits keys"
+      ],
+      "answer": [
+        "No, that is handled by 3NF"
+      ],
+      "explanation": "2NF removes partial dependencies on a proper subset of a candidate key; 3NF addresses transitive nonprime dependencies."
+    },
+    {
+      "id": "db-fd-098",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can BCNF decomposition introduce more relations than the original schema?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if no dependencies",
+        "Only with NULL"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Repeated decomposition on violating dependencies may split one schema into multiple component relations."
+    },
+    {
+      "id": "db-fd-099",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A?B and B?A, what can be said about closures A+ and B+?",
+      "options": [
+        "They contain each other?s attributes and are equal if no other FDs distinguish them",
+        "They are disjoint",
+        "A+ must be all attributes",
+        "B+ must be empty"
+      ],
+      "answer": [
+        "They contain each other?s attributes and are equal if no other FDs distinguish them"
+      ],
+      "explanation": "The stated dependencies place A and B in both closures; additional dependencies can add further attributes, but the two closures remain mutually containing and equal."
+    },
+    {
+      "id": "db-fd-100",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "R(A,B,C), F={A?B, B?C}. Which FD is implied by augmentation from A?B using C?",
+      "options": [
+        "AC?BC",
+        "C?A",
+        "B?AC",
+        "A?C only"
+      ],
+      "answer": [
+        "AC?BC"
+      ],
+      "explanation": "Augmentation adds the same attribute set to both sides: A?B yields AC?BC. Transitivity separately gives A?C."
+    }
+  ]
+}

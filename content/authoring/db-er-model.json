@@ -1,0 +1,1585 @@
+{
+  "topicIndex": 0,
+  "questions": [
+    {
+      "id": "db-er-001",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A hospital must retain a prescription after the patient record is deleted. It has date and dosage and refers to a drug. How should it be modeled?",
+      "options": [
+        "Prescription entity related to Patient and Drug",
+        "Patient attribute",
+        "Weak entity owned only by Drug",
+        "Derived Patient attribute"
+      ],
+      "answer": [
+        "Prescription entity related to Patient and Drug"
+      ],
+      "explanation": "Prescription has its own data and associations to patient and drug, so it has independent entity-like structure."
+    },
+    {
+      "id": "db-er-002",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A course may require many prerequisite courses, and may itself be prerequisite for many others. Choose the ER construct.",
+      "options": [
+        "Recursive many-to-many relationship on COURSE with role names",
+        "One-to-one relationship",
+        "Multivalued string attribute",
+        "Weak entity"
+      ],
+      "answer": [
+        "Recursive many-to-many relationship on COURSE with role names"
+      ],
+      "explanation": "Both ends refer to COURSE; role names distinguish prerequisite and dependent courses, while many-to-many captures the rule."
+    },
+    {
+      "id": "db-er-003",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A user can store an arbitrary number of email addresses. Which ER designs can represent this without a fixed maximum?",
+      "options": [
+        "Multivalued Email attribute of USER",
+        "Separate EMAIL entity related to USER",
+        "Email1, Email2, Email3 columns",
+        "Email derived from UserID"
+      ],
+      "answer": [
+        "Multivalued Email attribute of USER",
+        "Separate EMAIL entity related to USER"
+      ],
+      "explanation": "A multivalued attribute is a direct ER representation; a separate entity is useful when addresses have properties or independent identity. Repeated columns impose an arbitrary limit."
+    },
+    {
+      "id": "db-er-004",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A copy number is unique only within its book. Which key identifies COPY?",
+      "options": [
+        "(ISBN, CopyNo)",
+        "CopyNo",
+        "ISBN alone",
+        "(ISBN, Publisher, Shelf)"
+      ],
+      "answer": [
+        "(ISBN, CopyNo)"
+      ],
+      "explanation": "CopyNo is a partial key; combine it with the owning book key to identify each copy."
+    },
+    {
+      "id": "db-er-005",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity has a one-attribute owner key and a two-attribute partial key. How many attributes form its mapped primary key?",
+      "answer": [
+        "3"
+      ],
+      "explanation": "The weak entity key concatenates all owner-key attributes and partial-key attributes: one plus two equals three."
+    },
+    {
+      "id": "db-er-006",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which participation constraint is required for a weak entity in its identifying relationship?",
+      "options": [
+        "Weak entity has total participation",
+        "Owner has total participation",
+        "Both must be total",
+        "Neither is total"
+      ],
+      "answer": [
+        "Weak entity has total participation"
+      ],
+      "explanation": "A weak entity requires an owner for existence and identification, so every weak entity participates in the identifying relationship."
+    },
+    {
+      "id": "db-er-007",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "MANAGES(Employee, Department) has StartDate. When can StartDate be stored on EMPLOYEE?",
+      "options": [
+        "When each employee manages at most one department",
+        "Always, even for many-to-many",
+        "Never; relationship attributes cannot be mapped",
+        "Only when Department is weak"
+      ],
+      "answer": [
+        "When each employee manages at most one department"
+      ],
+      "explanation": "StartDate depends on the association; it can be placed on the employee row when the employee key determines at most one managed department."
+    },
+    {
+      "id": "db-er-008",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Every employee works for one department; a department has many employees. Where does DepartmentID go?",
+      "options": [
+        "EMPLOYEE as a foreign key",
+        "DEPARTMENT as a list of employees",
+        "A separate row per employee",
+        "Neither relation"
+      ],
+      "answer": [
+        "EMPLOYEE as a foreign key"
+      ],
+      "explanation": "In a one-to-many mapping, store the one-side key on the many-side relation."
+    },
+    {
+      "id": "db-er-009",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Teams and players have a many-to-many membership; jersey number is season-specific. Choose the mapping.",
+      "options": [
+        "MEMBERSHIP(TeamID, PlayerID, Season, JerseyNo)",
+        "TeamID in PLAYER only",
+        "PlayerID in TEAM only",
+        "JerseyNo in PLAYER"
+      ],
+      "answer": [
+        "MEMBERSHIP(TeamID, PlayerID, Season, JerseyNo)"
+      ],
+      "explanation": "The association and jersey number vary by team-player-season, so an associative relation stores both keys, season and relationship data."
+    },
+    {
+      "id": "db-er-010",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A department may have no employees, but each employee must belong to one department. Minimum participation (Department, Employee)?",
+      "options": [
+        "(0,1)",
+        "(1,0)",
+        "(1,1)",
+        "(0,0)"
+      ],
+      "answer": [
+        "(0,1)"
+      ],
+      "explanation": "A department can have zero employees; an employee must participate at least once by belonging to a department."
+    },
+    {
+      "id": "db-er-011",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Each passport belongs to one person; a person has at most one passport. If Passport stores PersonID, what enforces one-to-one?",
+      "options": [
+        "UNIQUE on Passport.PersonID",
+        "No constraint on PersonID",
+        "UNIQUE on PassportID only",
+        "A CHECK on passport expiry"
+      ],
+      "answer": [
+        "UNIQUE on Passport.PersonID"
+      ],
+      "explanation": "The foreign key identifies the owner; uniqueness on PersonID prevents one person from owning multiple passport rows."
+    },
+    {
+      "id": "db-er-012",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "ACCOUNT is specialized into SAVINGS and CHECKING with total, disjoint constraints. Which statements follow?",
+      "options": [
+        "Every account is in at least one subtype",
+        "No account is in both subtypes",
+        "Every account is in exactly one subtype",
+        "Some account may be in neither"
+      ],
+      "answer": [
+        "Every account is in at least one subtype",
+        "No account is in both subtypes",
+        "Every account is in exactly one subtype"
+      ],
+      "explanation": "Totality requires at least one subtype; disjointness permits at most one. Together, each account belongs to exactly one subtype."
+    },
+    {
+      "id": "db-er-013",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Each employee has at most one supervisor; supervisors may supervise many. What is a compact mapping?",
+      "options": [
+        "Nullable self-referencing SupervisorID in EMPLOYEE",
+        "List subordinate IDs in every row",
+        "Separate entity for each supervisor",
+        "Duplicate the EMPLOYEE relation"
+      ],
+      "answer": [
+        "Nullable self-referencing SupervisorID in EMPLOYEE"
+      ],
+      "explanation": "This recursive one-to-many relationship maps to a self-referencing foreign key on the subordinate row; NULL permits a top-level employee."
+    },
+    {
+      "id": "db-er-014",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why may the three binary projections of SUPPLIES(Supplier, Part, Project) be insufficient?",
+      "options": [
+        "They may recombine pairs into triples that never occurred",
+        "Binary relations cannot contain keys",
+        "Ternary relations cannot have attributes",
+        "A supplier can supply only one part"
+      ],
+      "answer": [
+        "They may recombine pairs into triples that never occurred"
+      ],
+      "explanation": "Pairwise projections can lose the correlation among all three participants and produce spurious triples when recombined."
+    },
+    {
+      "id": "db-er-015",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 1:1 relationship is optional on both sides. If PERSON has a foreign key to PASSPORT, what properties are appropriate?",
+      "options": [
+        "Nullable and UNIQUE",
+        "NOT NULL and non-unique",
+        "Multivalued and nullable",
+        "Neither foreign key nor uniqueness"
+      ],
+      "answer": [
+        "Nullable and UNIQUE"
+      ],
+      "explanation": "Optional participation permits NULL; uniqueness enforces that at most one person references a given passport."
+    },
+    {
+      "id": "db-er-016",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A student may retake a course in different terms. Which key identifies one registration?",
+      "options": [
+        "(StudentID, CourseID, Term)",
+        "(StudentID, CourseID)",
+        "StudentID alone",
+        "(CourseID, Grade)"
+      ],
+      "answer": [
+        "(StudentID, CourseID, Term)"
+      ],
+      "explanation": "Term distinguishes repeat registrations of the same student-course pair, so all three attributes form the stated key."
+    },
+    {
+      "id": "db-er-017",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Two dependents of one employee may share a name. What is needed in the mapped dependent relation?",
+      "options": [
+        "An additional discriminator such as DependentNo",
+        "EmployeeID alone as key",
+        "DependentName alone as key",
+        "No key is needed"
+      ],
+      "answer": [
+        "An additional discriminator such as DependentNo"
+      ],
+      "explanation": "Owner key and name may repeat; a discriminator is needed to uniquely identify dependent rows under one owner."
+    },
+    {
+      "id": "db-er-018",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Users query City independently from an address consisting of Street, City and PostalCode. Model Address as:",
+      "options": [
+        "Composite attribute with Street, City and PostalCode components",
+        "Atomic text only",
+        "Weak entity for City",
+        "Relationship to PostalCode"
+      ],
+      "answer": [
+        "Composite attribute with Street, City and PostalCode components"
+      ],
+      "explanation": "A composite attribute groups the address while exposing components needed for independent queries."
+    },
+    {
+      "id": "db-er-019",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PERSON participates twice in DONATES_TO, as donor and recipient. How are the roles distinguished?",
+      "options": [
+        "Role names Donor and Recipient",
+        "Two unrelated PERSON entity sets",
+        "Two primary keys on PERSON",
+        "A multivalued relationship"
+      ],
+      "answer": [
+        "Role names Donor and Recipient"
+      ],
+      "explanation": "Role names distinguish the two participations of the same entity set in a recursive relationship."
+    },
+    {
+      "id": "db-er-020",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about ER cardinality and participation are true?",
+      "options": [
+        "A 1:1 maximum does not imply total participation",
+        "Total participation specifies a minimum of one",
+        "A many-to-one constraint limits the number of related entities on the many side",
+        "Min-max notation can specify both lower and upper bounds"
+      ],
+      "answer": [
+        "A 1:1 maximum does not imply total participation",
+        "Total participation specifies a minimum of one",
+        "Min-max notation can specify both lower and upper bounds"
+      ],
+      "explanation": "Maximum cardinality and minimum participation are separate. Min-max notation expresses both; a many-to-one constraint limits partners per entity on the one side role."
+    },
+    {
+      "id": "db-er-021",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak ROOM has partial key RoomNo and owner BUILDING key BuildingID. What is the full room key?",
+      "options": [
+        "(BuildingID, RoomNo)",
+        "RoomNo",
+        "BuildingID",
+        "(BuildingName, RoomNo)"
+      ],
+      "answer": [
+        "(BuildingID, RoomNo)"
+      ],
+      "explanation": "A weak entity key combines the owner key and its partial key; descriptive attributes are not needed."
+    },
+    {
+      "id": "db-er-022",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "AUTHORS connects BOOK and AUTHOR many-to-many and has no relationship attributes. What relation is standard?",
+      "options": [
+        "AUTHORS(BookID, AuthorID) with both foreign keys",
+        "BOOK.AuthorID only",
+        "AUTHOR.BookID only",
+        "Text list in BOOK"
+      ],
+      "answer": [
+        "AUTHORS(BookID, AuthorID) with both foreign keys"
+      ],
+      "explanation": "An M:N relationship maps to a separate relation containing the primary keys of both participating entity sets."
+    },
+    {
+      "id": "db-er-023",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Order Total is the sum of its line-item amounts. Which design avoids inconsistent redundancy?",
+      "options": [
+        "Derive Total from line items when queried",
+        "Store an independent total with no update rule",
+        "Make Total the order key",
+        "Use a weak entity per total"
+      ],
+      "answer": [
+        "Derive Total from line items when queried"
+      ],
+      "explanation": "A derived value should be computed from the source facts; storing both values risks inconsistency after line-item updates."
+    },
+    {
+      "id": "db-er-024",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A min-max constraint (0,3) on PROJECT participation means each project may participate in:",
+      "options": [
+        "Zero, one, two or three relationship instances",
+        "Exactly three instances",
+        "At least one instance",
+        "Any number of instances"
+      ],
+      "answer": [
+        "Zero, one, two or three relationship instances"
+      ],
+      "explanation": "The lower bound permits zero participation and the upper bound limits participation to three."
+    },
+    {
+      "id": "db-er-025",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship connects four entity sets. What is the degree of this relationship?",
+      "answer": [
+        "4"
+      ],
+      "explanation": "The degree of an n-ary relationship is the number of participating entity sets; four entity sets give degree four."
+    },
+    {
+      "id": "db-er-026",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which key should distinguish repeated registrations of the same student in the same course?",
+      "options": [
+        "(StudentID, CourseID, Term)",
+        "(StudentID, CourseID)",
+        "StudentID",
+        "Grade"
+      ],
+      "answer": [
+        "(StudentID, CourseID, Term)"
+      ],
+      "explanation": "Term separates repeated attempts; the student-course pair alone does not identify a registration."
+    },
+    {
+      "id": "db-er-027",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity needs two owners for identification. What belongs in its key?",
+      "options": [
+        "Both owner keys and its partial key",
+        "Only the partial key",
+        "Only the first owner key",
+        "Only the second owner key"
+      ],
+      "answer": [
+        "Both owner keys and its partial key"
+      ],
+      "explanation": "Its identity rule requires both owners, so include both owner keys and the discriminator."
+    },
+    {
+      "id": "db-er-028",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When can a relationship attribute not be moved to one participating entity without losing information?",
+      "options": [
+        "When it varies across pairs involving that entity",
+        "When the relationship is one-to-one",
+        "When it is numeric",
+        "When both entities have keys"
+      ],
+      "answer": [
+        "When it varies across pairs involving that entity"
+      ],
+      "explanation": "A pair-dependent value must remain with the relationship because one entity can have different values for different partners."
+    },
+    {
+      "id": "db-er-029",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Every section has one instructor; an instructor may teach many sections. Where does InstructorID belong?",
+      "options": [
+        "SECTION",
+        "INSTRUCTOR as a single SectionID",
+        "A list on INSTRUCTOR",
+        "A separate relation is always required"
+      ],
+      "answer": [
+        "SECTION"
+      ],
+      "explanation": "The section is on the many side, so it stores a foreign key to the instructor."
+    },
+    {
+      "id": "db-er-030",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 1:1 relationship is optional on both sides. What enforces its maximum when represented by a foreign key?",
+      "options": [
+        "UNIQUE on a nullable foreign key",
+        "NOT NULL alone",
+        "No constraint",
+        "A multivalued foreign key"
+      ],
+      "answer": [
+        "UNIQUE on a nullable foreign key"
+      ],
+      "explanation": "UNIQUE limits each referenced entity to one match; nullable represents optional participation."
+    },
+    {
+      "id": "db-er-031",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Each employee must reference a department. Which constraint belongs on EMPLOYEE.DeptID?",
+      "options": [
+        "NOT NULL foreign key",
+        "Nullable text field",
+        "UNIQUE foreign key",
+        "Multivalued foreign key"
+      ],
+      "answer": [
+        "NOT NULL foreign key"
+      ],
+      "explanation": "The foreign key ensures a valid department and NOT NULL enforces mandatory employee participation."
+    },
+    {
+      "id": "db-er-032",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "One grade is recorded per student-course-semester triple. What is a natural relationship key?",
+      "options": [
+        "(StudentID, CourseID, Semester)",
+        "(StudentID, CourseID)",
+        "Grade",
+        "Semester alone"
+      ],
+      "answer": [
+        "(StudentID, CourseID, Semester)"
+      ],
+      "explanation": "The grade belongs to the full triple; all three identifiers distinguish one enrollment instance."
+    },
+    {
+      "id": "db-er-033",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Role varies by employee-project pair. Where should Role be stored?",
+      "options": [
+        "In the Employee-Project associative relation",
+        "In EMPLOYEE only",
+        "In PROJECT only",
+        "As derived salary data"
+      ],
+      "answer": [
+        "In the Employee-Project associative relation"
+      ],
+      "explanation": "Role describes the association and can vary for an employee across projects."
+    },
+    {
+      "id": "db-er-034",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can pairwise projections of a ternary relationship be lossy?",
+      "options": [
+        "They may recombine pairs into triples that never occurred",
+        "They remove all primary keys",
+        "They cannot store strings",
+        "They always eliminate attributes"
+      ],
+      "answer": [
+        "They may recombine pairs into triples that never occurred"
+      ],
+      "explanation": "Pairwise projections may lose the correlation among all three participants and create spurious combinations when joined."
+    },
+    {
+      "id": "db-er-035",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A subtype relation uses the superclass primary key. What second role does that key serve?",
+      "options": [
+        "Foreign key to the superclass row",
+        "Partial key of the superclass",
+        "Unrelated candidate key",
+        "Multivalued discriminator"
+      ],
+      "answer": [
+        "Foreign key to the superclass row"
+      ],
+      "explanation": "The subtype row corresponds to an existing superclass tuple, so the inherited key also references it."
+    },
+    {
+      "id": "db-er-036",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a total, overlapping specialization, which statement is true?",
+      "options": [
+        "Every superclass instance belongs to one or more subtypes",
+        "Every instance belongs to exactly one subtype",
+        "Some instances may belong to none",
+        "No instance can belong to two subtypes"
+      ],
+      "answer": [
+        "Every superclass instance belongs to one or more subtypes"
+      ],
+      "explanation": "Total means at least one subtype; overlapping allows multiple subtype memberships."
+    },
+    {
+      "id": "db-er-037",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A library edition is identified within a book by EditionNo and Language. Which key is plausible?",
+      "options": [
+        "(ISBN, EditionNo, Language)",
+        "EditionNo",
+        "Language",
+        "ISBN alone"
+      ],
+      "answer": [
+        "(ISBN, EditionNo, Language)"
+      ],
+      "explanation": "The book key plus its local edition discriminators uniquely identifies an edition."
+    },
+    {
+      "id": "db-er-038",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may Appointment be modeled as an entity?",
+      "options": [
+        "It has identity and may be referenced by other records",
+        "Entities cannot have dates",
+        "Relationships cannot have attributes",
+        "It connects no participants"
+      ],
+      "answer": [
+        "It has identity and may be referenced by other records"
+      ],
+      "explanation": "Appointments can have their own date/status and links to patient and clinician; other records may refer to them."
+    },
+    {
+      "id": "db-er-039",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A customer has addresses with labels and validity intervals. Which ER model is strongest?",
+      "options": [
+        "ADDRESS entity related to CUSTOMER",
+        "One atomic address string",
+        "Fixed Address1 and Address2 columns",
+        "Derived address from customer name"
+      ],
+      "answer": [
+        "ADDRESS entity related to CUSTOMER"
+      ],
+      "explanation": "Address instances have their own attributes and can be numerous, favoring a related entity."
+    },
+    {
+      "id": "db-er-040",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 1:N AUTHOR-BOOK relationship has ContractDate; each book has one author. Where can the date be placed?",
+      "options": [
+        "BOOK with AuthorID",
+        "AUTHOR only",
+        "A separate relation is mandatory",
+        "Discard it"
+      ],
+      "answer": [
+        "BOOK with AuthorID"
+      ],
+      "explanation": "ContractDate is specific to the author-book association and can be stored on the many-side BOOK tuple."
+    },
+    {
+      "id": "db-er-041",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a weak entity partial key guarantee?",
+      "options": [
+        "Uniqueness among weak entities with the same owner",
+        "Global uniqueness across all owners",
+        "Referential integrity by itself",
+        "Uniqueness of the owner"
+      ],
+      "answer": [
+        "Uniqueness among weak entities with the same owner"
+      ],
+      "explanation": "A partial key distinguishes weak entities within one owner; different owners may reuse the same value."
+    },
+    {
+      "id": "db-er-042",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Each employee has at most one department; a department can have many employees. Cardinality from EMPLOYEE to DEPARTMENT?",
+      "options": [
+        "Many-to-one",
+        "One-to-one",
+        "One-to-many",
+        "Many-to-many"
+      ],
+      "answer": [
+        "Many-to-one"
+      ],
+      "explanation": "Many employees can map to the same department, while each employee maps to at most one."
+    },
+    {
+      "id": "db-er-043",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A multivalued Skill attribute is mapped to a relation. What key is generally used?",
+      "options": [
+        "(EmployeeID, Skill)",
+        "Skill alone always",
+        "EmployeeID alone",
+        "(EmployeeID, Salary)"
+      ],
+      "answer": [
+        "(EmployeeID, Skill)"
+      ],
+      "explanation": "The owner key links the value to its employee; the pair identifies one skill occurrence per employee."
+    },
+    {
+      "id": "db-er-044",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which design avoids stale age values when birthdays pass?",
+      "options": [
+        "Store DateOfBirth and derive Age",
+        "Store both independently",
+        "Use Age as a primary key",
+        "Store neither"
+      ],
+      "answer": [
+        "Store DateOfBirth and derive Age"
+      ],
+      "explanation": "Age changes over time and is derivable from date of birth, so storing both risks inconsistency."
+    },
+    {
+      "id": "db-er-045",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nullable UNIQUE foreign key in a 1:1 mapping directly provides which properties?",
+      "options": [
+        "Referential validity, at-most-one reference and optionality",
+        "Mandatory participation on both sides",
+        "Many-to-many cardinality",
+        "Total participation on the referenced side"
+      ],
+      "answer": [
+        "Referential validity, at-most-one reference and optionality"
+      ],
+      "explanation": "The FK enforces validity, UNIQUE enforces the maximum, and NULL permits optional participation."
+    },
+    {
+      "id": "db-er-046",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does min-max (0,1) mean for an entity?s participation?",
+      "options": [
+        "Optional participation in at most one relationship instance",
+        "Exactly one participation",
+        "At least one with no upper bound",
+        "Unbounded participation"
+      ],
+      "answer": [
+        "Optional participation in at most one relationship instance"
+      ],
+      "explanation": "The minimum zero allows no relationship instance; maximum one prevents more than one."
+    },
+    {
+      "id": "db-er-047",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A project-department association has its own Budget. Which relation represents it?",
+      "options": [
+        "PROJECT_DEPARTMENT(ProjectID, DepartmentID, Budget)",
+        "PROJECT with one DepartmentID",
+        "DEPARTMENT with one ProjectID",
+        "Budget on PROJECT only"
+      ],
+      "answer": [
+        "PROJECT_DEPARTMENT(ProjectID, DepartmentID, Budget)"
+      ],
+      "explanation": "The relationship is many-to-many and Budget depends on the pair, so the associative relation stores it."
+    },
+    {
+      "id": "db-er-048",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is a one-to-many identifying relationship from OWNER to weak entity mapped?",
+      "options": [
+        "Owner key goes in weak relation and joins its primary key",
+        "Weak relation omits owner key",
+        "Owner stores every weak attribute",
+        "Always discard identifying relation"
+      ],
+      "answer": [
+        "Owner key goes in weak relation and joins its primary key"
+      ],
+      "explanation": "The weak relation stores owner key as a foreign key and combines it with the partial key."
+    },
+    {
+      "id": "db-er-049",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A specialization is partial and disjoint. May a superclass instance belong to no subtype?",
+      "options": [
+        "Yes",
+        "No, disjoint implies total",
+        "No, all specializations are total",
+        "Only if it belongs to both"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Partial coverage permits no subtype membership; disjointness only forbids membership in multiple subtypes."
+    },
+    {
+      "id": "db-er-050",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which relationship maps directly to a single foreign key on one side?",
+      "options": [
+        "One-to-many with the key on the many side",
+        "Many-to-many with no attributes",
+        "Ternary relationship with no constraints",
+        "Any relationship regardless of cardinality"
+      ],
+      "answer": [
+        "One-to-many with the key on the many side"
+      ],
+      "explanation": "A one-to-many relationship can normally be represented with one-side key stored on the many-side relation."
+    },
+    {
+      "id": "db-er-051",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When does the many-to-many relationship between Employee and Project need a separate relation?",
+      "options": [
+        "For each employee-project pair that participates",
+        "Never if it has no attributes",
+        "Only when Employee is weak",
+        "Only when Project has total participation"
+      ],
+      "answer": [
+        "For each employee-project pair that participates"
+      ],
+      "explanation": "An M:N association is represented by a relation containing the keys of both participating entity sets."
+    },
+    {
+      "id": "db-er-052",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A department can have any number of employees, including zero; every employee belongs to exactly one department. What is the min-max on the employee end?",
+      "options": [
+        "(1,1)",
+        "(0,N)",
+        "(1,N)",
+        "(0,1)"
+      ],
+      "answer": [
+        "(1,1)"
+      ],
+      "explanation": "Each employee must have one department, giving minimum and maximum one for its participation."
+    },
+    {
+      "id": "db-er-053",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A recursive relationship has one manager per employee, while a manager may manage many employees. What is the maximum pair?",
+      "options": [
+        "(Employee, manager) is many-to-one",
+        "One-to-one",
+        "Many-to-many",
+        "One-to-many from employee to manager"
+      ],
+      "answer": [
+        "(Employee, manager) is many-to-one"
+      ],
+      "explanation": "Many employees can refer to one manager; each employee has at most one manager."
+    },
+    {
+      "id": "db-er-054",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An ER relationship has total participation on entity X. What lower bound does that imply?",
+      "options": [
+        "At least one relationship instance per X",
+        "Exactly one relationship instance per X",
+        "At most one relationship instance per X",
+        "No constraint on X"
+      ],
+      "answer": [
+        "At least one relationship instance per X"
+      ],
+      "explanation": "Total participation sets a minimum of one, while maximum cardinality is specified separately."
+    },
+    {
+      "id": "db-er-055",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity?s discriminator is unique only within its owner. What is it called?",
+      "options": [
+        "Partial key",
+        "Foreign key",
+        "Superkey of the whole database",
+        "Derived key"
+      ],
+      "answer": [
+        "Partial key"
+      ],
+      "explanation": "The discriminator uniquely distinguishes weak entities belonging to the same owner, so it is a partial key."
+    },
+    {
+      "id": "db-er-056",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A subtype table stores only the superclass key and subtype-specific attributes. What is the key?s role?",
+      "options": [
+        "Primary key and foreign key to superclass",
+        "Partial key only",
+        "Foreign key to an unrelated subtype",
+        "Relationship attribute"
+      ],
+      "answer": [
+        "Primary key and foreign key to superclass"
+      ],
+      "explanation": "The inherited key identifies the subtype row and references the corresponding superclass row."
+    },
+    {
+      "id": "db-er-057",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship between Supplier, Part and Project records which supplier provides a part for a project. What is its degree?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Degree counts participating entity sets; Supplier, Part and Project make a ternary relationship."
+    },
+    {
+      "id": "db-er-058",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 1:1 mapping stores AID as a foreign key in B. Which condition ensures one B cannot reference the same A as another B?",
+      "options": [
+        "UNIQUE(AID) on B",
+        "NOT NULL(AID) only",
+        "CHECK(AID > 0)",
+        "DEFAULT AID"
+      ],
+      "answer": [
+        "UNIQUE(AID) on B"
+      ],
+      "explanation": "A unique constraint on the referencing key enforces the one-to-one maximum."
+    },
+    {
+      "id": "db-er-059",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship attribute depends only on one entity key, not on the other participant. Where should it usually be stored?",
+      "options": [
+        "On the entity whose key determines it",
+        "In every relationship tuple",
+        "As a key of both entities",
+        "As a weak entity"
+      ],
+      "answer": [
+        "On the entity whose key determines it"
+      ],
+      "explanation": "If functionally determined by one entity alone, it belongs on that entity rather than being redundantly repeated on associations."
+    },
+    {
+      "id": "db-er-060",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A multivalued attribute has a property of its own, such as a phone number?s verification date. What design is suitable?",
+      "options": [
+        "A related Phone entity with VerificationDate",
+        "A fixed Phone1 and Phone2 column pair",
+        "A derived attribute",
+        "A primary key on the owner alone"
+      ],
+      "answer": [
+        "A related Phone entity with VerificationDate"
+      ],
+      "explanation": "A separate entity can carry attributes of each value and a relationship to its owner."
+    },
+    {
+      "id": "db-er-061",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity has owner key (BuildingID, WingNo) and partial key RoomNo. What is its primary key?",
+      "options": [
+        "(BuildingID, WingNo, RoomNo)",
+        "(RoomNo)",
+        "(BuildingID, RoomNo)",
+        "(WingNo, RoomNo)"
+      ],
+      "answer": [
+        "(BuildingID, WingNo, RoomNo)"
+      ],
+      "explanation": "All owner-key attributes are combined with the weak entity?s partial key."
+    },
+    {
+      "id": "db-er-062",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship is one-to-many from A to B and B participation is partial. What can a B row contain?",
+      "options": [
+        "A NULL foreign key if it has no related A",
+        "Multiple A foreign keys in a list",
+        "No primary key",
+        "A non-null unique key to B"
+      ],
+      "answer": [
+        "A NULL foreign key if it has no related A"
+      ],
+      "explanation": "Partial participation permits a B entity to be unrelated, represented by a nullable foreign key in B."
+    },
+    {
+      "id": "db-er-063",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a total, disjoint specialization, what subtype membership count does each superclass entity have?",
+      "options": [
+        "Exactly one",
+        "Zero or one",
+        "One or more",
+        "Any number including zero"
+      ],
+      "answer": [
+        "Exactly one"
+      ],
+      "explanation": "Total enforces at least one subtype; disjoint enforces at most one."
+    },
+    {
+      "id": "db-er-064",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A flight leg is uniquely numbered only within a flight. What modeling pattern fits?",
+      "options": [
+        "Weak entity LEG owned by FLIGHT",
+        "Strong entity with LegNo globally unique",
+        "Derived attribute of FLIGHT",
+        "Recursive relationship on FLIGHT"
+      ],
+      "answer": [
+        "Weak entity LEG owned by FLIGHT"
+      ],
+      "explanation": "The local leg number is a partial key; Flight key plus LegNo identifies the leg."
+    },
+    {
+      "id": "db-er-065",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A student-course association stores Grade, but grade differs each semester. Which attribute must be added to distinguish repeated associations?",
+      "options": [
+        "Semester or AttemptID",
+        "StudentName",
+        "CourseTitle",
+        "Grade alone"
+      ],
+      "answer": [
+        "Semester or AttemptID"
+      ],
+      "explanation": "The same student-course pair can recur, so the relationship key needs a term or attempt discriminator."
+    },
+    {
+      "id": "db-er-066",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which ER property is expressed by a double line between an entity set and relationship set in common Chen notation?",
+      "options": [
+        "Total participation",
+        "One-to-one maximum",
+        "Weak entity partial key",
+        "Relationship degree"
+      ],
+      "answer": [
+        "Total participation"
+      ],
+      "explanation": "A double line denotes total participation, a minimum-cardinality constraint."
+    },
+    {
+      "id": "db-er-067",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A department may have many projects; a project belongs to exactly one department. Which key placement is standard?",
+      "options": [
+        "DeptID foreign key in PROJECT",
+        "ProjectID foreign key in DEPARTMENT as one column",
+        "A join table is mandatory",
+        "Department name in PROJECT as primary key"
+      ],
+      "answer": [
+        "DeptID foreign key in PROJECT"
+      ],
+      "explanation": "The project is on the many side, so it stores the department key and can declare it NOT NULL."
+    },
+    {
+      "id": "db-er-068",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A person may have several addresses, and addresses have independent postal validation status. Which design avoids repeating address columns?",
+      "options": [
+        "ADDRESS relation with PersonID and address attributes",
+        "PERSON(Address1, Address2, Address3)",
+        "One address text field",
+        "Postal status as a person key"
+      ],
+      "answer": [
+        "ADDRESS relation with PersonID and address attributes"
+      ],
+      "explanation": "A separate relation supports an unbounded number of address tuples and their own status."
+    },
+    {
+      "id": "db-er-069",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship has maximum one on the X side and many on the Y side. Which dependency follows for relationship tuples?",
+      "options": [
+        "X key determines Y key",
+        "Y key determines X key",
+        "Neither key can determine the other",
+        "Both keys are equal"
+      ],
+      "answer": [
+        "X key determines Y key"
+      ],
+      "explanation": "At most one Y is associated with each X, so the X-side key determines the Y-side key."
+    },
+    {
+      "id": "db-er-070",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a 1:N relationship, storing the 1-side key in the N-side relation can represent which fact compactly?",
+      "options": [
+        "Each N-side entity?s single related 1-side entity",
+        "All N-side entities as an array on the 1-side",
+        "The full history of all changes automatically",
+        "A many-to-many mapping"
+      ],
+      "answer": [
+        "Each N-side entity?s single related 1-side entity"
+      ],
+      "explanation": "Each tuple on the many side references at most one tuple on the one side via a foreign key."
+    },
+    {
+      "id": "db-er-071",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is an entity?s name often not a safe primary key?",
+      "options": [
+        "Names may not be unique or stable",
+        "Names cannot be stored in relations",
+        "Names are always multivalued",
+        "A primary key must be numeric"
+      ],
+      "answer": [
+        "Names may not be unique or stable"
+      ],
+      "explanation": "Names can collide or change; a stable identifier is generally safer for entity identity."
+    },
+    {
+      "id": "db-er-072",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity has total participation in its identifying relationship. Does this require every owner to have a weak entity?",
+      "options": [
+        "No; it requires every weak entity to have an owner",
+        "Yes, every owner must have one weak entity",
+        "Yes, both sides are total",
+        "No, weak entities need no owner"
+      ],
+      "answer": [
+        "No; it requires every weak entity to have an owner"
+      ],
+      "explanation": "Total participation applies to the weak entity side; an owner can exist with no dependent weak entities."
+    },
+    {
+      "id": "db-er-073",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship between two entity sets is many-to-many and has no attributes. How many entity keys are needed in its relation?",
+      "options": [
+        "Two",
+        "One",
+        "Three",
+        "Zero"
+      ],
+      "answer": [
+        "Two"
+      ],
+      "explanation": "The relation contains one foreign key for each of the two participating entity sets."
+    },
+    {
+      "id": "db-er-074",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A specialization is overlapping and total. Which state is legal?",
+      "options": [
+        "An instance belongs to two subtypes",
+        "An instance belongs to no subtype",
+        "An instance belongs to exactly one subtype only",
+        "No subtype instances exist"
+      ],
+      "answer": [
+        "An instance belongs to two subtypes"
+      ],
+      "explanation": "Overlapping allows multiple subtype memberships, and totality requires at least one."
+    },
+    {
+      "id": "db-er-075",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship is 1:1 and has an attribute Since. Which relational representation is valid?",
+      "options": [
+        "A separate relation with both keys and Since",
+        "A relation with Since only",
+        "A single foreign key with Since discarded",
+        "A multivalued Since attribute"
+      ],
+      "answer": [
+        "A separate relation with both keys and Since"
+      ],
+      "explanation": "A relationship table can store the pair of foreign keys and the relationship attribute while enforcing uniqueness."
+    },
+    {
+      "id": "db-er-076",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A binary relationship set has a key constraint toward entity set B but not toward A. Which maximum-cardinality pattern is implied?",
+      "options": [
+        "Many-to-one from A to B",
+        "One-to-one",
+        "One-to-many from A to B",
+        "Many-to-many"
+      ],
+      "answer": [
+        "Many-to-one from A to B"
+      ],
+      "explanation": "Each A entity is related to at most one B; a B may be related to many A entities."
+    },
+    {
+      "id": "db-er-077",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity can be identified by its owner key and local discriminator, but the owner relation has a composite key. What is the correct mapping principle?",
+      "options": [
+        "Copy every owner key component into the weak relation",
+        "Copy one arbitrary owner component",
+        "Use only the discriminator",
+        "Replace the owner key with owner name"
+      ],
+      "answer": [
+        "Copy every owner key component into the weak relation"
+      ],
+      "explanation": "The weak key must include the complete owner primary key, including every component of a composite key."
+    },
+    {
+      "id": "db-er-078",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An entity has a set-valued attribute with an unbounded number of values. Why are columns Value1 through ValueN a poor mapping?",
+      "options": [
+        "They impose a fixed limit and create sparse repeating groups",
+        "They create a foreign key automatically",
+        "They enforce arbitrary ordering",
+        "They make the entity weak"
+      ],
+      "answer": [
+        "They impose a fixed limit and create sparse repeating groups"
+      ],
+      "explanation": "A fixed set of columns imposes a bound and makes inserts/queries awkward; a separate value relation supports arbitrary cardinality."
+    },
+    {
+      "id": "db-er-079",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which ER conditions can be represented by a foreign key plus ordinary key constraints in a relational schema?",
+      "options": [
+        "Referential integrity from child to parent",
+        "At-most-one parent per child",
+        "At-most-one child per parent when the FK is UNIQUE",
+        "Every parent has at least one child"
+      ],
+      "answer": [
+        "Referential integrity from child to parent",
+        "At-most-one parent per child",
+        "At-most-one child per parent when the FK is UNIQUE"
+      ],
+      "explanation": "Foreign keys and uniqueness encode reference and maximum cardinalities; requiring every parent to have a child needs an additional constraint."
+    },
+    {
+      "id": "db-er-080",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation stores an entity and a multivalued attribute using one row per value. What key prevents duplicate values for the same entity?",
+      "options": [
+        "(EntityID, AttributeValue)",
+        "EntityID alone",
+        "AttributeValue alone in all domains",
+        "A row number unrelated to EntityID"
+      ],
+      "answer": [
+        "(EntityID, AttributeValue)"
+      ],
+      "explanation": "The owner identifier combined with the value distinguishes each entity-value pair when each value occurs at most once per owner."
+    },
+    {
+      "id": "db-er-081",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A specialization is total and overlapping, and the schema uses one relation per subtype plus a superclass relation. Can one superclass key appear in two subtype relations?",
+      "options": [
+        "Yes, because overlapping permits multiple subtype memberships",
+        "No, because total means exactly one",
+        "No, because subtype relations cannot share keys",
+        "Only if the superclass key changes"
+      ],
+      "answer": [
+        "Yes, because overlapping permits multiple subtype memberships"
+      ],
+      "explanation": "Overlapping specialization allows a superclass entity to belong to more than one subtype; the same inherited key may occur in multiple subtype relations."
+    },
+    {
+      "id": "db-er-082",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A flight is identified by FlightNo and Date, and a seat is identified within that flight by SeatNo. What is the natural key for SEAT?",
+      "options": [
+        "(FlightNo, Date, SeatNo)",
+        "SeatNo",
+        "(FlightNo, SeatNo)",
+        "(Date, SeatNo)"
+      ],
+      "answer": [
+        "(FlightNo, Date, SeatNo)"
+      ],
+      "explanation": "The full flight key is composite; a weak seat key combines both flight-key components with SeatNo."
+    },
+    {
+      "id": "db-er-083",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A binary relationship is optional many-to-one from ORDER to CUSTOMER. If the foreign key is placed in ORDER, may it be NULL?",
+      "options": [
+        "Yes, because ORDER participation is optional",
+        "No, because every foreign key is NOT NULL",
+        "Only if CUSTOMER is weak",
+        "No, because it is many-to-one"
+      ],
+      "answer": [
+        "Yes, because ORDER participation is optional"
+      ],
+      "explanation": "Optional participation on ORDER permits an order without a customer association, so the foreign key can be nullable."
+    },
+    {
+      "id": "db-er-084",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "An ER design has three strong entity sets and one M:N relationship between two of them. Ignoring multivalued attributes, how many relations does the standard mapping produce?",
+      "answer": [
+        "4"
+      ],
+      "explanation": "Each strong entity contributes one relation and the M:N relationship contributes a separate relation, for four total."
+    },
+    {
+      "id": "db-er-085",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship instance has an attribute ApprovalStatus determined by the pair (Applicant, Program). Which functional dependency is represented?",
+      "options": [
+        "(ApplicantID, ProgramID) determines ApprovalStatus",
+        "ApplicantID alone determines ProgramID",
+        "ApprovalStatus determines ApplicantID",
+        "ProgramID alone determines ApplicantID"
+      ],
+      "answer": [
+        "(ApplicantID, ProgramID) determines ApprovalStatus"
+      ],
+      "explanation": "The status describes that specific applicant-program association, so the pair of participant keys determines it."
+    },
+    {
+      "id": "db-er-086",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship is 1:1 with total participation on A and partial participation on B. Which FK placement avoids NULLs?",
+      "options": [
+        "Store B key in A",
+        "Store A key in B with NULLs for optional B",
+        "Store both keys as nullable in A",
+        "Create a multivalued key"
+      ],
+      "answer": [
+        "Store B key in A"
+      ],
+      "explanation": "Every A participates, so storing B?s key on A avoids NULL for the total side; uniqueness enforces the 1:1 maximum."
+    },
+    {
+      "id": "db-er-087",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A student may be a teaching assistant for multiple sections, and a section may have multiple assistants. WorkloadHours is specific to the assignment. Which ER representation fits?",
+      "options": [
+        "ASSIGNED_TO relationship with WorkloadHours",
+        "WorkloadHours on STUDENT only",
+        "WorkloadHours on SECTION only",
+        "A derived attribute of student age"
+      ],
+      "answer": [
+        "ASSIGNED_TO relationship with WorkloadHours"
+      ],
+      "explanation": "WorkloadHours depends on the student-section assignment, so it is a relationship attribute or associative-entity attribute."
+    },
+    {
+      "id": "db-er-088",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recursive relationship FOLLOWS connects accounts. Which schema features may be required?",
+      "options": [
+        "Two role names for the participating account roles",
+        "A self-referencing foreign key for a simple 1:N mapping",
+        "A separate relation for an M:N mapping",
+        "A different entity set for every account"
+      ],
+      "answer": [
+        "Two role names for the participating account roles",
+        "A self-referencing foreign key for a simple 1:N mapping",
+        "A separate relation for an M:N mapping"
+      ],
+      "explanation": "Role names clarify recursive participation. A 1:N relation can use a self-FK; M:N requires a relation containing both account keys."
+    },
+    {
+      "id": "db-er-089",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why should a relationship with its own date, status and references from other entities often be promoted to an associative entity?",
+      "options": [
+        "It has identity and lifecycle beyond a simple link",
+        "It has no participating entities",
+        "Relationships cannot be mapped",
+        "It must be a weak entity"
+      ],
+      "answer": [
+        "It has identity and lifecycle beyond a simple link"
+      ],
+      "explanation": "An association with its own lifecycle and references is easier to represent as an entity with a key and relationships."
+    },
+    {
+      "id": "db-er-090",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship has three participating entity sets. What is its degree?",
+      "answer": [
+        "3"
+      ],
+      "explanation": "The relationship degree is the number of participating entity sets: three."
+    },
+    {
+      "id": "db-er-091",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 1:N relationship is mapped with the one-side key in the many-side table. How is a relationship attribute stored if it depends on that association?",
+      "options": [
+        "In the many-side table along with its foreign key",
+        "In an unrelated lookup table only",
+        "As a key of the one-side entity",
+        "It must be discarded"
+      ],
+      "answer": [
+        "In the many-side table along with its foreign key"
+      ],
+      "explanation": "Each many-side row identifies its one-side partner, so a pair-dependent attribute can be stored on that row."
+    },
+    {
+      "id": "db-er-092",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An entity has a key and a multivalued attribute, but each value also has a start date. What is the minimum useful relation for the attribute?",
+      "options": [
+        "(EntityKey, Value, StartDate)",
+        "(Value) only",
+        "(EntityKey) only",
+        "(EntityKey, StartDate) without Value"
+      ],
+      "answer": [
+        "(EntityKey, Value, StartDate)"
+      ],
+      "explanation": "The separate relation needs owner key and value; StartDate is included because it describes each value occurrence."
+    },
+    {
+      "id": "db-er-093",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a weak entity dependent on OWNER, which are true?",
+      "options": [
+        "Its primary key includes OWNER key",
+        "Its identifying relationship has total participation on the weak side",
+        "Its partial key must be globally unique",
+        "It cannot have non-key attributes"
+      ],
+      "answer": [
+        "Its primary key includes OWNER key",
+        "Its identifying relationship has total participation on the weak side"
+      ],
+      "explanation": "Weak entities use the owner key plus a partial key and participate totally in the identifying relationship; they may have other attributes."
+    },
+    {
+      "id": "db-er-094",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A hospital models a doctor-patient relationship CONSULTS as M:N, with ConsultDate. If the same pair can consult repeatedly, what key is needed?",
+      "options": [
+        "(DoctorID, PatientID, ConsultDate) or a ConsultID",
+        "DoctorID alone",
+        "PatientID alone",
+        "(DoctorID, PatientID) always"
+      ],
+      "answer": [
+        "(DoctorID, PatientID, ConsultDate) or a ConsultID"
+      ],
+      "explanation": "The pair can recur, so date or a dedicated consultation identifier distinguishes individual instances."
+    },
+    {
+      "id": "db-er-095",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 1:1 relationship has total participation on both sides. If represented with one foreign key, what is required?",
+      "options": [
+        "NOT NULL and UNIQUE on the foreign key",
+        "Nullable and non-unique",
+        "UNIQUE only, with NULL required",
+        "Neither constraint"
+      ],
+      "answer": [
+        "NOT NULL and UNIQUE on the foreign key"
+      ],
+      "explanation": "Total participation requires non-null; one-to-one maximum requires uniqueness."
+    },
+    {
+      "id": "db-er-096",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A weak entity?s identifying owner relationship has an attribute LeaseStart. Where can the attribute be stored for a 1:N owner-to-weak relationship?",
+      "options": [
+        "In the weak entity relation",
+        "Only in the owner relation if many weak entities have different dates",
+        "Nowhere",
+        "In a separate entity key"
+      ],
+      "answer": [
+        "In the weak entity relation"
+      ],
+      "explanation": "The weak relation contains one row per owner-weak pair, so an identifying relationship attribute can be stored there."
+    },
+    {
+      "id": "db-er-097",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A model uses a multivalued attribute Languages for EMPLOYEE. What is the standard relational mapping?",
+      "options": [
+        "LANGUAGES(EmployeeID, Language)",
+        "EMPLOYEE(Language1, Language2)",
+        "LANGUAGES(Language) only",
+        "EMPLOYEE with comma-separated text"
+      ],
+      "answer": [
+        "LANGUAGES(EmployeeID, Language)"
+      ],
+      "explanation": "A multivalued attribute maps to a separate relation with the owner key and one value per tuple."
+    },
+    {
+      "id": "db-er-098",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "An associative relation for a binary M:N relationship contains both entity primary keys and two relationship attributes. How many attributes does it contain if each entity key is one attribute?",
+      "answer": [
+        "4"
+      ],
+      "explanation": "The associative relation has two key attributes plus two relationship attributes, totaling four."
+    },
+    {
+      "id": "db-er-099",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a partial specialization, can a superclass entity have no subtype row?",
+      "options": [
+        "Yes",
+        "No, totality is implied",
+        "Only when the specialization is overlapping",
+        "No, disjointness forbids it"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Partial specialization does not require every superclass entity to belong to a subtype."
+    },
+    {
+      "id": "db-er-100",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relationship has a key constraint from A to B and total participation of A. How many B partners does every A have?",
+      "options": [
+        "Exactly one",
+        "Zero or one",
+        "At least two",
+        "Any number"
+      ],
+      "answer": [
+        "Exactly one"
+      ],
+      "explanation": "Total participation requires at least one; the key constraint limits the maximum to one, yielding exactly one."
+    }
+  ]
+}
