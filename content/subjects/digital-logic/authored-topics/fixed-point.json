@@ -5,1361 +5,1421 @@
       "id": "dl-fixed-001",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode -100 as an 8-bit two's-complement integer.",
+      "prompt": "Unsigned byte encoding of -100 in 8-bit two's complement?",
       "options": [
-        "10011100",
-        "10011101",
-        "10011110",
-        "10011111"
+        "156",
+        "157",
+        "158",
+        "154"
       ],
       "answer": [
-        "10011100"
+        "156"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. -100+256=156, whose binary representation is 10011100."
+      "explanation": "The 8-bit residue is 156 (10011100); it decodes to signed value -100. Requested representation property=156."
     },
     {
       "id": "dl-fixed-002",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode -81 as an 8-bit two's-complement integer.",
-      "options": [
-        "10101111",
-        "10110000",
-        "10110001",
-        "10110010"
-      ],
+      "prompt": "What sign bit encodes -81?",
       "answer": [
-        "10101111"
+        "1"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. -81+256=175, whose binary representation is 10101111."
+      "explanation": "The 8-bit residue is 175 (10101111); it decodes to signed value -81. Requested representation property=1."
     },
     {
       "id": "dl-fixed-003",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode -62 as an 8-bit two's-complement integer.",
+      "prompt": "Magnitude of signed integer -62?",
       "options": [
-        "11000010",
-        "11000011",
-        "11000100",
-        "11000101"
+        "62",
+        "63",
+        "64",
+        "60"
       ],
       "answer": [
-        "11000010"
+        "62"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. -62+256=194, whose binary representation is 11000010."
+      "explanation": "The 8-bit residue is 194 (11000010); it decodes to signed value -62. Requested representation property=62."
     },
     {
       "id": "dl-fixed-004",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode -43 as an 8-bit two's-complement integer.",
+      "prompt": "How many ones occur in encoding 11010101?",
       "options": [
-        "11010101",
-        "11010110",
-        "11010111",
-        "11011000"
+        "5",
+        "4",
+        "7",
+        "3"
       ],
       "answer": [
-        "11010101"
+        "5"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. -43+256=213, whose binary representation is 11010101."
+      "explanation": "The 8-bit residue is 213 (11010101); it decodes to signed value -43. Requested representation property=5."
     },
     {
       "id": "dl-fixed-005",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode -24 as an 8-bit two's-complement integer.",
+      "prompt": "What is the low nibble value of encoding 11101000?",
       "options": [
-        "11101000",
-        "11101001",
-        "11101010",
-        "11101011"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "11101000"
+        "8"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. -24+256=232, whose binary representation is 11101000."
+      "explanation": "The 8-bit residue is 232 (11101000); it decodes to signed value -24. Requested representation property=8."
     },
     {
       "id": "dl-fixed-006",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode -5 as an 8-bit two's-complement integer.",
+      "prompt": "What is the upper nibble value of encoding 11111011?",
       "options": [
-        "11111011",
-        "11111100",
-        "11111101",
-        "11111110"
+        "15",
+        "14",
+        "17",
+        "13"
       ],
       "answer": [
-        "11111011"
+        "15"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. -5+256=251, whose binary representation is 11111011."
+      "explanation": "The 8-bit residue is 251 (11111011); it decodes to signed value -5. Requested representation property=15."
     },
     {
       "id": "dl-fixed-007",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode 14 as an 8-bit two's-complement integer.",
-      "options": [
-        "00001110",
-        "00001111",
-        "00010000",
-        "00010001"
-      ],
+      "prompt": "Is 14 negative? Give 1 for yes.",
       "answer": [
-        "00001110"
+        "0"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. 14+256=14, whose binary representation is 00001110."
+      "explanation": "The 8-bit residue is 14 (00001110); it decodes to signed value 14. Requested representation property=0."
     },
     {
       "id": "dl-fixed-008",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode 33 as an 8-bit two's-complement integer.",
+      "prompt": "Minimum bits to encode magnitude 33?",
       "options": [
-        "00100001",
-        "00100010",
-        "00100011",
-        "00100100"
+        "6",
+        "7",
+        "8",
+        "4"
       ],
       "answer": [
-        "00100001"
+        "6"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. 33+256=33, whose binary representation is 00100001."
+      "explanation": "The 8-bit residue is 33 (00100001); it decodes to signed value 33. Requested representation property=6."
     },
     {
       "id": "dl-fixed-009",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode 52 as an 8-bit two's-complement integer.",
+      "prompt": "Unsigned value of the 8-bit pattern for 52?",
       "options": [
-        "00110100",
-        "00110101",
-        "00110110",
-        "00110111"
+        "52",
+        "53",
+        "54",
+        "50"
       ],
       "answer": [
-        "00110100"
+        "52"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. 52+256=52, whose binary representation is 00110100."
+      "explanation": "The 8-bit residue is 52, binary 00110100. Interpreted unsigned, its decimal value is 52."
     },
     {
       "id": "dl-fixed-010",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Encode 71 as an 8-bit two's-complement integer.",
-      "options": [
-        "01000111",
-        "01001000",
-        "01001001",
-        "01001010"
-      ],
+      "prompt": "Most-significant bit of encoding 71?",
       "answer": [
-        "01000111"
+        "0"
       ],
-      "explanation": "For negative values add 256 to obtain the 8-bit residue. 71+256=71, whose binary representation is 01000111."
+      "explanation": "The 8-bit residue is 71 (01000111); it decodes to signed value 71. Requested representation property=0."
     },
     {
       "id": "dl-fixed-011",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 00011101 as signed decimal.",
+      "prompt": "Signed decimal represented by 8-bit word 00011101?",
       "answer": [
         "29"
       ],
-      "explanation": "The unsigned word value is 29. Since its sign bit is 0, its signed value is 29."
+      "explanation": "Word 00011101 has unsigned value 29 and sign bit 0, so signed decode is 29. Requested field/value=29.",
+      "options": [
+        "29",
+        "28",
+        "31",
+        "27"
+      ]
     },
     {
       "id": "dl-fixed-012",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 01000010 as signed decimal.",
+      "prompt": "Unsigned decimal value of byte 01000010?",
       "answer": [
         "66"
       ],
-      "explanation": "The unsigned word value is 66. Since its sign bit is 0, its signed value is 66."
+      "explanation": "Word 01000010 has unsigned value 66 and sign bit 0, so signed decode is 66. Requested field/value=66.",
+      "options": [
+        "66",
+        "67",
+        "68",
+        "64"
+      ]
     },
     {
       "id": "dl-fixed-013",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 01100111 as signed decimal.",
+      "prompt": "Sign bit in word 01100111?",
       "answer": [
-        "103"
+        "0"
       ],
-      "explanation": "The unsigned word value is 103. Since its sign bit is 0, its signed value is 103."
+      "explanation": "Word 01100111 has unsigned value 103 and sign bit 0, so signed decode is 103. Requested field/value=0."
     },
     {
       "id": "dl-fixed-014",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 10001100 as signed decimal.",
+      "prompt": "Low seven-bit field of 10001100?",
       "answer": [
-        "-116"
+        "12"
       ],
-      "explanation": "The unsigned word value is 140. Since its sign bit is 1, its signed value is -116."
+      "explanation": "Word 10001100 has unsigned value 140 and sign bit 1, so signed decode is -116. Requested field/value=12.",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "10"
+      ]
     },
     {
       "id": "dl-fixed-015",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 10110001 as signed decimal.",
+      "prompt": "Population count of 10110001?",
       "answer": [
-        "-79"
+        "4"
       ],
-      "explanation": "The unsigned word value is 177. Since its sign bit is 1, its signed value is -79."
+      "explanation": "Word 10110001 has unsigned value 177 and sign bit 1, so signed decode is -79. Requested field/value=4.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "2"
+      ]
     },
     {
       "id": "dl-fixed-016",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 11010110 as signed decimal.",
+      "prompt": "Does 11010110 encode a negative signed number? Give 1 for yes.",
       "answer": [
-        "-42"
+        "1"
       ],
-      "explanation": "The unsigned word value is 214. Since its sign bit is 1, its signed value is -42."
+      "explanation": "Word 11010110 has unsigned value 214 and sign bit 1, so signed decode is -42. Requested field/value=1."
     },
     {
       "id": "dl-fixed-017",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 11111011 as signed decimal.",
+      "prompt": "Signed value of 11111011 modulo 16?",
       "answer": [
-        "-5"
+        "11"
       ],
-      "explanation": "The unsigned word value is 251. Since its sign bit is 1, its signed value is -5."
+      "explanation": "The word decodes to signed integer -5. Its nonnegative remainder modulo 16 is 11, the low four-bit residue.",
+      "options": [
+        "11",
+        "10",
+        "13",
+        "9"
+      ]
     },
     {
       "id": "dl-fixed-018",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 00100000 as signed decimal.",
+      "prompt": "Upper nibble value of 00100000?",
       "answer": [
-        "32"
+        "2"
       ],
-      "explanation": "The unsigned word value is 32. Since its sign bit is 0, its signed value is 32."
+      "explanation": "Word 00100000 has unsigned value 32 and sign bit 0, so signed decode is 32. Requested field/value=2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-fixed-019",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 01000101 as signed decimal.",
+      "prompt": "Magnitude of signed value decoded from 01000101?",
       "answer": [
         "69"
       ],
-      "explanation": "The unsigned word value is 69. Since its sign bit is 0, its signed value is 69."
+      "explanation": "Word 01000101 has unsigned value 69 and sign bit 0, so signed decode is 69. Requested field/value=69.",
+      "options": [
+        "69",
+        "68",
+        "71",
+        "67"
+      ]
     },
     {
       "id": "dl-fixed-020",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Interpret the 8-bit two's-complement word 01101010 as signed decimal.",
+      "prompt": "Does 01101010 represent zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "106"
+        "0"
       ],
-      "explanation": "The unsigned word value is 106. Since its sign bit is 0, its signed value is 106."
+      "explanation": "Word 01101010 has unsigned value 106 and sign bit 0, so signed decode is 106. Requested field/value=0."
     },
     {
       "id": "dl-fixed-021",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=5-bit two's-complement fixed-point format has f=0 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "Minimum value for signed n=5, f=0 fixed point?",
       "options": [
-        "-16 to 15",
-        "unscaled integer range -16 to 15",
-        "-16 to 16",
-        "-17 to 15"
+        "-16",
+        "-15",
+        "-14",
+        "-18"
       ],
       "answer": [
-        "-16 to 15"
+        "-16"
       ],
-      "explanation": "The signed integer range is -2^(5-1) through 2^(5-1)-1. Scaling by 2^-0 gives -16 through 15."
+      "explanation": "The signed integer interval is [-2^(5-1),2^(5-1)-1]. Scaling by 2^-0 gives [-16,15] with step 1; requested value=-16."
     },
     {
       "id": "dl-fixed-022",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=6-bit two's-complement fixed-point format has f=1 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "Maximum value for signed n=6, f=1 fixed point?",
       "options": [
-        "-16 to 15.5",
-        "unscaled integer range -32 to 31",
-        "-16 to 16",
-        "-16.5 to 15.5"
+        "15.5",
+        "31",
+        "7.75",
+        "-15.5"
       ],
       "answer": [
-        "-16 to 15.5"
+        "15.5"
       ],
-      "explanation": "The signed integer range is -2^(6-1) through 2^(6-1)-1. Scaling by 2^-1 gives -16 through 15.5."
+      "explanation": "The signed integer interval is [-2^(6-1),2^(6-1)-1]. Scaling by 2^-1 gives [-16,15.5] with step 0.5; requested value=15.5."
     },
     {
       "id": "dl-fixed-023",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=7-bit two's-complement fixed-point format has f=2 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "What quantization step is set by f=2?",
       "options": [
-        "-16 to 15.75",
-        "unscaled integer range -64 to 63",
-        "-16 to 16",
-        "-16.25 to 15.75"
+        "0.25",
+        "0.5",
+        "0.125",
+        "-0.25"
       ],
       "answer": [
-        "-16 to 15.75"
+        "0.25"
       ],
-      "explanation": "The signed integer range is -2^(7-1) through 2^(7-1)-1. Scaling by 2^-2 gives -16 through 15.75."
+      "explanation": "The signed integer interval is [-2^(7-1),2^(7-1)-1]. Scaling by 2^-2 gives [-16,15.75] with step 0.25; requested value=0.25."
     },
     {
       "id": "dl-fixed-024",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=8-bit two's-complement fixed-point format has f=0 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "Width of the representable interval for n=8, f=0?",
       "options": [
-        "-128 to 127",
-        "unscaled integer range -128 to 127",
-        "-128 to 128",
-        "-129 to 127"
+        "255",
+        "254",
+        "257",
+        "253"
       ],
       "answer": [
-        "-128 to 127"
+        "255"
       ],
-      "explanation": "The signed integer range is -2^(8-1) through 2^(8-1)-1. Scaling by 2^-0 gives -128 through 127."
+      "explanation": "The signed integer interval is [-2^(8-1),2^(8-1)-1]. Scaling by 2^-0 gives [-128,127] with step 1; requested value=255."
     },
     {
       "id": "dl-fixed-025",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=9-bit two's-complement fixed-point format has f=1 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "How many signed code patterns exist in n=9 bits?",
       "options": [
-        "-128 to 127.5",
-        "unscaled integer range -256 to 255",
-        "-128 to 128",
-        "-128.5 to 127.5"
+        "512",
+        "513",
+        "514",
+        "510"
       ],
       "answer": [
-        "-128 to 127.5"
+        "512"
       ],
-      "explanation": "The signed integer range is -2^(9-1) through 2^(9-1)-1. Scaling by 2^-1 gives -128 through 127.5."
+      "explanation": "The signed integer interval is [-2^(9-1),2^(9-1)-1]. Scaling by 2^-1 gives [-128,127.5] with step 0.5; requested value=512."
     },
     {
       "id": "dl-fixed-026",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=5-bit two's-complement fixed-point format has f=2 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "How many negative values are represented in n=5 bits?",
       "options": [
-        "-4 to 3.75",
-        "unscaled integer range -16 to 15",
-        "-4 to 4",
-        "-4.25 to 3.75"
+        "16",
+        "17",
+        "18",
+        "14"
       ],
       "answer": [
-        "-4 to 3.75"
+        "16"
       ],
-      "explanation": "The signed integer range is -2^(5-1) through 2^(5-1)-1. Scaling by 2^-2 gives -4 through 3.75."
+      "explanation": "The signed integer interval is [-2^(5-1),2^(5-1)-1]. Scaling by 2^-2 gives [-4,3.75] with step 0.25; requested value=16."
     },
     {
       "id": "dl-fixed-027",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=6-bit two's-complement fixed-point format has f=0 fractional bits; value=signed_integer/2^f. What is its range?",
-      "options": [
-        "-32 to 31",
-        "unscaled integer range -32 to 31",
-        "-32 to 32",
-        "-33 to 31"
-      ],
+      "prompt": "Is this fixed-point range symmetric around zero? Give 1 for yes.",
       "answer": [
-        "-32 to 31"
+        "0"
       ],
-      "explanation": "The signed integer range is -2^(6-1) through 2^(6-1)-1. Scaling by 2^-0 gives -32 through 31."
+      "explanation": "The signed integer interval is [-2^(6-1),2^(6-1)-1]. Scaling by 2^-0 gives [-32,31] with step 1; requested value=0."
     },
     {
       "id": "dl-fixed-028",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=7-bit two's-complement fixed-point format has f=1 fractional bits; value=signed_integer/2^f. What is its range?",
-      "options": [
-        "-32 to 31.5",
-        "unscaled integer range -64 to 63",
-        "-32 to 32",
-        "-32.5 to 31.5"
-      ],
+      "prompt": "How many fractional bits are present? Answer 1 for yes and 0 for no.",
       "answer": [
-        "-32 to 31.5"
+        "1"
       ],
-      "explanation": "The signed integer range is -2^(7-1) through 2^(7-1)-1. Scaling by 2^-1 gives -32 through 31.5."
+      "explanation": "The signed integer interval is [-2^(7-1),2^(7-1)-1]. Scaling by 2^-1 gives [-32,31.5] with step 0.5; requested value=1."
     },
     {
       "id": "dl-fixed-029",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=8-bit two's-complement fixed-point format has f=2 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "What is the word length n?",
       "options": [
-        "-32 to 31.75",
-        "unscaled integer range -128 to 127",
-        "-32 to 32",
-        "-32.25 to 31.75"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "-32 to 31.75"
+        "8"
       ],
-      "explanation": "The signed integer range is -2^(8-1) through 2^(8-1)-1. Scaling by 2^-2 gives -32 through 31.75."
+      "explanation": "The signed integer interval is [-2^(8-1),2^(8-1)-1]. Scaling by 2^-2 gives [-32,31.75] with step 0.25; requested value=8."
     },
     {
       "id": "dl-fixed-030",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=9-bit two's-complement fixed-point format has f=0 fractional bits; value=signed_integer/2^f. What is its range?",
+      "prompt": "What is floor(log2(9))?",
       "options": [
-        "-256 to 255",
-        "unscaled integer range -256 to 255",
-        "-256 to 256",
-        "-257 to 255"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "-256 to 255"
+        "3"
       ],
-      "explanation": "The signed integer range is -2^(9-1) through 2^(9-1)-1. Scaling by 2^-0 gives -256 through 255."
+      "explanation": "The signed integer interval is [-2^(9-1),2^(9-1)-1]. Scaling by 2^-0 gives [-256,255] with step 1; requested value=3."
     },
     {
       "id": "dl-fixed-031",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 000011 represents what decimal value?",
+      "prompt": "Real value of signed 6-bit Q format word 000011 with 3 fractional bits?",
       "answer": [
         "0.375"
       ],
-      "explanation": "Decode the word as 3; divide by 2^3=8 to obtain 0.375."
+      "explanation": "The signed six-bit integer is 3; dividing by 2^3 gives 0.375. Raw word=3; requested property=0.375.",
+      "options": [
+        "0.375",
+        "0.75",
+        "0.1875",
+        "-0.375"
+      ]
     },
     {
       "id": "dl-fixed-032",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 001010 represents what decimal value?",
+      "prompt": "Signed integer code before scaling for 001010?",
       "answer": [
-        "1.25"
+        "10"
       ],
-      "explanation": "Decode the word as 10; divide by 2^3=8 to obtain 1.25."
+      "explanation": "The signed six-bit integer is 10; dividing by 2^3 gives 1.25. Raw word=10; requested property=10.",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "8"
+      ]
     },
     {
       "id": "dl-fixed-033",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 010001 represents what decimal value?",
+      "prompt": "Unsigned raw code value of 010001?",
       "answer": [
-        "2.125"
+        "17"
       ],
-      "explanation": "Decode the word as 17; divide by 2^3=8 to obtain 2.125."
+      "explanation": "The signed six-bit integer is 17; dividing by 2^3 gives 2.125. Raw word=17; requested property=17.",
+      "options": [
+        "17",
+        "16",
+        "19",
+        "15"
+      ]
     },
     {
       "id": "dl-fixed-034",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 011000 represents what decimal value?",
+      "prompt": "Sign bit of fixed-point word 011000?",
       "answer": [
-        "3"
+        "0"
       ],
-      "explanation": "Decode the word as 24; divide by 2^3=8 to obtain 3."
+      "explanation": "The signed six-bit integer is 24; dividing by 2^3 gives 3. Raw word=24; requested property=0."
     },
     {
       "id": "dl-fixed-035",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 011111 represents what decimal value?",
+      "prompt": "Low three fractional-code bits of 011111, interpreted unsigned?",
       "answer": [
-        "3.875"
+        "7"
       ],
-      "explanation": "Decode the word as 31; divide by 2^3=8 to obtain 3.875."
+      "explanation": "The signed six-bit integer is 31; dividing by 2^3 gives 3.875. Raw word=31; requested property=7.",
+      "options": [
+        "7",
+        "6",
+        "9",
+        "5"
+      ]
     },
     {
       "id": "dl-fixed-036",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 100110 represents what decimal value?",
+      "prompt": "How many ones are stored in 100110?",
       "answer": [
-        "-3.25"
+        "3"
       ],
-      "explanation": "Decode the word as -26; divide by 2^3=8 to obtain -3.25."
+      "explanation": "The signed six-bit integer is -26; dividing by 2^3 gives -3.25. Raw word=38; requested property=3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-fixed-037",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 101101 represents what decimal value?",
+      "prompt": "Magnitude of the represented fixed-point value?",
       "answer": [
-        "-2.375"
+        "2.375"
       ],
-      "explanation": "Decode the word as -19; divide by 2^3=8 to obtain -2.375."
+      "explanation": "The signed six-bit integer is -19; dividing by 2^3 gives -2.375. Raw word=45; requested property=2.375.",
+      "options": [
+        "2.375",
+        "4.75",
+        "1.1875",
+        "-2.375"
+      ]
     },
     {
       "id": "dl-fixed-038",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 110100 represents what decimal value?",
+      "prompt": "Is the represented value negative? Give 1 for yes.",
       "answer": [
-        "-1.5"
+        "1"
       ],
-      "explanation": "Decode the word as -12; divide by 2^3=8 to obtain -1.5."
+      "explanation": "The signed six-bit integer is -12; dividing by 2^3 gives -1.5. Raw word=52; requested property=1."
     },
     {
       "id": "dl-fixed-039",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 111011 represents what decimal value?",
+      "prompt": "What is the fractional part of -0.625?",
       "answer": [
         "-0.625"
       ],
-      "explanation": "Decode the word as -5; divide by 2^3=8 to obtain -0.625."
+      "explanation": "The signed six-bit integer is -5; dividing by 2^3 gives -0.625. Raw word=59; requested property=-0.625.",
+      "options": [
+        "-0.625",
+        "-1.25",
+        "-0.3125",
+        "0.625"
+      ]
     },
     {
       "id": "dl-fixed-040",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A signed 6-bit fixed-point word uses 3 fractional bits. Word 000010 represents what decimal value?",
+      "prompt": "Does 000010 encode zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0.25"
+        "0"
       ],
-      "explanation": "Decode the word as 2; divide by 2^3=8 to obtain 0.25."
+      "explanation": "The signed six-bit integer is 2; dividing by 2^3 gives 0.25. Raw word=2; requested property=0."
     },
     {
       "id": "dl-fixed-041",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Add -34 and -44 in 8-bit two's complement. Give stored signed result and overflow status.",
+      "prompt": "Stored 8-bit signed result for -34+-44?",
       "options": [
-        "-78; overflow no",
-        "-78; overflow yes",
-        "-77; overflow no",
-        "-79; overflow yes"
+        "-78",
+        "-77",
+        "-76",
+        "-80"
       ],
       "answer": [
-        "-78; overflow no"
+        "-78"
       ],
-      "explanation": "The exact sum is -34+-44=-78. Wrapping into [-128,127] stores -78; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=-34+-44=-78. The signed 8-bit range is [-128,127]; wrapped result=-78, overflow=0. Requested property=-78."
     },
     {
       "id": "dl-fixed-042",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Add -21 and -27 in 8-bit two's complement. Give stored signed result and overflow status.",
-      "options": [
-        "-48; overflow no",
-        "-48; overflow yes",
-        "-47; overflow no",
-        "-49; overflow yes"
-      ],
+      "prompt": "Is signed overflow present in -21+-27? Give 1 for yes.",
       "answer": [
-        "-48; overflow no"
+        "0"
       ],
-      "explanation": "The exact sum is -21+-27=-48. Wrapping into [-128,127] stores -48; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=-21+-27=-48. The signed 8-bit range is [-128,127]; wrapped result=-48, overflow=0. Requested property=0."
     },
     {
       "id": "dl-fixed-043",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Add -8 and -10 in 8-bit two's complement. Give stored signed result and overflow status.",
+      "prompt": "Magnitude of the stored 8-bit result?",
       "options": [
-        "-18; overflow no",
-        "-18; overflow yes",
-        "-17; overflow no",
-        "-19; overflow yes"
+        "18",
+        "19",
+        "20",
+        "16"
       ],
       "answer": [
-        "-18; overflow no"
+        "18"
       ],
-      "explanation": "The exact sum is -8+-10=-18. Wrapping into [-128,127] stores -18; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=-8+-10=-18. The signed 8-bit range is [-128,127]; wrapped result=-18, overflow=0. Requested property=18."
     },
     {
       "id": "dl-fixed-044",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Add 5 and 7 in 8-bit two's complement. Give stored signed result and overflow status.",
-      "options": [
-        "12; overflow no",
-        "12; overflow yes",
-        "13; overflow no",
-        "11; overflow yes"
-      ],
+      "prompt": "Sign bit of the stored sum?",
       "answer": [
-        "12; overflow no"
+        "0"
       ],
-      "explanation": "The exact sum is 5+7=12. Wrapping into [-128,127] stores 12; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=5+7=12. The signed 8-bit range is [-128,127]; wrapped result=12, overflow=0. Requested property=0."
     },
     {
       "id": "dl-fixed-045",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Add 18 and 24 in 8-bit two's complement. Give stored signed result and overflow status.",
-      "options": [
-        "42; overflow no",
-        "42; overflow yes",
-        "43; overflow no",
-        "41; overflow yes"
-      ],
+      "prompt": "Does the stored sum equal zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "42; overflow no"
+        "0"
       ],
-      "explanation": "The exact sum is 18+24=42. Wrapping into [-128,127] stores 42; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=18+24=42. The signed 8-bit range is [-128,127]; wrapped result=42, overflow=0. Requested property=0."
     },
     {
       "id": "dl-fixed-046",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Add 31 and 41 in 8-bit two's complement. Give stored signed result and overflow status.",
-      "options": [
-        "72; overflow no",
-        "72; overflow yes",
-        "73; overflow no",
-        "71; overflow yes"
-      ],
+      "prompt": "Is the stored byte odd? Give 1 for yes.",
       "answer": [
-        "72; overflow no"
+        "0"
       ],
-      "explanation": "The exact sum is 31+41=72. Wrapping into [-128,127] stores 72; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=31+41=72. The signed 8-bit range is [-128,127]; wrapped result=72, overflow=0. Requested property=0."
     },
     {
       "id": "dl-fixed-047",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Add 44 and 58 in 8-bit two's complement. Give stored signed result and overflow status.",
+      "prompt": "Unsigned byte value of the low 8-bit sum?",
       "options": [
-        "102; overflow no",
-        "102; overflow yes",
-        "103; overflow no",
-        "101; overflow yes"
+        "102",
+        "103",
+        "104",
+        "100"
       ],
       "answer": [
-        "102; overflow no"
+        "102"
       ],
-      "explanation": "The exact sum is 44+58=102. Wrapping into [-128,127] stores 102; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=44+58=102. The signed 8-bit range is [-128,127]; wrapped result=102, overflow=0. Requested property=102."
     },
     {
       "id": "dl-fixed-048",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Add 57 and -53 in 8-bit two's complement. Give stored signed result and overflow status.",
-      "options": [
-        "4; overflow no",
-        "4; overflow yes",
-        "5; overflow no",
-        "3; overflow yes"
-      ],
+      "prompt": "Does the exact sum fit the signed 8-bit range? Answer 1 for yes and 0 for no.",
       "answer": [
-        "4; overflow no"
+        "1"
       ],
-      "explanation": "The exact sum is 57+-53=4. Wrapping into [-128,127] stores 4; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=57+-53=4. The signed 8-bit range is [-128,127]; wrapped result=4, overflow=0. Requested property=1."
     },
     {
       "id": "dl-fixed-049",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Add -58 and -36 in 8-bit two's complement. Give stored signed result and overflow status.",
+      "prompt": "Saturating 8-bit signed result for -58+-36?",
       "options": [
-        "-94; overflow no",
-        "-94; overflow yes",
-        "-93; overflow no",
-        "-95; overflow yes"
+        "-94",
+        "-93",
+        "-92",
+        "-96"
       ],
       "answer": [
-        "-94; overflow no"
+        "-94"
       ],
-      "explanation": "The exact sum is -58+-36=-94. Wrapping into [-128,127] stores -94; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=-58+-36=-94. The signed 8-bit range is [-128,127]; wrapped result=-94, overflow=0. Requested property=-94."
     },
     {
       "id": "dl-fixed-050",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Add -45 and -19 in 8-bit two's complement. Give stored signed result and overflow status.",
+      "prompt": "What exact mathematical sum occurs before truncation?",
       "options": [
-        "-64; overflow no",
-        "-64; overflow yes",
-        "-63; overflow no",
-        "-65; overflow yes"
+        "-64",
+        "-63",
+        "-62",
+        "-66"
       ],
       "answer": [
-        "-64; overflow no"
+        "-64"
       ],
-      "explanation": "The exact sum is -45+-19=-64. Wrapping into [-128,127] stores -64; the exact result is within that range, so overflow is no."
+      "explanation": "Exact sum=-45+-19=-64. The signed 8-bit range is [-128,127]; wrapped result=-64, overflow=0. Requested property=-64."
     },
     {
       "id": "dl-fixed-051",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=0.5625 to 4 fractional bits using truncation toward zero. What integer code is stored?",
+      "prompt": "Integer code stored for x=-1.453125 with 4 fractional bits and truncation toward zero?",
       "options": [
-        "0",
-        "1",
-        "-1",
-        "9"
+        "-23",
+        "-24",
+        "-21",
+        "-25"
       ],
       "answer": [
-        "0"
+        "-23"
       ],
-      "explanation": "The scaled value is x*2^4=9. Truncation toward zero gives 0, the stored code."
+      "explanation": "Scale by 16: -1.453125*16=-23.25. Truncate toward zero gives code -23, quantized value -1.4375, and absolute error 0.015625. Requested quantity=-23."
     },
     {
       "id": "dl-fixed-052",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=1.25 to 4 fractional bits using round-to-nearest. What integer code is stored?",
+      "prompt": "What quantized real value results from x=-1.09375?",
       "options": [
-        "1",
-        "2",
-        "0",
-        "20"
+        "-1.125",
+        "-2.25",
+        "-0.5625",
+        "1.125"
       ],
       "answer": [
-        "1"
+        "-1.125"
       ],
-      "explanation": "The scaled value is x*2^4=20. Rounding to nearest gives 1, the stored code."
+      "explanation": "Scale by 16: -1.09375*16=-17.5. Round to nearest, with ties to even gives code -18, quantized value -1.125, and absolute error 0.03125. Requested quantity=-1.125."
     },
     {
       "id": "dl-fixed-053",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=1.9375 to 4 fractional bits using truncation toward zero. What integer code is stored?",
+      "prompt": "Absolute quantization error for x=-0.703125?",
       "options": [
-        "1",
-        "2",
-        "0",
-        "31"
+        "0.015625",
+        "0.03125",
+        "0.0078125",
+        "-0.015625"
       ],
       "answer": [
-        "1"
+        "0.015625"
       ],
-      "explanation": "The scaled value is x*2^4=31. Truncation toward zero gives 1, the stored code."
+      "explanation": "Scale by 16: -0.703125*16=-11.25. Truncate toward zero gives code -11, quantized value -0.6875, and absolute error 0.015625. Requested quantity=0.015625."
     },
     {
       "id": "dl-fixed-054",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=2.625 to 4 fractional bits using round-to-nearest. What integer code is stored?",
+      "prompt": "What is x*16 before quantization for x=-0.34375?",
       "options": [
-        "3",
-        "4",
-        "2",
-        "42"
+        "-5.5",
+        "-11",
+        "-2.75",
+        "5.5"
       ],
       "answer": [
-        "3"
+        "-5.5"
       ],
-      "explanation": "The scaled value is x*2^4=42. Rounding to nearest gives 3, the stored code."
+      "explanation": "Scale by 16: -0.34375*16=-5.5. Round to nearest, with ties to even gives code -6, quantized value -0.375, and absolute error 0.03125. Requested quantity=-5.5."
     },
     {
       "id": "dl-fixed-055",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=3.3125 to 4 fractional bits using truncation toward zero. What integer code is stored?",
-      "options": [
-        "3",
-        "4",
-        "2",
-        "53"
-      ],
+      "prompt": "Is x=0.046875 exactly representable on the Q4 grid? Give 1 for yes.",
       "answer": [
-        "3"
+        "0"
       ],
-      "explanation": "The scaled value is x*2^4=53. Truncation toward zero gives 3, the stored code."
+      "explanation": "Scale by 16: 0.046875*16=0.75. Truncate toward zero gives code 0, quantized value 0, and absolute error 0.046875. Requested quantity=0."
     },
     {
       "id": "dl-fixed-056",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=4 to 4 fractional bits using round-to-nearest. What integer code is stored?",
+      "prompt": "Floor of scaled value 6.5?",
       "options": [
-        "4",
-        "5",
-        "3",
-        "64"
-      ],
-      "answer": [
+        "6",
+        "7",
+        "8",
         "4"
       ],
-      "explanation": "The scaled value is x*2^4=64. Rounding to nearest gives 4, the stored code."
+      "answer": [
+        "6"
+      ],
+      "explanation": "Scale by 16: 0.40625*16=6.5. Round to nearest, with ties to even gives code 6, quantized value 0.375, and absolute error 0.03125. Requested quantity=6."
     },
     {
       "id": "dl-fixed-057",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=4.6875 to 4 fractional bits using truncation toward zero. What integer code is stored?",
+      "prompt": "Ceiling of scaled value 12.75?",
       "options": [
-        "4",
-        "5",
-        "3",
-        "75"
+        "13",
+        "12",
+        "15",
+        "11"
       ],
       "answer": [
-        "4"
+        "13"
       ],
-      "explanation": "The scaled value is x*2^4=75. Truncation toward zero gives 4, the stored code."
+      "explanation": "Scale by 16: 0.796875*16=12.75. Truncate toward zero gives code 12, quantized value 0.75, and absolute error 0.046875. Requested quantity=13."
     },
     {
       "id": "dl-fixed-058",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=5.375 to 4 fractional bits using round-to-nearest. What integer code is stored?",
-      "options": [
-        "5",
-        "6",
-        "4",
-        "86"
-      ],
+      "prompt": "Is the stored code 18 even? Give 1 for yes.",
       "answer": [
-        "5"
+        "1"
       ],
-      "explanation": "The scaled value is x*2^4=86. Rounding to nearest gives 5, the stored code."
+      "explanation": "Scale by 16: 1.15625*16=18.5. Round to nearest, with ties to even gives code 18, quantized value 1.125, and absolute error 0.03125. Requested quantity=1."
     },
     {
       "id": "dl-fixed-059",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=6.0625 to 4 fractional bits using truncation toward zero. What integer code is stored?",
+      "prompt": "What input value is being quantized?",
       "options": [
-        "6",
-        "7",
-        "5",
-        "97"
+        "1.546875",
+        "3.09375",
+        "0.7734375",
+        "-1.546875"
       ],
       "answer": [
-        "6"
+        "1.546875"
       ],
-      "explanation": "The scaled value is x*2^4=97. Truncation toward zero gives 6, the stored code."
+      "explanation": "Scale by 16: 1.546875*16=24.75. Truncate toward zero gives code 24, quantized value 1.5, and absolute error 0.046875. Requested quantity=1.546875."
     },
     {
       "id": "dl-fixed-060",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Quantize x=6.75 to 4 fractional bits using round-to-nearest. What integer code is stored?",
+      "prompt": "What is the LSB weight for four fractional bits?",
       "options": [
-        "7",
-        "8",
-        "6",
-        "108"
+        "0.0625",
+        "0.125",
+        "0.03125",
+        "-0.0625"
       ],
       "answer": [
-        "7"
+        "0.0625"
       ],
-      "explanation": "The scaled value is x*2^4=108. Rounding to nearest gives 7, the stored code."
+      "explanation": "Scale by 16: 1.90625*16=30.5. Round to nearest, with ties to even gives code 30, quantized value 1.875, and absolute error 0.03125. Requested quantity=0.0625."
     },
     {
       "id": "dl-fixed-061",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 4 and 2 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "Real product of Q4.4 raw operands 4 and 2?",
       "answer": [
         "0.03125"
       ],
-      "explanation": "The raw product is 4*2=8. It has eight fractional bits, so its real value is 8/256=0.03125."
+      "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0.03125.",
+      "options": [
+        "0.03125",
+        "0.0625",
+        "0.015625",
+        "-0.03125"
+      ]
     },
     {
       "id": "dl-fixed-062",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 5 and 5 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "Full integer product of raw codes 5*5?",
       "answer": [
-        "0.09765625"
+        "25"
       ],
-      "explanation": "The raw product is 5*5=25. It has eight fractional bits, so its real value is 25/256=0.09765625."
+      "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=25.",
+      "options": [
+        "25",
+        "24",
+        "27",
+        "23"
+      ]
     },
     {
       "id": "dl-fixed-063",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 6 and 4 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "Low byte of raw product 24?",
       "answer": [
-        "0.09375"
+        "24"
       ],
-      "explanation": "The raw product is 6*4=24. It has eight fractional bits, so its real value is 24/256=0.09375."
+      "explanation": "Each operand represents raw/16. Product raw code=6*4=24; with eight fractional bits its real value is 24/256=0.09375. Requested property=24.",
+      "options": [
+        "24",
+        "25",
+        "26",
+        "22"
+      ]
     },
     {
       "id": "dl-fixed-064",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 7 and 3 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "What is the upper nibble of raw product 21? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0.08203125"
+        "1"
       ],
-      "explanation": "The raw product is 7*3=21. It has eight fractional bits, so its real value is 21/256=0.08203125."
+      "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1."
     },
     {
       "id": "dl-fixed-065",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 4 and 2 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "Is product 0.03125 an integer? Give 1 for yes.",
       "answer": [
-        "0.03125"
+        "0"
       ],
-      "explanation": "The raw product is 4*2=8. It has eight fractional bits, so its real value is 8/256=0.03125."
+      "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0."
     },
     {
       "id": "dl-fixed-066",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 5 and 5 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "What real value does raw Q4.4 code 5 represent?",
       "answer": [
-        "0.09765625"
+        "0.3125"
       ],
-      "explanation": "The raw product is 5*5=25. It has eight fractional bits, so its real value is 25/256=0.09765625."
+      "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=0.3125.",
+      "options": [
+        "0.3125",
+        "0.625",
+        "0.15625",
+        "-0.3125"
+      ]
     },
     {
       "id": "dl-fixed-067",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 6 and 4 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "Interpret operand Q4.4 raw code 4 represent?",
       "answer": [
-        "0.09375"
+        "0.25"
       ],
-      "explanation": "The raw product is 6*4=24. It has eight fractional bits, so its real value is 24/256=0.09375."
+      "explanation": "Each operand represents raw/16. Product raw code=6*4=24; with eight fractional bits its real value is 24/256=0.09375. Requested property=0.25.",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.125",
+        "-0.25"
+      ]
     },
     {
       "id": "dl-fixed-068",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 7 and 3 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "What value results if the product is mistakenly scaled by 1/16?",
       "answer": [
-        "0.08203125"
+        "1.3125"
       ],
-      "explanation": "The raw product is 7*3=21. It has eight fractional bits, so its real value is 21/256=0.08203125."
+      "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1.3125.",
+      "options": [
+        "1.3125",
+        "2.625",
+        "0.65625",
+        "-1.3125"
+      ]
     },
     {
       "id": "dl-fixed-069",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 4 and 2 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "What is the low nibble of raw product 8?",
       "answer": [
-        "0.03125"
+        "8"
       ],
-      "explanation": "The raw product is 4*2=8. It has eight fractional bits, so its real value is 8/256=0.03125."
+      "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=8.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "6"
+      ]
     },
     {
       "id": "dl-fixed-070",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Q4.4 raw integer operands 5 and 5 represent raw/16. If the full raw product is retained, what real value does it represent?",
+      "prompt": "How many bits are needed to store raw product 25?",
       "answer": [
-        "0.09765625"
+        "5"
       ],
-      "explanation": "The raw product is 5*5=25. It has eight fractional bits, so its real value is 25/256=0.09765625."
+      "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=5.",
+      "options": [
+        "5",
+        "4",
+        "7",
+        "3"
+      ]
     },
     {
       "id": "dl-fixed-071",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 6-bit two's-complement word is 001011. After arithmetic right shift by one, what signed integer does it represent?",
+      "prompt": "Signed integer after arithmetic right shift of 001011 by one?",
       "options": [
         "5",
-        "logical shift unsigned value 5",
-        "signed result 22",
-        "signed result -5"
+        "4",
+        "7",
+        "3"
       ],
       "answer": [
         "5"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer 11, shifting right one gives 5, equivalent to floor division by two."
+      "explanation": "Word 001011 represents signed integer 11. Arithmetic shift replicates the sign bit and gives 5; logical shift gives 5. Requested quantity=5."
     },
     {
       "id": "dl-fixed-072",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 7-bit two's-complement word is 0011100. After arithmetic right shift by one, what signed integer does it represent?",
+      "prompt": "Unsigned value after logical right shift of 0011100 by one?",
       "options": [
         "14",
-        "logical shift unsigned value 14",
-        "signed result 56",
-        "signed result -14"
+        "15",
+        "16",
+        "12"
       ],
       "answer": [
         "14"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer 28, shifting right one gives 14, equivalent to floor division by two."
+      "explanation": "Word 0011100 represents signed integer 28. Arithmetic shift replicates the sign bit and gives 14; logical shift gives 14. Requested quantity=14."
     },
     {
       "id": "dl-fixed-073",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-bit two's-complement word is 00101101. After arithmetic right shift by one, what signed integer does it represent?",
-      "options": [
-        "22",
-        "logical shift unsigned value 22",
-        "signed result 90",
-        "signed result -22"
-      ],
+      "prompt": "What bit is shifted out of 00101101 on the right? Answer 1 for yes and 0 for no.",
       "answer": [
-        "22"
+        "1"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer 45, shifting right one gives 22, equivalent to floor division by two."
+      "explanation": "Word 00101101 represents signed integer 45. Arithmetic shift replicates the sign bit and gives 22; logical shift gives 22. Requested quantity=1."
     },
     {
       "id": "dl-fixed-074",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 6-bit two's-complement word is 111110. After arithmetic right shift by one, what signed integer does it represent?",
+      "prompt": "Signed value before shifting word 111110?",
       "options": [
+        "-2",
         "-1",
-        "logical shift unsigned value 31",
-        "signed result -4",
-        "signed result 1"
+        "0",
+        "-4"
       ],
       "answer": [
-        "-1"
+        "-2"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer -2, shifting right one gives -1, equivalent to floor division by two."
+      "explanation": "Word 111110 represents signed integer -2. Arithmetic shift replicates the sign bit and gives -1; logical shift gives 31. Requested quantity=-2."
     },
     {
       "id": "dl-fixed-075",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 7-bit two's-complement word is 1001111. After arithmetic right shift by one, what signed integer does it represent?",
-      "options": [
-        "-25",
-        "logical shift unsigned value 39",
-        "signed result -98",
-        "signed result 25"
-      ],
+      "prompt": "What is the second-highest bit after arithmetic shift of 1001111? Answer 1 for yes and 0 for no.",
       "answer": [
-        "-25"
+        "1"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer -49, shifting right one gives -25, equivalent to floor division by two."
+      "explanation": "Word 1001111 represents signed integer -49. Arithmetic shift replicates the sign bit and gives -25; logical shift gives 39. Requested quantity=1."
     },
     {
       "id": "dl-fixed-076",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-bit two's-complement word is 01100000. After arithmetic right shift by one, what signed integer does it represent?",
-      "options": [
-        "48",
-        "logical shift unsigned value 48",
-        "signed result 192",
-        "signed result -48"
-      ],
+      "prompt": "Is signed value 96 even before shifting? Answer 1 for yes and 0 for no.",
       "answer": [
-        "48"
+        "1"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer 96, shifting right one gives 48, equivalent to floor division by two."
+      "explanation": "Word 01100000 represents signed integer 96. Arithmetic shift replicates the sign bit and gives 48; logical shift gives 48. Requested quantity=1."
     },
     {
       "id": "dl-fixed-077",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 6-bit two's-complement word is 110001. After arithmetic right shift by one, what signed integer does it represent?",
+      "prompt": "Magnitude after arithmetic shift of 110001?",
       "options": [
-        "-8",
-        "logical shift unsigned value 24",
-        "signed result -30",
-        "signed result 8"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "-8"
+        "8"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer -15, shifting right one gives -8, equivalent to floor division by two."
+      "explanation": "Word 110001 represents signed integer -15. Arithmetic shift replicates the sign bit and gives -8; logical shift gives 24. Requested quantity=8."
     },
     {
       "id": "dl-fixed-078",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 7-bit two's-complement word is 0000010. After arithmetic right shift by one, what signed integer does it represent?",
-      "options": [
-        "1",
-        "logical shift unsigned value 1",
-        "signed result 4",
-        "signed result -1"
-      ],
+      "prompt": "Least significant bit after shifting 0000010?",
       "answer": [
         "1"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer 2, shifting right one gives 1, equivalent to floor division by two."
+      "explanation": "Word 0000010 represents signed integer 2. Arithmetic shift replicates the sign bit and gives 1; logical shift gives 1. Requested quantity=1."
     },
     {
       "id": "dl-fixed-079",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-bit two's-complement word is 10010011. After arithmetic right shift by one, what signed integer does it represent?",
-      "options": [
-        "-55",
-        "logical shift unsigned value 73",
-        "signed result -218",
-        "signed result 55"
-      ],
+      "prompt": "Is the arithmetic-shift result negative? Give 1 for yes.",
       "answer": [
-        "-55"
+        "1"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer -109, shifting right one gives -55, equivalent to floor division by two."
+      "explanation": "Word 10010011 represents signed integer -109. Arithmetic shift replicates the sign bit and gives -55; logical shift gives 73. Requested quantity=1."
     },
     {
       "id": "dl-fixed-080",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 6-bit two's-complement word is 100100. After arithmetic right shift by one, what signed integer does it represent?",
+      "prompt": "Unsigned raw value before shifting 100100?",
       "options": [
-        "-14",
-        "logical shift unsigned value 18",
-        "signed result -56",
-        "signed result 14"
+        "36",
+        "37",
+        "38",
+        "34"
       ],
       "answer": [
-        "-14"
+        "36"
       ],
-      "explanation": "Arithmetic right shift replicates the sign bit. For signed integer -28, shifting right one gives -14, equivalent to floor division by two."
+      "explanation": "Word 100100 represents signed integer -28. Arithmetic shift replicates the sign bit and gives -14; logical shift gives 18. Requested quantity=36."
     },
     {
       "id": "dl-fixed-081",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=2 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "What is the LSB weight for f=2 fractional bits?",
       "answer": [
         "0.25"
       ],
-      "explanation": "Adjacent representable values differ by 2^-2=1/4=0.25. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.25.",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.125",
+        "-0.25"
+      ]
     },
     {
       "id": "dl-fixed-082",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=3 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "What is the denominator of the quantization step for f=3?",
       "answer": [
-        "0.125"
+        "8"
       ],
-      "explanation": "Adjacent representable values differ by 2^-3=1/8=0.125. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=8.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "6"
+      ]
     },
     {
       "id": "dl-fixed-083",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=4 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "How many fractional bits define this fixed-point grid?",
       "answer": [
-        "0.0625"
+        "4"
       ],
-      "explanation": "Adjacent representable values differ by 2^-4=1/16=0.0625. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16. Requested quantity=4.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "2"
+      ]
     },
     {
       "id": "dl-fixed-084",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=5 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "What is half of one quantization step at f=5?",
       "answer": [
-        "0.03125"
+        "0.015625"
       ],
-      "explanation": "Adjacent representable values differ by 2^-5=1/32=0.03125. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32. Requested quantity=0.015625.",
+      "options": [
+        "0.015625",
+        "0.03125",
+        "0.0078125",
+        "-0.015625"
+      ]
     },
     {
       "id": "dl-fixed-085",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=2 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "What is twice the quantization step for f=2?",
       "answer": [
-        "0.25"
+        "0.5"
       ],
-      "explanation": "Adjacent representable values differ by 2^-2=1/4=0.25. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.5.",
+      "options": [
+        "0.5",
+        "1",
+        "0.25",
+        "-0.5"
+      ]
     },
     {
       "id": "dl-fixed-086",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=3 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "Is the quantization step equal to one? Give 1 for yes.",
       "answer": [
-        "0.125"
+        "0"
       ],
-      "explanation": "Adjacent representable values differ by 2^-3=1/8=0.125. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=0."
     },
     {
       "id": "dl-fixed-087",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=4 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "What is one minus the quantization step?",
       "answer": [
-        "0.0625"
+        "0.9375"
       ],
-      "explanation": "Adjacent representable values differ by 2^-4=1/16=0.0625. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16. Requested quantity=0.9375.",
+      "options": [
+        "0.9375",
+        "1.875",
+        "0.46875",
+        "-0.9375"
+      ]
     },
     {
       "id": "dl-fixed-088",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=5 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "What is log2 of the quantization step?",
       "answer": [
-        "0.03125"
+        "-5"
       ],
-      "explanation": "Adjacent representable values differ by 2^-5=1/32=0.03125. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32. Requested quantity=-5.",
+      "options": [
+        "-5",
+        "-6",
+        "-3",
+        "-7"
+      ]
     },
     {
       "id": "dl-fixed-089",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=2 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "Evaluate 2^-f for f=2.",
       "answer": [
         "0.25"
       ],
-      "explanation": "Adjacent representable values differ by 2^-2=1/4=0.25. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.25.",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.125",
+        "-0.25"
+      ]
     },
     {
       "id": "dl-fixed-090",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A format has f=3 fractional bits. What is its quantization step 2^-f?",
+      "prompt": "How many quantization intervals fit in one unit?",
       "answer": [
-        "0.125"
+        "8"
       ],
-      "explanation": "Adjacent representable values differ by 2^-3=1/8=0.125. Truncation error magnitude is less than one step."
+      "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=8.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "6"
+      ]
     },
     {
       "id": "dl-fixed-091",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 12/2, which q and r satisfy a=q*b+r?",
+      "prompt": "Quotient when 12/2 truncates toward zero?",
       "options": [
-        "q=6, r=0",
-        "q=6, r=1",
-        "q=7, r=0",
-        "q=24, r=0"
+        "6",
+        "7",
+        "8",
+        "4"
       ],
       "answer": [
-        "q=6, r=0"
+        "6"
       ],
-      "explanation": "Truncating 12/2 gives q=6. Then r=12-6*2=0, satisfying the identity."
+      "explanation": "Truncating 12/2 gives q=6; remainder r=12-6*2=0. Requested value=6."
     },
     {
       "id": "dl-fixed-092",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 15/3, which q and r satisfy a=q*b+r?",
-      "options": [
-        "q=5, r=0",
-        "q=5, r=1",
-        "q=6, r=0",
-        "q=45, r=0"
-      ],
+      "prompt": "Remainder in 15=q*3+r?",
       "answer": [
-        "q=5, r=0"
+        "0"
       ],
-      "explanation": "Truncating 15/3 gives q=5. Then r=15-5*3=0, satisfying the identity."
+      "explanation": "Truncating 15/3 gives q=5; remainder r=15-5*3=0. Requested value=0."
     },
     {
       "id": "dl-fixed-093",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 18/4, which q and r satisfy a=q*b+r?",
+      "prompt": "Floor of the quotient 18/4?",
       "options": [
-        "q=4, r=2",
-        "q=4, r=3",
-        "q=5, r=2",
-        "q=72, r=0"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "q=4, r=2"
+        "4"
       ],
-      "explanation": "Truncating 18/4 gives q=4. Then r=18-4*4=2, satisfying the identity."
+      "explanation": "Truncating 18/4 gives q=4; remainder r=18-4*4=2. Requested value=4."
     },
     {
       "id": "dl-fixed-094",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 21/5, which q and r satisfy a=q*b+r?",
-      "options": [
-        "q=4, r=1",
-        "q=4, r=2",
-        "q=5, r=1",
-        "q=105, r=0"
-      ],
+      "prompt": "Remainder of integer division 21 mod 5?",
       "answer": [
-        "q=4, r=1"
+        "1"
       ],
-      "explanation": "Truncating 21/5 gives q=4. Then r=21-4*5=1, satisfying the identity."
+      "explanation": "Truncating 21/5 gives q=4; remainder r=21-4*5=1. Requested value=1."
     },
     {
       "id": "dl-fixed-095",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 24/6, which q and r satisfy a=q*b+r?",
+      "prompt": "What is the dividend in 24/6?",
       "options": [
-        "q=4, r=0",
-        "q=4, r=1",
-        "q=5, r=0",
-        "q=144, r=0"
+        "24",
+        "25",
+        "26",
+        "22"
       ],
       "answer": [
-        "q=4, r=0"
+        "24"
       ],
-      "explanation": "Truncating 24/6 gives q=4. Then r=24-4*6=0, satisfying the identity."
+      "explanation": "Truncating 24/6 gives q=4; remainder r=24-4*6=0. Requested value=24."
     },
     {
       "id": "dl-fixed-096",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 27/2, which q and r satisfy a=q*b+r?",
+      "prompt": "What is the divisor in 27/2?",
       "options": [
-        "q=13, r=1",
-        "q=13, r=2",
-        "q=14, r=1",
-        "q=54, r=0"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "q=13, r=1"
+        "2"
       ],
-      "explanation": "Truncating 27/2 gives q=13. Then r=27-13*2=1, satisfying the identity."
+      "explanation": "Truncating 27/2 gives q=13; remainder r=27-13*2=1. Requested value=2."
     },
     {
       "id": "dl-fixed-097",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 30/3, which q and r satisfy a=q*b+r?",
-      "options": [
-        "q=10, r=0",
-        "q=10, r=1",
-        "q=11, r=0",
-        "q=90, r=0"
-      ],
+      "prompt": "Is 30 divisible by 3? Give 1 for yes.",
       "answer": [
-        "q=10, r=0"
+        "1"
       ],
-      "explanation": "Truncating 30/3 gives q=10. Then r=30-10*3=0, satisfying the identity."
+      "explanation": "Truncating 30/3 gives q=10; remainder r=30-10*3=0. Requested value=1."
     },
     {
       "id": "dl-fixed-098",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 33/4, which q and r satisfy a=q*b+r?",
+      "prompt": "What is one greater than truncating quotient 8?",
       "options": [
-        "q=8, r=1",
-        "q=8, r=2",
-        "q=9, r=1",
-        "q=132, r=0"
+        "9",
+        "8",
+        "11",
+        "7"
       ],
       "answer": [
-        "q=8, r=1"
+        "9"
       ],
-      "explanation": "Truncating 33/4 gives q=8. Then r=33-8*4=1, satisfying the identity."
+      "explanation": "Truncating 33/4 gives q=8; remainder r=33-8*4=1. Requested value=9."
     },
     {
       "id": "dl-fixed-099",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 36/5, which q and r satisfy a=q*b+r?",
-      "options": [
-        "q=7, r=1",
-        "q=7, r=2",
-        "q=8, r=1",
-        "q=180, r=0"
-      ],
+      "prompt": "Compute 36-7*5.",
       "answer": [
-        "q=7, r=1"
+        "1"
       ],
-      "explanation": "Truncating 36/5 gives q=7. Then r=36-7*5=1, satisfying the identity."
+      "explanation": "Truncating 36/5 gives q=7; remainder r=36-7*5=1. Requested value=1."
     },
     {
       "id": "dl-fixed-100",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer division truncates toward zero. For 39/6, which q and r satisfy a=q*b+r?",
+      "prompt": "Ceiling of 39/6?",
       "options": [
-        "q=6, r=3",
-        "q=6, r=4",
-        "q=7, r=3",
-        "q=234, r=0"
+        "7",
+        "6",
+        "9",
+        "5"
       ],
       "answer": [
-        "q=6, r=3"
+        "7"
       ],
-      "explanation": "Truncating 39/6 gives q=6. Then r=39-6*6=3, satisfying the identity."
+      "explanation": "Truncating 39/6 gives q=6; remainder r=39-6*6=3. Requested value=7."
     }
   ]
 }

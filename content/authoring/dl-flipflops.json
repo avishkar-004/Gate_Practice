@@ -3,15 +3,9 @@
   "questions": [
     {
       "id": "dl-ff-001",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For a NOR SR latch with Q=0, S=0, R=0, is the state held?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "For a NOR SR latch with Q=0, S=0, R=0, is the state held? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -19,15 +13,9 @@
     },
     {
       "id": "dl-ff-002",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does NOR SR input S=1, R=0 request the set operation?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does NOR SR input S=1, R=0 request the set operation? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -35,15 +23,9 @@
     },
     {
       "id": "dl-ff-003",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does NOR SR input S=0, R=1 request the reset operation?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does NOR SR input S=0, R=1 request the reset operation? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -51,15 +33,9 @@
     },
     {
       "id": "dl-ff-004",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the input pair S=1, R=1 the forbidden NOR SR condition?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is the input pair S=1, R=1 the forbidden NOR SR condition? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -67,15 +43,9 @@
     },
     {
       "id": "dl-ff-005",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is next Q for the NOR SR latch starting at 1 with S=0, R=0?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is next Q for the NOR SR latch starting at 1 with S=0, R=0? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -83,15 +53,9 @@
     },
     {
       "id": "dl-ff-006",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is next Q-bar for the NOR SR latch with S=1, R=0, Q=1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is next Q-bar for the NOR SR latch with S=1, R=0, Q=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -99,15 +63,9 @@
     },
     {
       "id": "dl-ff-007",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is Q+ high after this NOR SR latch event?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is Q+ high after this NOR SR latch event? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -115,31 +73,19 @@
     },
     {
       "id": "dl-ff-008",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Did Q change from 1 after the NOR SR latch event?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "For the NOR SR latch inputs in this case, is the input combination forbidden? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is invalid; the requested indicator/state is 0."
+      "explanation": "A NOR SR latch forbids simultaneous assertion of S and R. This input pair is S=1 and R=1, so the condition is invalid and no defined next state exists."
     },
     {
       "id": "dl-ff-009",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the set input S asserted in this SR latch case?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the set input S asserted in this SR latch case? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -147,15 +93,9 @@
     },
     {
       "id": "dl-ff-010",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the reset input R asserted in this SR latch case?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the reset input R asserted in this SR latch case? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -163,15 +103,9 @@
     },
     {
       "id": "dl-ff-011",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A D latch has E=0, D=1, Q=0. What is Q after settling?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "A D latch has E=0, D=1, Q=0. What is Q after settling? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -179,15 +113,9 @@
     },
     {
       "id": "dl-ff-012",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "With E=1, does the latch retain its prior state?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "With E=1, does the latch retain its prior state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -195,15 +123,9 @@
     },
     {
       "id": "dl-ff-013",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is presented at D=1, independent of the enable?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What value is presented at D=1, independent of the enable? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -211,15 +133,9 @@
     },
     {
       "id": "dl-ff-014",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "What was Q before this latch interval?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -227,15 +143,9 @@
     },
     {
       "id": "dl-ff-015",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the post-interval Q high?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the post-interval Q high? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -243,15 +153,9 @@
     },
     {
       "id": "dl-ff-016",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the latch state change during this interval?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does the latch state change during this interval? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -259,15 +163,9 @@
     },
     {
       "id": "dl-ff-017",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the enable level for this D latch case?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the enable level for this D latch case? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -275,15 +173,9 @@
     },
     {
       "id": "dl-ff-018",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the complement of E=1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the complement of E=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -291,15 +183,9 @@
     },
     {
       "id": "dl-ff-019",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Do D and old Q differ for D=1, Q=0?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Do D and old Q differ for D=1, Q=0? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -307,15 +193,9 @@
     },
     {
       "id": "dl-ff-020",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the post-interval Q low?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is the post-interval Q low? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -323,15 +203,9 @@
     },
     {
       "id": "dl-ff-021",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "JK flip-flop J=0, K=0, Q=0: find the next state Q+.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -339,15 +213,9 @@
     },
     {
       "id": "dl-ff-022",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is hold selected for JK inputs J=1, K=0?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is hold selected for JK inputs J=1, K=0? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -355,15 +223,9 @@
     },
     {
       "id": "dl-ff-023",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=01 set the state regardless of Q?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does JK=01 set the state regardless of Q? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -371,15 +233,9 @@
     },
     {
       "id": "dl-ff-024",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=11 reset the state regardless of Q?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does JK=11 reset the state regardless of Q? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -387,15 +243,9 @@
     },
     {
       "id": "dl-ff-025",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=00 request toggling?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does JK=00 request toggling? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -403,15 +253,9 @@
     },
     {
       "id": "dl-ff-026",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the resulting Q+ high for the current state 1?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is the resulting Q+ high for the current state 1? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -419,15 +263,9 @@
     },
     {
       "id": "dl-ff-027",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Will the state transition from 1 to a different value?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -435,15 +273,9 @@
     },
     {
       "id": "dl-ff-028",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is applied to J in this case?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What value is applied to J in this case? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -451,15 +283,9 @@
     },
     {
       "id": "dl-ff-029",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is applied to K in this case?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What value is applied to K in this case? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -467,15 +293,9 @@
     },
     {
       "id": "dl-ff-030",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the state sampled before the active edge?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the state sampled before the active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -483,175 +303,109 @@
     },
     {
       "id": "dl-ff-031",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "T flip-flop with T=0, Q=0: compute Q+.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
     },
     {
       "id": "dl-ff-032",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What control value T is supplied to this flip-flop?",
+      "prompt": "What control value T is supplied to this flip-flop? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1."
     },
     {
       "id": "dl-ff-033",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the T input a hold command in this case?",
+      "prompt": "Is the T input a hold command in this case? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1."
     },
     {
       "id": "dl-ff-034",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the T input a toggle command in this case?",
+      "prompt": "Is the T input a toggle command in this case? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=1."
     },
     {
       "id": "dl-ff-035",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the next state high after this clock edge?",
+      "prompt": "Is the next state high after this clock edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
     },
     {
       "id": "dl-ff-036",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does this clock edge change Q?",
+      "prompt": "Does this clock edge change Q? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1."
     },
     {
       "id": "dl-ff-037",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the present state before the edge?",
+      "prompt": "What is the present state before the edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1."
     },
     {
       "id": "dl-ff-038",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the complement of Q=1?",
+      "prompt": "What is the complement of Q=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=0."
     },
     {
       "id": "dl-ff-039",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Evaluate Q XOR T for Q=0 and T=0.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
     },
     {
       "id": "dl-ff-040",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the next state low?",
+      "prompt": "Is the next state low? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=0."
     },
     {
       "id": "dl-ff-041",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For JK=00, present Q=0, what is next state Q+?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "For JK=00, present Q=0, what is next state Q+? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -659,15 +413,9 @@
     },
     {
       "id": "dl-ff-042",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=10 command the hold operation?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does JK=10 command the hold operation? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -675,15 +423,9 @@
     },
     {
       "id": "dl-ff-043",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=01 command a reset?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does JK=01 command a reset? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -691,15 +433,9 @@
     },
     {
       "id": "dl-ff-044",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=11 command a set?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does JK=11 command a set? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -707,15 +443,9 @@
     },
     {
       "id": "dl-ff-045",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does JK=00 command a toggle?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does JK=00 command a toggle? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -723,15 +453,9 @@
     },
     {
       "id": "dl-ff-046",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is Q+ high for J=1, K=0, Q=1?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is Q+ high for J=1, K=0, Q=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -739,15 +463,9 @@
     },
     {
       "id": "dl-ff-047",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the state change after this JK edge?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does the state change after this JK edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -755,15 +473,9 @@
     },
     {
       "id": "dl-ff-048",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the J input in the stated transition?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is the J input in the stated transition? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -771,15 +483,9 @@
     },
     {
       "id": "dl-ff-049",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the K input in the stated transition?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the K input in the stated transition? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -787,15 +493,9 @@
     },
     {
       "id": "dl-ff-050",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the current state before this edge?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the current state before this edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -803,15 +503,9 @@
     },
     {
       "id": "dl-ff-051",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A T flip-flop must transition Q=0 to Q+=1. What input T is required?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "A T flip-flop must transition Q=0 to Q+=1. What input T is required? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -819,15 +513,9 @@
     },
     {
       "id": "dl-ff-052",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the requested transition retain the same state?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does the requested transition retain the same state? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -835,15 +523,9 @@
     },
     {
       "id": "dl-ff-053",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the requested transition change the state?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does the requested transition change the state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -851,15 +533,9 @@
     },
     {
       "id": "dl-ff-054",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the target next state for 1 to 0?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the target next state for 1 to 0? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -867,15 +543,9 @@
     },
     {
       "id": "dl-ff-055",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the present state in transition 0 to 1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the present state in transition 0 to 1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -883,15 +553,9 @@
     },
     {
       "id": "dl-ff-056",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the complement of the target state 0?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is the complement of the target state 0? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -899,15 +563,9 @@
     },
     {
       "id": "dl-ff-057",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does this transition require toggling T=1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does this transition require toggling T=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -915,15 +573,9 @@
     },
     {
       "id": "dl-ff-058",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is Q XOR Q+ for transition 1 to 0?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is Q XOR Q+ for transition 1 to 0? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -931,15 +583,9 @@
     },
     {
       "id": "dl-ff-059",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the target state zero?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the target state zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -947,15 +593,9 @@
     },
     {
       "id": "dl-ff-060",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is T zero for the requested transition?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is T zero for the requested transition? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -963,15 +603,9 @@
     },
     {
       "id": "dl-ff-061",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For a positive-edge D flip-flop, D=1; what is Q+?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "For a positive-edge D flip-flop, D=1; what is Q+? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -979,15 +613,9 @@
     },
     {
       "id": "dl-ff-062",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does D=0 leave present Q=0 unchanged?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does D=0 leave present Q=0 unchanged? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -995,15 +623,9 @@
     },
     {
       "id": "dl-ff-063",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does D=1 change present Q=1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does D=1 change present Q=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1011,15 +633,9 @@
     },
     {
       "id": "dl-ff-064",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the present Q before this active edge?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the present Q before this active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1027,15 +643,9 @@
     },
     {
       "id": "dl-ff-065",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the complement of D=1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the complement of D=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1043,15 +653,9 @@
     },
     {
       "id": "dl-ff-066",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is D high for this clock event?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is D high for this clock event? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1059,15 +663,9 @@
     },
     {
       "id": "dl-ff-067",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is D low for this clock event?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is D low for this clock event? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1075,15 +673,9 @@
     },
     {
       "id": "dl-ff-068",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is D XOR Q for D=0, Q=0?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is D XOR Q for D=0, Q=0? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1091,15 +683,9 @@
     },
     {
       "id": "dl-ff-069",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is Q XOR D for D=1, Q=1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is Q XOR D for D=1, Q=1? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1107,15 +693,9 @@
     },
     {
       "id": "dl-ff-070",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the present state Q high?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the present state Q high? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1133,8 +713,8 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ]
     },
     {
@@ -1149,8 +729,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ]
     },
     {
@@ -1165,8 +745,8 @@
       "options": [
         "10",
         "11",
-        "9",
-        "12"
+        "12",
+        "8"
       ]
     },
     {
@@ -1181,41 +761,29 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ]
     },
     {
       "id": "dl-ff-075",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What adverse skew is included in this timing path?",
+      "prompt": "What adverse skew is included in this timing path? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+6+2+0=10 ns. Requested timing value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+6+2+0=10 ns. Requested timing value=0."
     },
     {
       "id": "dl-ff-076",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does a 10 ns period satisfy the path setup constraint? Answer 1 for yes.",
       "answer": [
         "1"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns. Requested timing value=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns. Requested timing value=1."
     },
     {
       "id": "dl-ff-077",
@@ -1228,9 +796,9 @@
       "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+5+1+0=10 ns. Requested timing value=11.",
       "options": [
         "11",
-        "12",
         "10",
-        "13"
+        "13",
+        "9"
       ]
     },
     {
@@ -1245,8 +813,8 @@
       "options": [
         "14",
         "15",
-        "13",
-        "16"
+        "16",
+        "12"
       ]
     },
     {
@@ -1260,9 +828,9 @@
       "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+4+3+0=9 ns. Requested timing value=111.11111111111111.",
       "options": [
         "111.11111111111111",
-        "112.11111111111111",
-        "110.11111111111111",
-        "113.11111111111111"
+        "222.22222222222223",
+        "55.55555555555556",
+        "-111.11111111111111"
       ]
     },
     {
@@ -1276,9 +844,9 @@
       "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+6+1+1=11 ns. Requested timing value=3.",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ]
     },
     {
@@ -1289,8 +857,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -1304,9 +872,9 @@
       "prompt": "What is the earliest data arrival delay, tCQ(min)+tcomb(min)?",
       "options": [
         "7",
-        "8",
         "6",
-        "9"
+        "9",
+        "5"
       ],
       "answer": [
         "7"
@@ -1315,15 +883,9 @@
     },
     {
       "id": "dl-ff-083",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the hold requirement including capture skew?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is the hold requirement including capture skew? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1331,15 +893,9 @@
     },
     {
       "id": "dl-ff-084",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does this path meet hold timing? Answer 1 for yes.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1347,15 +903,9 @@
     },
     {
       "id": "dl-ff-085",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "What minimum extra delay removes a hold violation?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -1369,8 +919,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -1385,8 +935,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -1401,8 +951,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -1411,15 +961,9 @@
     },
     {
       "id": "dl-ff-089",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the capture clock skew?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the capture clock skew? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1432,9 +976,9 @@
       "prompt": "What arrival delay would give exactly zero hold slack?",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ],
       "answer": [
         "5"
@@ -1449,8 +993,8 @@
       "options": [
         "250",
         "251",
-        "249",
-        "252"
+        "252",
+        "248"
       ],
       "answer": [
         "250"
@@ -1465,8 +1009,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -1480,9 +1024,9 @@
       "prompt": "What is tCQ plus logic delay (3+6) ns?",
       "options": [
         "9",
-        "10",
         "8",
-        "11"
+        "11",
+        "7"
       ],
       "answer": [
         "9"
@@ -1496,9 +1040,9 @@
       "prompt": "What is logic plus setup delay (3+2) ns?",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ],
       "answer": [
         "5"
@@ -1512,9 +1056,9 @@
       "prompt": "What is tCQ plus setup time (2+1) ns?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -1523,15 +1067,9 @@
     },
     {
       "id": "dl-ff-096",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Would a 5 ns period satisfy setup timing? Answer 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -1544,9 +1082,9 @@
       "prompt": "What frequency corresponds to a period one ns longer than minimum?",
       "options": [
         "142.85714285714286",
-        "143.85714285714286",
-        "141.85714285714286",
-        "144.85714285714286"
+        "285.7142857142857",
+        "71.42857142857143",
+        "-142.85714285714286"
       ],
       "answer": [
         "142.85714285714286"
@@ -1560,9 +1098,9 @@
       "prompt": "What frequency corresponds to a period one ns shorter than minimum?",
       "options": [
         "111.11111111111111",
-        "112.11111111111111",
-        "110.11111111111111",
-        "113.11111111111111"
+        "222.22222222222223",
+        "55.55555555555556",
+        "-111.11111111111111"
       ],
       "answer": [
         "111.11111111111111"
@@ -1576,9 +1114,9 @@
       "prompt": "What clock-to-Q delay is given?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -1593,8 +1131,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"

@@ -3,1363 +3,1405 @@
   "questions": [
     {
       "id": "dl-float-001",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 0.0625, identify (sign, biased exponent, fraction field in hex).",
-      "options": [
-        "(0,123,0x0)",
-        "(0,122,0x0)",
-        "(0,123,0x1)",
-        "(1,123,0x0)"
-      ],
+      "prompt": "What sign bit is stored for binary32 value 0.0625? Answer 1 for yes and 0 for no.",
       "answer": [
-        "(0,123,0x0)"
+        "0"
       ],
-      "explanation": "The binary32 word is 0x3D800000. Its sign is bit 31 (0), exponent bits are 123, and the low 23 fraction bits are 0x0."
+      "explanation": "The binary32 encoding of 0.0625 is 0x3D800000: sign=0, exponent=123, fraction=0. Requested field/property=0."
     },
     {
       "id": "dl-float-002",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 0.140625, identify (sign, biased exponent, fraction field in hex).",
+      "prompt": "What biased exponent field is stored for binary32 0.140625?",
       "options": [
-        "(0,124,0x100000)",
-        "(0,123,0x100000)",
-        "(0,124,0x100001)",
-        "(1,124,0x100000)"
+        "124",
+        "125",
+        "126",
+        "122"
       ],
       "answer": [
-        "(0,124,0x100000)"
+        "124"
       ],
-      "explanation": "The binary32 word is 0x3E100000. Its sign is bit 31 (0), exponent bits are 124, and the low 23 fraction bits are 0x100000."
+      "explanation": "The binary32 encoding of 0.140625 is 0x3E100000: sign=0, exponent=124, fraction=1048576. Requested field/property=124."
     },
     {
       "id": "dl-float-003",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 0.3125, identify (sign, biased exponent, fraction field in hex).",
+      "prompt": "What is the integer value of the fraction field for 0.3125?",
       "options": [
-        "(0,125,0x200000)",
-        "(0,124,0x200000)",
-        "(0,125,0x200001)",
-        "(1,125,0x200000)"
+        "2097152",
+        "2097153",
+        "2097154",
+        "2097150"
       ],
       "answer": [
-        "(0,125,0x200000)"
+        "2097152"
       ],
-      "explanation": "The binary32 word is 0x3EA00000. Its sign is bit 31 (0), exponent bits are 125, and the low 23 fraction bits are 0x200000."
+      "explanation": "The binary32 encoding of 0.3125 is 0x3EA00000: sign=0, exponent=125, fraction=2097152. Requested field/property=2097152."
     },
     {
       "id": "dl-float-004",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 0.6875, identify (sign, biased exponent, fraction field in hex).",
+      "prompt": "What is the unbiased exponent of normal value 0.6875?",
       "options": [
-        "(0,126,0x300000)",
-        "(0,125,0x300000)",
-        "(0,126,0x300001)",
-        "(1,126,0x300000)"
+        "-1",
+        "-2",
+        "1",
+        "-3"
       ],
       "answer": [
-        "(0,126,0x300000)"
+        "-1"
       ],
-      "explanation": "The binary32 word is 0x3F300000. Its sign is bit 31 (0), exponent bits are 126, and the low 23 fraction bits are 0x300000."
+      "explanation": "The binary32 encoding of 0.6875 is 0x3F300000: sign=0, exponent=126, fraction=3145728. Requested field/property=-1."
     },
     {
       "id": "dl-float-005",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 1.5, identify (sign, biased exponent, fraction field in hex).",
+      "prompt": "What significand value is represented by normal binary32 1.5?",
       "options": [
-        "(0,127,0x400000)",
-        "(0,126,0x400000)",
-        "(0,127,0x400001)",
-        "(1,127,0x400000)"
+        "1.5",
+        "3",
+        "0.75",
+        "-1.5"
       ],
       "answer": [
-        "(0,127,0x400000)"
+        "1.5"
       ],
-      "explanation": "The binary32 word is 0x3FC00000. Its sign is bit 31 (0), exponent bits are 127, and the low 23 fraction bits are 0x400000."
+      "explanation": "The binary32 encoding of 1.5 is 0x3FC00000: sign=0, exponent=127, fraction=4194304. Requested field/property=1.5."
     },
     {
       "id": "dl-float-006",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 3.25, identify (sign, biased exponent, fraction field in hex).",
+      "prompt": "What unsigned 32-bit pattern encodes 3.25?",
       "options": [
-        "(0,128,0x500000)",
-        "(0,127,0x500000)",
-        "(0,128,0x500001)",
-        "(1,128,0x500000)"
+        "1078984704",
+        "1078984705",
+        "1078984706",
+        "1078984702"
       ],
       "answer": [
-        "(0,128,0x500000)"
+        "1078984704"
       ],
-      "explanation": "The binary32 word is 0x40500000. Its sign is bit 31 (0), exponent bits are 128, and the low 23 fraction bits are 0x500000."
+      "explanation": "The binary32 encoding of 3.25 is 0x40500000: sign=0, exponent=128, fraction=5242880. Requested field/property=1078984704."
     },
     {
       "id": "dl-float-007",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 7, identify (sign, biased exponent, fraction field in hex).",
-      "options": [
-        "(0,129,0x600000)",
-        "(0,128,0x600000)",
-        "(0,129,0x600001)",
-        "(1,129,0x600000)"
-      ],
+      "prompt": "Is 7 a special exponent-field value? Give 1 for yes.",
       "answer": [
-        "(0,129,0x600000)"
+        "0"
       ],
-      "explanation": "The binary32 word is 0x40E00000. Its sign is bit 31 (0), exponent bits are 129, and the low 23 fraction bits are 0x600000."
+      "explanation": "The binary32 encoding of 7 is 0x40E00000: sign=0, exponent=129, fraction=6291456. Requested field/property=0."
     },
     {
       "id": "dl-float-008",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 8, identify (sign, biased exponent, fraction field in hex).",
-      "options": [
-        "(0,130,0x0)",
-        "(0,129,0x0)",
-        "(0,130,0x1)",
-        "(1,130,0x0)"
-      ],
+      "prompt": "How many ones are in the fraction field for 8? Answer 1 for yes and 0 for no.",
       "answer": [
-        "(0,130,0x0)"
+        "0"
       ],
-      "explanation": "The binary32 word is 0x41000000. Its sign is bit 31 (0), exponent bits are 130, and the low 23 fraction bits are 0x0."
+      "explanation": "The binary32 encoding of 8 is 0x41000000: sign=0, exponent=130, fraction=0. Requested field/property=0."
     },
     {
       "id": "dl-float-009",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 18, identify (sign, biased exponent, fraction field in hex).",
-      "options": [
-        "(0,131,0x100000)",
-        "(0,130,0x100000)",
-        "(0,131,0x100001)",
-        "(1,131,0x100000)"
-      ],
+      "prompt": "Is the sign bit set for 18? Answer 1 for yes and 0 for no.",
       "answer": [
-        "(0,131,0x100000)"
+        "0"
       ],
-      "explanation": "The binary32 word is 0x41900000. Its sign is bit 31 (0), exponent bits are 131, and the low 23 fraction bits are 0x100000."
+      "explanation": "The binary32 encoding of 18 is 0x41900000: sign=0, exponent=131, fraction=1048576. Requested field/property=0."
     },
     {
       "id": "dl-float-010",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For IEEE 754 binary32 value 40, identify (sign, biased exponent, fraction field in hex).",
-      "options": [
-        "(0,132,0x200000)",
-        "(0,131,0x200000)",
-        "(0,132,0x200001)",
-        "(1,132,0x200000)"
-      ],
+      "prompt": "Is 40 encoded with exponent field zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "(0,132,0x200000)"
+        "0"
       ],
-      "explanation": "The binary32 word is 0x42200000. Its sign is bit 31 (0), exponent bits are 132, and the low 23 fraction bits are 0x200000."
+      "explanation": "The binary32 encoding of 40 is 0x42200000: sign=0, exponent=132, fraction=2097152. Requested field/property=0."
     },
     {
       "id": "dl-float-011",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 1. What is its unbiased exponent?",
+      "prompt": "Unbiased exponent for binary32 exponent field 1?",
       "answer": [
         "-126"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 1-127=-126."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=1-127=-126; requested related value=-126.",
+      "options": [
+        "-126",
+        "-125",
+        "-124",
+        "-128"
+      ]
     },
     {
       "id": "dl-float-012",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 14. What is its unbiased exponent?",
+      "prompt": "What bias is subtracted from exponent field 14?",
       "answer": [
-        "-113"
+        "127"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 14-127=-113."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=14-127=-113; requested related value=127.",
+      "options": [
+        "127",
+        "126",
+        "129",
+        "125"
+      ]
     },
     {
       "id": "dl-float-013",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 27. What is its unbiased exponent?",
+      "prompt": "What is one less than stored exponent 27?",
       "answer": [
-        "-100"
+        "26"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 27-127=-100."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=27-127=-100; requested related value=26.",
+      "options": [
+        "26",
+        "27",
+        "28",
+        "24"
+      ]
     },
     {
       "id": "dl-float-014",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 40. What is its unbiased exponent?",
+      "prompt": "What value results from 40+127?",
       "answer": [
-        "-87"
+        "167"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 40-127=-87."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=40-127=-87; requested related value=167.",
+      "options": [
+        "167",
+        "166",
+        "169",
+        "165"
+      ]
     },
     {
       "id": "dl-float-015",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 53. What is its unbiased exponent?",
+      "prompt": "Is exponent field 53 the smallest normal exponent? Answer 1 for yes and 0 for no.",
       "answer": [
-        "-74"
+        "0"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 53-127=-74."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=53-127=-74; requested related value=0."
     },
     {
       "id": "dl-float-016",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 66. What is its unbiased exponent?",
+      "prompt": "Is exponent field 66 the largest finite exponent field? Answer 1 for yes and 0 for no.",
       "answer": [
-        "-61"
+        "0"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 66-127=-61."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=66-127=-61; requested related value=0."
     },
     {
       "id": "dl-float-017",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 79. What is its unbiased exponent?",
+      "prompt": "How many exponent codes lie between 79 and 254?",
       "answer": [
-        "-48"
+        "175"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 79-127=-48."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=79-127=-48; requested related value=175.",
+      "options": [
+        "175",
+        "174",
+        "177",
+        "173"
+      ]
     },
     {
       "id": "dl-float-018",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 92. What is its unbiased exponent?",
+      "prompt": "What power-of-two scaling factor is 2^-35?",
       "answer": [
-        "-35"
+        "2.9103830456733704e-11"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 92-127=-35."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=92-127=-35; requested related value=2.9103830456733704e-11.",
+      "options": [
+        "2.9103830456733704e-11",
+        "5.820766091346741e-11",
+        "1.4551915228366852e-11",
+        "-2.9103830456733704e-11"
+      ]
     },
     {
       "id": "dl-float-019",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 105. What is its unbiased exponent?",
+      "prompt": "Is the unbiased exponent negative for field 105? Answer 1 for yes and 0 for no.",
       "answer": [
-        "-22"
+        "1"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 105-127=-22."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=105-127=-22; requested related value=1."
     },
     {
       "id": "dl-float-020",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 normal number has biased exponent field 118. What is its unbiased exponent?",
+      "prompt": "Is the unbiased exponent zero for field 118? Answer 1 for yes and 0 for no.",
       "answer": [
-        "-9"
+        "0"
       ],
-      "explanation": "For normal binary32 values, exponent bias is 127. The unbiased exponent is 118-127=-9."
+      "explanation": "Normal binary32 uses bias 127. Thus unbiased exponent=118-127=-9; requested related value=0."
     },
     {
       "id": "dl-float-021",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 0.03125?",
+      "prompt": "Unsigned binary32 word for exact value 0.03125?",
       "options": [
-        "0x3D000000",
-        "0x3D000001",
-        "0x3D000002",
-        "0x3D000003"
+        "1023410176",
+        "1023410177",
+        "1023410178",
+        "1023410174"
       ],
       "answer": [
-        "0x3D000000"
+        "1023410176"
       ],
-      "explanation": "The binary32 encoding of 0.03125 is 0x3D000000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x3D000000. Its fields are sign 0, exponent 122, fraction 0; requested value=1023410176."
     },
     {
       "id": "dl-float-022",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 0.0625?",
+      "prompt": "Unbiased exponent of 0.0625?",
       "options": [
-        "0x3D800000",
-        "0x3D800001",
-        "0x3D800002",
-        "0x3D800003"
+        "-4",
+        "-3",
+        "-2",
+        "-6"
       ],
       "answer": [
-        "0x3D800000"
+        "-4"
       ],
-      "explanation": "The binary32 encoding of 0.0625 is 0x3D800000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x3D800000. Its fields are sign 0, exponent 123, fraction 0; requested value=-4."
     },
     {
       "id": "dl-float-023",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 0.125?",
-      "options": [
-        "0x3E000000",
-        "0x3E000001",
-        "0x3E000002",
-        "0x3E000003"
-      ],
+      "prompt": "Fraction-field integer for 0.125?",
       "answer": [
-        "0x3E000000"
+        "0"
       ],
-      "explanation": "The binary32 encoding of 0.125 is 0x3E000000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x3E000000. Its fields are sign 0, exponent 124, fraction 0; requested value=0."
     },
     {
       "id": "dl-float-024",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 0.25?",
-      "options": [
-        "0x3E800000",
-        "0x3E800001",
-        "0x3E800002",
-        "0x3E800003"
-      ],
+      "prompt": "What is the sign bit for positive value 0.25? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0x3E800000"
+        "0"
       ],
-      "explanation": "The binary32 encoding of 0.25 is 0x3E800000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x3E800000. Its fields are sign 0, exponent 125, fraction 0; requested value=0."
     },
     {
       "id": "dl-float-025",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 0.5?",
-      "options": [
-        "0x3F000000",
-        "0x3F000001",
-        "0x3F000002",
-        "0x3F000003"
-      ],
+      "prompt": "What significand is stored for 0.5? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0x3F000000"
+        "1"
       ],
-      "explanation": "The binary32 encoding of 0.5 is 0x3F000000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x3F000000. Its fields are sign 0, exponent 126, fraction 0; requested value=1."
     },
     {
       "id": "dl-float-026",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 1?",
-      "options": [
-        "0x3F800000",
-        "0x3F800001",
-        "0x3F800002",
-        "0x3F800003"
-      ],
+      "prompt": "What decimal value does the encoding of 1 represent? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0x3F800000"
+        "1"
       ],
-      "explanation": "The binary32 encoding of 1 is 0x3F800000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x3F800000. Its fields are sign 0, exponent 127, fraction 0; requested value=1."
     },
     {
       "id": "dl-float-027",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 2?",
-      "options": [
-        "0x40000000",
-        "0x40000001",
-        "0x40000002",
-        "0x40000003"
-      ],
+      "prompt": "Is 2 an exact power of two with zero fraction? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0x40000000"
+        "1"
       ],
-      "explanation": "The binary32 encoding of 2 is 0x40000000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x40000000. Its fields are sign 0, exponent 128, fraction 0; requested value=1."
     },
     {
       "id": "dl-float-028",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 4?",
+      "prompt": "What is floor(log2 4)?",
       "options": [
-        "0x40800000",
-        "0x40800001",
-        "0x40800002",
-        "0x40800003"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "0x40800000"
+        "2"
       ],
-      "explanation": "The binary32 encoding of 4 is 0x40800000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x40800000. Its fields are sign 0, exponent 129, fraction 0; requested value=2."
     },
     {
       "id": "dl-float-029",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 8?",
-      "options": [
-        "0x41000000",
-        "0x41000001",
-        "0x41000002",
-        "0x41000003"
-      ],
+      "prompt": "What is the low 23-bit fraction mask for 8? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0x41000000"
+        "0"
       ],
-      "explanation": "The binary32 encoding of 8 is 0x41000000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x41000000. Its fields are sign 0, exponent 130, fraction 0; requested value=0."
     },
     {
       "id": "dl-float-030",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the IEEE 754 binary32 hexadecimal encoding of 16?",
+      "prompt": "What is the biased exponent field for 16?",
       "options": [
-        "0x41800000",
-        "0x41800001",
-        "0x41800002",
-        "0x41800003"
+        "131",
+        "130",
+        "133",
+        "129"
       ],
       "answer": [
-        "0x41800000"
+        "131"
       ],
-      "explanation": "The binary32 encoding of 16 is 0x41800000; its sign, biased exponent, and fraction fields encode the exact power of two."
+      "explanation": "The binary32 word is 0x41800000. Its fields are sign 0, exponent 131, fraction 0; requested value=131."
     },
     {
       "id": "dl-float-031",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^-10,2^-9), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is one-ULP spacing in binade [2^-10,2^-9)?",
       "answer": [
         "1.1641532182693481e-10"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(-10-23)=1.1641532182693481e-10."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(-10-23)=1.1641532182693481e-10. Requested spacing-related quantity=1.1641532182693481e-10.",
+      "options": [
+        "1.1641532182693481e-10",
+        "2.3283064365386963e-10",
+        "5.820766091346741e-11",
+        "-1.1641532182693481e-10"
+      ]
     },
     {
       "id": "dl-float-032",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^-8,2^-7), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "How many representable intervals lie in one normal binade?",
       "answer": [
-        "4.656612873077393e-10"
+        "8388608"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(-8-23)=4.656612873077393e-10."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(-8-23)=4.656612873077393e-10. Requested spacing-related quantity=8388608.",
+      "options": [
+        "8388608",
+        "8388609",
+        "8388610",
+        "8388606"
+      ]
     },
     {
       "id": "dl-float-033",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^-6,2^-5), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is the lower binary exponent of this binade?",
       "answer": [
-        "1.862645149230957e-9"
+        "-6"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(-6-23)=1.862645149230957e-9."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(-6-23)=1.862645149230957e-9. Requested spacing-related quantity=-6.",
+      "options": [
+        "-6",
+        "-5",
+        "-4",
+        "-8"
+      ]
     },
     {
       "id": "dl-float-034",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^-4,2^-3), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is the spacing if significand precision were one bit shorter?",
       "answer": [
-        "7.450580596923828e-9"
+        "1.4901161193847656e-8"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(-4-23)=7.450580596923828e-9."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(-4-23)=7.450580596923828e-9. Requested spacing-related quantity=1.4901161193847656e-8.",
+      "options": [
+        "1.4901161193847656e-8",
+        "2.9802322387695312e-8",
+        "7.450580596923828e-9",
+        "-1.4901161193847656e-8"
+      ]
     },
     {
       "id": "dl-float-035",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^-2,2^-1), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is half an ULP in binade exponent -2?",
       "answer": [
-        "2.9802322387695312e-8"
+        "1.4901161193847656e-8"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(-2-23)=2.9802322387695312e-8."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(-2-23)=2.9802322387695312e-8. Requested spacing-related quantity=1.4901161193847656e-8.",
+      "options": [
+        "1.4901161193847656e-8",
+        "2.9802322387695312e-8",
+        "7.450580596923828e-9",
+        "-1.4901161193847656e-8"
+      ]
     },
     {
       "id": "dl-float-036",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^0,2^1), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is the lower endpoint 2^0? Answer 1 for yes and 0 for no.",
       "answer": [
-        "1.1920928955078125e-7"
+        "1"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(0-23)=1.1920928955078125e-7."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(0-23)=1.1920928955078125e-7. Requested spacing-related quantity=1."
     },
     {
       "id": "dl-float-037",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^2,2^3), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is the upper endpoint 2^3?",
       "answer": [
-        "4.76837158203125e-7"
+        "8"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(2-23)=4.76837158203125e-7."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(2-23)=4.76837158203125e-7. Requested spacing-related quantity=8.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "6"
+      ]
     },
     {
       "id": "dl-float-038",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^4,2^5), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "Does binary32 spacing here equal 2^(4-23)? Answer 1 for yes.",
       "answer": [
-        "0.0000019073486328125"
+        "1"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(4-23)=0.0000019073486328125."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(4-23)=0.0000019073486328125. Requested spacing-related quantity=1."
     },
     {
       "id": "dl-float-039",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^6,2^7), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "What is the relative spacing as a fraction of binade scale?",
       "answer": [
-        "0.00000762939453125"
+        "1.1920928955078125e-7"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(6-23)=0.00000762939453125."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(6-23)=0.00000762939453125. Requested spacing-related quantity=1.1920928955078125e-7.",
+      "options": [
+        "1.1920928955078125e-7",
+        "2.384185791015625e-7",
+        "5.960464477539063e-8",
+        "-1.1920928955078125e-7"
+      ]
     },
     {
       "id": "dl-float-040",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For a normalized binary32 number in the binade [2^8,2^9), what is the spacing between adjacent representable values (ULP)?",
+      "prompt": "Evaluate 2^(8-23).",
       "answer": [
         "0.000030517578125"
       ],
-      "explanation": "Binary32 has 24 bits of significand precision including the implicit leading bit. In this binade, adjacent values differ by 2^(8-23)=0.000030517578125."
+      "explanation": "Binary32 has 24 significant bits, so adjacent normal values in this binade differ by 2^(8-23)=0.000030517578125. Requested spacing-related quantity=0.000030517578125.",
+      "options": [
+        "0.000030517578125",
+        "0.00006103515625",
+        "0.0000152587890625",
+        "-0.000030517578125"
+      ]
     },
     {
       "id": "dl-float-041",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=0.1328125 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "Absolute binary32 rounding error for x=0.025?",
       "answer": [
-        "0"
+        "3.725290284584126e-10"
       ],
-      "explanation": "The nearest binary32 value is 0.1328125. Thus the absolute error is |0.1328125-0.1328125|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.02500000037252903. Absolute error is |0.025-0.02500000037252903|=3.725290284584126e-10; relative error=1.4901161138336505e-8. Requested quantity=3.725290284584126e-10.",
+      "options": [
+        "3.725290284584126e-10",
+        "1.0000000003725291",
+        "-0.999999999627471",
+        "2.000000000372529"
+      ]
     },
     {
       "id": "dl-float-042",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=0.28125 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "Round x=0.07941176470588235 to nearest binary32; what value results?",
       "answer": [
-        "0"
+        "0.07941176742315292"
       ],
-      "explanation": "The nearest binary32 value is 0.28125. Thus the absolute error is |0.28125-0.28125|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.07941176742315292. Absolute error is |0.07941176470588235-0.07941176742315292|=2.7172705752143145e-9; relative error=3.4217481317513595e-8. Requested quantity=0.07941176742315292.",
+      "options": [
+        "0.07941176742315292",
+        "1.079411767423153",
+        "-0.9205882325768471",
+        "2.079411767423153"
+      ]
     },
     {
       "id": "dl-float-043",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=0.59375 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "What exact input value is supplied for binary32 rounding?",
       "answer": [
-        "0"
+        "0.21764705882352942"
       ],
-      "explanation": "The nearest binary32 value is 0.59375. Thus the absolute error is |0.59375-0.59375|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.21764706075191498. Absolute error is |0.21764705882352942-0.21764706075191498|=1.9283855623442037e-9; relative error=8.860149881040935e-9. Requested quantity=0.21764705882352942.",
+      "options": [
+        "0.21764705882352942",
+        "1.2176470588235295",
+        "-0.7823529411764706",
+        "2.2176470588235295"
+      ]
     },
     {
       "id": "dl-float-044",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=1.25 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "Is x=0.5529411764705883 exactly representable in binary32? Give 1 for yes.",
       "answer": [
         "0"
       ],
-      "explanation": "The nearest binary32 value is 1.25. Thus the absolute error is |1.25-1.25|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.5529412031173706. Absolute error is |0.5529411764705883-0.5529412031173706|=2.664678233621487e-8; relative error=4.819098933145242e-8. Requested quantity=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
     },
     {
       "id": "dl-float-045",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=2.625 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "Does the rounded binary32 value equal x=1.3411764705882354? Give 1 for yes.",
       "answer": [
         "0"
       ],
-      "explanation": "The nearest binary32 value is 2.625. Thus the absolute error is |2.625-2.625|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 1.3411765098571777. Absolute error is |1.3411764705882354-1.3411765098571777|=3.926894232009204e-8; relative error=2.9279474536910726e-8. Requested quantity=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
     },
     {
       "id": "dl-float-046",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=5.5 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "Distance from x=0.0985294117647059 to its nearest binary32 value?",
       "answer": [
-        "0"
+        "1.577769997984646e-9"
       ],
-      "explanation": "The nearest binary32 value is 5.5. Thus the absolute error is |5.5-5.5|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.09852941334247589. Absolute error is |0.0985294117647059-0.09852941334247589|=1.577769997984646e-9; relative error=1.6013188039247152e-8. Requested quantity=1.577769997984646e-9.",
+      "options": [
+        "1.577769997984646e-9",
+        "1.00000000157777",
+        "-0.99999999842223",
+        "2.00000000157777"
+      ]
     },
     {
       "id": "dl-float-047",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=11.5 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "What integer is nearest to x*2^23 for x=0.22647058823529415?",
       "answer": [
-        "0"
+        "1899773"
       ],
-      "explanation": "The nearest binary32 value is 11.5. Thus the absolute error is |11.5-11.5|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.22647058963775635. Absolute error is |0.22647058823529415-0.22647058963775635|=1.4024622019270794e-9; relative error=6.1926902422754145e-9. Requested quantity=1899773.",
+      "options": [
+        "1899773",
+        "1899774",
+        "1899772",
+        "1899775"
+      ]
     },
     {
       "id": "dl-float-048",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=24 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "What is floor(x*2^23) for x=0.5117647058823529?",
       "answer": [
-        "0"
+        "4292993"
       ],
-      "explanation": "The nearest binary32 value is 24. Thus the absolute error is |24-24|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 0.5117647051811218. Absolute error is |0.5117647058823529-0.5117647051811218|=7.012310732079641e-10; relative error=1.3702216373029184e-9. Requested quantity=4292993.",
+      "options": [
+        "4292993",
+        "4292994",
+        "4292992",
+        "4292995"
+      ]
     },
     {
       "id": "dl-float-049",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=0.1953125 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "What is ceil(x*2^23) for x=1.1411764705882352?",
       "answer": [
-        "0"
+        "9572883"
       ],
-      "explanation": "The nearest binary32 value is 0.1953125. Thus the absolute error is |0.1953125-0.1953125|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 1.141176462173462. Absolute error is |1.1411764705882352-1.141176462173462|=8.414773322584779e-9; relative error=7.373770437316559e-9. Requested quantity=9572883.",
+      "options": [
+        "9572883",
+        "9572884",
+        "9572882",
+        "9572885"
+      ]
     },
     {
       "id": "dl-float-050",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Round x=0.40625 to IEEE 754 binary32 using round-to-nearest-even. Give absolute rounding error |x-rounded(x)|.",
+      "prompt": "What relative absolute error results from rounding x=2.5176470588235293?",
       "answer": [
-        "0"
+        "1.2255160583122042e-8"
       ],
-      "explanation": "The nearest binary32 value is 0.40625. Thus the absolute error is |0.40625-0.40625|=0."
+      "explanation": "Binary32 round-to-nearest-even gives 2.5176470279693604. Absolute error is |2.5176470588235293-2.5176470279693604|=3.085416899750726e-8; relative error=1.2255160583122042e-8. Requested quantity=1.2255160583122042e-8.",
+      "options": [
+        "1.2255160583122042e-8",
+        "1.0000000122551607",
+        "-0.9999999877448394",
+        "2.0000000122551604"
+      ]
     },
     {
       "id": "dl-float-051",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1*2^1 and y=1*2^1. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "Exact sum of x=1*2^1 and y=1*2^1?",
       "options": [
-        "2 * 2^1",
-        "2 * 2^0",
-        "0 * 2^1",
-        "1 * 2^2"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "2 * 2^1"
+        "4"
       ],
-      "explanation": "Their exponents already match, so add significands: 1+1=2. The exact sum is 2*2^1; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1+1=2. Exact sum=2*2^1=4; normalized form is 1*2^2. Requested quantity=4."
     },
     {
       "id": "dl-float-052",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.25*2^2 and y=1.125*2^2. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "What is the sum of the aligned significands 1.25+1.125?",
       "options": [
-        "2.375 * 2^2",
-        "2.375 * 2^1",
-        "0.125 * 2^2",
-        "1.1875 * 2^3"
+        "2.375",
+        "4.75",
+        "1.1875",
+        "-2.375"
       ],
       "answer": [
-        "2.375 * 2^2"
+        "2.375"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.25+1.125=2.375. The exact sum is 2.375*2^2; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.25+1.125=2.375. Exact sum=2.375*2^2=9.5; normalized form is 1.1875*2^3. Requested quantity=2.375."
     },
     {
       "id": "dl-float-053",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.5*2^3 and y=1.25*2^3. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "What exponent follows normalization of this sum?",
       "options": [
-        "2.75 * 2^3",
-        "2.75 * 2^2",
-        "0.25 * 2^3",
-        "1.375 * 2^4"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "2.75 * 2^3"
+        "4"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.5+1.25=2.75. The exact sum is 2.75*2^3; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.5+1.25=2.75. Exact sum=2.75*2^3=22; normalized form is 1.375*2^4. Requested quantity=4."
     },
     {
       "id": "dl-float-054",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.75*2^4 and y=1*2^4. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "What normalized significand results from aligning and adding 1.75, 1?",
       "options": [
-        "2.75 * 2^4",
-        "2.75 * 2^3",
-        "0.75 * 2^4",
-        "1.375 * 2^5"
+        "1.375",
+        "2.75",
+        "0.6875",
+        "-1.375"
       ],
       "answer": [
-        "2.75 * 2^4"
+        "1.375"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.75+1=2.75. The exact sum is 2.75*2^4; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.75+1=2.75. Exact sum=2.75*2^4=44; normalized form is 1.375*2^5. Requested quantity=1.375."
     },
     {
       "id": "dl-float-055",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1*2^5 and y=1.125*2^5. Before rounding, what is x+y in significand-times-power-of-two form?",
-      "options": [
-        "2.125 * 2^5",
-        "2.125 * 2^4",
-        "-0.125 * 2^5",
-        "1.0625 * 2^6"
-      ],
+      "prompt": "Does the significand sum require renormalization? Give 1 for yes.",
       "answer": [
-        "2.125 * 2^5"
+        "1"
       ],
-      "explanation": "Their exponents already match, so add significands: 1+1.125=2.125. The exact sum is 2.125*2^5; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1+1.125=2.125. Exact sum=2.125*2^5=68; normalized form is 1.0625*2^6. Requested quantity=1."
     },
     {
       "id": "dl-float-056",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.25*2^6 and y=1.25*2^6. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "What is x=1.25*2^6 in decimal?",
       "options": [
-        "2.5 * 2^6",
-        "2.5 * 2^5",
-        "0 * 2^6",
-        "1.25 * 2^7"
+        "80",
+        "81",
+        "82",
+        "78"
       ],
       "answer": [
-        "2.5 * 2^6"
+        "80"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.25+1.25=2.5. The exact sum is 2.5*2^6; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.25+1.25=2.5. Exact sum=2.5*2^6=160; normalized form is 1.25*2^7. Requested quantity=80."
     },
     {
       "id": "dl-float-057",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.5*2^7 and y=1*2^7. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "What is y=1*2^7 in decimal?",
       "options": [
-        "2.5 * 2^7",
-        "2.5 * 2^6",
-        "0.5 * 2^7",
-        "1.25 * 2^8"
+        "128",
+        "129",
+        "130",
+        "126"
       ],
       "answer": [
-        "2.5 * 2^7"
+        "128"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.5+1=2.5. The exact sum is 2.5*2^7; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.5+1=2.5. Exact sum=2.5*2^7=320; normalized form is 1.25*2^8. Requested quantity=128."
     },
     {
       "id": "dl-float-058",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.75*2^8 and y=1.125*2^8. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "What is the difference x-y for the two binary operands?",
       "options": [
-        "2.875 * 2^8",
-        "2.875 * 2^7",
-        "0.625 * 2^8",
-        "1.4375 * 2^9"
+        "160",
+        "161",
+        "162",
+        "158"
       ],
       "answer": [
-        "2.875 * 2^8"
+        "160"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.75+1.125=2.875. The exact sum is 2.875*2^8; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.75+1.125=2.875. Exact sum=2.875*2^8=736; normalized form is 1.4375*2^9. Requested quantity=160."
     },
     {
       "id": "dl-float-059",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1*2^9 and y=1.25*2^9. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "Floor of the exact sum value?",
       "options": [
-        "2.25 * 2^9",
-        "2.25 * 2^8",
-        "-0.25 * 2^9",
-        "1.125 * 2^10"
+        "1152",
+        "1153",
+        "1154",
+        "1150"
       ],
       "answer": [
-        "2.25 * 2^9"
+        "1152"
       ],
-      "explanation": "Their exponents already match, so add significands: 1+1.25=2.25. The exact sum is 2.25*2^9; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1+1.25=2.25. Exact sum=2.25*2^9=1152; normalized form is 1.125*2^10. Requested quantity=1152."
     },
     {
       "id": "dl-float-060",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Two positive binary values are x=1.25*2^10 and y=1*2^10. Before rounding, what is x+y in significand-times-power-of-two form?",
+      "prompt": "Ceiling of the exact sum value?",
       "options": [
-        "2.25 * 2^10",
-        "2.25 * 2^9",
-        "0.25 * 2^10",
-        "1.125 * 2^11"
+        "2304",
+        "2305",
+        "2306",
+        "2302"
       ],
       "answer": [
-        "2.25 * 2^10"
+        "2304"
       ],
-      "explanation": "Their exponents already match, so add significands: 1.25+1=2.25. The exact sum is 2.25*2^10; if this significand is at least 2 it can be renormalized by shifting right and incrementing exponent."
+      "explanation": "The exponents match, so add significands: 1.25+1=2.25. Exact sum=2.25*2^10=2304; normalized form is 1.125*2^11. Requested quantity=2304."
     },
     {
       "id": "dl-float-061",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1*2^-3 by y=1*2^-3. Which exact unrounded product is correct?",
+      "prompt": "Exact product of x=1*2^-3 and y=1*2^-3?",
       "options": [
-        "significand product=1; exponent sum=-6",
-        "significand sum=2; exponent=-3",
-        "significand product=1; exponent sum=-5",
-        "significand product=2; exponent sum=-6"
+        "0.015625",
+        "0.03125",
+        "0.0078125",
+        "-0.015625"
       ],
       "answer": [
-        "significand product=1; exponent sum=-6"
+        "0.015625"
       ],
-      "explanation": "Multiply significands and add exponents: (1*1)*2^(-3+-3)=1*2^-6. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1*1)*2^(-3+-3)=1*2^-6=0.015625. Normalized form is 1*2^-6; requested=0.015625."
     },
     {
       "id": "dl-float-062",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.25*2^-2 by y=1.125*2^-2. Which exact unrounded product is correct?",
+      "prompt": "Product of the significands 1.25 and 1.125?",
       "options": [
-        "significand product=1.40625; exponent sum=-4",
-        "significand sum=2.375; exponent=-2",
-        "significand product=1.40625; exponent sum=-3",
-        "significand product=2.40625; exponent sum=-4"
+        "1.40625",
+        "2.8125",
+        "0.703125",
+        "-1.40625"
       ],
       "answer": [
-        "significand product=1.40625; exponent sum=-4"
+        "1.40625"
       ],
-      "explanation": "Multiply significands and add exponents: (1.25*1.125)*2^(-2+-2)=1.40625*2^-4. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.25*1.125)*2^(-2+-2)=1.40625*2^-4=0.087890625. Normalized form is 1.40625*2^-4; requested=1.40625."
     },
     {
       "id": "dl-float-063",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.5*2^-1 by y=1.25*2^-1. Which exact unrounded product is correct?",
+      "prompt": "Sum of exponents -1 and -1?",
       "options": [
-        "significand product=1.875; exponent sum=-2",
-        "significand sum=2.75; exponent=-1",
-        "significand product=1.875; exponent sum=-1",
-        "significand product=2.875; exponent sum=-2"
+        "-2",
+        "-1",
+        "0",
+        "-4"
       ],
       "answer": [
-        "significand product=1.875; exponent sum=-2"
+        "-2"
       ],
-      "explanation": "Multiply significands and add exponents: (1.5*1.25)*2^(-1+-1)=1.875*2^-2. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.5*1.25)*2^(-1+-1)=1.875*2^-2=0.46875. Normalized form is 1.875*2^-2; requested=-2."
     },
     {
       "id": "dl-float-064",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.75*2^0 by y=1*2^0. Which exact unrounded product is correct?",
+      "prompt": "Normalized significand after multiplying 1.75 by 1?",
       "options": [
-        "significand product=1.75; exponent sum=0",
-        "significand sum=2.75; exponent=0",
-        "significand product=1.75; exponent sum=1",
-        "significand product=2.75; exponent sum=0"
+        "1.75",
+        "3.5",
+        "0.875",
+        "-1.75"
       ],
       "answer": [
-        "significand product=1.75; exponent sum=0"
+        "1.75"
       ],
-      "explanation": "Multiply significands and add exponents: (1.75*1)*2^(0+0)=1.75*2^0. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.75*1)*2^(0+0)=1.75*2^0=1.75. Normalized form is 1.75*2^0; requested=1.75."
     },
     {
       "id": "dl-float-065",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1*2^1 by y=1.125*2^1. Which exact unrounded product is correct?",
+      "prompt": "Exponent after normalizing this product?",
       "options": [
-        "significand product=1.125; exponent sum=2",
-        "significand sum=2.125; exponent=1",
-        "significand product=1.125; exponent sum=3",
-        "significand product=2.125; exponent sum=2"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "significand product=1.125; exponent sum=2"
+        "2"
       ],
-      "explanation": "Multiply significands and add exponents: (1*1.125)*2^(1+1)=1.125*2^2. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1*1.125)*2^(1+1)=1.125*2^2=4.5. Normalized form is 1.125*2^2; requested=2."
     },
     {
       "id": "dl-float-066",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.25*2^2 by y=1.25*2^2. Which exact unrounded product is correct?",
+      "prompt": "What is the first operand value in decimal?",
       "options": [
-        "significand product=1.5625; exponent sum=4",
-        "significand sum=2.5; exponent=2",
-        "significand product=1.5625; exponent sum=5",
-        "significand product=2.5625; exponent sum=4"
+        "5",
+        "4",
+        "7",
+        "3"
       ],
       "answer": [
-        "significand product=1.5625; exponent sum=4"
+        "5"
       ],
-      "explanation": "Multiply significands and add exponents: (1.25*1.25)*2^(2+2)=1.5625*2^4. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.25*1.25)*2^(2+2)=1.5625*2^4=25. Normalized form is 1.5625*2^4; requested=5."
     },
     {
       "id": "dl-float-067",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.5*2^3 by y=1*2^3. Which exact unrounded product is correct?",
+      "prompt": "What is the second operand value in decimal?",
       "options": [
-        "significand product=1.5; exponent sum=6",
-        "significand sum=2.5; exponent=3",
-        "significand product=1.5; exponent sum=7",
-        "significand product=2.5; exponent sum=6"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "significand product=1.5; exponent sum=6"
+        "8"
       ],
-      "explanation": "Multiply significands and add exponents: (1.5*1)*2^(3+3)=1.5*2^6. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.5*1)*2^(3+3)=1.5*2^6=96. Normalized form is 1.5*2^6; requested=8."
     },
     {
       "id": "dl-float-068",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.75*2^-3 by y=1.125*2^-3. Which exact unrounded product is correct?",
-      "options": [
-        "significand product=1.96875; exponent sum=-6",
-        "significand sum=2.875; exponent=-3",
-        "significand product=1.96875; exponent sum=-5",
-        "significand product=2.96875; exponent sum=-6"
-      ],
+      "prompt": "Is the product zero? Give 1 for yes.",
       "answer": [
-        "significand product=1.96875; exponent sum=-6"
+        "0"
       ],
-      "explanation": "Multiply significands and add exponents: (1.75*1.125)*2^(-3+-3)=1.96875*2^-6. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.75*1.125)*2^(-3+-3)=1.96875*2^-6=0.03076171875. Normalized form is 1.96875*2^-6; requested=0."
     },
     {
       "id": "dl-float-069",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1*2^-2 by y=1.25*2^-2. Which exact unrounded product is correct?",
+      "prompt": "Magnitude difference between significands 1 and 1.25?",
       "options": [
-        "significand product=1.25; exponent sum=-4",
-        "significand sum=2.25; exponent=-2",
-        "significand product=1.25; exponent sum=-3",
-        "significand product=2.25; exponent sum=-4"
+        "0.25",
+        "0.5",
+        "0.125",
+        "-0.25"
       ],
       "answer": [
-        "significand product=1.25; exponent sum=-4"
+        "0.25"
       ],
-      "explanation": "Multiply significands and add exponents: (1*1.25)*2^(-2+-2)=1.25*2^-4. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1*1.25)*2^(-2+-2)=1.25*2^-4=0.078125. Normalized form is 1.25*2^-4; requested=0.25."
     },
     {
       "id": "dl-float-070",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Multiply x=1.25*2^-1 by y=1*2^-1. Which exact unrounded product is correct?",
+      "prompt": "What is half the raw significand product?",
       "options": [
-        "significand product=1.25; exponent sum=-2",
-        "significand sum=2.25; exponent=-1",
-        "significand product=1.25; exponent sum=-1",
-        "significand product=2.25; exponent sum=-2"
+        "0.625",
+        "1.25",
+        "0.3125",
+        "-0.625"
       ],
       "answer": [
-        "significand product=1.25; exponent sum=-2"
+        "0.625"
       ],
-      "explanation": "Multiply significands and add exponents: (1.25*1)*2^(-1+-1)=1.25*2^-2. Normalization may shift the significand and adjust exponent without changing value."
+      "explanation": "Multiply significands and add exponents: (1.25*1)*2^(-1+-1)=1.25*2^-2=0.3125. Normalized form is 1.25*2^-2; requested=0.625."
     },
     {
       "id": "dl-float-071",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=1 and exponent field zero. What positive value does it represent?",
+      "prompt": "What positive value is represented by subnormal fraction integer M=1?",
       "answer": [
         "1.401298464324817e-45"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=1*2^-149=1.401298464324817e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=1, value=1.401298464324817e-45; requested property=1.401298464324817e-45.",
+      "options": [
+        "1.401298464324817e-45",
+        "2.802596928649634e-45",
+        "7.006492321624085e-46",
+        "-1.401298464324817e-45"
+      ]
     },
     {
       "id": "dl-float-072",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=2 and exponent field zero. What positive value does it represent?",
+      "prompt": "What integer fraction field is stored for this subnormal?",
       "answer": [
-        "2.802596928649634e-45"
+        "2"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=2*2^-149=2.802596928649634e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=2, value=2.802596928649634e-45; requested property=2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-float-073",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=3 and exponent field zero. What positive value does it represent?",
+      "prompt": "What exponent is used by binary32 subnormal values before fraction scaling?",
       "answer": [
-        "4.203895392974451e-45"
+        "-126"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=3*2^-149=4.203895392974451e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=3, value=4.203895392974451e-45; requested property=-126.",
+      "options": [
+        "-126",
+        "-125",
+        "-124",
+        "-128"
+      ]
     },
     {
       "id": "dl-float-074",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=4 and exponent field zero. What positive value does it represent?",
+      "prompt": "How many fraction bits are in binary32?",
       "answer": [
-        "5.605193857299268e-45"
+        "23"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=4*2^-149=5.605193857299268e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=4, value=5.605193857299268e-45; requested property=23.",
+      "options": [
+        "23",
+        "22",
+        "25",
+        "21"
+      ]
     },
     {
       "id": "dl-float-075",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=5 and exponent field zero. What positive value does it represent?",
+      "prompt": "How many ones occur in subnormal fraction M=5?",
       "answer": [
-        "7.006492321624085e-45"
+        "2"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=5*2^-149=7.006492321624085e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=5, value=7.006492321624085e-45; requested property=2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-float-076",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=6 and exponent field zero. What positive value does it represent?",
+      "prompt": "Is M=6 zero, making the represented value zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "8.407790785948902e-45"
+        "0"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=6*2^-149=8.407790785948902e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=6, value=8.407790785948902e-45; requested property=0."
     },
     {
       "id": "dl-float-077",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=7 and exponent field zero. What positive value does it represent?",
+      "prompt": "What is M/2^23 for subnormal M=7?",
       "answer": [
-        "9.80908925027372e-45"
+        "8.344650268554688e-7"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=7*2^-149=9.80908925027372e-45."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=7, value=9.80908925027372e-45; requested property=8.344650268554688e-7.",
+      "options": [
+        "8.344650268554688e-7",
+        "0.0000016689300537109375",
+        "4.172325134277344e-7",
+        "-8.344650268554688e-7"
+      ]
     },
     {
       "id": "dl-float-078",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=8 and exponent field zero. What positive value does it represent?",
+      "prompt": "What is the smallest positive binary32 subnormal step?",
       "answer": [
-        "1.1210387714598537e-44"
+        "1.401298464324817e-45"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=8*2^-149=1.1210387714598537e-44."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=8, value=1.1210387714598537e-44; requested property=1.401298464324817e-45.",
+      "options": [
+        "1.401298464324817e-45",
+        "2.802596928649634e-45",
+        "7.006492321624085e-46",
+        "-1.401298464324817e-45"
+      ]
     },
     {
       "id": "dl-float-079",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=9 and exponent field zero. What positive value does it represent?",
+      "prompt": "If subnormal fraction M=9 were mistakenly given an implicit leading one, what value would that incorrect interpretation produce?",
       "answer": [
-        "1.2611686178923354e-44"
+        "1.1754956119909054e-38"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=9*2^-149=1.2611686178923354e-44."
+      "explanation": "Incorrectly adding an implicit leading one gives (1+M/2^23)*2^-126. For M=9, this is 1.1754956119909054e-38; a true subnormal omits that leading one.",
+      "options": [
+        "1.1754956119909054e-38",
+        "2.350991223981811e-38",
+        "5.877478059954527e-39",
+        "-1.1754956119909054e-38"
+      ]
     },
     {
       "id": "dl-float-080",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 subnormal has fraction field integer M=10 and exponent field zero. What positive value does it represent?",
+      "prompt": "Is the stored fraction below the normal threshold? Give 1 for yes.",
       "answer": [
-        "1.401298464324817e-44"
+        "1"
       ],
-      "explanation": "Subnormal values have no implicit leading one and use exponent 1-127=-126. Value=(M/2^23)*2^-126=10*2^-149=1.401298464324817e-44."
+      "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=10, value=1.401298464324817e-44; requested property=1."
     },
     {
       "id": "dl-float-081",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=0, exponent field 255, and fraction field 0. Which class does it represent?",
-      "options": [
-        "positive infinity",
-        "positive zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "For sign=0, exponent=255, fraction=0, classify as 0=NaN, 1=+infinity, 2=-infinity.",
       "answer": [
-        "positive infinity"
+        "1"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 0, so the class is positive infinity."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=0, fraction=0, class code=1; requested=1."
     },
     {
       "id": "dl-float-082",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=1, exponent field 255, and fraction field 2. Which class does it represent?",
-      "options": [
-        "NaN",
-        "negative zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "What sign bit is present in this special binary32 word? Answer 1 for yes and 0 for no.",
       "answer": [
-        "NaN"
+        "1"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 2, so the class is NaN."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=1, fraction=2, class code=0; requested=1."
     },
     {
       "id": "dl-float-083",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=0, exponent field 255, and fraction field 3. Which class does it represent?",
+      "prompt": "What exponent field is present in the special word?",
       "options": [
-        "NaN",
-        "positive zero",
-        "a normalized finite number",
-        "a subnormal number"
+        "255",
+        "254",
+        "257",
+        "253"
       ],
       "answer": [
-        "NaN"
+        "255"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 3, so the class is NaN."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=0, fraction=3, class code=0; requested=255."
     },
     {
       "id": "dl-float-084",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=1, exponent field 255, and fraction field 0. Which class does it represent?",
-      "options": [
-        "negative infinity",
-        "negative zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "What fraction field is present in the special word? Answer 1 for yes and 0 for no.",
       "answer": [
-        "negative infinity"
+        "0"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 0, so the class is negative infinity."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=1, fraction=0, class code=2; requested=0."
     },
     {
       "id": "dl-float-085",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=0, exponent field 255, and fraction field 5. Which class does it represent?",
-      "options": [
-        "NaN",
-        "positive zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "Is this word a NaN? Answer 1 for yes.",
       "answer": [
-        "NaN"
+        "1"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 5, so the class is NaN."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=0, fraction=5, class code=0; requested=1."
     },
     {
       "id": "dl-float-086",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=1, exponent field 255, and fraction field 6. Which class does it represent?",
-      "options": [
-        "NaN",
-        "negative zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "Does this word represent an infinity? Answer 1 for yes.",
       "answer": [
-        "NaN"
+        "0"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 6, so the class is NaN."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=1, fraction=6, class code=0; requested=0."
     },
     {
       "id": "dl-float-087",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=0, exponent field 255, and fraction field 0. Which class does it represent?",
-      "options": [
-        "positive infinity",
-        "positive zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "Is this negative infinity? Answer 1 for yes.",
       "answer": [
-        "positive infinity"
+        "0"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 0, so the class is positive infinity."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=0, fraction=0, class code=1; requested=0."
     },
     {
       "id": "dl-float-088",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=1, exponent field 255, and fraction field 8. Which class does it represent?",
-      "options": [
-        "NaN",
-        "negative zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "Is this positive infinity? Answer 1 for yes.",
       "answer": [
-        "NaN"
+        "0"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 8, so the class is NaN."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=1, fraction=8, class code=0; requested=0."
     },
     {
       "id": "dl-float-089",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=0, exponent field 255, and fraction field 9. Which class does it represent?",
+      "prompt": "How many ones are in the fraction field 9?",
       "options": [
-        "NaN",
-        "positive zero",
-        "a normalized finite number",
-        "a subnormal number"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "NaN"
+        "2"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 9, so the class is NaN."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=0, fraction=9, class code=0; requested=2."
     },
     {
       "id": "dl-float-090",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An IEEE 754 binary32 word has sign=1, exponent field 255, and fraction field 0. Which class does it represent?",
-      "options": [
-        "negative infinity",
-        "negative zero",
-        "a normalized finite number",
-        "a subnormal number"
-      ],
+      "prompt": "Is exponent field 255 reserved for special values? Answer 1 for yes.",
       "answer": [
-        "negative infinity"
+        "1"
       ],
-      "explanation": "Exponent field 255 is reserved. With fraction zero, the value is signed infinity; with a nonzero fraction, it is NaN. Here the fraction is 0, so the class is negative infinity."
+      "explanation": "Exponent field 255 is special: fraction zero means signed infinity; nonzero fraction means NaN. Here sign=1, fraction=0, class code=2; requested=1."
     },
     {
       "id": "dl-float-091",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 1.329227995784916e+36*2^10. Is the result finite or does rounding overflow to infinity?",
-      "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
-      ],
+      "prompt": "Does multiplying binary32 input 1.329227995784916e+36 by 2^10 overflow to infinity? Give 1 for yes.",
       "answer": [
-        "positive infinity after rounding"
+        "1"
       ],
-      "explanation": "The exact result is 2^130. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 120; multiplying by 2^10 gives magnitude 2^130. The largest finite binary32 value is below 2^128, so this product overflows; requested property=1."
     },
     {
       "id": "dl-float-092",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 2.658455991569832e+36*2^10. Is the result finite or does rounding overflow to infinity?",
+      "prompt": "What is floor(log2(2.658455991569832e+36))?",
       "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
+        "121",
+        "120",
+        "123",
+        "119"
       ],
       "answer": [
-        "positive infinity after rounding"
+        "121"
       ],
-      "explanation": "The exact result is 2^131. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 121; multiplying by 2^10 gives magnitude 2^131. The largest finite binary32 value is below 2^128, so this product overflows; requested property=121."
     },
     {
       "id": "dl-float-093",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 5.316911983139664e+36*2^10. Is the result finite or does rounding overflow to infinity?",
+      "prompt": "What biased exponent is stored for input 5.316911983139664e+36?",
       "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
+        "249",
+        "248",
+        "251",
+        "247"
       ],
       "answer": [
-        "positive infinity after rounding"
+        "249"
       ],
-      "explanation": "The exact result is 2^132. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 122; multiplying by 2^10 gives magnitude 2^132. The largest finite binary32 value is below 2^128, so this product overflows; requested property=249."
     },
     {
       "id": "dl-float-094",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 1.0633823966279327e+37*2^10. Is the result finite or does rounding overflow to infinity?",
-      "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
-      ],
+      "prompt": "What fraction field is stored for input 1.0633823966279327e+37? Answer 1 for yes and 0 for no.",
       "answer": [
-        "positive infinity after rounding"
+        "0"
       ],
-      "explanation": "The exact result is 2^133. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 123; multiplying by 2^10 gives magnitude 2^133. The largest finite binary32 value is below 2^128, so this product overflows; requested property=0."
     },
     {
       "id": "dl-float-095",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 2.1267647932558654e+37*2^10. Is the result finite or does rounding overflow to infinity?",
+      "prompt": "What is the unsigned binary32 word for 2.1267647932558654e+37?",
       "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
+        "2105540608",
+        "2105540609",
+        "2105540610",
+        "2105540606"
       ],
       "answer": [
-        "positive infinity after rounding"
+        "2105540608"
       ],
-      "explanation": "The exact result is 2^134. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 124; multiplying by 2^10 gives magnitude 2^134. The largest finite binary32 value is below 2^128, so this product overflows; requested property=2105540608."
     },
     {
       "id": "dl-float-096",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 4.253529586511731e+37*2^10. Is the result finite or does rounding overflow to infinity?",
-      "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
-      ],
+      "prompt": "Is the input 4.253529586511731e+37 positive? Give 1 for yes.",
       "answer": [
-        "positive infinity after rounding"
+        "1"
       ],
-      "explanation": "The exact result is 2^135. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 125; multiplying by 2^10 gives magnitude 2^135. The largest finite binary32 value is below 2^128, so this product overflows; requested property=1."
     },
     {
       "id": "dl-float-097",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 8.507059173023462e+37*2^10. Is the result finite or does rounding overflow to infinity?",
+      "prompt": "What is log2 of the exact product 8.507059173023462e+37*2^10?",
       "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
+        "136",
+        "137",
+        "138",
+        "134"
       ],
       "answer": [
-        "positive infinity after rounding"
+        "136"
       ],
-      "explanation": "The exact result is 2^136. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 126; multiplying by 2^10 gives magnitude 2^136. The largest finite binary32 value is below 2^128, so this product overflows; requested property=136."
     },
     {
       "id": "dl-float-098",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 1.329227995784916e+36*2^10. Is the result finite or does rounding overflow to infinity?",
-      "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
-      ],
+      "prompt": "Does round-to-nearest binary32 produce positive infinity for this product? Answer 1 for yes and 0 for no.",
       "answer": [
-        "positive infinity after rounding"
+        "1"
       ],
-      "explanation": "The exact result is 2^130. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 120; multiplying by 2^10 gives magnitude 2^130. The largest finite binary32 value is below 2^128, so this product overflows; requested property=1."
     },
     {
       "id": "dl-float-099",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 2.658455991569832e+36*2^10. Is the result finite or does rounding overflow to infinity?",
+      "prompt": "What is the input value before scaling?",
       "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
+        "2.658455991569832e+36",
+        "1",
+        "-2.658455991569832e+36",
+        "5.316911983139664e+36"
       ],
       "answer": [
-        "positive infinity after rounding"
+        "2.658455991569832e+36"
       ],
-      "explanation": "The exact result is 2^131. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 121; multiplying by 2^10 gives magnitude 2^131. The largest finite binary32 value is below 2^128, so this product overflows; requested property=2.658455991569832e+36."
     },
     {
       "id": "dl-float-100",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In binary32, compute 5.316911983139664e+36*2^10. Is the result finite or does rounding overflow to infinity?",
+      "prompt": "What is the exact product exponent after multiplication by 2^10?",
       "options": [
-        "positive infinity after rounding",
-        "finite",
-        "NaN",
-        "zero"
+        "132",
+        "133",
+        "134",
+        "130"
       ],
       "answer": [
-        "positive infinity after rounding"
+        "132"
       ],
-      "explanation": "The exact result is 2^132. The largest finite binary32 magnitude is approximately 2^128; this result exceeds the finite range, so the classification is positive infinity after rounding."
+      "explanation": "Input exponent is about 122; multiplying by 2^10 gives magnitude 2^132. The largest finite binary32 value is below 2^128, so this product overflows; requested property=132."
     }
   ]
 }

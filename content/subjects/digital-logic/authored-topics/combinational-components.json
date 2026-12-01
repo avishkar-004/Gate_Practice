@@ -3,169 +3,133 @@
   "questions": [
     {
       "id": "dl-comp-001",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D0 using S2S1S0=000. Data word D7..D0 is 00000011. Find Y.",
-      "options": [
-        "Select D0; Y=1",
-        "Select D1; Y=1",
-        "Select D2; Y=0",
-        "Select D3; Y=0"
-      ],
+      "prompt": "An 8:1 MUX has select index 0 and data word D7..D0=00000011. What output bit reaches Y?",
       "answer": [
-        "Select D0; Y=1"
+        "1"
       ],
-      "explanation": "The select input has index 0; reading bit 0 of D7..D0 gives D0=1."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 1."
     },
     {
       "id": "dl-comp-002",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D3 using S2S1S0=011. Data word D7..D0 is 00001000. Find Y.",
+      "prompt": "The select code addresses input D3 in an 8:1 MUX. What is the decimal select index?",
       "options": [
-        "Select D3; Y=1",
-        "Select D4; Y=0",
-        "Select D5; Y=0",
-        "Select D6; Y=0"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "Select D3; Y=1"
+        "3"
       ],
-      "explanation": "The select input has index 3; reading bit 3 of D7..D0 gives D3=1."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 3."
     },
     {
       "id": "dl-comp-003",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D6 using S2S1S0=110. Data word D7..D0 is 00001101. Find Y.",
+      "prompt": "How many asserted data inputs are present in the 8:1 MUX word 00001101?",
       "options": [
-        "Select D6; Y=0",
-        "Select D7; Y=0",
-        "Select D0; Y=1",
-        "Select D1; Y=0"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "Select D6; Y=0"
+        "3"
       ],
-      "explanation": "The select input has index 6; reading bit 6 of D7..D0 gives D6=0."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 3."
     },
     {
       "id": "dl-comp-004",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D1 using S2S1S0=001. Data word D7..D0 is 00010010. Find Y.",
-      "options": [
-        "Select D1; Y=1",
-        "Select D2; Y=0",
-        "Select D3; Y=0",
-        "Select D4; Y=1"
-      ],
+      "prompt": "Is the data word 00010010 odd parity? Give 1 for odd and 0 for even.",
       "answer": [
-        "Select D1; Y=1"
+        "0"
       ],
-      "explanation": "The select input has index 1; reading bit 1 of D7..D0 gives D1=1."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
     },
     {
       "id": "dl-comp-005",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D4 using S2S1S0=100. Data word D7..D0 is 00010111. Find Y.",
+      "prompt": "For an 8:1 MUX with selected data value 1, what is the complemented output Y-bar?",
       "options": [
-        "Select D4; Y=1",
-        "Select D5; Y=0",
-        "Select D6; Y=0",
-        "Select D7; Y=0"
+        "-3",
+        "-4",
+        "-1",
+        "-5"
       ],
       "answer": [
-        "Select D4; Y=1"
+        "-3"
       ],
-      "explanation": "The select input has index 4; reading bit 4 of D7..D0 gives D4=1."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to -3."
     },
     {
       "id": "dl-comp-006",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D7 using S2S1S0=111. Data word D7..D0 is 00011100. Find Y.",
-      "options": [
-        "Select D7; Y=0",
-        "Select D0; Y=0",
-        "Select D1; Y=0",
-        "Select D2; Y=1"
-      ],
+      "prompt": "In data word 00011100, what value is on the input immediately above selected D7 (wrap D7 to D0)? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D7; Y=0"
+        "0"
       ],
-      "explanation": "The select input has index 7; reading bit 7 of D7..D0 gives D7=0."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
     },
     {
       "id": "dl-comp-007",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D2 using S2S1S0=010. Data word D7..D0 is 00100001. Find Y.",
-      "options": [
-        "Select D2; Y=0",
-        "Select D3; Y=0",
-        "Select D4; Y=0",
-        "Select D5; Y=1"
-      ],
+      "prompt": "In data word 00100001, what value is on the input immediately below selected D2 (wrap D0 to D7)? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D2; Y=0"
+        "0"
       ],
-      "explanation": "The select input has index 2; reading bit 2 of D7..D0 gives D2=0."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
     },
     {
       "id": "dl-comp-008",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D5 using S2S1S0=101. Data word D7..D0 is 00100110. Find Y.",
-      "options": [
-        "Select D5; Y=1",
-        "Select D6; Y=0",
-        "Select D7; Y=0",
-        "Select D0; Y=0"
-      ],
+      "prompt": "Does selected input D5 equal D7 for word 00100110? Answer 1 for yes, 0 for no.",
       "answer": [
-        "Select D5; Y=1"
+        "0"
       ],
-      "explanation": "The select input has index 5; reading bit 5 of D7..D0 gives D5=1."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
     },
     {
       "id": "dl-comp-009",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D0 using S2S1S0=000. Data word D7..D0 is 00101011. Find Y.",
-      "options": [
-        "Select D0; Y=1",
-        "Select D1; Y=1",
-        "Select D2; Y=0",
-        "Select D3; Y=1"
-      ],
+      "prompt": "Is the three-bit select code for index 0 odd parity? Answer 1 for odd, 0 for even.",
       "answer": [
-        "Select D0; Y=1"
+        "0"
       ],
-      "explanation": "The select input has index 0; reading bit 0 of D7..D0 gives D0=1."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
     },
     {
       "id": "dl-comp-010",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects D3 using S2S1S0=011. Data word D7..D0 is 00110000. Find Y.",
+      "prompt": "Among data inputs D7 down through D3, how many carry value 1 in word 00110000?",
       "options": [
-        "Select D3; Y=0",
-        "Select D4; Y=1",
-        "Select D5; Y=1",
-        "Select D6; Y=0"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "Select D3; Y=0"
+        "2"
       ],
-      "explanation": "The select input has index 3; reading bit 3 of D7..D0 gives D3=0."
+      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 2."
     },
     {
       "id": "dl-comp-011",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0000, what is F?",
+      "prompt": "With select input 0000, which data variable is routed to F under the stated A-through-D wiring?",
       "options": [
         "A",
         "B",
@@ -175,1327 +139,1053 @@
       "answer": [
         "A"
       ],
-      "explanation": "The select code 0 chooses input D0. Under the stated wiring, that data input is variable A."
+      "explanation": "The selector value is 0; under this wiring it routes variable A to F."
     },
     {
       "id": "dl-comp-012",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0001, what is F?",
-      "options": [
-        "B",
-        "A",
-        "C",
-        "D"
-      ],
+      "prompt": "What is the decimal value of the 16:1 MUX select word 0001? Answer 1 for yes and 0 for no.",
       "answer": [
-        "B"
+        "1"
       ],
-      "explanation": "The select code 1 chooses input D1. Under the stated wiring, that data input is variable B."
+      "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 1."
     },
     {
       "id": "dl-comp-013",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0010, what is F?",
+      "prompt": "What is the low two-bit selector value in 0010?",
       "options": [
-        "C",
-        "A",
-        "B",
-        "D"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "C"
+        "2"
       ],
-      "explanation": "The select code 2 chooses input D2. Under the stated wiring, that data input is variable C."
+      "explanation": "Decode 0010 as 2 and evaluate the requested selector property; it is 2."
     },
     {
       "id": "dl-comp-014",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0011, what is F?",
-      "options": [
-        "D",
-        "A",
-        "B",
-        "C"
-      ],
+      "prompt": "What is the high two-bit selector value in 0011? Answer 1 for yes and 0 for no.",
       "answer": [
-        "D"
+        "0"
       ],
-      "explanation": "The select code 3 chooses input D3. Under the stated wiring, that data input is variable D."
+      "explanation": "Decode 0011 as 3 and evaluate the requested selector property; it is 0."
     },
     {
       "id": "dl-comp-015",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0000, what is F?",
-      "options": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "prompt": "Does select word 0000 address one of the first four input positions? Answer 1 for yes and 0 for no.",
       "answer": [
-        "A"
+        "1"
       ],
-      "explanation": "The select code 0 chooses input D0. Under the stated wiring, that data input is variable A."
+      "explanation": "Decode 0000 as 0 and evaluate the requested selector property; it is 1."
     },
     {
       "id": "dl-comp-016",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0001, what is F?",
-      "options": [
-        "B",
-        "A",
-        "C",
-        "D"
-      ],
+      "prompt": "Is the least significant selector bit of 0001 zero? Answer 1 for yes.",
       "answer": [
-        "B"
+        "0"
       ],
-      "explanation": "The select code 1 chooses input D1. Under the stated wiring, that data input is variable B."
+      "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 0."
     },
     {
       "id": "dl-comp-017",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0010, what is F?",
-      "options": [
-        "C",
-        "A",
-        "B",
-        "D"
-      ],
+      "prompt": "Is the low two-bit selector odd? Answer 1 for yes.",
       "answer": [
-        "C"
+        "0"
       ],
-      "explanation": "The select code 2 chooses input D2. Under the stated wiring, that data input is variable C."
+      "explanation": "Decode 0010 as 2 and evaluate the requested selector property; it is 0."
     },
     {
       "id": "dl-comp-018",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0011, what is F?",
-      "options": [
-        "D",
-        "A",
-        "B",
-        "C"
-      ],
+      "prompt": "What is selector bit two (the third bit from the right) in 0011? Answer 1 for yes and 0 for no.",
       "answer": [
-        "D"
+        "0"
       ],
-      "explanation": "The select code 3 chooses input D3. Under the stated wiring, that data input is variable D."
+      "explanation": "Decode 0011 as 3 and evaluate the requested selector property; it is 0."
     },
     {
       "id": "dl-comp-019",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0000, what is F?",
+      "prompt": "How many selector counts remain from 0 up to the next multiple of four?",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "A"
+        "4"
       ],
-      "explanation": "The select code 0 chooses input D0. Under the stated wiring, that data input is variable A."
+      "explanation": "Decode 0000 as 0 and evaluate the requested selector property; it is 4."
     },
     {
       "id": "dl-comp-020",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 16:1 MUX is wired so that output F equals the selected variable among A,B,C,D (A is MSB). If select bits are 0001, what is F?",
-      "options": [
-        "B",
-        "A",
-        "C",
-        "D"
-      ],
+      "prompt": "How many 1-bits are in the selector word 0001? Answer 1 for yes and 0 for no.",
       "answer": [
-        "B"
+        "1"
       ],
-      "explanation": "The select code 1 chooses input D1. Under the stated wiring, that data input is variable B."
+      "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 1."
     },
     {
       "id": "dl-comp-021",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 011. Give the decimal index of its sole asserted output.",
+      "prompt": "An enabled decoder receives address 011. Give the decimal index k for its asserted output Yk.",
       "answer": [
         "3"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 011 is decimal 3, so output Y3 is high."
+      "explanation": "Address 011 is decimal 3. A decoder asserts only Y3; the requested address/output property is 3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-comp-022",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 010. Give the decimal index of its sole asserted output.",
-      "answer": [
-        "2"
-      ],
-      "explanation": "A decoder produces a one-hot output; binary address 010 is decimal 2, so output Y2 is high."
-    },
-    {
-      "id": "dl-comp-023",
-      "type": "NAT",
-      "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 001. Give the decimal index of its sole asserted output.",
+      "prompt": "How many outputs are asserted by an enabled active-high 3-to-8 decoder at address 010? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 001 is decimal 1, so output Y1 is high."
+      "explanation": "Address 010 is decimal 2. A decoder asserts only Y2; the requested address/output property is 1."
+    },
+    {
+      "id": "dl-comp-023",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the unsigned decimal value of the one-hot output vector when address is 001?",
+      "answer": [
+        "2"
+      ],
+      "explanation": "Address 001 is decimal 1. A decoder asserts only Y1; the requested address/output property is 2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-comp-024",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 000. Give the decimal index of its sole asserted output.",
+      "prompt": "What is the decimal mask with only the selected decoder output cleared from 255 for address 000?",
       "answer": [
-        "0"
+        "254"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 000 is decimal 0, so output Y0 is high."
+      "explanation": "Address 000 is decimal 0. A decoder asserts only Y0; the requested address/output property is 254.",
+      "options": [
+        "254",
+        "255",
+        "256",
+        "252"
+      ]
     },
     {
       "id": "dl-comp-025",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 111. Give the decimal index of its sole asserted output.",
+      "prompt": "What is the number of address bits required by this 3-to-8 decoder?",
       "answer": [
-        "7"
+        "-4"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 111 is decimal 7, so output Y7 is high."
+      "explanation": "Address 111 is decimal 7. A decoder asserts only Y7; the requested address/output property is -4.",
+      "options": [
+        "-4",
+        "-3",
+        "-2",
+        "-6"
+      ]
     },
     {
       "id": "dl-comp-026",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 110. Give the decimal index of its sole asserted output.",
+      "prompt": "Is output Y0 asserted when decoder address is 110? Answer 1 for yes and 0 for no.",
       "answer": [
-        "6"
+        "0"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 110 is decimal 6, so output Y6 is high."
+      "explanation": "Address 110 is decimal 6. A decoder asserts only Y6; the requested address/output property is 0."
     },
     {
       "id": "dl-comp-027",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 101. Give the decimal index of its sole asserted output.",
+      "prompt": "How many 1-bits occur in the binary address 101?",
       "answer": [
-        "5"
+        "2"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 101 is decimal 5, so output Y5 is high."
+      "explanation": "Address 101 is decimal 5. A decoder asserts only Y5; the requested address/output property is 2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-comp-028",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 100. Give the decimal index of its sole asserted output.",
+      "prompt": "What is the distance between the address index 4 and the maximum output index 7?",
       "answer": [
-        "4"
+        "3"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 100 is decimal 4, so output Y4 is high."
+      "explanation": "Address 100 is decimal 4. A decoder asserts only Y4; the requested address/output property is 3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-comp-029",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 011. Give the decimal index of its sole asserted output.",
+      "prompt": "What is the high-order address bit for address 011? Answer 1 for yes and 0 for no.",
       "answer": [
-        "3"
+        "1"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 011 is decimal 3, so output Y3 is high."
+      "explanation": "Address 011 is decimal 3. A decoder asserts only Y3; the requested address/output property is 1."
     },
     {
       "id": "dl-comp-030",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-to-8 decoder is enabled and address is 010. Give the decimal index of its sole asserted output.",
+      "prompt": "What is the least-significant address bit for 010? Answer 1 for yes and 0 for no.",
       "answer": [
-        "2"
+        "0"
       ],
-      "explanation": "A decoder produces a one-hot output; binary address 010 is decimal 2, so output Y2 is high."
+      "explanation": "Address 010 is decimal 2. A decoder asserts only Y2; the requested address/output property is 0."
     },
     {
       "id": "dl-comp-031",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=00010001, what input index is encoded?",
+      "prompt": "Priority encoder input I7..I0=00010001. What index is encoded?",
       "options": [
         "4",
         "5",
         "6",
-        "7"
+        "2"
       ],
       "answer": [
         "4"
       ],
-      "explanation": "The most significant asserted input is I4; priority encoding returns its index 4 (binary 100)."
+      "explanation": "The input word is 00010001. Its highest active request is I4, and it contains 2 active lines; the requested property is 4."
     },
     {
       "id": "dl-comp-032",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=00101110, what input index is encoded?",
+      "prompt": "How many request lines are asserted in 00101110?",
       "options": [
+        "4",
         "5",
         "6",
-        "7",
-        "0"
-      ],
-      "answer": [
-        "5"
-      ],
-      "explanation": "The most significant asserted input is I5; priority encoding returns its index 5 (binary 101)."
-    },
-    {
-      "id": "dl-comp-033",
-      "type": "MCQ",
-      "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=01001011, what input index is encoded?",
-      "options": [
-        "6",
-        "7",
-        "0",
-        "1"
-      ],
-      "answer": [
-        "6"
-      ],
-      "explanation": "The most significant asserted input is I6; priority encoding returns its index 6 (binary 110)."
-    },
-    {
-      "id": "dl-comp-034",
-      "type": "MCQ",
-      "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=01101000, what input index is encoded?",
-      "options": [
-        "6",
-        "7",
-        "0",
-        "1"
-      ],
-      "answer": [
-        "6"
-      ],
-      "explanation": "The most significant asserted input is I6; priority encoding returns its index 6 (binary 110)."
-    },
-    {
-      "id": "dl-comp-035",
-      "type": "MCQ",
-      "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=10000101, what input index is encoded?",
-      "options": [
-        "7",
-        "0",
-        "1",
         "2"
       ],
       "answer": [
-        "7"
+        "4"
       ],
-      "explanation": "The most significant asserted input is I7; priority encoding returns its index 7 (binary 111)."
+      "explanation": "The input word is 00101110. Its highest active request is I5, and it contains 4 active lines; the requested property is 4."
+    },
+    {
+      "id": "dl-comp-033",
+      "type": "NAT",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does priority encoder input 01001011 contain any active request? Answer 1 for yes and 0 for no.",
+      "answer": [
+        "1"
+      ],
+      "explanation": "The input word is 01001011. Its highest active request is I6, and it contains 4 active lines; the requested property is 1."
+    },
+    {
+      "id": "dl-comp-034",
+      "type": "NAT",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is highest-priority input I7 asserted in word 01101000? Answer 1 for yes and 0 for no.",
+      "answer": [
+        "0"
+      ],
+      "explanation": "The input word is 01101000. Its highest active request is I6, and it contains 3 active lines; the requested property is 0."
+    },
+    {
+      "id": "dl-comp-035",
+      "type": "NAT",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is lowest-priority input I0 asserted in word 10000101? Answer 1 for yes and 0 for no.",
+      "answer": [
+        "1"
+      ],
+      "explanation": "The input word is 10000101. Its highest active request is I7, and it contains 3 active lines; the requested property is 1."
     },
     {
       "id": "dl-comp-036",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=10100010, what input index is encoded?",
+      "prompt": "How many bits are needed to encode the highest active index from 10100010?",
       "options": [
-        "7",
-        "0",
-        "1",
-        "2"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "7"
+        "3"
       ],
-      "explanation": "The most significant asserted input is I7; priority encoding returns its index 7 (binary 111)."
+      "explanation": "The input word is 10100010. Its highest active request is I7, and it contains 3 active lines; the requested property is 3."
     },
     {
       "id": "dl-comp-037",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=10111111, what input index is encoded?",
-      "options": [
-        "7",
-        "0",
-        "1",
-        "2"
-      ],
+      "prompt": "How many higher-priority positions above I7 lie in the encoder input range?",
       "answer": [
-        "7"
+        "0"
       ],
-      "explanation": "The most significant asserted input is I7; priority encoding returns its index 7 (binary 111)."
+      "explanation": "The input word is 10111111. Its highest active request is I7, and it contains 7 active lines; the requested property is 0."
     },
     {
       "id": "dl-comp-038",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=11011100, what input index is encoded?",
-      "options": [
-        "7",
-        "0",
-        "1",
-        "2"
-      ],
+      "prompt": "Are multiple request lines active in 11011100? Answer 1 for yes and 0 for no.",
       "answer": [
-        "7"
+        "1"
       ],
-      "explanation": "The most significant asserted input is I7; priority encoding returns its index 7 (binary 111)."
+      "explanation": "The input word is 11011100. Its highest active request is I7, and it contains 5 active lines; the requested property is 1."
     },
     {
       "id": "dl-comp-039",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=11111001, what input index is encoded?",
-      "options": [
-        "7",
-        "0",
-        "1",
-        "2"
-      ],
+      "prompt": "Is the encoded request among I4 through I7? Answer 1 for yes and 0 for no.",
       "answer": [
-        "7"
+        "1"
       ],
-      "explanation": "The most significant asserted input is I7; priority encoding returns its index 7 (binary 111)."
+      "explanation": "The input word is 11111001. Its highest active request is I7, and it contains 6 active lines; the requested property is 1."
     },
     {
       "id": "dl-comp-040",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8-to-3 priority encoder prioritizes I7 over I0. For I7..I0=00010110, what input index is encoded?",
+      "prompt": "What unsigned decimal value does the request bitmap 00010110 represent?",
       "options": [
-        "4",
-        "5",
-        "6",
-        "7"
+        "22",
+        "23",
+        "24",
+        "20"
       ],
       "answer": [
-        "4"
+        "22"
       ],
-      "explanation": "The most significant asserted input is I4; priority encoding returns its index 4 (binary 100)."
+      "explanation": "The input word is 00010110. Its highest active request is I4, and it contains 3 active lines; the requested property is 22."
     },
     {
       "id": "dl-comp-041",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=0011, B=1001 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "For PLA row masks A=0011 and B=1001, how many rows connect both literals?",
       "answer": [
         "1"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 3 AND 9=1 (binary 0001), containing 1 ones."
+      "explanation": "Convert the masks to values 3 and 9; the requested bitwise/count operation gives 1."
     },
     {
       "id": "dl-comp-042",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=0000, B=0000 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "What four-bit intersection mask is formed by A AND B for masks 0000 and 0000? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 0 AND 0=0 (binary 0000), containing 0 ones."
+      "explanation": "Convert the masks to values 0 and 0; the requested bitwise/count operation gives 0."
     },
     {
       "id": "dl-comp-043",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=1101, B=0111 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "How many rows connect at least one of the two literals in masks 1101 and 0111?",
       "answer": [
-        "2"
+        "4"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 13 AND 7=5 (binary 0101), containing 2 ones."
+      "explanation": "Convert the masks to values 13 and 7; the requested bitwise/count operation gives 4.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "2"
+      ]
     },
     {
       "id": "dl-comp-044",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=1010, B=1110 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "What is the union mask A OR B for PLA masks 1010 and 1110?",
       "answer": [
-        "2"
+        "14"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 10 AND 14=10 (binary 1010), containing 2 ones."
+      "explanation": "Convert the masks to values 10 and 14; the requested bitwise/count operation gives 14.",
+      "options": [
+        "14",
+        "15",
+        "16",
+        "12"
+      ]
     },
     {
       "id": "dl-comp-045",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=0111, B=0101 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
-      "answer": [
-        "2"
-      ],
-      "explanation": "Rows with both connections are set bits of A AND B: 7 AND 5=5 (binary 0101), containing 2 ones."
-    },
-    {
-      "id": "dl-comp-046",
-      "type": "NAT",
-      "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=0100, B=1100 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "How many rows connect exactly one literal in masks 0111 and 0101?",
       "answer": [
         "1"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 4 AND 12=4 (binary 0100), containing 1 ones."
+      "explanation": "Convert the masks to values 7 and 5; the requested bitwise/count operation gives 1."
+    },
+    {
+      "id": "dl-comp-046",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the exclusive-or mask for 0100 XOR 1100?",
+      "answer": [
+        "8"
+      ],
+      "explanation": "Convert the masks to values 4 and 12; the requested bitwise/count operation gives 8.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "6"
+      ]
     },
     {
       "id": "dl-comp-047",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=0001, B=0011 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "Are the two PLA masks disjoint? Answer 1 if they share no connected row.",
       "answer": [
-        "1"
+        "0"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 1 AND 3=1 (binary 0001), containing 1 ones."
+      "explanation": "Convert the masks to values 1 and 3; the requested bitwise/count operation gives 0."
     },
     {
       "id": "dl-comp-048",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=1110, B=1010 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "Do both masks connect all four product rows? Answer 1 for yes and 0 for no.",
       "answer": [
-        "2"
+        "0"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 14 AND 10=10 (binary 1010), containing 2 ones."
+      "explanation": "Convert the masks to values 14 and 10; the requested bitwise/count operation gives 0."
     },
     {
       "id": "dl-comp-049",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=1011, B=0001 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "How many product rows receive both literals in the PLA defined by 1011, 0001?",
       "answer": [
         "1"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 11 AND 1=1 (binary 0001), containing 1 ones."
+      "explanation": "Convert the masks to values 11 and 1; the requested bitwise/count operation gives 1."
     },
     {
       "id": "dl-comp-050",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A PLA has four rows. Input masks A=1000, B=1000 connect a literal when the corresponding bit is 1. How many product rows receive both literals?",
+      "prompt": "What is the sum of the unsigned mask values 8 and 8?",
       "answer": [
-        "1"
+        "16"
       ],
-      "explanation": "Rows with both connections are set bits of A AND B: 8 AND 8=8 (binary 1000), containing 1 ones."
+      "explanation": "Convert the masks to values 8 and 8; the requested bitwise/count operation gives 16.",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "14"
+      ]
     },
     {
       "id": "dl-comp-051",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 0101. Select true statements.",
+      "prompt": "An even-parity checker receives 0101. How many one-bits are present?",
       "options": [
-        "It contains 2 one-bits",
-        "Odd parity is present",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "It contains 2 one-bits",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
+        "2"
       ],
-      "explanation": "The nibble has 2 ones, so its parity is even. An even-parity checker flags odd input with E=0; appending 0 yields 2 ones, an even count."
+      "explanation": "The word 0101 contains 2 ones. Its parity is even; the requested count, bit, or parity indicator is 2."
     },
     {
       "id": "dl-comp-052",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 0000. Select true statements.",
-      "options": [
-        "It contains 0 one-bits",
-        "Odd parity is present",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
-      ],
+      "prompt": "Is the received nibble 0000 odd parity? Give 1 for odd and 0 for even.",
       "answer": [
-        "It contains 0 one-bits",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
+        "0"
       ],
-      "explanation": "The nibble has 0 ones, so its parity is even. An even-parity checker flags odd input with E=0; appending 0 yields 0 ones, an even count."
+      "explanation": "The word 0000 contains 0 ones. Its parity is even; the requested count, bit, or parity indicator is 0."
     },
     {
       "id": "dl-comp-053",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 1011. Select true statements.",
-      "options": [
-        "It contains 3 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
-      ],
+      "prompt": "What error flag does an even-parity checker assert for 1011? Answer 1 for yes and 0 for no.",
       "answer": [
-        "It contains 3 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "1"
       ],
-      "explanation": "The nibble has 3 ones, so its parity is odd. An even-parity checker flags odd input with E=1; appending 1 yields 4 ones, an even count."
+      "explanation": "The word 1011 contains 3 ones. Its parity is odd; the requested count, bit, or parity indicator is 1."
     },
     {
       "id": "dl-comp-054",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 0110. Select true statements.",
-      "options": [
-        "It contains 2 one-bits",
-        "Odd parity is present",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
-      ],
+      "prompt": "What parity bit should be appended to 0110 to produce even parity?",
       "answer": [
-        "It contains 2 one-bits",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
+        "0"
       ],
-      "explanation": "The nibble has 2 ones, so its parity is even. An even-parity checker flags odd input with E=0; appending 0 yields 2 ones, an even count."
+      "explanation": "The word 0110 contains 2 ones. Its parity is even; the requested count, bit, or parity indicator is 0."
     },
     {
       "id": "dl-comp-055",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 0001. Select true statements.",
+      "prompt": "How many zero-bits occur in received nibble 0001?",
       "options": [
-        "It contains 1 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "It contains 1 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "3"
       ],
-      "explanation": "The nibble has 1 ones, so its parity is odd. An even-parity checker flags odd input with E=1; appending 1 yields 2 ones, an even count."
+      "explanation": "The word 0001 contains 1 ones. Its parity is odd; the requested count, bit, or parity indicator is 3."
     },
     {
       "id": "dl-comp-056",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 1100. Select true statements.",
-      "options": [
-        "It contains 2 one-bits",
-        "Odd parity is present",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
-      ],
+      "prompt": "Is 1100 the all-zero input to the parity checker? Answer 1 for yes and 0 for no.",
       "answer": [
-        "It contains 2 one-bits",
-        "Error flag E=0",
-        "Adding bit 0 makes total parity even"
+        "0"
       ],
-      "explanation": "The nibble has 2 ones, so its parity is even. An even-parity checker flags odd input with E=0; appending 0 yields 2 ones, an even count."
+      "explanation": "The word 1100 contains 2 ones. Its parity is even; the requested count, bit, or parity indicator is 0."
     },
     {
       "id": "dl-comp-057",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 0111. Select true statements.",
-      "options": [
-        "It contains 3 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
-      ],
+      "prompt": "Is 0111 the all-one input to the parity checker? Answer 1 for yes and 0 for no.",
       "answer": [
-        "It contains 3 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "0"
       ],
-      "explanation": "The nibble has 3 ones, so its parity is odd. An even-parity checker flags odd input with E=1; appending 1 yields 4 ones, an even count."
+      "explanation": "The word 0111 contains 3 ones. Its parity is odd; the requested count, bit, or parity indicator is 0."
     },
     {
       "id": "dl-comp-058",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 0010. Select true statements.",
-      "options": [
-        "It contains 1 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
-      ],
+      "prompt": "What is the least-significant data bit in nibble 0010? Answer 1 for yes and 0 for no.",
       "answer": [
-        "It contains 1 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "0"
       ],
-      "explanation": "The nibble has 1 ones, so its parity is odd. An even-parity checker flags odd input with E=1; appending 1 yields 2 ones, an even count."
+      "explanation": "The word 0010 contains 1 ones. Its parity is odd; the requested count, bit, or parity indicator is 0."
     },
     {
       "id": "dl-comp-059",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 1101. Select true statements.",
-      "options": [
-        "It contains 3 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
-      ],
+      "prompt": "What is the most-significant data bit in nibble 1101? Answer 1 for yes and 0 for no.",
       "answer": [
-        "It contains 3 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "1"
       ],
-      "explanation": "The nibble has 3 ones, so its parity is odd. An even-parity checker flags odd input with E=1; appending 1 yields 4 ones, an even count."
+      "explanation": "The word 1101 contains 3 ones. Its parity is odd; the requested count, bit, or parity indicator is 1."
     },
     {
       "id": "dl-comp-060",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity checker receives nibble 1000. Select true statements.",
-      "options": [
-        "It contains 1 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
-      ],
+      "prompt": "What is the XOR reduction of the four received bits in 1000? Answer 1 for yes and 0 for no.",
       "answer": [
-        "It contains 1 one-bits",
-        "Odd parity is present",
-        "Error flag E=1",
-        "Adding bit 1 makes total parity even"
+        "1"
       ],
-      "explanation": "The nibble has 1 ones, so its parity is odd. An even-parity checker flags odd input with E=1; appending 1 yields 2 ones, an even count."
+      "explanation": "The word 1000 contains 1 ones. Its parity is odd; the requested count, bit, or parity indicator is 1."
     },
     {
       "id": "dl-comp-061",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 2, select all true statements.",
+      "prompt": "Enabled decoder address 2: what decimal index k names the asserted output Yk?",
       "options": [
-        "Y2=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "Y2=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "2"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y2 is asserted. The output is not an encoded address."
+      "explanation": "The address 010 is decimal 2. It selects the one-hot line Y2; the requested address/decoder quantity is 2."
     },
     {
       "id": "dl-comp-062",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 7, select all true statements.",
+      "prompt": "For address 7, what unsigned decimal value is the one-hot output vector?",
       "options": [
-        "Y7=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
+        "128",
+        "129",
+        "130",
+        "126"
       ],
       "answer": [
-        "Y7=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "128"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y7 is asserted. The output is not an encoded address."
+      "explanation": "The address 111 is decimal 7. It selects the one-hot line Y7; the requested address/decoder quantity is 128."
     },
     {
       "id": "dl-comp-063",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 4, select all true statements.",
-      "options": [
-        "Y4=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
-      ],
+      "prompt": "How many active outputs does the enabled decoder produce at address 4? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Y4=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "1"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y4 is asserted. The output is not an encoded address."
+      "explanation": "The address 100 is decimal 4. It selects the one-hot line Y4; the requested address/decoder quantity is 1."
     },
     {
       "id": "dl-comp-064",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 1, select all true statements.",
+      "prompt": "How many possible outputs does this 3-to-8 decoder provide?",
       "options": [
-        "Y1=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "Y1=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "8"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y1 is asserted. The output is not an encoded address."
+      "explanation": "The address 001 is decimal 1. It selects the one-hot line Y1; the requested address/decoder quantity is 8."
     },
     {
       "id": "dl-comp-065",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 6, select all true statements.",
-      "options": [
-        "Y6=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
-      ],
+      "prompt": "How many output indices are greater than the selected index 6? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Y6=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "1"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y6 is asserted. The output is not an encoded address."
+      "explanation": "The address 110 is decimal 6. It selects the one-hot line Y6; the requested address/decoder quantity is 1."
     },
     {
       "id": "dl-comp-066",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 3, select all true statements.",
-      "options": [
-        "Y3=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
-      ],
+      "prompt": "What is the least-significant address bit for decoder input 3? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Y3=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "1"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y3 is asserted. The output is not an encoded address."
+      "explanation": "The address 011 is decimal 3. It selects the one-hot line Y3; the requested address/decoder quantity is 1."
     },
     {
       "id": "dl-comp-067",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 0, select all true statements.",
-      "options": [
-        "Y0=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
-      ],
+      "prompt": "What is the middle address bit for decoder input 0? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Y0=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "0"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y0 is asserted. The output is not an encoded address."
+      "explanation": "The address 000 is decimal 0. It selects the one-hot line Y0; the requested address/decoder quantity is 0."
     },
     {
       "id": "dl-comp-068",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 5, select all true statements.",
-      "options": [
-        "Y5=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
-      ],
+      "prompt": "What is the most-significant address bit for decoder input 5? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Y5=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "1"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y5 is asserted. The output is not an encoded address."
+      "explanation": "The address 101 is decimal 5. It selects the one-hot line Y5; the requested address/decoder quantity is 1."
     },
     {
       "id": "dl-comp-069",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 2, select all true statements.",
-      "options": [
-        "Y2=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
-      ],
+      "prompt": "How many one-bits are in the binary decoder address 010? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Y2=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "1"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y2 is asserted. The output is not an encoded address."
+      "explanation": "The address 010 is decimal 2. It selects the one-hot line Y2; the requested address/decoder quantity is 1."
     },
     {
       "id": "dl-comp-070",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For an enabled active-high 3-to-8 decoder with address 7, select all true statements.",
+      "prompt": "What is the largest possible output index of this decoder?",
       "options": [
-        "Y7=1",
-        "All other outputs are 0",
-        "Exactly one output is active",
-        "Output is the binary address"
+        "7",
+        "6",
+        "9",
+        "5"
       ],
       "answer": [
-        "Y7=1",
-        "All other outputs are 0",
-        "Exactly one output is active"
+        "7"
       ],
-      "explanation": "The decoder maps the address to a one-hot output: only Y7 is asserted. The output is not an encoded address."
+      "explanation": "The address 111 is decimal 7. It selects the one-hot line Y7; the requested address/decoder quantity is 7."
     },
     {
       "id": "dl-comp-071",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=01. Find Y.",
-      "options": [
-        "Select D1; Y=1",
-        "Select D2; Y=1",
-        "Select D3; Y=0",
-        "Select D0; Y=0"
-      ],
+      "prompt": "The 4:1 MUX uses D0..D3=0,1,1,0 and select 01. Find Y.",
       "answer": [
-        "Select D1; Y=1"
+        "1"
       ],
-      "explanation": "The binary select 01 equals 1, so the output is D1=1."
+      "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
     },
     {
       "id": "dl-comp-072",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=00. Find Y.",
-      "options": [
-        "Select D0; Y=0",
-        "Select D1; Y=1",
-        "Select D2; Y=1",
-        "Select D3; Y=0"
-      ],
+      "prompt": "Which decimal data index is addressed by select word 00? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D0; Y=0"
+        "0"
       ],
-      "explanation": "The binary select 00 equals 0, so the output is D0=0."
+      "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
     },
     {
       "id": "dl-comp-073",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=11. Find Y.",
-      "options": [
-        "Select D3; Y=0",
-        "Select D0; Y=0",
-        "Select D1; Y=1",
-        "Select D2; Y=1"
-      ],
+      "prompt": "For the stated mux, what is the complemented output Y-bar at select 3? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D3; Y=0"
+        "1"
       ],
-      "explanation": "The binary select 11 equals 3, so the output is D3=0."
+      "explanation": "Select 3 routes D3 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
     },
     {
       "id": "dl-comp-074",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=10. Find Y.",
-      "options": [
-        "Select D2; Y=1",
-        "Select D3; Y=0",
-        "Select D0; Y=0",
-        "Select D1; Y=1"
-      ],
+      "prompt": "What is the value on the next cyclic data input after selected D2? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D2; Y=1"
+        "0"
       ],
-      "explanation": "The binary select 10 equals 2, so the output is D2=1."
+      "explanation": "Select 2 routes D2 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
     },
     {
       "id": "dl-comp-075",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=01. Find Y.",
-      "options": [
-        "Select D1; Y=1",
-        "Select D2; Y=1",
-        "Select D3; Y=0",
-        "Select D0; Y=0"
-      ],
+      "prompt": "What value is on the preceding cyclic data input before selected D1? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D1; Y=1"
+        "0"
       ],
-      "explanation": "The binary select 01 equals 1, so the output is D1=1."
+      "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
     },
     {
       "id": "dl-comp-076",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=00. Find Y.",
-      "options": [
-        "Select D0; Y=0",
-        "Select D1; Y=1",
-        "Select D2; Y=1",
-        "Select D3; Y=0"
-      ],
+      "prompt": "Does select 0 address D0? Give 1 for yes.",
       "answer": [
-        "Select D0; Y=0"
+        "1"
       ],
-      "explanation": "The binary select 00 equals 0, so the output is D0=0."
+      "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
     },
     {
       "id": "dl-comp-077",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=11. Find Y.",
-      "options": [
-        "Select D3; Y=0",
-        "Select D0; Y=0",
-        "Select D1; Y=1",
-        "Select D2; Y=1"
-      ],
+      "prompt": "Does select 3 address D3? Give 1 for yes.",
       "answer": [
-        "Select D3; Y=0"
+        "1"
       ],
-      "explanation": "The binary select 11 equals 3, so the output is D3=0."
+      "explanation": "Select 3 routes D3 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
     },
     {
       "id": "dl-comp-078",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=10. Find Y.",
-      "options": [
-        "Select D2; Y=1",
-        "Select D3; Y=0",
-        "Select D0; Y=0",
-        "Select D1; Y=1"
-      ],
+      "prompt": "Is the low select bit high for select 2? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D2; Y=1"
+        "0"
       ],
-      "explanation": "The binary select 10 equals 2, so the output is D2=1."
+      "explanation": "Select 2 routes D2 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
     },
     {
       "id": "dl-comp-079",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=01. Find Y.",
+      "prompt": "How many data inputs of this mux are tied high?",
       "options": [
-        "Select D1; Y=1",
-        "Select D2; Y=1",
-        "Select D3; Y=0",
-        "Select D0; Y=0"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "Select D1; Y=1"
+        "2"
       ],
-      "explanation": "The binary select 01 equals 1, so the output is D1=1."
+      "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 2."
     },
     {
       "id": "dl-comp-080",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0 and select S1S0=00. Find Y.",
-      "options": [
-        "Select D0; Y=0",
-        "Select D1; Y=1",
-        "Select D2; Y=1",
-        "Select D3; Y=0"
-      ],
+      "prompt": "Are the selected and next cyclic data inputs equal for select 0? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Select D0; Y=0"
+        "0"
       ],
-      "explanation": "The binary select 00 equals 0, so the output is D0=0."
+      "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
     },
     {
       "id": "dl-comp-081",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 0011. Select true statements.",
+      "prompt": "For data word 0011, how many ones must an even-parity generator count?",
       "options": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "2"
       ],
-      "explanation": "The data has 2 ones. Even parity needs parity bit 0, making 2 total ones, which is even. XOR of the data bits is 0, equal to the required bit."
+      "explanation": "The word 0011 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-082",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 1100. Select true statements.",
-      "options": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "What parity bit is needed to make data 1100 even parity? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "0"
       ],
-      "explanation": "The data has 2 ones. Even parity needs parity bit 0, making 2 total ones, which is even. XOR of the data bits is 0, equal to the required bit."
+      "explanation": "The word 1100 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-083",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 0101. Select true statements.",
-      "options": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "What is the XOR reduction of the data bits 0101? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "0"
       ],
-      "explanation": "The data has 2 ones. Even parity needs parity bit 0, making 2 total ones, which is even. XOR of the data bits is 0, equal to the required bit."
+      "explanation": "The word 0101 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-084",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 1110. Select true statements.",
-      "options": [
-        "Data has 3 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "Would the required parity bit be zero for data 1110? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 3 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "0"
       ],
-      "explanation": "The data has 3 ones. Even parity needs parity bit 1, making 4 total ones, which is even. XOR of the data bits is 1, equal to the required bit."
+      "explanation": "The word 1110 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-085",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 0111. Select true statements.",
-      "options": [
-        "Data has 3 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "What is the least-significant data bit in 0111? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 3 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "1"
       ],
-      "explanation": "The data has 3 ones. Even parity needs parity bit 1, making 4 total ones, which is even. XOR of the data bits is 1, equal to the required bit."
+      "explanation": "The word 0111 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-086",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 0000. Select true statements.",
-      "options": [
-        "Data has 0 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "What is the most-significant data bit in 0000? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 0 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "0"
       ],
-      "explanation": "The data has 0 ones. Even parity needs parity bit 0, making 0 total ones, which is even. XOR of the data bits is 0, equal to the required bit."
+      "explanation": "The word 0000 contains 0 ones. The XOR reduction is 0; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-087",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 1001. Select true statements.",
+      "prompt": "How many zero bits are in 1001?",
       "options": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "Data has 2 ones",
-        "Required parity bit is 0",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "2"
       ],
-      "explanation": "The data has 2 ones. Even parity needs parity bit 0, making 2 total ones, which is even. XOR of the data bits is 0, equal to the required bit."
+      "explanation": "The word 1001 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-088",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 0010. Select true statements.",
-      "options": [
-        "Data has 1 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "Is 0010 an all-zero data word? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 1 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "0"
       ],
-      "explanation": "The data has 1 ones. Even parity needs parity bit 1, making 2 total ones, which is even. XOR of the data bits is 1, equal to the required bit."
+      "explanation": "The word 0010 contains 1 ones. The XOR reduction is 1; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-089",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 1011. Select true statements.",
-      "options": [
-        "Data has 3 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "Is 1011 an all-one data word? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 3 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "0"
       ],
-      "explanation": "The data has 3 ones. Even parity needs parity bit 1, making 4 total ones, which is even. XOR of the data bits is 1, equal to the required bit."
+      "explanation": "The word 1011 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-090",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An even-parity generator receives data 0100. Select true statements.",
-      "options": [
-        "Data has 1 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
-      ],
+      "prompt": "What is the parity bit output by an even-parity generator for 0100? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Data has 1 ones",
-        "Required parity bit is 1",
-        "Total ones after adding parity is even",
-        "Parity bit equals XOR of data bits"
+        "1"
       ],
-      "explanation": "The data has 1 ones. Even parity needs parity bit 1, making 2 total ones, which is even. XOR of the data bits is 1, equal to the required bit."
+      "explanation": "The word 0100 contains 1 ones. The XOR reduction is 1; appending that bit makes the total count even."
     },
     {
       "id": "dl-comp-091",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=0010, with S1S0=00. Give decimal Y.",
+      "prompt": "For D3..D0=0010 and select 00, what is Y? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Select 0 routes D0 to the output. In the D3..D0 word 0010, that input is 0."
+      "explanation": "The word 0010 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 0."
     },
     {
       "id": "dl-comp-092",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=1001, with S1S0=01. Give decimal Y.",
+      "prompt": "What decimal data index does select 01 choose? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 1 routes D1 to the output. In the D3..D0 word 1001, that input is 0."
+      "explanation": "The word 1001 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 1."
     },
     {
       "id": "dl-comp-093",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=0000, with S1S0=10. Give decimal Y.",
+      "prompt": "What is the complemented mux output for word 0000 at selector 2? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 2 routes D2 to the output. In the D3..D0 word 0000, that input is 0."
+      "explanation": "The word 0000 assigns the stated bit values to D3..D0. Selector 2 chooses D2=0; the requested field/output is 1."
     },
     {
       "id": "dl-comp-094",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=0111, with S1S0=11. Give decimal Y.",
+      "prompt": "What bit is on the next cyclic input after D3 in 0111? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 3 routes D3 to the output. In the D3..D0 word 0111, that input is 0."
+      "explanation": "The word 0111 assigns the stated bit values to D3..D0. Selector 3 chooses D3=0; the requested field/output is 1."
     },
     {
       "id": "dl-comp-095",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=1110, with S1S0=00. Give decimal Y.",
+      "prompt": "What bit is on the previous cyclic input before D0 in 1110? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 0 routes D0 to the output. In the D3..D0 word 1110, that input is 0."
+      "explanation": "The word 1110 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 1."
     },
     {
       "id": "dl-comp-096",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=0101, with S1S0=01. Give decimal Y.",
+      "prompt": "How many ones occur in the data word 0101?",
       "answer": [
-        "0"
+        "2"
       ],
-      "explanation": "Select 1 routes D1 to the output. In the D3..D0 word 0101, that input is 0."
+      "explanation": "The word 0101 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-comp-097",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=1100, with S1S0=10. Give decimal Y.",
+      "prompt": "Is the selected mux output high for selector 2? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Select 2 routes D2 to the output. In the D3..D0 word 1100, that input is 1."
+      "explanation": "The word 1100 assigns the stated bit values to D3..D0. Selector 2 chooses D2=1; the requested field/output is 1."
     },
     {
       "id": "dl-comp-098",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=0011, with S1S0=11. Give decimal Y.",
+      "prompt": "Is selector 3 odd? Answer 1 for yes, 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 3 routes D3 to the output. In the D3..D0 word 0011, that input is 0."
+      "explanation": "The word 0011 assigns the stated bit values to D3..D0. Selector 3 chooses D3=0; the requested field/output is 1."
     },
     {
       "id": "dl-comp-099",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=1010, with S1S0=00. Give decimal Y.",
+      "prompt": "What is D3 in data word 1010? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 0 routes D0 to the output. In the D3..D0 word 1010, that input is 0."
+      "explanation": "The word 1010 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 1."
     },
     {
       "id": "dl-comp-100",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4:1 MUX has D3..D0=0001, with S1S0=01. Give decimal Y.",
+      "prompt": "What is D0 in data word 0001? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Select 1 routes D1 to the output. In the D3..D0 word 0001, that input is 0."
+      "explanation": "The word 0001 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 1."
     }
   ]
 }

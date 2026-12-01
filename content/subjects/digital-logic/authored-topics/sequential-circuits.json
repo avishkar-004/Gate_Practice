@@ -5,1461 +5,1295 @@
       "id": "dl-seq-001",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-2 counter starts at 1 and increments once per edge. State after 1 edges?",
+      "prompt": "Modulo-2 counter starts at 1; find state after 1 edges.",
       "answer": [
         "0"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 2: (1+1) mod 2=0."
+      "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0. Requested quantity=0."
     },
     {
       "id": "dl-seq-002",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-3 counter starts at 1 and increments once per edge. State after 2 edges?",
+      "prompt": "How many distinct states does a modulo-3 counter visit?",
       "answer": [
-        "0"
+        "3"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 3: (1+2) mod 3=0."
+      "explanation": "The counter advances modulo 3: state=(1+2) mod 3=0. Requested quantity=3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-seq-003",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-4 counter starts at 3 and increments once per edge. State after 3 edges?",
+      "prompt": "What is the initial state in this modulo-4 sequence?",
       "answer": [
-        "2"
+        "3"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 4: (3+3) mod 4=2."
+      "explanation": "The counter advances modulo 4: state=(3+3) mod 4=2. Requested quantity=3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-seq-004",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-5 counter starts at 0 and increments once per edge. State after 4 edges?",
+      "prompt": "How many edges are applied to the counter?",
       "answer": [
         "4"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 5: (0+4) mod 5=4."
+      "explanation": "The counter advances modulo 5: state=(0+4) mod 5=4. Requested quantity=4.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "2"
+      ]
     },
     {
       "id": "dl-seq-005",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-2 counter starts at 1 and increments once per edge. State after 5 edges?",
+      "prompt": "How many increments from state 0 reach wraparound?",
       "answer": [
-        "0"
+        "2"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 2: (1+5) mod 2=0."
+      "explanation": "The counter advances modulo 2: state=(1+5) mod 2=0. Requested quantity=2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-seq-006",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-3 counter starts at 1 and increments once per edge. State after 6 edges?",
+      "prompt": "Is the counter at zero after 6 edges? Answer 1 for yes and 0 for no.",
       "answer": [
-        "1"
+        "0"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 3: (1+6) mod 3=1."
+      "explanation": "The counter advances modulo 3: state=(1+6) mod 3=1. Requested quantity=0."
     },
     {
       "id": "dl-seq-007",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-4 counter starts at 3 and increments once per edge. State after 7 edges?",
-      "answer": [
-        "2"
-      ],
-      "explanation": "Counter state is (initial+edges) modulo 4: (3+7) mod 4=2."
-    },
-    {
-      "id": "dl-seq-008",
-      "type": "NAT",
-      "difficulty": "CHALLENGING",
-      "prompt": "A modulo-5 counter starts at 2 and increments once per edge. State after 8 edges?",
+      "prompt": "Is state 2 the maximum valid modulo-4 state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 5: (2+8) mod 5=0."
+      "explanation": "The counter advances modulo 4: state=(3+7) mod 4=2. Requested quantity=0."
+    },
+    {
+      "id": "dl-seq-008",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many wraps occur from start 2 after 8 increments?",
+      "answer": [
+        "2"
+      ],
+      "explanation": "The counter advances modulo 5: state=(2+8) mod 5=0. Requested quantity=2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-seq-009",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-2 counter starts at 1 and increments once per edge. State after 9 edges?",
+      "prompt": "Which state immediately precedes 0 in the cycle?",
       "answer": [
         "0"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 2: (1+9) mod 2=0."
+      "explanation": "The counter advances modulo 2: state=(1+9) mod 2=0. Requested quantity=0."
     },
     {
       "id": "dl-seq-010",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A modulo-3 counter starts at 1 and increments once per edge. State after 10 edges?",
+      "prompt": "What unreduced total do start 1 and 10 increments make?",
       "answer": [
-        "2"
+        "11"
       ],
-      "explanation": "Counter state is (initial+edges) modulo 3: (1+10) mod 3=2."
+      "explanation": "The counter advances modulo 3: state=(1+10) mod 3=2. Requested quantity=11.",
+      "options": [
+        "11",
+        "10",
+        "13",
+        "9"
+      ]
     },
     {
       "id": "dl-seq-011",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-3 counter?",
+      "prompt": "Minimum binary flip-flops for modulo-3?",
       "options": [
-        "2 flip-flops, 1 unused",
-        "3 flip-flops, 0 unused",
-        "3 flip-flops, 5 unused",
-        "2 flip-flops, 4 unused"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "2 flip-flops, 1 unused"
+        "2"
       ],
-      "explanation": "Choose b with 2^b >= 3; b=ceil(log2 3)=2. Of 4 codes, 3 are used, leaving 1."
+      "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused. Requested value=2."
     },
     {
       "id": "dl-seq-012",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-4 counter?",
-      "options": [
-        "2 flip-flops, 0 unused",
-        "4 flip-flops, 0 unused",
-        "3 flip-flops, 4 unused",
-        "2 flip-flops, 4 unused"
-      ],
+      "prompt": "Unused codes in minimum-width modulo-4 encoding?",
       "answer": [
-        "2 flip-flops, 0 unused"
+        "0"
       ],
-      "explanation": "Choose b with 2^b >= 4; b=ceil(log2 4)=2. Of 4 codes, 4 are used, leaving 0."
+      "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused. Requested value=0."
     },
     {
       "id": "dl-seq-013",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-5 counter?",
+      "prompt": "How many codes does the minimum-width representation for modulo-5 provide?",
       "options": [
-        "3 flip-flops, 3 unused",
-        "5 flip-flops, 0 unused",
-        "4 flip-flops, 11 unused",
-        "3 flip-flops, 8 unused"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "3 flip-flops, 3 unused"
+        "8"
       ],
-      "explanation": "Choose b with 2^b >= 5; b=ceil(log2 5)=3. Of 8 codes, 5 are used, leaving 3."
+      "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused. Requested value=8."
     },
     {
       "id": "dl-seq-014",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-6 counter?",
+      "prompt": "How many states are valid in this counter?",
       "options": [
-        "3 flip-flops, 2 unused",
-        "6 flip-flops, 0 unused",
-        "4 flip-flops, 10 unused",
-        "3 flip-flops, 8 unused"
+        "6",
+        "7",
+        "8",
+        "4"
       ],
       "answer": [
-        "3 flip-flops, 2 unused"
+        "6"
       ],
-      "explanation": "Choose b with 2^b >= 6; b=ceil(log2 6)=3. Of 8 codes, 6 are used, leaving 2."
+      "explanation": "b=ceil(log2 6)=3; this encoding provides 8 codes, uses 6, and leaves 2 unused. Requested value=6."
     },
     {
       "id": "dl-seq-015",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-7 counter?",
-      "options": [
-        "3 flip-flops, 1 unused",
-        "7 flip-flops, 0 unused",
-        "4 flip-flops, 9 unused",
-        "3 flip-flops, 8 unused"
-      ],
+      "prompt": "Does minimum-width binary encoding use every code for modulo-7? Give 1 for yes.",
       "answer": [
-        "3 flip-flops, 1 unused"
+        "0"
       ],
-      "explanation": "Choose b with 2^b >= 7; b=ceil(log2 7)=3. Of 8 codes, 7 are used, leaving 1."
+      "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused. Requested value=0."
     },
     {
       "id": "dl-seq-016",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-3 counter?",
+      "prompt": "Bits required if one extra state is added to modulo-3?",
       "options": [
-        "2 flip-flops, 1 unused",
-        "3 flip-flops, 0 unused",
-        "3 flip-flops, 5 unused",
-        "2 flip-flops, 4 unused"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "2 flip-flops, 1 unused"
+        "2"
       ],
-      "explanation": "Choose b with 2^b >= 3; b=ceil(log2 3)=2. Of 4 codes, 3 are used, leaving 1."
+      "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused. Requested value=2."
     },
     {
       "id": "dl-seq-017",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-4 counter?",
-      "options": [
-        "2 flip-flops, 0 unused",
-        "4 flip-flops, 0 unused",
-        "3 flip-flops, 4 unused",
-        "2 flip-flops, 4 unused"
-      ],
+      "prompt": "One less than the minimum bit width for modulo-4?",
       "answer": [
-        "2 flip-flops, 0 unused"
+        "1"
       ],
-      "explanation": "Choose b with 2^b >= 4; b=ceil(log2 4)=2. Of 4 codes, 4 are used, leaving 0."
+      "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused. Requested value=1."
     },
     {
       "id": "dl-seq-018",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-5 counter?",
+      "prompt": "Number of patterns in the lower 2 bits?",
       "options": [
-        "3 flip-flops, 3 unused",
-        "5 flip-flops, 0 unused",
-        "4 flip-flops, 11 unused",
-        "3 flip-flops, 8 unused"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "3 flip-flops, 3 unused"
+        "4"
       ],
-      "explanation": "Choose b with 2^b >= 5; b=ceil(log2 5)=3. Of 8 codes, 5 are used, leaving 3."
+      "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused. Requested value=4."
     },
     {
       "id": "dl-seq-019",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-6 counter?",
+      "prompt": "Maximum code with 3 bits?",
       "options": [
-        "3 flip-flops, 2 unused",
-        "6 flip-flops, 0 unused",
-        "4 flip-flops, 10 unused",
-        "3 flip-flops, 8 unused"
+        "7",
+        "6",
+        "9",
+        "5"
       ],
       "answer": [
-        "3 flip-flops, 2 unused"
+        "7"
       ],
-      "explanation": "Choose b with 2^b >= 6; b=ceil(log2 6)=3. Of 8 codes, 6 are used, leaving 2."
+      "explanation": "b=ceil(log2 6)=3; this encoding provides 8 codes, uses 6, and leaves 2 unused. Requested value=7."
     },
     {
       "id": "dl-seq-020",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Minimum binary state bits and unused encodings for a modulo-7 counter?",
+      "prompt": "Compute floor(log2(7)).",
       "options": [
-        "3 flip-flops, 1 unused",
-        "7 flip-flops, 0 unused",
-        "4 flip-flops, 9 unused",
-        "3 flip-flops, 8 unused"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "3 flip-flops, 1 unused"
+        "2"
       ],
-      "explanation": "Choose b with 2^b >= 7; b=ceil(log2 7)=3. Of 8 codes, 7 are used, leaving 1."
+      "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused. Requested value=2."
     },
     {
       "id": "dl-seq-021",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 2-bit synchronous up-counter is in state 01. Next state?",
+      "prompt": "Next unsigned state for 2-bit counter currently at 01?",
       "options": [
-        "10",
-        "11",
-        "00",
-        "01"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "10"
+        "2"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^2: (1+1) mod 4=2, represented as 10."
+      "explanation": "The counter increments modulo 4: 1+1 gives 2, encoded as 10. Requested derived value=2."
     },
     {
       "id": "dl-seq-022",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-bit synchronous up-counter is in state 000. Next state?",
-      "options": [
-        "001",
-        "010",
-        "011",
-        "100"
-      ],
+      "prompt": "Bit one of the next state after 000+1?",
       "answer": [
-        "001"
+        "0"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^3: (0+1) mod 8=1, represented as 001."
+      "explanation": "The counter increments modulo 8: 0+1 gives 1, encoded as 001. Requested derived value=0."
     },
     {
       "id": "dl-seq-023",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4-bit synchronous up-counter is in state 1111. Next state?",
-      "options": [
-        "0000",
-        "0001",
-        "0010",
-        "0011"
-      ],
+      "prompt": "Least-significant bit after incrementing 1111?",
       "answer": [
-        "0000"
+        "0"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^4: (15+1) mod 16=0, represented as 0000."
+      "explanation": "The counter increments modulo 16: 15+1 gives 0, encoded as 0000. Requested derived value=0."
     },
     {
       "id": "dl-seq-024",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 5-bit synchronous up-counter is in state 10110. Next state?",
-      "options": [
-        "10111",
-        "11000",
-        "11001",
-        "11010"
-      ],
+      "prompt": "Most-significant bit after incrementing 10110?",
       "answer": [
-        "10111"
+        "1"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^5: (22+1) mod 32=23, represented as 10111."
+      "explanation": "The counter increments modulo 32: 22+1 gives 23, encoded as 10111. Requested derived value=1."
     },
     {
       "id": "dl-seq-025",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 6-bit synchronous up-counter is in state 011101. Next state?",
-      "options": [
-        "011110",
-        "011111",
-        "100000",
-        "100001"
-      ],
+      "prompt": "Does incrementing 011101 wrap this 6-bit counter to zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "011110"
+        "0"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^6: (29+1) mod 64=30, represented as 011110."
+      "explanation": "The counter increments modulo 64: 29+1 gives 30, encoded as 011110. Requested derived value=0."
     },
     {
       "id": "dl-seq-026",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 2-bit synchronous up-counter is in state 00. Next state?",
-      "options": [
-        "01",
-        "10",
-        "11",
-        "00"
-      ],
+      "prompt": "Gray code of the next binary state after 00?",
       "answer": [
-        "01"
+        "1"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^2: (0+1) mod 4=1, represented as 01."
+      "explanation": "The counter increments modulo 4: 0+1 gives 1, encoded as 01. Requested derived value=1."
     },
     {
       "id": "dl-seq-027",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-bit synchronous up-counter is in state 011. Next state?",
+      "prompt": "Population count of present state 011?",
       "options": [
-        "100",
-        "101",
-        "110",
-        "111"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "100"
+        "2"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^3: (3+1) mod 8=4, represented as 100."
+      "explanation": "The counter increments modulo 8: 3+1 gives 4, encoded as 100. Requested derived value=2."
     },
     {
       "id": "dl-seq-028",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4-bit synchronous up-counter is in state 0010. Next state?",
+      "prompt": "Increments from next state 3 to wraparound?",
       "options": [
-        "0011",
-        "0100",
-        "0101",
-        "0110"
+        "13",
+        "12",
+        "15",
+        "11"
       ],
       "answer": [
-        "0011"
+        "13"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^4: (2+1) mod 16=3, represented as 0011."
+      "explanation": "The counter increments modulo 16: 2+1 gives 3, encoded as 0011. Requested derived value=13."
     },
     {
       "id": "dl-seq-029",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 5-bit synchronous up-counter is in state 11001. Next state?",
+      "prompt": "Unsigned decimal value represented by current word 11001?",
       "options": [
-        "11010",
-        "11011",
-        "11100",
-        "11101"
+        "25",
+        "24",
+        "27",
+        "23"
       ],
       "answer": [
-        "11010"
+        "25"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^5: (25+1) mod 32=26, represented as 11010."
+      "explanation": "The counter increments modulo 32: 25+1 gives 26, encoded as 11010. Requested derived value=25."
     },
     {
       "id": "dl-seq-030",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 6-bit synchronous up-counter is in state 000000. Next state?",
-      "options": [
-        "000001",
-        "000010",
-        "000011",
-        "000100"
-      ],
+      "prompt": "Carry out of the n-bit range when incrementing 000000?",
       "answer": [
-        "000001"
+        "0"
       ],
-      "explanation": "A synchronous binary up-counter increments modulo 2^6: (0+1) mod 64=1, represented as 000001."
+      "explanation": "The counter increments modulo 64: 0+1 gives 1, encoded as 000001. Requested derived value=0."
     },
     {
       "id": "dl-seq-031",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 2-bit binary counter starts at zero. State after 1 active edges (unsigned decimal)?",
+      "prompt": "State of an 2-bit zero-initialized counter after 1 active edges?",
       "answer": [
         "1"
       ],
-      "explanation": "The counter increments modulo 2^2=4. Thus state=1 mod 4=1."
+      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1. Requested derived value=1."
     },
     {
       "id": "dl-seq-032",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 3-bit binary counter starts at zero. State after 2 active edges (unsigned decimal)?",
+      "prompt": "What is the modulus of this 3-bit counter?",
       "answer": [
-        "2"
+        "8"
       ],
-      "explanation": "The counter increments modulo 2^3=8. Thus state=2 mod 8=2."
+      "explanation": "An 3-bit counter advances modulo 8; from zero, state after 2 edges is 2. Requested derived value=8.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "6"
+      ]
     },
     {
       "id": "dl-seq-033",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 4-bit binary counter starts at zero. State after 3 active edges (unsigned decimal)?",
-      "answer": [
-        "3"
-      ],
-      "explanation": "The counter increments modulo 2^4=16. Thus state=3 mod 16=3."
-    },
-    {
-      "id": "dl-seq-034",
-      "type": "NAT",
-      "difficulty": "CHALLENGING",
-      "prompt": "An 5-bit binary counter starts at zero. State after 4 active edges (unsigned decimal)?",
+      "prompt": "How many flip-flops make up an 4-bit counter?",
       "answer": [
         "4"
       ],
-      "explanation": "The counter increments modulo 2^5=32. Thus state=4 mod 32=4."
+      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 3 edges is 3. Requested derived value=4.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-seq-034",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits encode the integer width 5?",
+      "answer": [
+        "3"
+      ],
+      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 4 edges is 4. Requested derived value=3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-seq-035",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 6-bit binary counter starts at zero. State after 5 active edges (unsigned decimal)?",
+      "prompt": "Is the counter in state zero after 5 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
-        "5"
+        "0"
       ],
-      "explanation": "The counter increments modulo 2^6=64. Thus state=5 mod 64=5."
+      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5. Requested derived value=0."
     },
     {
       "id": "dl-seq-036",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 2-bit binary counter starts at zero. State after 6 active edges (unsigned decimal)?",
+      "prompt": "How many complete wraps happen over 6 clocks?",
       "answer": [
-        "2"
+        "1"
       ],
-      "explanation": "The counter increments modulo 2^2=4. Thus state=6 mod 4=2."
+      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2. Requested derived value=1."
     },
     {
       "id": "dl-seq-037",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 3-bit binary counter starts at zero. State after 7 active edges (unsigned decimal)?",
+      "prompt": "Population count of state after 7 clocks?",
       "answer": [
-        "7"
+        "3"
       ],
-      "explanation": "The counter increments modulo 2^3=8. Thus state=7 mod 8=7."
+      "explanation": "An 3-bit counter advances modulo 8; from zero, state after 7 edges is 7. Requested derived value=3.",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ]
     },
     {
       "id": "dl-seq-038",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 4-bit binary counter starts at zero. State after 8 active edges (unsigned decimal)?",
+      "prompt": "What is bit one of the state after 8 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
-        "8"
+        "0"
       ],
-      "explanation": "The counter increments modulo 2^4=16. Thus state=8 mod 16=8."
+      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8. Requested derived value=0."
     },
     {
       "id": "dl-seq-039",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 5-bit binary counter starts at zero. State after 9 active edges (unsigned decimal)?",
+      "prompt": "What is bit zero of the state after 9 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
-        "9"
+        "1"
       ],
-      "explanation": "The counter increments modulo 2^5=32. Thus state=9 mod 32=9."
+      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9. Requested derived value=1."
     },
     {
       "id": "dl-seq-040",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 6-bit binary counter starts at zero. State after 10 active edges (unsigned decimal)?",
+      "prompt": "Distance from state 10 to the maximum state?",
       "answer": [
-        "10"
+        "53"
       ],
-      "explanation": "The counter increments modulo 2^6=64. Thus state=10 mod 64=10."
+      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 10 edges is 10. Requested derived value=53.",
+      "options": [
+        "53",
+        "52",
+        "55",
+        "51"
+      ]
     },
     {
       "id": "dl-seq-041",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 2 distinguishable states. Minimum binary state flip-flops?",
-      "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
-      ],
+      "prompt": "Minimum binary state bits for a Moore machine with 2 distinguishable states?",
       "answer": [
-        "1 flip-flop"
+        "1"
       ],
-      "explanation": "Binary encoding requires 2^b >= 2. The least integer b satisfying that inequality is ceil(log2 2)=1, so 1 state flip-flop are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused; requested value=1."
     },
     {
       "id": "dl-seq-042",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 3 distinguishable states. Minimum binary state flip-flops?",
+      "prompt": "How many codes exist with the minimum state width?",
       "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "2 flip-flops"
+        "4"
       ],
-      "explanation": "Binary encoding requires 2^b >= 3. The least integer b satisfying that inequality is ceil(log2 3)=2, so 2 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused; requested value=4."
     },
     {
       "id": "dl-seq-043",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 4 distinguishable states. Minimum binary state flip-flops?",
-      "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
-      ],
+      "prompt": "How many encodings are unused by a 4-state machine? Answer 1 for yes and 0 for no.",
       "answer": [
-        "2 flip-flops"
+        "0"
       ],
-      "explanation": "Binary encoding requires 2^b >= 4. The least integer b satisfying that inequality is ceil(log2 4)=2, so 2 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused; requested value=0."
     },
     {
       "id": "dl-seq-044",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 5 distinguishable states. Minimum binary state flip-flops?",
+      "prompt": "How many distinct states must this FSM represent?",
       "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
+        "5",
+        "4",
+        "7",
+        "3"
       ],
       "answer": [
-        "3 flip-flops"
+        "5"
       ],
-      "explanation": "Binary encoding requires 2^b >= 5. The least integer b satisfying that inequality is ceil(log2 5)=3, so 3 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused; requested value=5."
     },
     {
       "id": "dl-seq-045",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 6 distinguishable states. Minimum binary state flip-flops?",
-      "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
-      ],
+      "prompt": "Does minimum-width binary encoding use all codes? Answer 1 for yes.",
       "answer": [
-        "3 flip-flops"
+        "0"
       ],
-      "explanation": "Binary encoding requires 2^b >= 6. The least integer b satisfying that inequality is ceil(log2 6)=3, so 3 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 6)=3 bits, for 8 codes. 6 are used and 2 remain unused; requested value=0."
     },
     {
       "id": "dl-seq-046",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 7 distinguishable states. Minimum binary state flip-flops?",
+      "prompt": "Bits needed if one extra state is added to the FSM?",
       "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "3 flip-flops"
+        "3"
       ],
-      "explanation": "Binary encoding requires 2^b >= 7. The least integer b satisfying that inequality is ceil(log2 7)=3, so 3 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 7)=3 bits, for 8 codes. 7 are used and 1 remain unused; requested value=3."
     },
     {
       "id": "dl-seq-047",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 2 distinguishable states. Minimum binary state flip-flops?",
-      "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
-      ],
+      "prompt": "One less than the minimum state width?",
       "answer": [
-        "1 flip-flop"
+        "0"
       ],
-      "explanation": "Binary encoding requires 2^b >= 2. The least integer b satisfying that inequality is ceil(log2 2)=1, so 1 state flip-flop are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused; requested value=0."
     },
     {
       "id": "dl-seq-048",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 3 distinguishable states. Minimum binary state flip-flops?",
+      "prompt": "Maximum unsigned code representable in 2 bits?",
       "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "2 flip-flops"
+        "3"
       ],
-      "explanation": "Binary encoding requires 2^b >= 3. The least integer b satisfying that inequality is ceil(log2 3)=2, so 2 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused; requested value=3."
     },
     {
       "id": "dl-seq-049",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 4 distinguishable states. Minimum binary state flip-flops?",
+      "prompt": "What is floor(log2 4)?",
       "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "2 flip-flops"
+        "2"
       ],
-      "explanation": "Binary encoding requires 2^b >= 4. The least integer b satisfying that inequality is ceil(log2 4)=2, so 2 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused; requested value=2."
     },
     {
       "id": "dl-seq-050",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A Moore FSM has 5 distinguishable states. Minimum binary state flip-flops?",
+      "prompt": "How many patterns can the lower 2 bits represent?",
       "options": [
-        "1 flip-flop",
-        "2 flip-flops",
-        "3 flip-flops",
-        "4 flip-flops"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "3 flip-flops"
+        "4"
       ],
-      "explanation": "Binary encoding requires 2^b >= 5. The least integer b satisfying that inequality is ceil(log2 5)=3, so 3 state flip-flops are sufficient."
+      "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused; requested value=4."
     },
     {
       "id": "dl-seq-051",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 3-bit circular shift register rotates left with wraparound. Current Q=011; next Q?",
+      "prompt": "What word follows left circular rotation of register 011?",
       "answer": [
-        "110"
+        "6"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 011 gives 110."
+      "explanation": "Rotating 011 left gives 110; rotating right gives 101. Requested derived value=6.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "4"
+      ]
     },
     {
       "id": "dl-seq-052",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 4-bit circular shift register rotates left with wraparound. Current Q=1000; next Q?",
+      "prompt": "New MSB after left rotation of 1000?",
       "answer": [
-        "0001"
+        "0"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 1000 gives 0001."
+      "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100. Requested derived value=0."
     },
     {
       "id": "dl-seq-053",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 5-bit circular shift register rotates left with wraparound. Current Q=01101; next Q?",
+      "prompt": "New LSB after left rotation of 01101?",
       "answer": [
-        "11010"
+        "0"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 01101 gives 11010."
+      "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110. Requested derived value=0."
     },
     {
       "id": "dl-seq-054",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 3-bit circular shift register rotates left with wraparound. Current Q=010; next Q?",
+      "prompt": "How many bits are high in current register word 010? Answer 1 for yes and 0 for no.",
       "answer": [
-        "100"
+        "1"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 010 gives 100."
+      "explanation": "Rotating 010 left gives 100; rotating right gives 001. Requested derived value=1."
     },
     {
       "id": "dl-seq-055",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 4-bit circular shift register rotates left with wraparound. Current Q=0111; next Q?",
+      "prompt": "What word follows right circular rotation of 0111?",
       "answer": [
-        "1110"
+        "11"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 0111 gives 1110."
+      "explanation": "Rotating 0111 left gives 1110; rotating right gives 1011. Requested derived value=11.",
+      "options": [
+        "11",
+        "10",
+        "13",
+        "9"
+      ]
     },
     {
       "id": "dl-seq-056",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 5-bit circular shift register rotates left with wraparound. Current Q=11100; next Q?",
+      "prompt": "How many bit positions change under left rotation of 11100?",
       "answer": [
-        "11001"
+        "2"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 11100 gives 11001."
+      "explanation": "Rotating 11100 left gives 11001; rotating right gives 01110. Requested derived value=2.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ]
     },
     {
       "id": "dl-seq-057",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 3-bit circular shift register rotates left with wraparound. Current Q=001; next Q?",
+      "prompt": "Is the left-rotated word all zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "010"
+        "0"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 001 gives 010."
+      "explanation": "Rotating 001 left gives 010; rotating right gives 100. Requested derived value=0."
     },
     {
       "id": "dl-seq-058",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 4-bit circular shift register rotates left with wraparound. Current Q=0110; next Q?",
+      "prompt": "Is the left-rotated word all one? Answer 1 for yes and 0 for no.",
       "answer": [
-        "1100"
+        "0"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 0110 gives 1100."
+      "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011. Requested derived value=0."
     },
     {
       "id": "dl-seq-059",
-      "type": "NAT",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 5-bit circular shift register rotates left with wraparound. Current Q=01011; next Q?",
+      "prompt": "Gray code of the left-rotated word?",
       "answer": [
-        "10110"
+        "29"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 01011 gives 10110."
+      "explanation": "Rotating 01011 left gives 10110; rotating right gives 10101. Requested derived value=29.",
+      "options": [
+        "29",
+        "28",
+        "31",
+        "27"
+      ]
     },
     {
       "id": "dl-seq-060",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An 3-bit circular shift register rotates left with wraparound. Current Q=000; next Q?",
+      "prompt": "What unsigned value does the present shift-register word 000 represent? Answer 1 for yes and 0 for no.",
       "answer": [
-        "000"
+        "0"
       ],
-      "explanation": "Left rotation maps the most significant bit to the least significant position. Rotating 000 gives 000."
+      "explanation": "Binary word 000 contains no asserted bits, so its unsigned value is 0. A circular shift does not change the stored word?s numerical interpretation."
     },
     {
       "id": "dl-seq-061",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-stage Johnson counter: select all correct statements.",
+      "prompt": "How many distinct states does an 3-stage Johnson counter cycle through?",
       "options": [
-        "6 states",
-        "Uses 3 flip-flops",
-        "Has 2 unused n-bit codes",
-        "Has 8 states"
+        "6",
+        "7",
+        "8",
+        "4"
       ],
       "answer": [
-        "6 states",
-        "Uses 3 flip-flops",
-        "Has 2 unused n-bit codes"
+        "6"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=6 states using n flip-flops. The binary code space has 2^n=8 possibilities, leaving 2 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=6 states using n=3 flip-flops. Its code space has 8 patterns, so 2 are unused; requested=6."
     },
     {
       "id": "dl-seq-062",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4-stage Johnson counter: select all correct statements.",
+      "prompt": "How many flip-flops are used by an 4-stage Johnson counter?",
       "options": [
-        "8 states",
-        "Uses 4 flip-flops",
-        "Has 8 unused n-bit codes",
-        "Has 16 states"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "8 states",
-        "Uses 4 flip-flops",
-        "Has 8 unused n-bit codes"
+        "4"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=8 states using n flip-flops. The binary code space has 2^n=16 possibilities, leaving 8 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=8 states using n=4 flip-flops. Its code space has 16 patterns, so 8 are unused; requested=4."
     },
     {
       "id": "dl-seq-063",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 5-stage Johnson counter: select all correct statements.",
+      "prompt": "How many n-bit patterns are not part of its standard cycle?",
       "options": [
-        "10 states",
-        "Uses 5 flip-flops",
-        "Has 22 unused n-bit codes",
-        "Has 32 states"
+        "22",
+        "23",
+        "24",
+        "20"
       ],
       "answer": [
-        "10 states",
-        "Uses 5 flip-flops",
-        "Has 22 unused n-bit codes"
+        "22"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=10 states using n flip-flops. The binary code space has 2^n=32 possibilities, leaving 22 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=10 states using n=5 flip-flops. Its code space has 32 patterns, so 22 are unused; requested=22."
     },
     {
       "id": "dl-seq-064",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 6-stage Johnson counter: select all correct statements.",
-      "options": [
-        "12 states",
-        "Uses 6 flip-flops",
-        "Has 52 unused n-bit codes",
-        "Has 64 states"
-      ],
+      "prompt": "Does this Johnson counter use all available n-bit codes? Answer 1 for yes.",
       "answer": [
-        "12 states",
-        "Uses 6 flip-flops",
-        "Has 52 unused n-bit codes"
+        "0"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=12 states using n flip-flops. The binary code space has 2^n=64 possibilities, leaving 52 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=12 states using n=6 flip-flops. Its code space has 64 patterns, so 52 are unused; requested=0."
     },
     {
       "id": "dl-seq-065",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 7-stage Johnson counter: select all correct statements.",
+      "prompt": "One less than the Johnson cycle length?",
       "options": [
-        "14 states",
-        "Uses 7 flip-flops",
-        "Has 114 unused n-bit codes",
-        "Has 128 states"
+        "13",
+        "12",
+        "15",
+        "11"
       ],
       "answer": [
-        "14 states",
-        "Uses 7 flip-flops",
-        "Has 114 unused n-bit codes"
+        "13"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=14 states using n flip-flops. The binary code space has 2^n=128 possibilities, leaving 114 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=14 states using n=7 flip-flops. Its code space has 128 patterns, so 114 are unused; requested=13."
     },
     {
       "id": "dl-seq-066",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 3-stage Johnson counter: select all correct statements.",
+      "prompt": "How many patterns exist for its 3 state bits?",
       "options": [
-        "6 states",
-        "Uses 3 flip-flops",
-        "Has 2 unused n-bit codes",
-        "Has 8 states"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "6 states",
-        "Uses 3 flip-flops",
-        "Has 2 unused n-bit codes"
+        "8"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=6 states using n flip-flops. The binary code space has 2^n=8 possibilities, leaving 2 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=6 states using n=3 flip-flops. Its code space has 8 patterns, so 2 are unused; requested=8."
     },
     {
       "id": "dl-seq-067",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 4-stage Johnson counter: select all correct statements.",
+      "prompt": "How many binary bits encode its 8 states?",
       "options": [
-        "8 states",
-        "Uses 4 flip-flops",
-        "Has 8 unused n-bit codes",
-        "Has 16 states"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "8 states",
-        "Uses 4 flip-flops",
-        "Has 8 unused n-bit codes"
+        "3"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=8 states using n flip-flops. The binary code space has 2^n=16 possibilities, leaving 8 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=8 states using n=4 flip-flops. Its code space has 16 patterns, so 8 are unused; requested=3."
     },
     {
       "id": "dl-seq-068",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 5-stage Johnson counter: select all correct statements.",
+      "prompt": "Maximum zero-based state number in its cycle?",
       "options": [
-        "10 states",
-        "Uses 5 flip-flops",
-        "Has 22 unused n-bit codes",
-        "Has 32 states"
+        "9",
+        "8",
+        "11",
+        "7"
       ],
       "answer": [
-        "10 states",
-        "Uses 5 flip-flops",
-        "Has 22 unused n-bit codes"
+        "9"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=10 states using n flip-flops. The binary code space has 2^n=32 possibilities, leaving 22 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=10 states using n=5 flip-flops. Its code space has 32 patterns, so 22 are unused; requested=9."
     },
     {
       "id": "dl-seq-069",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A 6-stage Johnson counter: select all correct statements.",
-      "options": [
-        "12 states",
-        "Uses 6 flip-flops",
-        "Has 52 unused n-bit codes",
-        "Has 64 states"
-      ],
+      "prompt": "Does the n-stage Johnson sequence leave unused patterns? Answer 1 for yes.",
       "answer": [
-        "12 states",
-        "Uses 6 flip-flops",
-        "Has 52 unused n-bit codes"
+        "1"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=12 states using n flip-flops. The binary code space has 2^n=64 possibilities, leaving 52 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=12 states using n=6 flip-flops. Its code space has 64 patterns, so 52 are unused; requested=1."
     },
     {
       "id": "dl-seq-070",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A 7-stage Johnson counter: select all correct statements.",
+      "prompt": "How many states fit in the lower 6 bits?",
       "options": [
-        "14 states",
-        "Uses 7 flip-flops",
-        "Has 114 unused n-bit codes",
-        "Has 128 states"
+        "64",
+        "65",
+        "66",
+        "62"
       ],
       "answer": [
-        "14 states",
-        "Uses 7 flip-flops",
-        "Has 114 unused n-bit codes"
+        "64"
       ],
-      "explanation": "An n-stage Johnson counter cycles through 2n=14 states using n flip-flops. The binary code space has 2^n=128 possibilities, leaving 114 unused."
+      "explanation": "A standard n-stage Johnson counter cycles through 2n=14 states using n=7 flip-flops. Its code space has 128 patterns, so 114 are unused; requested=64."
     },
     {
       "id": "dl-seq-071",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Mealy FSM, the output can depend on present input and state.",
-      "options": [
-        "can depend on present input and state",
-        "depends only on state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Does a Mealy output depend on the current input? Answer 1 for yes and 0 for no.",
       "answer": [
-        "can depend on present input and state"
+        "1"
       ],
-      "explanation": "Mealy outputs are can depend on present input and state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=1."
     },
     {
       "id": "dl-seq-072",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Moore FSM, the output depends only on present state.",
-      "options": [
-        "depends only on present state",
-        "depends on input and state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Can this output react to an input change between edges? Answer 1 for yes and 0 for no.",
       "answer": [
-        "depends only on present state"
+        "0"
       ],
-      "explanation": "Moore outputs are depends only on present state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
     },
     {
       "id": "dl-seq-073",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Mealy FSM, the output can depend on present input and state.",
-      "options": [
-        "can depend on present input and state",
-        "depends only on state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Is this output a function of state alone? Answer 1 for yes and 0 for no.",
       "answer": [
-        "can depend on present input and state"
+        "0"
       ],
-      "explanation": "Mealy outputs are can depend on present input and state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
     },
     {
       "id": "dl-seq-074",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Moore FSM, the output depends only on present state.",
-      "options": [
-        "depends only on present state",
-        "depends on input and state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Does the output logic use the current input? Answer 1 for yes and 0 for no.",
       "answer": [
-        "depends only on present state"
+        "0"
       ],
-      "explanation": "Moore outputs are depends only on present state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
     },
     {
       "id": "dl-seq-075",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Mealy FSM, the output can depend on present input and state.",
-      "options": [
-        "can depend on present input and state",
-        "depends only on state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Is this output independent of current input? Answer 1 for yes and 0 for no.",
       "answer": [
-        "can depend on present input and state"
+        "0"
       ],
-      "explanation": "Mealy outputs are can depend on present input and state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
     },
     {
       "id": "dl-seq-076",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Moore FSM, the output depends only on present state.",
-      "options": [
-        "depends only on present state",
-        "depends on input and state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Can an input affect this output without a state transition? Answer 1 for yes and 0 for no.",
       "answer": [
-        "depends only on present state"
+        "0"
       ],
-      "explanation": "Moore outputs are depends only on present state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
     },
     {
       "id": "dl-seq-077",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Mealy FSM, the output can depend on present input and state.",
-      "options": [
-        "can depend on present input and state",
-        "depends only on state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Is the output determined only by current state? Answer 1 for yes and 0 for no.",
       "answer": [
-        "can depend on present input and state"
+        "0"
       ],
-      "explanation": "Mealy outputs are can depend on present input and state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
     },
     {
       "id": "dl-seq-078",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Moore FSM, the output depends only on present state.",
-      "options": [
-        "depends only on present state",
-        "depends on input and state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Does the output function include input variables? Answer 1 for yes and 0 for no.",
       "answer": [
-        "depends only on present state"
+        "0"
       ],
-      "explanation": "Moore outputs are depends only on present state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
     },
     {
       "id": "dl-seq-079",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Mealy FSM, the output can depend on present input and state.",
-      "options": [
-        "can depend on present input and state",
-        "depends only on state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Is this a Mealy machine? Answer 1 for yes and 0 for no.",
       "answer": [
-        "can depend on present input and state"
+        "1"
       ],
-      "explanation": "Mealy outputs are can depend on present input and state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=1."
     },
     {
       "id": "dl-seq-080",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In a Moore FSM, the output depends only on present state.",
-      "options": [
-        "depends only on present state",
-        "depends on input and state",
-        "is always zero",
-        "changes only on reset"
-      ],
+      "prompt": "Is this a Moore machine? Answer 1 for yes and 0 for no.",
       "answer": [
-        "depends only on present state"
+        "1"
       ],
-      "explanation": "Moore outputs are depends only on present state. Mealy output logic uses input and state; Moore output logic uses state only."
+      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=1."
     },
     {
       "id": "dl-seq-081",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=3 bit binary counter: choose true statements.",
+      "prompt": "What is the modulus of an n=3 bit counter?",
       "options": [
-        "Modulus is 8",
-        "State after 1 clocks from zero is 1",
-        "3 bits",
-        "State after 1 clocks is 1"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "Modulus is 8",
-        "State after 1 clocks from zero is 1",
-        "3 bits"
+        "8"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=8, requires 3 flip-flops, and from zero reaches 1 mod 8=1."
+      "explanation": "An n-bit counter has modulus 8. From zero, after 1 edges it holds 1; requested property=8."
     },
     {
       "id": "dl-seq-082",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=4 bit binary counter: choose true statements.",
+      "prompt": "State after 2 clocks from zero for n=4?",
       "options": [
-        "Modulus is 16",
-        "State after 2 clocks from zero is 2",
-        "4 bits",
-        "State after 2 clocks is 2"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "Modulus is 16",
-        "State after 2 clocks from zero is 2",
-        "4 bits"
+        "2"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=16, requires 4 flip-flops, and from zero reaches 2 mod 16=2."
+      "explanation": "An n-bit counter has modulus 16. From zero, after 2 edges it holds 2; requested property=2."
     },
     {
       "id": "dl-seq-083",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=5 bit binary counter: choose true statements.",
+      "prompt": "How many flip-flops implement this binary counter?",
       "options": [
-        "Modulus is 32",
-        "State after 3 clocks from zero is 3",
-        "5 bits",
-        "State after 3 clocks is 3"
+        "5",
+        "4",
+        "7",
+        "3"
       ],
       "answer": [
-        "Modulus is 32",
-        "State after 3 clocks from zero is 3",
-        "5 bits"
+        "5"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=32, requires 5 flip-flops, and from zero reaches 3 mod 32=3."
+      "explanation": "An n-bit counter has modulus 32. From zero, after 3 edges it holds 3; requested property=5."
     },
     {
       "id": "dl-seq-084",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=6 bit binary counter: choose true statements.",
+      "prompt": "How many bits represent the width n=6?",
       "options": [
-        "Modulus is 64",
-        "State after 4 clocks from zero is 4",
-        "6 bits",
-        "State after 4 clocks is 4"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "Modulus is 64",
-        "State after 4 clocks from zero is 4",
-        "6 bits"
+        "3"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=64, requires 6 flip-flops, and from zero reaches 4 mod 64=4."
+      "explanation": "An n-bit counter has modulus 64. From zero, after 4 edges it holds 4; requested property=3."
     },
     {
       "id": "dl-seq-085",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=7 bit binary counter: choose true statements.",
-      "options": [
-        "Modulus is 128",
-        "State after 5 clocks from zero is 5",
-        "7 bits",
-        "State after 5 clocks is 5"
-      ],
+      "prompt": "Is the counter at zero after 5 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Modulus is 128",
-        "State after 5 clocks from zero is 5",
-        "7 bits"
+        "0"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=128, requires 7 flip-flops, and from zero reaches 5 mod 128=5."
+      "explanation": "An n-bit counter has modulus 128. From zero, after 5 edges it holds 5; requested property=0."
     },
     {
       "id": "dl-seq-086",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=3 bit binary counter: choose true statements.",
-      "options": [
-        "Modulus is 8",
-        "State after 6 clocks from zero is 6",
-        "3 bits",
-        "State after 6 clocks is 6"
-      ],
+      "prompt": "How many complete wraps occur in 6 clocks?",
       "answer": [
-        "Modulus is 8",
-        "State after 6 clocks from zero is 6",
-        "3 bits"
+        "0"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=8, requires 3 flip-flops, and from zero reaches 6 mod 8=6."
+      "explanation": "An n-bit counter has modulus 8. From zero, after 6 edges it holds 6; requested property=0."
     },
     {
       "id": "dl-seq-087",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=4 bit binary counter: choose true statements.",
+      "prompt": "How many ones are in the state after 7 clocks?",
       "options": [
-        "Modulus is 16",
-        "State after 7 clocks from zero is 7",
-        "4 bits",
-        "State after 7 clocks is 7"
+        "3",
+        "2",
+        "5",
+        "1"
       ],
       "answer": [
-        "Modulus is 16",
-        "State after 7 clocks from zero is 7",
-        "4 bits"
+        "3"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=16, requires 4 flip-flops, and from zero reaches 7 mod 16=7."
+      "explanation": "An n-bit counter has modulus 16. From zero, after 7 edges it holds 7; requested property=3."
     },
     {
       "id": "dl-seq-088",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=5 bit binary counter: choose true statements.",
-      "options": [
-        "Modulus is 32",
-        "State after 8 clocks from zero is 8",
-        "5 bits",
-        "State after 8 clocks is 8"
-      ],
+      "prompt": "What is the LSB after 8 counter edges? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Modulus is 32",
-        "State after 8 clocks from zero is 8",
-        "5 bits"
+        "0"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=32, requires 5 flip-flops, and from zero reaches 8 mod 32=8."
+      "explanation": "An n-bit counter has modulus 32. From zero, after 8 edges it holds 8; requested property=0."
     },
     {
       "id": "dl-seq-089",
-      "type": "MSQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=6 bit binary counter: choose true statements.",
-      "options": [
-        "Modulus is 64",
-        "State after 9 clocks from zero is 9",
-        "6 bits",
-        "State after 9 clocks is 9"
-      ],
+      "prompt": "What is bit one after 9 counter edges? Answer 1 for yes and 0 for no.",
       "answer": [
-        "Modulus is 64",
-        "State after 9 clocks from zero is 9",
-        "6 bits"
+        "0"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=64, requires 6 flip-flops, and from zero reaches 9 mod 64=9."
+      "explanation": "An n-bit counter has modulus 64. From zero, after 9 edges it holds 9; requested property=0."
     },
     {
       "id": "dl-seq-090",
-      "type": "MSQ",
+      "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An n=7 bit binary counter: choose true statements.",
+      "prompt": "Distance from resulting state 10 to the maximum state?",
       "options": [
-        "Modulus is 128",
-        "State after 10 clocks from zero is 10",
-        "7 bits",
-        "State after 10 clocks is 10"
+        "117",
+        "116",
+        "119",
+        "115"
       ],
       "answer": [
-        "Modulus is 128",
-        "State after 10 clocks from zero is 10",
-        "7 bits"
+        "117"
       ],
-      "explanation": "An n-bit binary counter has modulus 2^n=128, requires 7 flip-flops, and from zero reaches 10 mod 128=10."
+      "explanation": "An n-bit counter has modulus 128. From zero, after 10 edges it holds 10; requested property=117."
     },
     {
       "id": "dl-seq-091",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 1 (01). What is its Gray code?",
-      "options": [
-        "01",
-        "10",
-        "11",
-        "00"
-      ],
+      "prompt": "Gray code of binary state 01?",
       "answer": [
-        "01"
+        "1"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 1 XOR 0=1, which is 01. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=1."
     },
     {
       "id": "dl-seq-092",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 4 (100). What is its Gray code?",
-      "options": [
-        "110",
-        "111",
-        "000",
-        "001"
-      ],
+      "prompt": "What is the most-significant Gray bit for 100? Answer 1 for yes and 0 for no.",
       "answer": [
-        "110"
+        "1"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 4 XOR 2=6, which is 110. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110); requested value=1."
     },
     {
       "id": "dl-seq-093",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 7 (0111). What is its Gray code?",
-      "options": [
-        "0100",
-        "0101",
-        "0110",
-        "0111"
-      ],
+      "prompt": "What is the least-significant Gray bit for 0111? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0100"
+        "0"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 7 XOR 3=4, which is 0100. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=7, g=4 (0100); requested value=0."
     },
     {
       "id": "dl-seq-094",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 10 (01010). What is its Gray code?",
+      "prompt": "How many ones are in binary state 01010?",
       "options": [
-        "01111",
-        "10000",
-        "10001",
-        "10010"
+        "2",
+        "3",
+        "4",
+        "0"
       ],
       "answer": [
-        "01111"
+        "2"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 10 XOR 5=15, which is 01111. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=10, g=15 (01111); requested value=2."
     },
     {
       "id": "dl-seq-095",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 1 (01). What is its Gray code?",
-      "options": [
-        "01",
-        "10",
-        "11",
-        "00"
-      ],
+      "prompt": "Does Gray encoding leave 01 unchanged? Answer 1 for yes.",
       "answer": [
-        "01"
+        "1"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 1 XOR 0=1, which is 01. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=1."
     },
     {
       "id": "dl-seq-096",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 0 (000). What is its Gray code?",
-      "options": [
-        "000",
-        "001",
-        "010",
-        "011"
-      ],
+      "prompt": "What decimal value does binary word 000 represent? Answer 1 for yes and 0 for no.",
       "answer": [
-        "000"
+        "0"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 0 XOR 0=0, which is 000. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=0, g=0 (000); requested value=0."
     },
     {
       "id": "dl-seq-097",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 3 (0011). What is its Gray code?",
-      "options": [
-        "0010",
-        "0011",
-        "0100",
-        "0101"
-      ],
+      "prompt": "What is the numerical difference between binary index 3 and Gray value 2? Answer 1 for yes and 0 for no.",
       "answer": [
-        "0010"
+        "1"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 3 XOR 1=2, which is 0010. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=3, g=2 (0010); requested value=1."
     },
     {
       "id": "dl-seq-098",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 22 (10110). What is its Gray code?",
+      "prompt": "How many ones occur in Gray word 11101?",
       "options": [
-        "11101",
-        "11110",
-        "11111",
-        "00000"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "11101"
+        "4"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 22 XOR 11=29, which is 11101. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=22, g=29 (11101); requested value=4."
     },
     {
       "id": "dl-seq-099",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 1 (01). What is its Gray code?",
+      "prompt": "How many codes exist in a 2-bit Gray assignment?",
       "options": [
-        "01",
-        "10",
-        "11",
-        "00"
+        "4",
+        "5",
+        "6",
+        "2"
       ],
       "answer": [
-        "01"
+        "4"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 1 XOR 0=1, which is 01. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=4."
     },
     {
       "id": "dl-seq-100",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "A reflected Gray-coded state assignment encodes binary state 4 (100). What is its Gray code?",
-      "options": [
-        "110",
-        "111",
-        "000",
-        "001"
-      ],
+      "prompt": "Is binary state 100 zero? Answer 1 for yes and 0 for no.",
       "answer": [
-        "110"
+        "0"
       ],
-      "explanation": "Gray code is binary XOR binary shifted right: 4 XOR 2=6, which is 110. Adjacent binary codes differ by one bit after Gray encoding."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110); requested value=0."
     }
   ]
 }

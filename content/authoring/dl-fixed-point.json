@@ -9,8 +9,8 @@
       "options": [
         "156",
         "157",
-        "155",
-        "158"
+        "158",
+        "154"
       ],
       "answer": [
         "156"
@@ -19,15 +19,9 @@
     },
     {
       "id": "dl-fixed-002",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "What sign bit encodes -81?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -41,8 +35,8 @@
       "options": [
         "62",
         "63",
-        "61",
-        "64"
+        "64",
+        "60"
       ],
       "answer": [
         "62"
@@ -56,9 +50,9 @@
       "prompt": "How many ones occur in encoding 11010101?",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ],
       "answer": [
         "5"
@@ -73,8 +67,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -88,9 +82,9 @@
       "prompt": "What is the upper nibble value of encoding 11111011?",
       "options": [
         "15",
-        "16",
         "14",
-        "17"
+        "17",
+        "13"
       ],
       "answer": [
         "15"
@@ -99,15 +93,9 @@
     },
     {
       "id": "dl-fixed-007",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is 14 negative? Give 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -121,8 +109,8 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ],
       "answer": [
         "6"
@@ -135,27 +123,21 @@
       "difficulty": "CHALLENGING",
       "prompt": "Unsigned value of the 8-bit pattern for 52?",
       "options": [
-        "308",
-        "309",
-        "307",
-        "310"
+        "52",
+        "53",
+        "54",
+        "50"
       ],
       "answer": [
-        "308"
+        "52"
       ],
-      "explanation": "The 8-bit residue is 52 (00110100); it decodes to signed value 52. Requested representation property=308."
+      "explanation": "The 8-bit residue is 52, binary 00110100. Interpreted unsigned, its decimal value is 52."
     },
     {
       "id": "dl-fixed-010",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Most-significant bit of encoding 71?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -172,9 +154,9 @@
       "explanation": "Word 00011101 has unsigned value 29 and sign bit 0, so signed decode is 29. Requested field/value=29.",
       "options": [
         "29",
-        "30",
         "28",
-        "31"
+        "31",
+        "27"
       ]
     },
     {
@@ -189,25 +171,19 @@
       "options": [
         "66",
         "67",
-        "65",
-        "68"
+        "68",
+        "64"
       ]
     },
     {
       "id": "dl-fixed-013",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Sign bit in word 01100111?",
       "answer": [
         "0"
       ],
-      "explanation": "Word 01100111 has unsigned value 103 and sign bit 0, so signed decode is 103. Requested field/value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Word 01100111 has unsigned value 103 and sign bit 0, so signed decode is 103. Requested field/value=0."
     },
     {
       "id": "dl-fixed-014",
@@ -221,8 +197,8 @@
       "options": [
         "12",
         "13",
-        "11",
-        "14"
+        "14",
+        "10"
       ]
     },
     {
@@ -237,25 +213,19 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ]
     },
     {
       "id": "dl-fixed-016",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does 11010110 encode a negative signed number? Give 1 for yes.",
       "answer": [
         "1"
       ],
-      "explanation": "Word 11010110 has unsigned value 214 and sign bit 1, so signed decode is -42. Requested field/value=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "Word 11010110 has unsigned value 214 and sign bit 1, so signed decode is -42. Requested field/value=1."
     },
     {
       "id": "dl-fixed-017",
@@ -263,14 +233,14 @@
       "difficulty": "CHALLENGING",
       "prompt": "Signed value of 11111011 modulo 16?",
       "answer": [
-        "-5"
+        "11"
       ],
-      "explanation": "Word 11111011 has unsigned value 251 and sign bit 1, so signed decode is -5. Requested field/value=-5.",
+      "explanation": "The word decodes to signed integer -5. Its nonnegative remainder modulo 16 is 11, the low four-bit residue.",
       "options": [
-        "-5",
-        "-4",
-        "-6",
-        "-3"
+        "11",
+        "10",
+        "13",
+        "9"
       ]
     },
     {
@@ -285,8 +255,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ]
     },
     {
@@ -300,26 +270,20 @@
       "explanation": "Word 01000101 has unsigned value 69 and sign bit 0, so signed decode is 69. Requested field/value=69.",
       "options": [
         "69",
-        "70",
         "68",
-        "71"
+        "71",
+        "67"
       ]
     },
     {
       "id": "dl-fixed-020",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does 01101010 represent zero?",
+      "prompt": "Does 01101010 represent zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Word 01101010 has unsigned value 106 and sign bit 0, so signed decode is 106. Requested field/value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Word 01101010 has unsigned value 106 and sign bit 0, so signed decode is 106. Requested field/value=0."
     },
     {
       "id": "dl-fixed-021",
@@ -329,8 +293,8 @@
       "options": [
         "-16",
         "-15",
-        "-17",
-        "-14"
+        "-14",
+        "-18"
       ],
       "answer": [
         "-16"
@@ -344,9 +308,9 @@
       "prompt": "Maximum value for signed n=6, f=1 fixed point?",
       "options": [
         "15.5",
-        "16.5",
-        "14.5",
-        "17.5"
+        "31",
+        "7.75",
+        "-15.5"
       ],
       "answer": [
         "15.5"
@@ -360,9 +324,9 @@
       "prompt": "What quantization step is set by f=2?",
       "options": [
         "0.25",
-        "1.25",
-        "-0.75",
-        "2.25"
+        "0.5",
+        "0.125",
+        "-0.25"
       ],
       "answer": [
         "0.25"
@@ -376,9 +340,9 @@
       "prompt": "Width of the representable interval for n=8, f=0?",
       "options": [
         "255",
-        "256",
         "254",
-        "257"
+        "257",
+        "253"
       ],
       "answer": [
         "255"
@@ -393,8 +357,8 @@
       "options": [
         "512",
         "513",
-        "511",
-        "514"
+        "514",
+        "510"
       ],
       "answer": [
         "512"
@@ -409,8 +373,8 @@
       "options": [
         "16",
         "17",
-        "15",
-        "18"
+        "18",
+        "14"
       ],
       "answer": [
         "16"
@@ -419,15 +383,9 @@
     },
     {
       "id": "dl-fixed-027",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is this fixed-point range symmetric around zero? Give 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -435,15 +393,9 @@
     },
     {
       "id": "dl-fixed-028",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many fractional bits are present?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "How many fractional bits are present? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -457,8 +409,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -472,9 +424,9 @@
       "prompt": "What is floor(log2(9))?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -492,9 +444,9 @@
       "explanation": "The signed six-bit integer is 3; dividing by 2^3 gives 0.375. Raw word=3; requested property=0.375.",
       "options": [
         "0.375",
-        "1.375",
-        "-0.625",
-        "2.375"
+        "0.75",
+        "0.1875",
+        "-0.375"
       ]
     },
     {
@@ -509,8 +461,8 @@
       "options": [
         "10",
         "11",
-        "9",
-        "12"
+        "12",
+        "8"
       ]
     },
     {
@@ -524,26 +476,20 @@
       "explanation": "The signed six-bit integer is 17; dividing by 2^3 gives 2.125. Raw word=17; requested property=17.",
       "options": [
         "17",
-        "18",
         "16",
-        "19"
+        "19",
+        "15"
       ]
     },
     {
       "id": "dl-fixed-034",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Sign bit of fixed-point word 011000?",
       "answer": [
         "0"
       ],
-      "explanation": "The signed six-bit integer is 24; dividing by 2^3 gives 3. Raw word=24; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The signed six-bit integer is 24; dividing by 2^3 gives 3. Raw word=24; requested property=0."
     },
     {
       "id": "dl-fixed-035",
@@ -556,9 +502,9 @@
       "explanation": "The signed six-bit integer is 31; dividing by 2^3 gives 3.875. Raw word=31; requested property=7.",
       "options": [
         "7",
-        "8",
         "6",
-        "9"
+        "9",
+        "5"
       ]
     },
     {
@@ -572,9 +518,9 @@
       "explanation": "The signed six-bit integer is -26; dividing by 2^3 gives -3.25. Raw word=38; requested property=3.",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ]
     },
     {
@@ -588,26 +534,20 @@
       "explanation": "The signed six-bit integer is -19; dividing by 2^3 gives -2.375. Raw word=45; requested property=2.375.",
       "options": [
         "2.375",
-        "3.375",
-        "1.375",
-        "4.375"
+        "4.75",
+        "1.1875",
+        "-2.375"
       ]
     },
     {
       "id": "dl-fixed-038",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is the represented value negative? Give 1 for yes.",
       "answer": [
         "1"
       ],
-      "explanation": "The signed six-bit integer is -12; dividing by 2^3 gives -1.5. Raw word=52; requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "The signed six-bit integer is -12; dividing by 2^3 gives -1.5. Raw word=52; requested property=1."
     },
     {
       "id": "dl-fixed-039",
@@ -620,26 +560,20 @@
       "explanation": "The signed six-bit integer is -5; dividing by 2^3 gives -0.625. Raw word=59; requested property=-0.625.",
       "options": [
         "-0.625",
-        "0.375",
-        "-1.625",
-        "1.375"
+        "-1.25",
+        "-0.3125",
+        "0.625"
       ]
     },
     {
       "id": "dl-fixed-040",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does 000010 encode zero?",
+      "prompt": "Does 000010 encode zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "The signed six-bit integer is 2; dividing by 2^3 gives 0.25. Raw word=2; requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The signed six-bit integer is 2; dividing by 2^3 gives 0.25. Raw word=2; requested property=0."
     },
     {
       "id": "dl-fixed-041",
@@ -649,8 +583,8 @@
       "options": [
         "-78",
         "-77",
-        "-79",
-        "-76"
+        "-76",
+        "-80"
       ],
       "answer": [
         "-78"
@@ -659,15 +593,9 @@
     },
     {
       "id": "dl-fixed-042",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is signed overflow present in -21+-27? Give 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -681,8 +609,8 @@
       "options": [
         "18",
         "19",
-        "17",
-        "20"
+        "20",
+        "16"
       ],
       "answer": [
         "18"
@@ -691,15 +619,9 @@
     },
     {
       "id": "dl-fixed-044",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Sign bit of the stored sum?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -707,15 +629,9 @@
     },
     {
       "id": "dl-fixed-045",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the stored sum equal zero?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does the stored sum equal zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -723,15 +639,9 @@
     },
     {
       "id": "dl-fixed-046",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is the stored byte odd? Give 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -745,8 +655,8 @@
       "options": [
         "102",
         "103",
-        "101",
-        "104"
+        "104",
+        "100"
       ],
       "answer": [
         "102"
@@ -755,15 +665,9 @@
     },
     {
       "id": "dl-fixed-048",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the exact sum fit the signed 8-bit range?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does the exact sum fit the signed 8-bit range? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -777,8 +681,8 @@
       "options": [
         "-94",
         "-93",
-        "-95",
-        "-92"
+        "-92",
+        "-96"
       ],
       "answer": [
         "-94"
@@ -793,8 +697,8 @@
       "options": [
         "-64",
         "-63",
-        "-65",
-        "-62"
+        "-62",
+        "-66"
       ],
       "answer": [
         "-64"
@@ -805,129 +709,117 @@
       "id": "dl-fixed-051",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Integer code stored for x=0.5625 with 4 fractional bits and truncation?",
+      "prompt": "Integer code stored for x=-1.453125 with 4 fractional bits and truncation toward zero?",
       "options": [
-        "9",
-        "10",
-        "8",
-        "11"
+        "-23",
+        "-24",
+        "-21",
+        "-25"
       ],
       "answer": [
-        "9"
+        "-23"
       ],
-      "explanation": "Scale by 16: 0.5625*16=9. truncate gives code 9 and value 0.5625, with error 0; requested value=9."
+      "explanation": "Scale by 16: -1.453125*16=-23.25. Truncate toward zero gives code -23, quantized value -1.4375, and absolute error 0.015625. Requested quantity=-23."
     },
     {
       "id": "dl-fixed-052",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What quantized real value results from x=1.25?",
+      "prompt": "What quantized real value results from x=-1.09375?",
       "options": [
-        "1.25",
-        "2.25",
-        "0.25",
-        "3.25"
+        "-1.125",
+        "-2.25",
+        "-0.5625",
+        "1.125"
       ],
       "answer": [
-        "1.25"
+        "-1.125"
       ],
-      "explanation": "Scale by 16: 1.25*16=20. Round to nearest gives code 20 and value 1.25, with error 0; requested value=1.25."
+      "explanation": "Scale by 16: -1.09375*16=-17.5. Round to nearest, with ties to even gives code -18, quantized value -1.125, and absolute error 0.03125. Requested quantity=-1.125."
     },
     {
       "id": "dl-fixed-053",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Absolute quantization error for x=1.9375?",
+      "prompt": "Absolute quantization error for x=-0.703125?",
       "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
+        "0.015625",
+        "0.03125",
+        "0.0078125",
+        "-0.015625"
       ],
       "answer": [
-        "0"
+        "0.015625"
       ],
-      "explanation": "Scale by 16: 1.9375*16=31. truncate gives code 31 and value 1.9375, with error 0; requested value=0."
+      "explanation": "Scale by 16: -0.703125*16=-11.25. Truncate toward zero gives code -11, quantized value -0.6875, and absolute error 0.015625. Requested quantity=0.015625."
     },
     {
       "id": "dl-fixed-054",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the scaled value x*16 before quantization?",
+      "prompt": "What is x*16 before quantization for x=-0.34375?",
       "options": [
-        "42",
-        "43",
-        "41",
-        "44"
+        "-5.5",
+        "-11",
+        "-2.75",
+        "5.5"
       ],
       "answer": [
-        "42"
+        "-5.5"
       ],
-      "explanation": "Scale by 16: 2.625*16=42. Round to nearest gives code 42 and value 2.625, with error 0; requested value=42."
+      "explanation": "Scale by 16: -0.34375*16=-5.5. Round to nearest, with ties to even gives code -6, quantized value -0.375, and absolute error 0.03125. Requested quantity=-5.5."
     },
     {
       "id": "dl-fixed-055",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is x=3.3125 exactly representable under this quantizer?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is x=0.046875 exactly representable on the Q4 grid? Give 1 for yes.",
       "answer": [
-        "1"
+        "0"
       ],
-      "explanation": "Scale by 16: 3.3125*16=53. truncate gives code 53 and value 3.3125, with error 0; requested value=1."
+      "explanation": "Scale by 16: 0.046875*16=0.75. Truncate toward zero gives code 0, quantized value 0, and absolute error 0.046875. Requested quantity=0."
     },
     {
       "id": "dl-fixed-056",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Floor of scaled value 64?",
+      "prompt": "Floor of scaled value 6.5?",
       "options": [
-        "64",
-        "65",
-        "63",
-        "66"
+        "6",
+        "7",
+        "8",
+        "4"
       ],
       "answer": [
-        "64"
+        "6"
       ],
-      "explanation": "Scale by 16: 4*16=64. Round to nearest gives code 64 and value 4, with error 0; requested value=64."
+      "explanation": "Scale by 16: 0.40625*16=6.5. Round to nearest, with ties to even gives code 6, quantized value 0.375, and absolute error 0.03125. Requested quantity=6."
     },
     {
       "id": "dl-fixed-057",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Ceiling of scaled value 75?",
+      "prompt": "Ceiling of scaled value 12.75?",
       "options": [
-        "75",
-        "76",
-        "74",
-        "77"
+        "13",
+        "12",
+        "15",
+        "11"
       ],
       "answer": [
-        "75"
+        "13"
       ],
-      "explanation": "Scale by 16: 4.6875*16=75. truncate gives code 75 and value 4.6875, with error 0; requested value=75."
+      "explanation": "Scale by 16: 0.796875*16=12.75. Truncate toward zero gives code 12, quantized value 0.75, and absolute error 0.046875. Requested quantity=13."
     },
     {
       "id": "dl-fixed-058",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the stored code even? Give 1 for yes.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is the stored code 18 even? Give 1 for yes.",
       "answer": [
         "1"
       ],
-      "explanation": "Scale by 16: 5.375*16=86. Round to nearest gives code 86 and value 5.375, with error 0; requested value=1."
+      "explanation": "Scale by 16: 1.15625*16=18.5. Round to nearest, with ties to even gives code 18, quantized value 1.125, and absolute error 0.03125. Requested quantity=1."
     },
     {
       "id": "dl-fixed-059",
@@ -935,31 +827,31 @@
       "difficulty": "CHALLENGING",
       "prompt": "What input value is being quantized?",
       "options": [
-        "6.0625",
-        "7.0625",
-        "5.0625",
-        "8.0625"
+        "1.546875",
+        "3.09375",
+        "0.7734375",
+        "-1.546875"
       ],
       "answer": [
-        "6.0625"
+        "1.546875"
       ],
-      "explanation": "Scale by 16: 6.0625*16=97. truncate gives code 97 and value 6.0625, with error 0; requested value=6.0625."
+      "explanation": "Scale by 16: 1.546875*16=24.75. Truncate toward zero gives code 24, quantized value 1.5, and absolute error 0.046875. Requested quantity=1.546875."
     },
     {
       "id": "dl-fixed-060",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the least-significant-bit weight for 4 fractional bits?",
+      "prompt": "What is the LSB weight for four fractional bits?",
       "options": [
         "0.0625",
-        "1.0625",
-        "-0.9375",
-        "2.0625"
+        "0.125",
+        "0.03125",
+        "-0.0625"
       ],
       "answer": [
         "0.0625"
       ],
-      "explanation": "Scale by 16: 6.75*16=108. Round to nearest gives code 108 and value 6.75, with error 0; requested value=0.0625."
+      "explanation": "Scale by 16: 1.90625*16=30.5. Round to nearest, with ties to even gives code 30, quantized value 1.875, and absolute error 0.03125. Requested quantity=0.0625."
     },
     {
       "id": "dl-fixed-061",
@@ -972,9 +864,9 @@
       "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0.03125.",
       "options": [
         "0.03125",
-        "1.03125",
-        "-0.96875",
-        "2.03125"
+        "0.0625",
+        "0.015625",
+        "-0.03125"
       ]
     },
     {
@@ -988,9 +880,9 @@
       "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=25.",
       "options": [
         "25",
-        "26",
         "24",
-        "27"
+        "27",
+        "23"
       ]
     },
     {
@@ -1005,41 +897,29 @@
       "options": [
         "24",
         "25",
-        "23",
-        "26"
+        "26",
+        "22"
       ]
     },
     {
       "id": "dl-fixed-064",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the upper nibble of raw product 21?",
+      "prompt": "What is the upper nibble of raw product 21? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1."
     },
     {
       "id": "dl-fixed-065",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is product 0.03125 an integer? Give 1 for yes.",
       "answer": [
         "0"
       ],
-      "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0."
     },
     {
       "id": "dl-fixed-066",
@@ -1052,25 +932,25 @@
       "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=0.3125.",
       "options": [
         "0.3125",
-        "1.3125",
-        "-0.6875",
-        "2.3125"
+        "0.625",
+        "0.15625",
+        "-0.3125"
       ]
     },
     {
       "id": "dl-fixed-067",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What real value does raw Q4.4 code 4 represent?",
+      "prompt": "Interpret operand Q4.4 raw code 4 represent?",
       "answer": [
         "0.25"
       ],
       "explanation": "Each operand represents raw/16. Product raw code=6*4=24; with eight fractional bits its real value is 24/256=0.09375. Requested property=0.25.",
       "options": [
         "0.25",
-        "1.25",
-        "-0.75",
-        "2.25"
+        "0.5",
+        "0.125",
+        "-0.25"
       ]
     },
     {
@@ -1084,9 +964,9 @@
       "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1.3125.",
       "options": [
         "1.3125",
-        "2.3125",
-        "0.3125",
-        "3.3125"
+        "2.625",
+        "0.65625",
+        "-1.3125"
       ]
     },
     {
@@ -1101,8 +981,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ]
     },
     {
@@ -1116,9 +996,9 @@
       "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=5.",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ]
     },
     {
@@ -1128,9 +1008,9 @@
       "prompt": "Signed integer after arithmetic right shift of 001011 by one?",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ],
       "answer": [
         "5"
@@ -1145,8 +1025,8 @@
       "options": [
         "14",
         "15",
-        "13",
-        "16"
+        "16",
+        "12"
       ],
       "answer": [
         "14"
@@ -1155,15 +1035,9 @@
     },
     {
       "id": "dl-fixed-073",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What bit is shifted out of 00101101 on the right?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What bit is shifted out of 00101101 on the right? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1177,8 +1051,8 @@
       "options": [
         "-2",
         "-1",
-        "-3",
-        "0"
+        "0",
+        "-4"
       ],
       "answer": [
         "-2"
@@ -1187,15 +1061,9 @@
     },
     {
       "id": "dl-fixed-075",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the second-highest bit after arithmetic shift of 1001111?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is the second-highest bit after arithmetic shift of 1001111? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1203,15 +1071,9 @@
     },
     {
       "id": "dl-fixed-076",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is signed value 96 even before shifting?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is signed value 96 even before shifting? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1225,8 +1087,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -1235,15 +1097,9 @@
     },
     {
       "id": "dl-fixed-078",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Least significant bit after shifting 0000010?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1251,15 +1107,9 @@
     },
     {
       "id": "dl-fixed-079",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is the arithmetic-shift result negative? Give 1 for yes.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1273,8 +1123,8 @@
       "options": [
         "36",
         "37",
-        "35",
-        "38"
+        "38",
+        "34"
       ],
       "answer": [
         "36"
@@ -1292,9 +1142,9 @@
       "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.25.",
       "options": [
         "0.25",
-        "1.25",
-        "-0.75",
-        "2.25"
+        "0.5",
+        "0.125",
+        "-0.25"
       ]
     },
     {
@@ -1309,8 +1159,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ]
     },
     {
@@ -1325,8 +1175,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ]
     },
     {
@@ -1340,9 +1190,9 @@
       "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32. Requested quantity=0.015625.",
       "options": [
         "0.015625",
-        "1.015625",
-        "-0.984375",
-        "2.015625"
+        "0.03125",
+        "0.0078125",
+        "-0.015625"
       ]
     },
     {
@@ -1356,26 +1206,20 @@
       "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.5.",
       "options": [
         "0.5",
-        "1.5",
-        "-0.5",
-        "2.5"
+        "1",
+        "0.25",
+        "-0.5"
       ]
     },
     {
       "id": "dl-fixed-086",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is the quantization step equal to one? Give 1 for yes.",
       "answer": [
         "0"
       ],
-      "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=0."
     },
     {
       "id": "dl-fixed-087",
@@ -1388,9 +1232,9 @@
       "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16. Requested quantity=0.9375.",
       "options": [
         "0.9375",
-        "1.9375",
-        "-0.0625",
-        "2.9375"
+        "1.875",
+        "0.46875",
+        "-0.9375"
       ]
     },
     {
@@ -1404,9 +1248,9 @@
       "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32. Requested quantity=-5.",
       "options": [
         "-5",
-        "-4",
         "-6",
-        "-3"
+        "-3",
+        "-7"
       ]
     },
     {
@@ -1420,9 +1264,9 @@
       "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.25.",
       "options": [
         "0.25",
-        "1.25",
-        "-0.75",
-        "2.25"
+        "0.5",
+        "0.125",
+        "-0.25"
       ]
     },
     {
@@ -1437,8 +1281,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ]
     },
     {
@@ -1449,8 +1293,8 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ],
       "answer": [
         "6"
@@ -1459,15 +1303,9 @@
     },
     {
       "id": "dl-fixed-092",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Remainder in 15=q*3+r?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -1481,8 +1319,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -1491,15 +1329,9 @@
     },
     {
       "id": "dl-fixed-094",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Remainder of integer division 21 mod 5?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1513,8 +1345,8 @@
       "options": [
         "24",
         "25",
-        "23",
-        "26"
+        "26",
+        "22"
       ],
       "answer": [
         "24"
@@ -1529,8 +1361,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -1539,15 +1371,9 @@
     },
     {
       "id": "dl-fixed-097",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Is 30 divisible by 3? Give 1 for yes.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1560,9 +1386,9 @@
       "prompt": "What is one greater than truncating quotient 8?",
       "options": [
         "9",
-        "10",
         "8",
-        "11"
+        "11",
+        "7"
       ],
       "answer": [
         "9"
@@ -1571,15 +1397,9 @@
     },
     {
       "id": "dl-fixed-099",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Compute 36-7*5.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1592,9 +1412,9 @@
       "prompt": "Ceiling of 39/6?",
       "options": [
         "7",
-        "8",
         "6",
-        "9"
+        "9",
+        "5"
       ],
       "answer": [
         "7"

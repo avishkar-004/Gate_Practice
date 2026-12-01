@@ -3,19 +3,13 @@
   "questions": [
     {
       "id": "dl-seq-001",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Modulo-2 counter starts at 1; find state after 1 edges.",
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0. Requested quantity=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0. Requested quantity=0."
     },
     {
       "id": "dl-seq-002",
@@ -28,9 +22,9 @@
       "explanation": "The counter advances modulo 3: state=(1+2) mod 3=0. Requested quantity=3.",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ]
     },
     {
@@ -44,9 +38,9 @@
       "explanation": "The counter advances modulo 4: state=(3+3) mod 4=2. Requested quantity=3.",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ]
     },
     {
@@ -61,8 +55,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ]
     },
     {
@@ -77,41 +71,29 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ]
     },
     {
       "id": "dl-seq-006",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the counter at zero after 6 edges?",
+      "prompt": "Is the counter at zero after 6 edges? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 3: state=(1+6) mod 3=1. Requested quantity=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The counter advances modulo 3: state=(1+6) mod 3=1. Requested quantity=0."
     },
     {
       "id": "dl-seq-007",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is state 2 the maximum valid modulo-4 state?",
+      "prompt": "Is state 2 the maximum valid modulo-4 state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 4: state=(3+7) mod 4=2. Requested quantity=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The counter advances modulo 4: state=(3+7) mod 4=2. Requested quantity=0."
     },
     {
       "id": "dl-seq-008",
@@ -125,25 +107,19 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ]
     },
     {
       "id": "dl-seq-009",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Which state immediately precedes 0 in the cycle?",
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 2: state=(1+9) mod 2=0. Requested quantity=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "The counter advances modulo 2: state=(1+9) mod 2=0. Requested quantity=0."
     },
     {
       "id": "dl-seq-010",
@@ -156,9 +132,9 @@
       "explanation": "The counter advances modulo 3: state=(1+10) mod 3=2. Requested quantity=11.",
       "options": [
         "11",
-        "12",
         "10",
-        "13"
+        "13",
+        "9"
       ]
     },
     {
@@ -169,8 +145,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -179,15 +155,9 @@
     },
     {
       "id": "dl-seq-012",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Unused codes in minimum-width modulo-4 encoding?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -201,8 +171,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -217,8 +187,8 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ],
       "answer": [
         "6"
@@ -227,15 +197,9 @@
     },
     {
       "id": "dl-seq-015",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does minimum-width binary encoding use every code for modulo-7? Give 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -249,8 +213,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -259,15 +223,9 @@
     },
     {
       "id": "dl-seq-017",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "One less than the minimum bit width for modulo-4?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -281,8 +239,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -296,9 +254,9 @@
       "prompt": "Maximum code with 3 bits?",
       "options": [
         "7",
-        "8",
         "6",
-        "9"
+        "9",
+        "5"
       ],
       "answer": [
         "7"
@@ -313,8 +271,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -329,8 +287,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -339,15 +297,9 @@
     },
     {
       "id": "dl-seq-022",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Bit one of the next state after 000+1?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -355,15 +307,9 @@
     },
     {
       "id": "dl-seq-023",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Least-significant bit after incrementing 1111?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -371,15 +317,9 @@
     },
     {
       "id": "dl-seq-024",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Most-significant bit after incrementing 10110?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -387,15 +327,9 @@
     },
     {
       "id": "dl-seq-025",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does incrementing 011101 wrap this 6-bit counter to zero?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does incrementing 011101 wrap this 6-bit counter to zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -403,15 +337,9 @@
     },
     {
       "id": "dl-seq-026",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Gray code of the next binary state after 00?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -425,8 +353,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -440,9 +368,9 @@
       "prompt": "Increments from next state 3 to wraparound?",
       "options": [
         "13",
-        "14",
         "12",
-        "15"
+        "15",
+        "11"
       ],
       "answer": [
         "13"
@@ -456,9 +384,9 @@
       "prompt": "Unsigned decimal value represented by current word 11001?",
       "options": [
         "25",
-        "26",
         "24",
-        "27"
+        "27",
+        "23"
       ],
       "answer": [
         "25"
@@ -467,15 +395,9 @@
     },
     {
       "id": "dl-seq-030",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Carry out of the n-bit range when incrementing 000000?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -483,19 +405,13 @@
     },
     {
       "id": "dl-seq-031",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "State of an 2-bit zero-initialized counter after 1 active edges?",
       "answer": [
         "1"
       ],
-      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1. Requested derived value=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1. Requested derived value=1."
     },
     {
       "id": "dl-seq-032",
@@ -509,8 +425,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ]
     },
     {
@@ -525,8 +441,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ]
     },
     {
@@ -540,42 +456,30 @@
       "explanation": "An 5-bit counter advances modulo 32; from zero, state after 4 edges is 4. Requested derived value=3.",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ]
     },
     {
       "id": "dl-seq-035",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the counter in state zero after 5 clocks?",
+      "prompt": "Is the counter in state zero after 5 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5. Requested derived value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5. Requested derived value=0."
     },
     {
       "id": "dl-seq-036",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "How many complete wraps happen over 6 clocks?",
       "answer": [
         "1"
       ],
-      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2. Requested derived value=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2. Requested derived value=1."
     },
     {
       "id": "dl-seq-037",
@@ -588,42 +492,30 @@
       "explanation": "An 3-bit counter advances modulo 8; from zero, state after 7 edges is 7. Requested derived value=3.",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ]
     },
     {
       "id": "dl-seq-038",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is bit one of the state after 8 clocks?",
+      "prompt": "What is bit one of the state after 8 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8. Requested derived value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8. Requested derived value=0."
     },
     {
       "id": "dl-seq-039",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is bit zero of the state after 9 clocks?",
+      "prompt": "What is bit zero of the state after 9 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9. Requested derived value=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9. Requested derived value=1."
     },
     {
       "id": "dl-seq-040",
@@ -636,22 +528,16 @@
       "explanation": "An 6-bit counter advances modulo 64; from zero, state after 10 edges is 10. Requested derived value=53.",
       "options": [
         "53",
-        "54",
         "52",
-        "55"
+        "55",
+        "51"
       ]
     },
     {
       "id": "dl-seq-041",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Minimum binary state bits for a Moore machine with 2 distinguishable states?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -665,8 +551,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -675,15 +561,9 @@
     },
     {
       "id": "dl-seq-043",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many encodings are unused by a 4-state machine?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "How many encodings are unused by a 4-state machine? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -696,9 +576,9 @@
       "prompt": "How many distinct states must this FSM represent?",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ],
       "answer": [
         "5"
@@ -707,15 +587,9 @@
     },
     {
       "id": "dl-seq-045",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does minimum-width binary encoding use all codes? Answer 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -728,9 +602,9 @@
       "prompt": "Bits needed if one extra state is added to the FSM?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -739,15 +613,9 @@
     },
     {
       "id": "dl-seq-047",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "One less than the minimum state width?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -760,9 +628,9 @@
       "prompt": "Maximum unsigned code representable in 2 bits?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -777,8 +645,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -793,8 +661,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -813,57 +681,39 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ]
     },
     {
       "id": "dl-seq-052",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "New MSB after left rotation of 1000?",
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100. Requested derived value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100. Requested derived value=0."
     },
     {
       "id": "dl-seq-053",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "New LSB after left rotation of 01101?",
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110. Requested derived value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110. Requested derived value=0."
     },
     {
       "id": "dl-seq-054",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many bits are high in current register word 010?",
+      "prompt": "How many bits are high in current register word 010? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Rotating 010 left gives 100; rotating right gives 001. Requested derived value=1.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ]
+      "explanation": "Rotating 010 left gives 100; rotating right gives 001. Requested derived value=1."
     },
     {
       "id": "dl-seq-055",
@@ -876,9 +726,9 @@
       "explanation": "Rotating 0111 left gives 1110; rotating right gives 1011. Requested derived value=11.",
       "options": [
         "11",
-        "12",
         "10",
-        "13"
+        "13",
+        "9"
       ]
     },
     {
@@ -893,41 +743,29 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ]
     },
     {
       "id": "dl-seq-057",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the left-rotated word all zero?",
+      "prompt": "Is the left-rotated word all zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 001 left gives 010; rotating right gives 100. Requested derived value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Rotating 001 left gives 010; rotating right gives 100. Requested derived value=0."
     },
     {
       "id": "dl-seq-058",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the left-rotated word all one?",
+      "prompt": "Is the left-rotated word all one? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011. Requested derived value=0.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011. Requested derived value=0."
     },
     {
       "id": "dl-seq-059",
@@ -940,26 +778,20 @@
       "explanation": "Rotating 01011 left gives 10110; rotating right gives 10101. Requested derived value=29.",
       "options": [
         "29",
-        "30",
         "28",
-        "31"
+        "31",
+        "27"
       ]
     },
     {
       "id": "dl-seq-060",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What unsigned value does the present shift-register word 000 represent?",
+      "prompt": "What unsigned value does the present shift-register word 000 represent? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Binary word 000 contains no asserted bits, so its unsigned value is 0. A circular shift does not change the stored word?s numerical interpretation.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ]
+      "explanation": "Binary word 000 contains no asserted bits, so its unsigned value is 0. A circular shift does not change the stored word?s numerical interpretation."
     },
     {
       "id": "dl-seq-061",
@@ -969,8 +801,8 @@
       "options": [
         "6",
         "7",
-        "5",
-        "8"
+        "8",
+        "4"
       ],
       "answer": [
         "6"
@@ -985,8 +817,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -1001,8 +833,8 @@
       "options": [
         "22",
         "23",
-        "21",
-        "24"
+        "24",
+        "20"
       ],
       "answer": [
         "22"
@@ -1011,15 +843,9 @@
     },
     {
       "id": "dl-seq-064",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does this Johnson counter use all available n-bit codes? Answer 1 for yes.",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -1032,9 +858,9 @@
       "prompt": "One less than the Johnson cycle length?",
       "options": [
         "13",
-        "14",
         "12",
-        "15"
+        "15",
+        "11"
       ],
       "answer": [
         "13"
@@ -1049,8 +875,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -1064,9 +890,9 @@
       "prompt": "How many binary bits encode its 8 states?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -1080,9 +906,9 @@
       "prompt": "Maximum zero-based state number in its cycle?",
       "options": [
         "9",
-        "10",
         "8",
-        "11"
+        "11",
+        "7"
       ],
       "answer": [
         "9"
@@ -1091,15 +917,9 @@
     },
     {
       "id": "dl-seq-069",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does the n-stage Johnson sequence leave unused patterns? Answer 1 for yes.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1113,8 +933,8 @@
       "options": [
         "64",
         "65",
-        "63",
-        "66"
+        "66",
+        "62"
       ],
       "answer": [
         "64"
@@ -1123,15 +943,9 @@
     },
     {
       "id": "dl-seq-071",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does a Mealy output depend on the current input?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Does a Mealy output depend on the current input? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1139,15 +953,9 @@
     },
     {
       "id": "dl-seq-072",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Can this output react to an input change between edges?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Can this output react to an input change between edges? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1155,15 +963,9 @@
     },
     {
       "id": "dl-seq-073",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this output a function of state alone?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is this output a function of state alone? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1171,15 +973,9 @@
     },
     {
       "id": "dl-seq-074",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the output logic use the current input?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does the output logic use the current input? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1187,15 +983,9 @@
     },
     {
       "id": "dl-seq-075",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this output independent of current input?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is this output independent of current input? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1203,15 +993,9 @@
     },
     {
       "id": "dl-seq-076",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Can an input affect this output without a state transition?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Can an input affect this output without a state transition? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1219,15 +1003,9 @@
     },
     {
       "id": "dl-seq-077",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the output determined only by current state?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the output determined only by current state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1235,15 +1013,9 @@
     },
     {
       "id": "dl-seq-078",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the output function include input variables?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Does the output function include input variables? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1251,15 +1023,9 @@
     },
     {
       "id": "dl-seq-079",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this a Mealy machine?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is this a Mealy machine? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1267,15 +1033,9 @@
     },
     {
       "id": "dl-seq-080",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this a Moore machine?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "Is this a Moore machine? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1289,8 +1049,8 @@
       "options": [
         "8",
         "9",
-        "7",
-        "10"
+        "10",
+        "6"
       ],
       "answer": [
         "8"
@@ -1305,8 +1065,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -1320,9 +1080,9 @@
       "prompt": "How many flip-flops implement this binary counter?",
       "options": [
         "5",
-        "6",
         "4",
-        "7"
+        "7",
+        "3"
       ],
       "answer": [
         "5"
@@ -1336,9 +1096,9 @@
       "prompt": "How many bits represent the width n=6?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -1347,15 +1107,9 @@
     },
     {
       "id": "dl-seq-085",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the counter at zero after 5 clocks?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is the counter at zero after 5 clocks? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1363,15 +1117,9 @@
     },
     {
       "id": "dl-seq-086",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "How many complete wraps occur in 6 clocks?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
       "answer": [
         "0"
       ],
@@ -1384,9 +1132,9 @@
       "prompt": "How many ones are in the state after 7 clocks?",
       "options": [
         "3",
-        "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "answer": [
         "3"
@@ -1395,15 +1143,9 @@
     },
     {
       "id": "dl-seq-088",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the LSB after 8 counter edges?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the LSB after 8 counter edges? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1411,15 +1153,9 @@
     },
     {
       "id": "dl-seq-089",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is bit one after 9 counter edges?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is bit one after 9 counter edges? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1432,9 +1168,9 @@
       "prompt": "Distance from resulting state 10 to the maximum state?",
       "options": [
         "117",
-        "118",
         "116",
-        "119"
+        "119",
+        "115"
       ],
       "answer": [
         "117"
@@ -1443,15 +1179,9 @@
     },
     {
       "id": "dl-seq-091",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Gray code of binary state 01?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1459,15 +1189,9 @@
     },
     {
       "id": "dl-seq-092",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the most-significant Gray bit for 100?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is the most-significant Gray bit for 100? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1475,15 +1199,9 @@
     },
     {
       "id": "dl-seq-093",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the least-significant Gray bit for 0111?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What is the least-significant Gray bit for 0111? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1497,8 +1215,8 @@
       "options": [
         "2",
         "3",
-        "1",
-        "4"
+        "4",
+        "0"
       ],
       "answer": [
         "2"
@@ -1507,15 +1225,9 @@
     },
     {
       "id": "dl-seq-095",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
       "prompt": "Does Gray encoding leave 01 unchanged? Answer 1 for yes.",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
       "answer": [
         "1"
       ],
@@ -1523,15 +1235,9 @@
     },
     {
       "id": "dl-seq-096",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What decimal value does binary word 000 represent?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "What decimal value does binary word 000 represent? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
@@ -1539,15 +1245,9 @@
     },
     {
       "id": "dl-seq-097",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the numerical difference between binary index 3 and Gray value 2?",
-      "options": [
-        "1",
-        "2",
-        "0",
-        "3"
-      ],
+      "prompt": "What is the numerical difference between binary index 3 and Gray value 2? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
@@ -1561,8 +1261,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -1577,8 +1277,8 @@
       "options": [
         "4",
         "5",
-        "3",
-        "6"
+        "6",
+        "2"
       ],
       "answer": [
         "4"
@@ -1587,15 +1287,9 @@
     },
     {
       "id": "dl-seq-100",
-      "type": "MCQ",
+      "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is binary state 100 zero?",
-      "options": [
-        "0",
-        "1",
-        "-1",
-        "2"
-      ],
+      "prompt": "Is binary state 100 zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
