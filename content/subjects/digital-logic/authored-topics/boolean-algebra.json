@@ -1,0 +1,1508 @@
+{
+  "topicIndex": 1,
+  "questions": [
+    {
+      "id": "dl-bool-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Simplify F = A + A'B.",
+      "options": [
+        "A+B",
+        "A'+B",
+        "AB",
+        "A'B"
+      ],
+      "answer": [
+        "A+B"
+      ],
+      "explanation": "Distribute using A+A'=1: A + A'B = (A+A')(A+B) = 1*(A+B) = A+B."
+    },
+    {
+      "id": "dl-bool-002",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = AB + A'B.",
+      "options": [
+        "B",
+        "A",
+        "A+B",
+        "AB"
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "Factor B: AB+A'B = B(A+A')=B. The identity follows for both possible values of the Boolean variables, not from a particular input assignment."
+    },
+    {
+      "id": "dl-bool-003",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = (A+B)(A+B').",
+      "options": [
+        "A",
+        "B",
+        "A+B",
+        "AB"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "Using (X+Y)(X+Z)=X+YZ, this becomes A+BB'=A."
+    },
+    {
+      "id": "dl-bool-004",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the complement of AB + C?",
+      "options": [
+        "(A'+B')C?",
+        "A'B'+C?",
+        "(A+B)C?",
+        "A'B'C?"
+      ],
+      "answer": [
+        "(A'+B')C?"
+      ],
+      "explanation": "By De Morgan's law, (AB+C)'=(AB)'C'=(A'+B')C'."
+    },
+    {
+      "id": "dl-bool-005",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Simplify F = A + AB.",
+      "options": [
+        "A",
+        "AB",
+        "B",
+        "A+B"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "Absorption law gives A+AB=A. When A is already 1, adding AB cannot change the result."
+    },
+    {
+      "id": "dl-bool-006",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = A(A+B).",
+      "options": [
+        "A",
+        "B",
+        "AB",
+        "A+B"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "Distribute: A(A+B)=AA+AB=A+AB=A by idempotence and absorption."
+    },
+    {
+      "id": "dl-bool-007",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to (A+B)'?",
+      "options": [
+        "A'B?",
+        "A'+B?",
+        "AB",
+        "A+B"
+      ],
+      "answer": [
+        "A'B?"
+      ],
+      "explanation": "De Morgan's law states that complementing an OR gives the AND of the complemented inputs."
+    },
+    {
+      "id": "dl-bool-008",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to (AB)'?",
+      "options": [
+        "A'+B?",
+        "A'B?",
+        "A+B",
+        "AB"
+      ],
+      "answer": [
+        "A'+B?"
+      ],
+      "explanation": "De Morgan's law converts complement of a product to the sum of the individual complements."
+    },
+    {
+      "id": "dl-bool-009",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is A XOR A?",
+      "options": [
+        "0",
+        "1",
+        "A",
+        "A?"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "XOR is one only when inputs differ. Identical inputs never differ, so A XOR A = 0."
+    },
+    {
+      "id": "dl-bool-010",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is A XNOR A, where XNOR is the complement of XOR?",
+      "options": [
+        "1",
+        "0",
+        "A",
+        "A?"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "XNOR is one when its inputs are equal. A is always equal to itself, so the output is 1."
+    },
+    {
+      "id": "dl-bool-011",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A two-input NAND gate has inputs A=0 and B=1. What is its output?",
+      "options": [
+        "1",
+        "0",
+        "A",
+        "B"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "NAND complements AND. For inputs 0 and 1, AND is 0, so NAND is 1."
+    },
+    {
+      "id": "dl-bool-012",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A two-input NOR gate has inputs A=0 and B=0. What is its output?",
+      "options": [
+        "1",
+        "0",
+        "A+B",
+        "undefined"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "NOR complements OR. The OR of two zeros is zero, so NOR output is one."
+    },
+    {
+      "id": "dl-bool-013",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which gate alone is functionally complete?",
+      "options": [
+        "NAND",
+        "XOR only",
+        "Buffer only",
+        "AND without inversion"
+      ],
+      "answer": [
+        "NAND"
+      ],
+      "explanation": "NAND is universal because NOT, AND, and OR can all be constructed from NAND gates."
+    },
+    {
+      "id": "dl-bool-014",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a NAND gate be used as an inverter?",
+      "options": [
+        "Connect both inputs to the same signal",
+        "Tie one input permanently to 1",
+        "Tie one input permanently to 0",
+        "Use it with no input connected"
+      ],
+      "answer": [
+        "Connect both inputs to the same signal"
+      ],
+      "explanation": "With both inputs equal to A, NAND outputs (A*A)'=A'."
+    },
+    {
+      "id": "dl-bool-015",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a NOR gate be used as an inverter?",
+      "options": [
+        "Connect both inputs to the same signal",
+        "Tie both inputs to 1",
+        "Tie one input to 0",
+        "Connect output to ground"
+      ],
+      "answer": [
+        "Connect both inputs to the same signal"
+      ],
+      "explanation": "With both inputs equal to A, NOR outputs (A+A)'=A'."
+    },
+    {
+      "id": "dl-bool-016",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The dual of X+0=X is:",
+      "options": [
+        "X*1=X",
+        "X+1=1",
+        "X*0=0",
+        "X+X'=1"
+      ],
+      "answer": [
+        "X*1=X"
+      ],
+      "explanation": "Boolean duality swaps OR with AND and 0 with 1. The dual of X+0=X is X*1=X."
+    },
+    {
+      "id": "dl-bool-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Simplify F = AB + AB'.",
+      "options": [
+        "A",
+        "B",
+        "A+B",
+        "AB"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "Factor A to obtain A(B+B'). Since B+B'=1, the expression becomes A*1=A for either value of B."
+    },
+    {
+      "id": "dl-bool-018",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = (A+B)(A'+B).",
+      "options": [
+        "B",
+        "A",
+        "A+B",
+        "A'B"
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "Using (X+Y)(X+Z)=X+YZ with X=B gives B+AA'=B."
+    },
+    {
+      "id": "dl-bool-019",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = AB + A'C + BC.",
+      "options": [
+        "AB + A'C",
+        "AB + A'C + BC",
+        "AC + A'B",
+        "A+B+C"
+      ],
+      "answer": [
+        "AB + A'C"
+      ],
+      "explanation": "The consensus theorem says XY+X'Z+YZ = XY+X'Z. Here BC is the consensus term and is redundant."
+    },
+    {
+      "id": "dl-bool-020",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function is F = A XOR B. For A=1 and B=0, what is F?",
+      "options": [
+        "1",
+        "0",
+        "A",
+        "B"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "XOR outputs one for unequal inputs. Since 1 and 0 differ, F=1."
+    },
+    {
+      "id": "dl-bool-021",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression describes XNOR of A and B?",
+      "options": [
+        "AB + A'B'",
+        "AB' + A'B",
+        "(A+B)'",
+        "A+B"
+      ],
+      "answer": [
+        "AB + A'B'"
+      ],
+      "explanation": "XNOR is one when inputs agree: both are one (AB) or both are zero (A'B')."
+    },
+    {
+      "id": "dl-bool-022",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Identify the sum-of-products form for the XNOR relation between A and B.",
+      "options": [
+        "AB + A'B'",
+        "AB' + A'B",
+        "(A+B)'",
+        "A+B"
+      ],
+      "answer": [
+        "AB + A'B'"
+      ],
+      "explanation": "XNOR is one when the inputs agree: both are one (AB) or both are zero (A'B')."
+    },
+    {
+      "id": "dl-bool-023",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = (A+B)(A'+B').",
+      "options": [
+        "AB' + A'B",
+        "AB + A'B?",
+        "A+B",
+        "A'+B?"
+      ],
+      "answer": [
+        "AB' + A'B"
+      ],
+      "explanation": "Expansion gives AA'+AB'+BA'+BB'. Since AA'=0 and BB'=0, the remaining terms AB'+A'B form XOR."
+    },
+    {
+      "id": "dl-bool-024",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A logic function is 1 for all input patterns except A=B=C=0. Which expression is simplest?",
+      "options": [
+        "A+B+C",
+        "ABC",
+        "A'B'C?",
+        "A'B'C"
+      ],
+      "answer": [
+        "A+B+C"
+      ],
+      "explanation": "Only the all-zero input makes A+B+C zero; all other patterns produce one."
+    },
+    {
+      "id": "dl-bool-025",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many two-input Boolean functions exist?",
+      "options": [
+        "16",
+        "4",
+        "8",
+        "32"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "There are four input combinations. A Boolean function independently assigns output 0 or 1 to each, giving 2^4=16 functions."
+    },
+    {
+      "id": "dl-bool-026",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many distinct one-input Boolean functions exist?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "There are four input rows and two independent output choices per row, giving 2^4=16 functions."
+    },
+    {
+      "id": "dl-bool-027",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is the complement of A XOR B?",
+      "options": [
+        "A'B' + AB",
+        "A'B + AB'",
+        "(A+B)'",
+        "AB'"
+      ],
+      "answer": [
+        "A'B' + AB"
+      ],
+      "explanation": "The complement of XOR is XNOR, which is true for equal input pairs 00 and 11."
+    },
+    {
+      "id": "dl-bool-028",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A three-input AND gate outputs 1 when:",
+      "options": [
+        "all three inputs are 1",
+        "at least one input is 1",
+        "an odd number of inputs are 1",
+        "all inputs are equal"
+      ],
+      "answer": [
+        "all three inputs are 1"
+      ],
+      "explanation": "AND is one only if every input is one. The identity follows for both possible values of the Boolean variables, not from a particular input assignment."
+    },
+    {
+      "id": "dl-bool-029",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A three-input OR gate outputs 0 when:",
+      "options": [
+        "all three inputs are 0",
+        "at least one input is 1",
+        "exactly one input is 0",
+        "all inputs are equal"
+      ],
+      "answer": [
+        "all three inputs are 0"
+      ],
+      "explanation": "OR is zero only when every input is zero."
+    },
+    {
+      "id": "dl-bool-030",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = A' + AB.",
+      "options": [
+        "A'+B",
+        "A+B",
+        "AB",
+        "A'B"
+      ],
+      "answer": [
+        "A'+B"
+      ],
+      "explanation": "Apply X+YZ=(X+Y)(X+Z) or absorption: A'+AB=(A'+A)(A'+B)=A'+B."
+    },
+    {
+      "id": "dl-bool-031",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which NAND-only expression implements A OR B?",
+      "options": [
+        "(A NAND A) NAND (B NAND B)",
+        "A NAND B",
+        "(A NAND B) NAND (A NAND B)",
+        "A NAND (B NAND B)"
+      ],
+      "answer": [
+        "(A NAND A) NAND (B NAND B)"
+      ],
+      "explanation": "Self-connected NANDs give A' and B'. NANDing those complements yields (A'B')'=A+B."
+    },
+    {
+      "id": "dl-bool-032",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which NOR-only expression implements A AND B?",
+      "options": [
+        "(A NOR A) NOR (B NOR B)",
+        "A NOR B",
+        "(A NOR B) NOR (A NOR B)",
+        "A NOR (B NOR B)"
+      ],
+      "answer": [
+        "(A NOR A) NOR (B NOR B)"
+      ],
+      "explanation": "Self-connected NORs produce A' and B'. NOR of those is (A'+B')'=AB."
+    },
+    {
+      "id": "dl-bool-033",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A NAND gate followed by an inverter implements which function?",
+      "options": [
+        "AND",
+        "OR",
+        "NAND",
+        "NOR"
+      ],
+      "answer": [
+        "AND"
+      ],
+      "explanation": "The NAND output is (AB)'. Inverting that output yields AB, which is AND."
+    },
+    {
+      "id": "dl-bool-034",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A NOR gate followed by an inverter implements which function?",
+      "options": [
+        "OR",
+        "AND",
+        "NAND",
+        "XNOR"
+      ],
+      "answer": [
+        "OR"
+      ],
+      "explanation": "The NOR output is (A+B)'. Inverting it yields A+B, which is OR."
+    },
+    {
+      "id": "dl-bool-035",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A circuit computes (A NAND B) NAND (A NAND B). Which function results?",
+      "options": [
+        "AB",
+        "A+B",
+        "(AB)?",
+        "A'B"
+      ],
+      "answer": [
+        "AB"
+      ],
+      "explanation": "Let X=(AB)'. Then X NAND X equals X'=AB."
+    },
+    {
+      "id": "dl-bool-036",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A circuit computes (A NOR B) NOR (A NOR B). Which function results?",
+      "options": [
+        "A+B",
+        "AB",
+        "(A+B)?",
+        "A'B"
+      ],
+      "answer": [
+        "A+B"
+      ],
+      "explanation": "Let X=(A+B)'. NORing X with itself complements it, giving A+B."
+    },
+    {
+      "id": "dl-bool-037",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = A'B' + A'B.",
+      "options": [
+        "A'",
+        "B'",
+        "A+B",
+        "AB"
+      ],
+      "answer": [
+        "A'"
+      ],
+      "explanation": "Factor A' to obtain A'(B'+B). The term in parentheses is 1, so the simplified function is A'."
+    },
+    {
+      "id": "dl-bool-038",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = (A+B')(A'+B').",
+      "options": [
+        "B?",
+        "A",
+        "A'+B",
+        "AB?"
+      ],
+      "answer": [
+        "B?"
+      ],
+      "explanation": "Apply (X+Y)(Z+Y)=(X+Z)Y to get (A+A')B'=1*B'=B'."
+    },
+    {
+      "id": "dl-bool-039",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = AB + A'B' + AB'.",
+      "options": [
+        "A+B'",
+        "A'+B",
+        "AB",
+        "A'B'"
+      ],
+      "answer": [
+        "A+B'"
+      ],
+      "explanation": "Combine AB+AB'=A. Then A+A'B'=(A+A')(A+B')=A+B'."
+    },
+    {
+      "id": "dl-bool-040",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a three-input function F = A XOR B XOR C, what does F=1 signify?",
+      "options": [
+        "An odd number of inputs are 1",
+        "At least two inputs are 1",
+        "All inputs are 1",
+        "Exactly one input is 0"
+      ],
+      "answer": [
+        "An odd number of inputs are 1"
+      ],
+      "explanation": "XOR of multiple inputs is one exactly when the number of one-valued inputs is odd."
+    },
+    {
+      "id": "dl-bool-041",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A+B', when is F=0?",
+      "options": [
+        "A=0 and B=1",
+        "A=1 and B=0",
+        "A=0 and B=0",
+        "A=1 and B=1"
+      ],
+      "answer": [
+        "A=0 and B=1"
+      ],
+      "explanation": "An OR is zero only if both terms are zero. A must be zero and B' zero, so B=1."
+    },
+    {
+      "id": "dl-bool-042",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For F=(A+B)(A'+C), what is F at A=1, B=0, C=1?",
+      "options": [
+        "1",
+        "0",
+        "A",
+        "C?"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The first factor is 1+0=1 and the second is 0+1=1, so their product is one."
+    },
+    {
+      "id": "dl-bool-043",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A Boolean function F has a truth table with 5 input variables. How many rows are present?",
+      "options": [
+        "32",
+        "10",
+        "25",
+        "64"
+      ],
+      "answer": [
+        "32"
+      ],
+      "explanation": "A truth table has 2^n rows. With five inputs, there are 2^5=32 combinations."
+    },
+    {
+      "id": "dl-bool-044",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A two-input logic function is zero on exactly one of four input combinations and one on the other three. How many truth tables have this property?",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "8"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Any of the four input rows can be the unique zero row, so there are four such functions."
+    },
+    {
+      "id": "dl-bool-045",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A Boolean function is invariant under swapping A and B. Which property does it have?",
+      "options": [
+        "Symmetry in A and B",
+        "Commutativity of all circuit delays",
+        "Universality",
+        "One-hot encoding"
+      ],
+      "answer": [
+        "Symmetry in A and B"
+      ],
+      "explanation": "The function's value is unchanged when A and B are interchanged, so it is symmetric in those variables."
+    },
+    {
+      "id": "dl-bool-046",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to A XOR B?",
+      "options": [
+        "A'B + AB'",
+        "A'B + AB",
+        "A+B",
+        "AB"
+      ],
+      "answer": [
+        "A'B + AB'"
+      ],
+      "explanation": "A XOR B is one for 01 and 10, represented by A'B + AB'."
+    },
+    {
+      "id": "dl-bool-047",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to A XNOR B?",
+      "options": [
+        "AB + A'B'",
+        "A'B + AB'",
+        "A+B",
+        "A'+B'"
+      ],
+      "answer": [
+        "AB + A'B'"
+      ],
+      "explanation": "A XNOR B is one for equal inputs 00 and 11, represented by AB + A'B'."
+    },
+    {
+      "id": "dl-bool-048",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A NAND gate output is 0. What must be true of its inputs?",
+      "options": [
+        "Both inputs are 1",
+        "At least one input is 0",
+        "Both inputs are 0",
+        "The inputs differ"
+      ],
+      "answer": [
+        "Both inputs are 1"
+      ],
+      "explanation": "NAND is zero only when the AND output is one, which requires both inputs to be one."
+    },
+    {
+      "id": "dl-bool-049",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A NOR gate output is 1. What must be true of its inputs?",
+      "options": [
+        "Both inputs are 0",
+        "At least one input is 1",
+        "Both inputs are 1",
+        "The inputs differ"
+      ],
+      "answer": [
+        "Both inputs are 0"
+      ],
+      "explanation": "NOR is one only when the OR output is zero, requiring both inputs to be zero."
+    },
+    {
+      "id": "dl-bool-050",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = A + A'B + A'B'.",
+      "options": [
+        "1",
+        "A",
+        "B",
+        "A'"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Combine the last two terms: A'B+A'B'=A'(B+B')=A'. Then A+A'=1, independent of B."
+    },
+    {
+      "id": "dl-bool-051",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Simplify F = (A+B+C)(A+B+C').",
+      "options": [
+        "A+B",
+        "A+B+C",
+        "AB+C",
+        "A'+B'"
+      ],
+      "answer": [
+        "A+B"
+      ],
+      "explanation": "Using (X+Y)(X+Z)=X+YZ with X=A+B and Z=C' gives A+B+CC'=A+B."
+    },
+    {
+      "id": "dl-bool-052",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Simplify F = AB + A'C + BC'.",
+      "options": [
+        "B + A'C",
+        "AB + A'C",
+        "A + B",
+        "A' + BC"
+      ],
+      "answer": [
+        "B + A'C"
+      ],
+      "explanation": "When B=1, F is already 1; when B=0, only A'C remains. Thus F simplifies to B+A'C."
+    },
+    {
+      "id": "dl-bool-053",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which form is the complement of A XOR B?",
+      "options": [
+        "A'B' + AB",
+        "A'B + AB'",
+        "(A+B)'",
+        "AB'"
+      ],
+      "answer": [
+        "A'B' + AB"
+      ],
+      "explanation": "Complementing XOR gives XNOR: the output is one when both inputs agree."
+    },
+    {
+      "id": "dl-bool-054",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 2-input function outputs 1 only for inputs 00 and 11. Which gate realizes it?",
+      "options": [
+        "XNOR",
+        "XOR",
+        "NAND",
+        "NOR"
+      ],
+      "answer": [
+        "XNOR"
+      ],
+      "explanation": "The output is one when inputs are equal, which is the XNOR function."
+    },
+    {
+      "id": "dl-bool-055",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which standard gate has truth-table output 1 at input rows 01 and 10?",
+      "options": [
+        "XOR",
+        "XNOR",
+        "AND",
+        "OR"
+      ],
+      "answer": [
+        "XOR"
+      ],
+      "explanation": "Rows 01 and 10 are precisely the cases where the two inputs differ, which is the XOR function."
+    },
+    {
+      "id": "dl-bool-056",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A logic network has output F=(A+B)'. Which gate implements it directly?",
+      "options": [
+        "NOR",
+        "NAND",
+        "XOR",
+        "AND"
+      ],
+      "answer": [
+        "NOR"
+      ],
+      "explanation": "A NOR gate directly computes the complement of the OR of its inputs."
+    },
+    {
+      "id": "dl-bool-057",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A logic network has output F=(AB)'. Which gate implements it directly?",
+      "options": [
+        "NAND",
+        "NOR",
+        "XNOR",
+        "OR"
+      ],
+      "answer": [
+        "NAND"
+      ],
+      "explanation": "A NAND gate directly computes the complement of the AND of its inputs."
+    },
+    {
+      "id": "dl-bool-058",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which transformation is valid by De Morgan's law?",
+      "options": [
+        "(A+B+C)'=A'B'C'",
+        "(ABC)'=A'B'C'",
+        "(A+B)'=A'+B'",
+        "(AB)'=A'B'"
+      ],
+      "answer": [
+        "(A+B+C)'=A'B'C'"
+      ],
+      "explanation": "By De Morgan's law, complementing a sum gives the product of each complemented variable. The other options incorrectly complement products or sums."
+    },
+    {
+      "id": "dl-bool-059",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The consensus theorem can simplify XY + X'Z + YZ to:",
+      "options": [
+        "XY + X'Z",
+        "YZ",
+        "XY + Z",
+        "X'Z + Y"
+      ],
+      "answer": [
+        "XY + X'Z"
+      ],
+      "explanation": "The term YZ is redundant because whenever YZ=1, either X=1 makes XY=1 or X=0 makes X'Z=1."
+    },
+    {
+      "id": "dl-bool-060",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is a valid application of the absorption law?",
+      "options": [
+        "A + AB = A",
+        "A + A' = 0",
+        "A*0 = 1",
+        "A'A = 1"
+      ],
+      "answer": [
+        "A + AB = A"
+      ],
+      "explanation": "The absorption law states A+AB=A. The other equalities contradict complement or null laws."
+    },
+    {
+      "id": "dl-bool-061",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A+B, how many of the four input combinations produce output 1?",
+      "answer": "3",
+      "explanation": "OR is zero only for A=B=0. The other three combinations produce one.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-062",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=AB, how many 2-input combinations produce output 1?",
+      "answer": "1",
+      "explanation": "AND is one only for the input pair (1,1), so exactly one row produces one.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-063",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A XOR B, how many two-input combinations produce output 1?",
+      "answer": "2",
+      "explanation": "XOR is one for inputs 01 and 10, hence two combinations produce output 1.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-064",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many 3-bit input combinations have odd parity?",
+      "answer": "4",
+      "explanation": "Among eight combinations, exactly half have odd parity, so there are four.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-065",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many 3-bit combinations make A'B'C equal to 1?",
+      "answer": "1",
+      "explanation": "A three-input AND is one only for the single combination 111.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-066",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many 3-bit combinations make A+B+C equal to 0?",
+      "answer": "1",
+      "explanation": "A three-input OR is zero only for the all-zero input 000. Each other input pattern contains a one and makes the output one.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-067",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many distinct Boolean functions of 2 variables exist?",
+      "answer": "16",
+      "explanation": "There are four input rows; each row's output can be chosen independently, giving 2^4=16 functions.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-068",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A complete three-input Boolean truth table has eight independently assigned output rows. How many functions can be specified?",
+      "answer": "256",
+      "explanation": "Each of eight input rows can independently map to 0 or 1. Therefore the number of functions is 2^8=256.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-069",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For a 3-input majority function, how many input combinations produce output 1?",
+      "answer": "4",
+      "explanation": "Majority is one when at least two inputs are one: three patterns with exactly two ones plus 111, totaling four.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-070",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 2-input NAND is zero for how many input combinations?",
+      "answer": "1",
+      "explanation": "NAND is zero only when both inputs are one, so one combination yields zero.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-071",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 3-input NOR is one for how many input combinations?",
+      "answer": "1",
+      "explanation": "NOR is one only when all three inputs are zero.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-072",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A'B, how many 2-input combinations make F=1?",
+      "answer": "1",
+      "explanation": "A XOR B equals one for the two unequal input pairs 01 and 10. Thus exactly two combinations produce one.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-073",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A XOR B, how many two-input combinations make F=1?",
+      "answer": "2",
+      "explanation": "The differing input pairs 01 and 10 are the two rows where XOR outputs one.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-074",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A conventional XOR implementation using only 2-input NAND gates uses how many gates?",
+      "answer": "4",
+      "explanation": "One standard construction computes an intermediate NAND and three further NAND combinations, for four NAND gates total.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-075",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=(A+B)', how many input combinations produce output 1?",
+      "answer": "1",
+      "explanation": "NOR is one only when both A and B are zero.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-076",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A'+B', how many two-input combinations produce output 1?",
+      "answer": "3",
+      "explanation": "By De Morgan this is (AB)'. It is zero only for input 11, so it is one on the other three rows.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-077",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=AB+A'B', how many input combinations produce output 1?",
+      "answer": "2",
+      "explanation": "The function is XNOR, true for 00 and 11, so two rows.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-078",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many 4-bit input combinations have exactly two ones?",
+      "answer": "6",
+      "explanation": "Choose the two one positions among four: C(4,2)=6 combinations.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-079",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For F=A + B'C, how many three-input combinations produce output 1?",
+      "answer": "5",
+      "explanation": "When A=1, all four B,C pairs produce one. When A=0, B'C is one only at B=0,C=1, giving five total.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-080",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many input combinations make F=(A+B)(A'+B) equal to 1?",
+      "answer": "2",
+      "explanation": "The expression simplifies to B, which is one for either value of A when B=1: two combinations.",
+      "options": []
+    },
+    {
+      "id": "dl-bool-081",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are Boolean algebra identities?",
+      "options": [
+        "A+A=A",
+        "A'A=A",
+        "A+A'=1",
+        "A'A'=1"
+      ],
+      "answer": [
+        "A+A=A",
+        "A'A=A",
+        "A+A'=1"
+      ],
+      "explanation": "Idempotence gives A+A=A and AA=A; complement laws give A+A'=1 and AA'=0."
+    },
+    {
+      "id": "dl-bool-082",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions equal A'?",
+      "options": [
+        "(A+0)'",
+        "(A*1)'",
+        "A NAND A",
+        "A NOR A"
+      ],
+      "answer": [
+        "(A+0)'",
+        "(A*1)'",
+        "A NAND A",
+        "A NOR A"
+      ],
+      "explanation": "A+0 and A*1 both equal A, so their complements are A'. Self-connected NAND and NOR gates also output A'."
+    },
+    {
+      "id": "dl-bool-083",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are universal-gate constructions?",
+      "options": [
+        "NAND-only implementation of NOT, AND, OR",
+        "NOR-only implementation of NOT, AND, OR",
+        "XOR-only implementation of every Boolean function",
+        "AND-only implementation of NOT"
+      ],
+      "answer": [
+        "NAND-only implementation of NOT, AND, OR",
+        "NOR-only implementation of NOT, AND, OR"
+      ],
+      "explanation": "NAND and NOR are functionally complete. XOR alone lacks constants/AND capability in general, and AND alone cannot invert."
+    },
+    {
+      "id": "dl-bool-084",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are equivalent to A+B?",
+      "options": [
+        "(A'B')'",
+        "A NAND B",
+        "A+B",
+        "A' NAND B'"
+      ],
+      "answer": [
+        "(A'B')'",
+        "A+B",
+        "A' NAND B'"
+      ],
+      "explanation": "(A'B')'=A+B by De Morgan. NAND(A',B') has the same value, as does the direct expression A+B."
+    },
+    {
+      "id": "dl-bool-085",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are equivalent to AB?",
+      "options": [
+        "(A'+B')'",
+        "A NOR B",
+        "(A NAND B)'",
+        "A'B"
+      ],
+      "answer": [
+        "(A'+B')'",
+        "(A NAND B)'"
+      ],
+      "explanation": "By De Morgan, (A'+B')'=AB. Inverting NAND also gives AB; A NOR B and A'B are different functions."
+    },
+    {
+      "id": "dl-bool-086",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about XOR are correct?",
+      "options": [
+        "A XOR 0 = A",
+        "A XOR 1 = A'",
+        "A XOR A = 0",
+        "A XOR A' = 1"
+      ],
+      "answer": [
+        "A XOR 0 = A",
+        "A XOR 1 = A'",
+        "A XOR A = 0",
+        "A XOR A' = 1"
+      ],
+      "explanation": "XOR with zero preserves a bit; XOR with one complements it. Equal inputs cancel, while complements always differ."
+    },
+    {
+      "id": "dl-bool-087",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about XNOR are correct?",
+      "options": [
+        "A XNOR B = (A XOR B)'",
+        "A XNOR A = 1",
+        "A XNOR A' = 0",
+        "XNOR is one when inputs differ"
+      ],
+      "answer": [
+        "A XNOR B = (A XOR B)'",
+        "A XNOR A = 1",
+        "A XNOR A' = 0"
+      ],
+      "explanation": "XNOR is the complement of XOR and is one when inputs agree. It is zero when inputs differ."
+    },
+    {
+      "id": "dl-bool-088",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are valid De Morgan transformations?",
+      "options": [
+        "(AB)'=A'+B'",
+        "(A+B)'=A'B'",
+        "(A+B+C)'=A'B'C'",
+        "(ABC)'=A'+B'+C'"
+      ],
+      "answer": [
+        "(AB)'=A'+B'",
+        "(A+B)'=A'B'",
+        "(A+B+C)'=A'B'C'",
+        "(ABC)'=A'+B'+C'"
+      ],
+      "explanation": "Each equation applies De Morgan's law: complement of a product becomes a sum, while complement of a sum becomes a product."
+    },
+    {
+      "id": "dl-bool-089",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions simplify to A?",
+      "options": [
+        "A+AB",
+        "A(A+B)",
+        "A+AB?",
+        "A(A+B')"
+      ],
+      "answer": [
+        "A+AB",
+        "A(A+B)",
+        "A+AB?",
+        "A(A+B')"
+      ],
+      "explanation": "Each expression contains A as an absorbing term; expansion and absorption reduce all four to A."
+    },
+    {
+      "id": "dl-bool-090",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about the consensus theorem are correct?",
+      "options": [
+        "XY+X'Z+YZ = XY+X'Z",
+        "YZ is redundant in XY+X'Z+YZ",
+        "The theorem can remove a redundant product term",
+        "It applies only when X=Y"
+      ],
+      "answer": [
+        "XY+X'Z+YZ = XY+X'Z",
+        "YZ is redundant in XY+X'Z+YZ",
+        "The theorem can remove a redundant product term"
+      ],
+      "explanation": "The consensus term YZ is covered by XY when X=1 and by X'Z when X=0, so it is redundant."
+    },
+    {
+      "id": "dl-bool-091",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formulas are dual pairs?",
+      "options": [
+        "A+0=A and A*1=A",
+        "A+1=1 and A*0=0",
+        "A+A'=1 and A*A'=0",
+        "A+A=A and A*A=A"
+      ],
+      "answer": [
+        "A+0=A and A*1=A",
+        "A+1=1 and A*0=0",
+        "A+A'=1 and A*A'=0",
+        "A+A=A and A*A=A"
+      ],
+      "explanation": "Each pair is dual: interchange OR with AND and swap constants 0 and 1."
+    },
+    {
+      "id": "dl-bool-092",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which functions are symmetric in inputs A and B?",
+      "options": [
+        "A+B",
+        "AB",
+        "A XOR B",
+        "A'B"
+      ],
+      "answer": [
+        "A+B",
+        "AB",
+        "A XOR B"
+      ],
+      "explanation": "OR, AND, and XOR are unchanged by swapping inputs. A'B changes to B'A and is not symmetric."
+    },
+    {
+      "id": "dl-bool-093",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about functionally complete gate sets are true?",
+      "options": [
+        "NAND alone is complete",
+        "NOR alone is complete",
+        "AND and OR without NOT are complete",
+        "A complete set can implement any Boolean function"
+      ],
+      "answer": [
+        "NAND alone is complete",
+        "NOR alone is complete",
+        "A complete set can implement any Boolean function"
+      ],
+      "explanation": "NAND and NOR each provide a complete basis. AND/OR without inversion cannot represent every Boolean function."
+    },
+    {
+      "id": "dl-bool-094",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions are one exactly when A and B differ?",
+      "options": [
+        "A'B + AB'",
+        "A XOR B",
+        "(A XNOR B)'",
+        "AB + A'B'"
+      ],
+      "answer": [
+        "A'B + AB'",
+        "A XOR B",
+        "(A XNOR B)'"
+      ],
+      "explanation": "These three forms are XOR and are one exactly when inputs differ. AB+A'B' is XNOR, true when they agree."
+    },
+    {
+      "id": "dl-bool-095",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions are one exactly when A and B agree?",
+      "options": [
+        "AB + A'B'",
+        "A XNOR B",
+        "(A XOR B)'",
+        "A'B + AB'"
+      ],
+      "answer": [
+        "AB + A'B'",
+        "A XNOR B",
+        "(A XOR B)'"
+      ],
+      "explanation": "These forms are XNOR and are one for equal input pairs. A'B+AB' is XOR and is one for differing inputs."
+    },
+    {
+      "id": "dl-bool-096",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about an n-variable truth table are correct?",
+      "options": [
+        "It has 2^n rows",
+        "Each row corresponds to one input assignment",
+        "A fully specified function assigns one output per row",
+        "It has n rows"
+      ],
+      "answer": [
+        "It has 2^n rows",
+        "Each row corresponds to one input assignment",
+        "A fully specified function assigns one output per row"
+      ],
+      "explanation": "Each of the n Boolean inputs can take two values, giving 2^n assignments and one output for each in a fully specified function."
+    },
+    {
+      "id": "dl-bool-097",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions are equivalent to A'+B?",
+      "options": [
+        "(AB')'",
+        "A NAND B'",
+        "A'+B",
+        "(A+B')'"
+      ],
+      "answer": [
+        "A NAND B'",
+        "A'+B"
+      ],
+      "explanation": "(AB')' equals A'+B by De Morgan, and NAND(A,B') computes that same function. (A+B')' simplifies to A'B."
+    },
+    {
+      "id": "dl-bool-098",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which gate outputs are correct?",
+      "options": [
+        "NAND(0,0)=1",
+        "NOR(0,0)=1",
+        "XOR(1,1)=0",
+        "XNOR(1,1)=1"
+      ],
+      "answer": [
+        "NAND(0,0)=1",
+        "NOR(0,0)=1",
+        "XOR(1,1)=0",
+        "XNOR(1,1)=1"
+      ],
+      "explanation": "NAND and NOR complement AND and OR; XOR is zero for equal inputs, while XNOR is one."
+    },
+    {
+      "id": "dl-bool-099",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about absorption are correct?",
+      "options": [
+        "A+AB=A",
+        "A(A+B)=A",
+        "A+A'B=A+B",
+        "A(A'+B)=AB"
+      ],
+      "answer": [
+        "A+AB=A",
+        "A(A+B)=A",
+        "A+A'B=A+B",
+        "A(A'+B)=AB"
+      ],
+      "explanation": "The third identity follows by distributivity and complement: A+A'B=(A+A')(A+B)=A+B. The fourth is AA'+AB=AB."
+    },
+    {
+      "id": "dl-bool-100",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions are constants independent of A?",
+      "options": [
+        "A+A'",
+        "A*A'",
+        "A XOR 1",
+        "A XNOR 1"
+      ],
+      "answer": [
+        "A+A'",
+        "A*A'"
+      ],
+      "explanation": "A+A'=1 and A*A'=0, both constants. XOR or XNOR with 1 depends on A and is not constant."
+    }
+  ]
+}

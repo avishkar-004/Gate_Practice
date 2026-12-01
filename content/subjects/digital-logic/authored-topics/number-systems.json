@@ -1,0 +1,1505 @@
+{
+  "topicIndex": 0,
+  "questions": [
+    {
+      "id": "dl-num-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the decimal value of binary 101101.101 (base 2)?",
+      "options": [
+        "45.625",
+        "45.5",
+        "46.625",
+        "44.625"
+      ],
+      "answer": [
+        "45.625"
+      ],
+      "explanation": "The integer part 101101 (base 2) is 45. The fractional part .101 (base 2) is 1/2+1/8=0.625, giving 45.625."
+    },
+    {
+      "id": "dl-num-002",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Convert decimal 173 to hexadecimal.",
+      "options": [
+        "AD",
+        "9D",
+        "BD",
+        "AC"
+      ],
+      "answer": [
+        "AD"
+      ],
+      "explanation": "173 = 10*16+13. Hexadecimal digits 10 and 13 are A and D, so the result is AD (base 16)."
+    },
+    {
+      "id": "dl-num-003",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the octal representation of binary 110101111 (base 2)?",
+      "options": [
+        "657 (base 8)",
+        "667 (base 8)",
+        "647 (base 8)",
+        "677 (base 8)"
+      ],
+      "answer": [
+        "657 (base 8)"
+      ],
+      "explanation": "Group bits from the right in threes: 110 101 111. These groups represent 6, 5, and 7, giving 657 (base 8)."
+    },
+    {
+      "id": "dl-num-004",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Convert hexadecimal 3A7 (base 16) to decimal.",
+      "options": [
+        "935",
+        "927",
+        "943",
+        "839"
+      ],
+      "answer": [
+        "935"
+      ],
+      "explanation": "The positional weights are 16^2, 16, and 1. Thus 3*256 + 10*16 + 7 = 768+160+7 = 935."
+    },
+    {
+      "id": "dl-num-005",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the binary representation of decimal 0.625?",
+      "options": [
+        "0.101 (base 2)",
+        "0.110 (base 2)",
+        "0.011 (base 2)",
+        "0.100 (base 2)"
+      ],
+      "answer": [
+        "0.101 (base 2)"
+      ],
+      "explanation": "Repeated doubling gives 0.625*2=1.25 (bit 1), then 0.25*2=0.5 (bit 0), then 0.5*2=1.0 (bit 1): .101 (base 2)."
+    },
+    {
+      "id": "dl-num-006",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the 8-bit two's-complement representation of -37?",
+      "options": [
+        "11011011",
+        "11011010",
+        "10100101",
+        "11011101"
+      ],
+      "answer": [
+        "11011011"
+      ],
+      "explanation": "37 is 00100101. Invert to 11011010 and add one, obtaining 11011011."
+    },
+    {
+      "id": "dl-num-007",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Interpret the 8-bit two's-complement pattern 11101010 as a signed decimal integer.",
+      "options": [
+        "-22",
+        "-21",
+        "-23",
+        "234"
+      ],
+      "answer": [
+        "-22"
+      ],
+      "explanation": "The unsigned value is 234. Since the sign bit is one, subtract 256: 234-256=-22."
+    },
+    {
+      "id": "dl-num-008",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An n-bit unsigned number ranges from 0 through 2^n-1. For n=9, what is the maximum value?",
+      "options": [
+        "0 to 511",
+        "-256 to 255",
+        "0 to 512",
+        "-255 to 255"
+      ],
+      "answer": [
+        "0 to 511"
+      ],
+      "explanation": "There are 2^n patterns, numbered 0 through 2^n-1. With n=9 the maximum is 511."
+    },
+    {
+      "id": "dl-num-009",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the range of 8-bit two's-complement integers?",
+      "options": [
+        "-128 to 127",
+        "-127 to 127",
+        "-128 to 128",
+        "0 to 255"
+      ],
+      "answer": [
+        "-128 to 127"
+      ],
+      "explanation": "The two's-complement range is -2^7 through 2^7-1, giving -128 to 127."
+    },
+    {
+      "id": "dl-num-010",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which 4-bit binary pattern is not a valid 8421 BCD digit?",
+      "options": [
+        "1010",
+        "1001",
+        "0111",
+        "0000"
+      ],
+      "answer": [
+        "1010"
+      ],
+      "explanation": "8421 BCD encodes decimal digits 0 through 9 as 0000 through 1001. 1010 represents decimal ten and is invalid as a single BCD digit."
+    },
+    {
+      "id": "dl-num-011",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Encode decimal digit 6 in 8421 BCD.",
+      "options": [
+        "0110",
+        "1100",
+        "0101",
+        "1001"
+      ],
+      "answer": [
+        "0110"
+      ],
+      "explanation": "BCD uses the ordinary 4-bit binary encoding for each decimal digit. Six is 0110."
+    },
+    {
+      "id": "dl-num-012",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the 8421 BCD encoding of decimal 59?",
+      "options": [
+        "0101 1001",
+        "0011 1011",
+        "0101 1010",
+        "0100 1001"
+      ],
+      "answer": [
+        "0101 1001"
+      ],
+      "explanation": "Encode each decimal digit independently: 5-0101 and 9-1001. Concatenating gives 0101 1001."
+    },
+    {
+      "id": "dl-num-013",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Convert binary 1011 to Gray code.",
+      "options": [
+        "1110",
+        "1010",
+        "1101",
+        "1001"
+      ],
+      "answer": [
+        "1110"
+      ],
+      "explanation": "Gray MSB equals the binary MSB. Remaining Gray bits are XORs of adjacent binary bits: 1, 0, 1, 1 gives Gray 1110."
+    },
+    {
+      "id": "dl-num-014",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Decode Gray code 1101 to binary.",
+      "options": [
+        "1001",
+        "1011",
+        "1101",
+        "1110"
+      ],
+      "answer": [
+        "1001"
+      ],
+      "explanation": "The binary MSB is 1. Each next binary bit is previous binary XOR current Gray: 1, then 0, then 0, then 1, yielding 1001."
+    },
+    {
+      "id": "dl-num-015",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Two adjacent values in reflected binary Gray code differ in how many bit positions?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "All bits"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Gray code is constructed so consecutive codewords differ in exactly one bit, which reduces ambiguity during transitions."
+    },
+    {
+      "id": "dl-num-016",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the Excess-3 code for decimal digit 4?",
+      "options": [
+        "0111",
+        "0100",
+        "1000",
+        "0011"
+      ],
+      "answer": [
+        "0111"
+      ],
+      "explanation": "Excess-3 adds three to the digit: 4+3=7, represented in four bits as 0111."
+    },
+    {
+      "id": "dl-num-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which decimal digit is represented by Excess-3 code 1010?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Interpret 1010 as binary ten and subtract the excess value three. The represented decimal digit is 7."
+    },
+    {
+      "id": "dl-num-018",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many distinct patterns can be represented by 6 bits?",
+      "options": [
+        "64",
+        "32",
+        "63",
+        "128"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "An n-bit word has 2^n distinct patterns. For six bits, 2^6=64 patterns."
+    },
+    {
+      "id": "dl-num-019",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The binary fraction 0.001 (base 2) equals which decimal value?",
+      "options": [
+        "0.125",
+        "0.25",
+        "0.375",
+        "0.0625"
+      ],
+      "answer": [
+        "0.125"
+      ],
+      "explanation": "The first three fractional weights are 1/2, 1/4, and 1/8. Hence 0.001 (base 2)=1/8=0.125."
+    },
+    {
+      "id": "dl-num-020",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the 1's complement of 01101001?",
+      "options": [
+        "10010110",
+        "10010111",
+        "01101001",
+        "11101001"
+      ],
+      "answer": [
+        "10010110"
+      ],
+      "explanation": "one's complement flips each bit independently: 0-1, producing 10010110."
+    },
+    {
+      "id": "dl-num-021",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the 8-bit 1's-complement representation of -18?",
+      "options": [
+        "11101101",
+        "11101110",
+        "00010010",
+        "11101100"
+      ],
+      "answer": [
+        "11101101"
+      ],
+      "explanation": "Positive 18 is 00010010. Flip every bit to obtain 11101101, the 8-bit one's-complement representation of -18."
+    },
+    {
+      "id": "dl-num-022",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In 8-bit one's complement, what are the two representations of zero?",
+      "options": [
+        "00000000 and 11111111",
+        "00000000 and 10000000",
+        "00000001 and 11111110",
+        "Only 00000000"
+      ],
+      "answer": [
+        "00000000 and 11111111"
+      ],
+      "explanation": "One's complement has positive zero as all zeros and negative zero as all ones, so it contains two zero encodings."
+    },
+    {
+      "id": "dl-num-023",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the 8-bit sign-magnitude representation of -13?",
+      "options": [
+        "10001101",
+        "11110011",
+        "10001100",
+        "00001101"
+      ],
+      "answer": [
+        "10001101"
+      ],
+      "explanation": "The sign bit is 1 for negative and the 7-bit magnitude of 13 is 0001101. Together: 10001101."
+    },
+    {
+      "id": "dl-num-024",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Interpret 10001101 as an 8-bit sign-magnitude integer.",
+      "options": [
+        "-13",
+        "-115",
+        "141",
+        "+13"
+      ],
+      "answer": [
+        "-13"
+      ],
+      "explanation": "The leading bit indicates negative; the remaining seven bits 0001101 represent magnitude 13."
+    },
+    {
+      "id": "dl-num-025",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is 1111 (base 2) + 0001 (base 2) in 4-bit unsigned arithmetic, with carry-out reported separately?",
+      "options": [
+        "0000 with carry 1",
+        "1111 with carry 0",
+        "0001 with carry 1",
+        "10000 with no carry"
+      ],
+      "answer": [
+        "0000 with carry 1"
+      ],
+      "explanation": "The sum is 16, whose binary form is 10000 (base 2). Its low four result bits are 0000 and carry-out is 1."
+    },
+    {
+      "id": "dl-num-026",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 4-bit unsigned number has value 15. What happens when 1 is added modulo 16?",
+      "options": [
+        "The result is 0 with carry-out 1",
+        "The result is 16 in four bits",
+        "The result is 15 with no carry",
+        "The result is -1"
+      ],
+      "answer": [
+        "The result is 0 with carry-out 1"
+      ],
+      "explanation": "The 4-bit low-order result wraps to 0000. The fifth bit is carry-out, indicating the unsigned sum reached 16."
+    },
+    {
+      "id": "dl-num-027",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the decimal value of 7B (base 16)?",
+      "options": [
+        "123",
+        "121",
+        "139",
+        "111"
+      ],
+      "answer": [
+        "123"
+      ],
+      "explanation": "The digits A through F represent decimal values 10 through 15. Therefore 7B (base 16) equals 7*16+11=123."
+    },
+    {
+      "id": "dl-num-028",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Convert octal 745 (base 8) to binary.",
+      "options": [
+        "111100101 (base 2)",
+        "111101101 (base 2)",
+        "111010101 (base 2)",
+        "110100101 (base 2)"
+      ],
+      "answer": [
+        "111100101 (base 2)"
+      ],
+      "explanation": "Convert each octal digit to three bits: 7=111, 4=100, 5=101. The concatenation is 111100101 (base 2)."
+    },
+    {
+      "id": "dl-num-029",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the decimal value of 111.01 (base 2)?",
+      "options": [
+        "7.25",
+        "7.5",
+        "7.125",
+        "6.25"
+      ],
+      "answer": [
+        "7.25"
+      ],
+      "explanation": "The integer part 111? is 7. The fractional .01? has value 1/4, giving 7.25."
+    },
+    {
+      "id": "dl-num-030",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an n-bit unsigned representation, what does discarding the carry-out of addition implement?",
+      "options": [
+        "Addition modulo 2^n",
+        "Saturation at 2^n-1",
+        "Two's-complement negation",
+        "BCD correction"
+      ],
+      "answer": [
+        "Addition modulo 2^n"
+      ],
+      "explanation": "Keeping only the low n bits computes the sum modulo 2^n. The discarded carry-out can separately indicate unsigned overflow."
+    },
+    {
+      "id": "dl-num-031",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Convert decimal 45.375 to binary.",
+      "options": [
+        "101101.011 (base 2)",
+        "101101.101 (base 2)",
+        "101100.011 (base 2)",
+        "110101.011 (base 2)"
+      ],
+      "answer": [
+        "101101.011 (base 2)"
+      ],
+      "explanation": "45 is 101101 (base 2). The fraction .375 is 3/8, or .011 (base 2); therefore the result is 101101.011 (base 2)."
+    },
+    {
+      "id": "dl-num-032",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the decimal value of 2F.8 (base 16)?",
+      "options": [
+        "47.5",
+        "47.25",
+        "46.5",
+        "48.5"
+      ],
+      "answer": [
+        "47.5"
+      ],
+      "explanation": "2F (base 16)=2*16+15=47. The fractional digit .8 (base 16) contributes 8/16=0.5, giving 47.5."
+    },
+    {
+      "id": "dl-num-033",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Hexadecimal encoding of the decimal value 255 is what?",
+      "options": [
+        "FF",
+        "FE",
+        "EF",
+        "100"
+      ],
+      "answer": [
+        "FF"
+      ],
+      "explanation": "255=15*16+15. Both hexadecimal digits are F, so the representation is FF (base 16)."
+    },
+    {
+      "id": "dl-num-034",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate the bit weights of 1001101 (base 2) and give its decimal value.",
+      "options": [
+        "77",
+        "75",
+        "79",
+        "93"
+      ],
+      "answer": [
+        "77"
+      ],
+      "explanation": "The set bits have weights 64, 8, 4, and 1. Their sum is 77."
+    },
+    {
+      "id": "dl-num-035",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In 8-bit two's complement, what integer is represented by 10000000?",
+      "options": [
+        "-128",
+        "-127",
+        "-0",
+        "128"
+      ],
+      "answer": [
+        "-128"
+      ],
+      "explanation": "The smallest 8-bit two's-complement value is -2^7=-128. The positive value +128 is outside the representable range."
+    },
+    {
+      "id": "dl-num-036",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Give the signed decimal interpretation of the 8-bit two's-complement pattern 01111111.",
+      "options": [
+        "127",
+        "128",
+        "-127",
+        "255"
+      ],
+      "answer": [
+        "127"
+      ],
+      "explanation": "The sign bit is zero, so interpret as unsigned: 64+32+16+8+4+2+1=127."
+    },
+    {
+      "id": "dl-num-037",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum number of bits required for an unsigned representation of 1000?",
+      "options": [
+        "10",
+        "9",
+        "11",
+        "8"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Nine bits max out at 511, while ten bits represent through 1023. Therefore ten bits are required."
+    },
+    {
+      "id": "dl-num-038",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum two's-complement width that can represent -33?",
+      "options": [
+        "7 bits",
+        "6 bits",
+        "8 bits",
+        "5 bits"
+      ],
+      "answer": [
+        "7 bits"
+      ],
+      "explanation": "An n-bit two's-complement range includes -2^(n-1). Six bits reach only -32; seven bits reach -64, so 7 bits are needed."
+    },
+    {
+      "id": "dl-num-039",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Sign-extend the 8-bit two's-complement number 11110110 to 12 bits.",
+      "options": [
+        "111111110110",
+        "000011110110",
+        "111101100000",
+        "111111101110"
+      ],
+      "answer": [
+        "111111110110"
+      ],
+      "explanation": "The sign bit is 1, so replicate it in the four new high positions. The 12-bit result is 111111110110."
+    },
+    {
+      "id": "dl-num-040",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Zero-extend 8-bit unsigned 11110110 to 12 bits.",
+      "options": [
+        "000011110110",
+        "111111110110",
+        "111101100000",
+        "000011101110"
+      ],
+      "answer": [
+        "000011110110"
+      ],
+      "explanation": "Unsigned zero extension fills new high bits with zeros, producing 0000 followed by the original 8-bit pattern."
+    },
+    {
+      "id": "dl-num-041",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the 8-bit two's-complement result of 25-13?",
+      "options": [
+        "00001100",
+        "00001010",
+        "11110100",
+        "00011000"
+      ],
+      "answer": [
+        "00001100"
+      ],
+      "explanation": "25-13=12. In 8-bit binary, 12 is 00001100."
+    },
+    {
+      "id": "dl-num-042",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In 8-bit two's-complement arithmetic, what is 100-50?",
+      "options": [
+        "00110010",
+        "11001110",
+        "01001110",
+        "00101110"
+      ],
+      "answer": [
+        "00110010"
+      ],
+      "explanation": "100-50=50, whose 8-bit representation is 00110010. Both operands fit, so no overflow."
+    },
+    {
+      "id": "dl-num-043",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In 8-bit signed arithmetic, what is the two's-complement result pattern for 100+60, and is overflow present?",
+      "options": [
+        "10100000; overflow",
+        "10100000; no overflow",
+        "01100000; overflow",
+        "00000000; no overflow"
+      ],
+      "answer": [
+        "10100000; overflow"
+      ],
+      "explanation": "The bit sum is 160=10100000, whose sign is negative. Two positive operands produced a negative result, so signed overflow occurs."
+    },
+    {
+      "id": "dl-num-044",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For 8-bit unsigned addition 250+10, what are the low 8 result bits and carry-out?",
+      "options": [
+        "00000100, carry 1",
+        "11111100, carry 0",
+        "00001010, carry 1",
+        "10000000, carry 0"
+      ],
+      "answer": [
+        "00000100, carry 1"
+      ],
+      "explanation": "The sum is 260=256+4. The low byte is 4 (00000100) and carry-out is 1."
+    },
+    {
+      "id": "dl-num-045",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the 8-bit two's-complement negation of 00000000?",
+      "options": [
+        "00000000",
+        "11111111",
+        "00000001",
+        "10000000"
+      ],
+      "answer": [
+        "00000000"
+      ],
+      "explanation": "Invert all bits and add one: 11111111+1 wraps to 00000000. Zero is its own two's-complement negation."
+    },
+    {
+      "id": "dl-num-046",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the result of negating -128 in 8-bit two's-complement arithmetic?",
+      "options": [
+        "10000000 with overflow",
+        "01111111 with no overflow",
+        "00000000 with carry",
+        "11111111"
+      ],
+      "answer": [
+        "10000000 with overflow"
+      ],
+      "explanation": "The mathematical result +128 is out of range. The bit pattern wraps to 10000000, so signed overflow occurs."
+    },
+    {
+      "id": "dl-num-047",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Add decimal 27 and 38 using 8421 BCD. What is the packed BCD result?",
+      "options": [
+        "0110 0101",
+        "0101 1111",
+        "0110 0011",
+        "0101 0101"
+      ],
+      "answer": [
+        "0110 0101"
+      ],
+      "explanation": "27+38=65. Encode digits 6 and 5 separately: 0110 0101. BCD addition requires correction of invalid intermediate nibbles."
+    },
+    {
+      "id": "dl-num-048",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In 8421 BCD addition, when must 0110 be added to a 4-bit digit result?",
+      "options": [
+        "When the digit sum exceeds 9 or produces a carry",
+        "Whenever the result is even",
+        "Only when both inputs are BCD zero",
+        "When the high nibble is 1"
+      ],
+      "answer": [
+        "When the digit sum exceeds 9 or produces a carry"
+      ],
+      "explanation": "A BCD digit can represent only 0-9. If the binary nibble exceeds 1001 or generates a carry, adding 0110 corrects it to valid BCD."
+    },
+    {
+      "id": "dl-num-049",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the Gray code corresponding to binary 10110?",
+      "options": [
+        "11101",
+        "10101",
+        "11011",
+        "11110"
+      ],
+      "answer": [
+        "11101"
+      ],
+      "explanation": "Keep the MSB 1. XOR adjacent binary bits: 1-0=1, 0-1=1, 1-1=0, 1-0=1; Gray is 11101."
+    },
+    {
+      "id": "dl-num-050",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Decode Gray 10111 to binary.",
+      "options": [
+        "11010",
+        "10101",
+        "11101",
+        "10010"
+      ],
+      "answer": [
+        "11010"
+      ],
+      "explanation": "Copy the Gray MSB, then cumulatively XOR: b=1, 1-0=1, 1-1=0, 0-1=1, 1-1=0. Result 11010."
+    },
+    {
+      "id": "dl-num-051",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An even-parity bit is appended to data 1011011. What parity bit is required?",
+      "options": [
+        "1",
+        "0",
+        "Either bit",
+        "No parity bit"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The data has five one bits, an odd count. Appending parity bit 1 makes the total count six, which is even."
+    },
+    {
+      "id": "dl-num-052",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A receiver uses even parity. It receives codeword 11001010, including the parity bit. What does the parity check report?",
+      "options": [
+        "No parity error",
+        "Parity error",
+        "Two-bit error detected uniquely",
+        "The data is invalid BCD"
+      ],
+      "answer": [
+        "No parity error"
+      ],
+      "explanation": "The received word contains four ones, an even count, so it passes an even-parity check. A parity bit cannot identify every multi-bit error."
+    },
+    {
+      "id": "dl-num-053",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the Hamming distance between 101101 and 111001?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The strings differ at the second and fourth positions only, so their Hamming distance is two."
+    },
+    {
+      "id": "dl-num-054",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A code has minimum Hamming distance 3. How many bit errors can it always detect?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A code with minimum distance d can detect up to d-1 errors. For d=3, it detects up to two bit errors."
+    },
+    {
+      "id": "dl-num-055",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 5-bit word uses one bit for even parity. How many payload bits remain?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "One of the five bits is the parity bit, leaving four data bits."
+    },
+    {
+      "id": "dl-num-056",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the hexadecimal representation of binary 111010011101 (base 2)?",
+      "options": [
+        "E9D",
+        "E9B",
+        "D9D",
+        "E8D"
+      ],
+      "answer": [
+        "E9D"
+      ],
+      "explanation": "Group into nibbles: 1110=E, 1001=9, 1101=D. Thus the hexadecimal value is E9D."
+    },
+    {
+      "id": "dl-num-057",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Convert octal 527 (base 8) to decimal.",
+      "options": [
+        "343",
+        "335",
+        "351",
+        "327"
+      ],
+      "answer": [
+        "343"
+      ],
+      "explanation": "Octal uses powers of eight: 5*8^2 + 2*8 + 7 = 320+16+7 = 343."
+    },
+    {
+      "id": "dl-num-058",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is binary 110101 (base 2) modulo 8?",
+      "options": [
+        "5",
+        "3",
+        "6",
+        "1"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Modulo 8 depends on the low three bits. The low bits of 110101 (base 2) are 101 (base 2), which is 5."
+    },
+    {
+      "id": "dl-num-059",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 12-bit unsigned value is 4095. What is it in hexadecimal?",
+      "options": [
+        "FFF",
+        "FFE",
+        "F0F",
+        "FFF0"
+      ],
+      "answer": [
+        "FFF"
+      ],
+      "explanation": "4095=2^12-1, so all twelve binary bits are one. Grouping into nibbles gives FFF (base 16)."
+    },
+    {
+      "id": "dl-num-060",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the 5-bit two's-complement representation of -1?",
+      "options": [
+        "11111",
+        "10000",
+        "00001",
+        "11110"
+      ],
+      "answer": [
+        "11111"
+      ],
+      "explanation": "In two's complement, -1 is represented by all ones for any fixed width, so the 5-bit pattern is 11111."
+    },
+    {
+      "id": "dl-num-061",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate the weighted binary value 101101.011 (base 2) in decimal.",
+      "answer": "45.375",
+      "explanation": "The integer part is 45 and the fraction .011? is 3/8=0.375, totaling 45.375.",
+      "options": []
+    },
+    {
+      "id": "dl-num-062",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Convert hexadecimal 2D3 (base 16) to decimal.",
+      "answer": "723",
+      "explanation": "Hexadecimal digits have values 2, 13, and 3. Their weighted sum is 2*256 + 13*16 + 3 = 723.",
+      "options": []
+    },
+    {
+      "id": "dl-num-063",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Express octal digits 367 (base 8) as a decimal integer.",
+      "answer": "247",
+      "explanation": "The place values are 64, 8, and 1. So 3*64 + 6*8 + 7 = 192+48+7 = 247.",
+      "options": []
+    },
+    {
+      "id": "dl-num-064",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Interpret 11010110 as an 8-bit two's-complement integer.",
+      "answer": "-42",
+      "explanation": "Its unsigned value is 214. Since the sign bit is set, subtract 256: 214-256=-42.",
+      "options": []
+    },
+    {
+      "id": "dl-num-065",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "The 8-bit two's-complement pattern for -86 is 10101010. What signed decimal value does this pattern represent?",
+      "answer": "-86",
+      "explanation": "The sign bit is one. Its unsigned value is 170, and 170-256=-86 in 8-bit two's complement.",
+      "options": []
+    },
+    {
+      "id": "dl-num-066",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum bit width for an unsigned representation of 511?",
+      "answer": "9",
+      "explanation": "2^8-1=255 is too small; nine bits have maximum 511.",
+      "options": []
+    },
+    {
+      "id": "dl-num-067",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum two's-complement width that can represent +64?",
+      "answer": "8",
+      "explanation": "Seven-bit two's complement ends at +63, while eight-bit reaches +127.",
+      "options": []
+    },
+    {
+      "id": "dl-num-068",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What is the binary value represented by Gray code 1011?",
+      "answer": "13",
+      "explanation": "Gray decoding by cumulative XOR gives binary 1101 (base 2), whose decimal value is 13.",
+      "options": []
+    },
+    {
+      "id": "dl-num-069",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Interpret 11101010 as an 8-bit one's-complement integer.",
+      "answer": "-21",
+      "explanation": "Complementing the bits gives magnitude 00010101 (base 2)=21. The sign bit is one, so the value is -21.",
+      "options": []
+    },
+    {
+      "id": "dl-num-070",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many ones are in the 7-bit data word 1011011?",
+      "answer": "5",
+      "explanation": "Counting the one-valued positions in 1011011 gives five ones and two zeros, so the requested count is 5.",
+      "options": []
+    },
+    {
+      "id": "dl-num-071",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Compare codewords 100101 and 110001. How many bit positions differ?",
+      "answer": "2",
+      "explanation": "The patterns differ at positions two and five, giving Hamming distance two.",
+      "options": []
+    },
+    {
+      "id": "dl-num-072",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What decimal quantity is encoded by the binary word 11101001 (base 2)?",
+      "answer": "233",
+      "explanation": "The set-bit weights sum to 128+64+32+8+1=233.",
+      "options": []
+    },
+    {
+      "id": "dl-num-073",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What is the decimal value of hexadecimal 5C.A (base 16)?",
+      "answer": "92.625",
+      "explanation": "5C (base 16)=92. The fractional digit A contributes 10/16=0.625, so the value is 92.625.",
+      "options": []
+    },
+    {
+      "id": "dl-num-074",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What decimal sum is encoded by adding BCD digits 7 and 8?",
+      "answer": "15",
+      "explanation": "The decimal digit values sum to 7+8=15. A two-digit BCD result is 0001 0101.",
+      "options": []
+    },
+    {
+      "id": "dl-num-075",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many distinct values can an 11-bit unsigned word encode?",
+      "answer": "2048",
+      "explanation": "An n-bit word has 2? patterns; 2^11=2048.",
+      "options": []
+    },
+    {
+      "id": "dl-num-076",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What is the value of the 8-bit two's-complement pattern 01100101?",
+      "answer": "101",
+      "explanation": "The sign bit is zero. The unsigned sum 64+32+4+1 equals 101.",
+      "options": []
+    },
+    {
+      "id": "dl-num-077",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Give the signed decimal interpretation of the 8-bit two's-complement word 10010111.",
+      "answer": "-105",
+      "explanation": "Unsigned value is 151. Subtract 256 for a negative two's-complement pattern: 151-256=-105.",
+      "options": []
+    },
+    {
+      "id": "dl-num-078",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What is 101101 (base 2) modulo 16?",
+      "answer": "13",
+      "explanation": "Modulo 16 is determined by the low four bits. 1101? equals 13.",
+      "options": []
+    },
+    {
+      "id": "dl-num-079",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many bits are required for 1000 distinct codewords?",
+      "answer": "10",
+      "explanation": "Nine bits provide 512 patterns; ten bits provide 1024, enough for 1000 codewords.",
+      "options": []
+    },
+    {
+      "id": "dl-num-080",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many invalid 4-bit patterns exist in 8421 BCD for a single decimal digit?",
+      "answer": "6",
+      "explanation": "Four bits have 16 patterns, but only ten encode decimal digits 0-9. Thus 16-10=6 patterns are invalid.",
+      "options": []
+    },
+    {
+      "id": "dl-num-081",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about positional radix representation are correct?",
+      "options": [
+        "A digit at position k has weight r^k",
+        "A radix-r digit ranges from 0 through r-1",
+        "Fractional positions have negative powers of the radix",
+        "The radix is unrelated to digit weights"
+      ],
+      "answer": [
+        "A digit at position k has weight r^k",
+        "A radix-r digit ranges from 0 through r-1",
+        "Fractional positions have negative powers of the radix"
+      ],
+      "explanation": "Positional notation weights digits by powers of the radix; positions right of the radix point use negative exponents."
+    },
+    {
+      "id": "dl-num-082",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about unsigned n-bit arithmetic are correct?",
+      "options": [
+        "The representable range is 0 through 2^n-1",
+        "Discarding carry-out implements modulo 2^n addition",
+        "Every bit pattern represents a negative value",
+        "There are 2^n distinct patterns"
+      ],
+      "answer": [
+        "The representable range is 0 through 2^n-1",
+        "Discarding carry-out implements modulo 2^n addition",
+        "There are 2^n distinct patterns"
+      ],
+      "explanation": "Unsigned n-bit words encode 2^n values. Keeping only n result bits yields arithmetic modulo 2^n."
+    },
+    {
+      "id": "dl-num-083",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about n-bit two's complement are correct?",
+      "options": [
+        "Range is -2^(n-1) through 2^(n-1)-1",
+        "There is one representation of zero",
+        "Negation can be formed by complementing and adding one",
+        "Positive and negative ranges have equal cardinality"
+      ],
+      "answer": [
+        "Range is -2^(n-1) through 2^(n-1)-1",
+        "There is one representation of zero",
+        "Negation can be formed by complementing and adding one"
+      ],
+      "explanation": "two's complement has one zero and an asymmetric range with one extra negative value. Negation uses bitwise complement plus one, modulo 2^n."
+    },
+    {
+      "id": "dl-num-084",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about one's-complement representation are correct?",
+      "options": [
+        "Negative values are bitwise complements of positive values",
+        "It has both positive and negative zero",
+        "End-around carry may be used in addition",
+        "It has the same unique-zero property as two's complement"
+      ],
+      "answer": [
+        "Negative values are bitwise complements of positive values",
+        "It has both positive and negative zero",
+        "End-around carry may be used in addition"
+      ],
+      "explanation": "one's complement complements bits, has two zeros, and uses end-around carry in arithmetic."
+    },
+    {
+      "id": "dl-num-085",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about sign-magnitude representation are correct?",
+      "options": [
+        "The most significant bit indicates sign",
+        "The remaining bits encode magnitude",
+        "It has positive and negative zero",
+        "Negation always means adding one to the pattern"
+      ],
+      "answer": [
+        "The most significant bit indicates sign",
+        "The remaining bits encode magnitude",
+        "It has positive and negative zero"
+      ],
+      "explanation": "Sign-magnitude separates sign and magnitude and therefore has two zeros. two's-complement negation is not its negation rule."
+    },
+    {
+      "id": "dl-num-086",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are valid 8421 BCD digit encodings?",
+      "options": [
+        "0000",
+        "1001",
+        "1010",
+        "0110"
+      ],
+      "answer": [
+        "0000",
+        "1001",
+        "0110"
+      ],
+      "explanation": "BCD uses 0000 through 1001 for decimal 0 through 9. 1010 is not a valid single decimal digit."
+    },
+    {
+      "id": "dl-num-087",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about Gray code are correct?",
+      "options": [
+        "Adjacent codewords differ in one bit",
+        "Binary-to-Gray conversion uses adjacent-bit XORs",
+        "Gray-to-binary decoding uses cumulative XOR",
+        "Gray codes are weighted positional numbers"
+      ],
+      "answer": [
+        "Adjacent codewords differ in one bit",
+        "Binary-to-Gray conversion uses adjacent-bit XORs",
+        "Gray-to-binary decoding uses cumulative XOR"
+      ],
+      "explanation": "Reflected Gray code has unit-distance adjacency. Conversion uses XOR operations; it is not a positional weighted representation."
+    },
+    {
+      "id": "dl-num-088",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about parity are correct?",
+      "options": [
+        "Even parity makes total one-count even",
+        "A single parity bit detects every odd number of bit flips",
+        "A parity check cannot locate an error bit",
+        "Two-bit flips preserve simple parity"
+      ],
+      "answer": [
+        "Even parity makes total one-count even",
+        "A parity check cannot locate an error bit",
+        "Two-bit flips preserve simple parity"
+      ],
+      "explanation": "Simple parity detects any odd number of flips but misses even-count flips and cannot identify error location."
+    },
+    {
+      "id": "dl-num-089",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which facts about Hamming distance are correct?",
+      "options": [
+        "It counts differing bit positions",
+        "Minimum distance d detects up to d-1 errors",
+        "Minimum distance d corrects up to floor((d-1)/2) errors",
+        "Distance is the number of zero bits"
+      ],
+      "answer": [
+        "It counts differing bit positions",
+        "Minimum distance d detects up to d-1 errors",
+        "Minimum distance d corrects up to floor((d-1)/2) errors"
+      ],
+      "explanation": "Hamming distance counts positions that differ. Minimum distance determines detection and correction bounds as stated."
+    },
+    {
+      "id": "dl-num-090",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which conversions preserve numeric value rather than reinterpreting a bit pattern?",
+      "options": [
+        "Converting 1011? to decimal 11",
+        "Converting 1011? to octal 13",
+        "Interpreting 11111111 as unsigned 255 versus signed -1",
+        "Converting hexadecimal 2A to decimal 42"
+      ],
+      "answer": [
+        "Converting 1011? to decimal 11",
+        "Converting 1011? to octal 13",
+        "Converting hexadecimal 2A to decimal 42"
+      ],
+      "explanation": "Base conversion preserves the represented nonnegative value. Signed versus unsigned interpretation changes the meaning assigned to the same bit pattern."
+    },
+    {
+      "id": "dl-num-091",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operations can cause fixed-width unsigned overflow?",
+      "options": [
+        "Adding two values whose sum exceeds 2^n-1",
+        "Multiplying values whose product exceeds 2^n-1",
+        "Adding zero to a representable value",
+        "Discarding high-order carry bits"
+      ],
+      "answer": [
+        "Adding two values whose sum exceeds 2^n-1",
+        "Multiplying values whose product exceeds 2^n-1",
+        "Discarding high-order carry bits"
+      ],
+      "explanation": "A result outside the n-bit range wraps modulo 2^n when high bits are discarded. Adding zero cannot overflow a valid value."
+    },
+    {
+      "id": "dl-num-092",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about sign extension are correct?",
+      "options": [
+        "It preserves a two's-complement value when width increases",
+        "It copies the sign bit into new high positions",
+        "It is different from zero extension for negative values",
+        "It always changes the numeric value"
+      ],
+      "answer": [
+        "It preserves a two's-complement value when width increases",
+        "It copies the sign bit into new high positions",
+        "It is different from zero extension for negative values"
+      ],
+      "explanation": "Sign extension replicates the sign bit and preserves value. Zero extension would change a negative two's-complement value."
+    },
+    {
+      "id": "dl-num-093",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about binary fractions are correct?",
+      "options": [
+        "The first bit right of the point has weight 1/2",
+        "The third bit right of the point has weight 1/8",
+        "Some decimal fractions have nonterminating binary expansions",
+        "Every finite decimal fraction has a finite binary expansion"
+      ],
+      "answer": [
+        "The first bit right of the point has weight 1/2",
+        "The third bit right of the point has weight 1/8",
+        "Some decimal fractions have nonterminating binary expansions"
+      ],
+      "explanation": "Binary fractional positions use powers 2^-1, 2^-2, etc. Fractions with factors other than 2 in their reduced denominator repeat in binary."
+    },
+    {
+      "id": "dl-num-094",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which properties hold for the full n-bit reflected Gray-code sequence?",
+      "options": [
+        "Every n-bit pattern appears exactly once",
+        "Consecutive codewords differ in one bit",
+        "The first and last codewords also differ in one bit",
+        "The code is a weighted positional notation"
+      ],
+      "answer": [
+        "Every n-bit pattern appears exactly once",
+        "Consecutive codewords differ in one bit",
+        "The first and last codewords also differ in one bit"
+      ],
+      "explanation": "Reflected Gray code enumerates all n-bit patterns once, with one-bit changes between neighbors; its cyclic endpoints also differ in one bit."
+    },
+    {
+      "id": "dl-num-095",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about hexadecimal are correct?",
+      "options": [
+        "FF (base 16) equals 255 decimal",
+        "A hexadecimal nibble has 16 possible values",
+        "A hexadecimal digit represents four binary bits",
+        "Hexadecimal uses digits 0-9 and A-F, each mapping to a nibble"
+      ],
+      "answer": [
+        "FF (base 16) equals 255 decimal",
+        "A hexadecimal digit represents four binary bits",
+        "Hexadecimal uses digits 0-9 and A-F, each mapping to a nibble"
+      ],
+      "explanation": "Hex digits 0 through F map to four-bit nibbles. FF (base 16) is 15*16+15=255; a nibble has 16 values."
+    },
+    {
+      "id": "dl-num-096",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are possible outcomes of a simple parity check?",
+      "options": [
+        "Detect an odd number of bit errors",
+        "Fail to detect two flipped bits",
+        "Identify the exact location of one flipped bit",
+        "Detect one flipped bit"
+      ],
+      "answer": [
+        "Detect an odd number of bit errors",
+        "Fail to detect two flipped bits",
+        "Detect one flipped bit"
+      ],
+      "explanation": "Parity changes when an odd number of bits flip, so it detects odd errors including one. It does not locate the error and misses even flips."
+    },
+    {
+      "id": "dl-num-097",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about BCD arithmetic are true?",
+      "options": [
+        "Each decimal digit is encoded separately",
+        "A nibble above 9 requires correction in ordinary 8421 BCD addition",
+        "BCD 1001 represents decimal 9",
+        "BCD 1010 represents decimal 10 as a valid single digit"
+      ],
+      "answer": [
+        "Each decimal digit is encoded separately",
+        "A nibble above 9 requires correction in ordinary 8421 BCD addition",
+        "BCD 1001 represents decimal 9"
+      ],
+      "explanation": "BCD encodes decimal digits individually. Values above nine are invalid nibbles and require correction; 1010 is not a valid digit."
+    },
+    {
+      "id": "dl-num-098",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about two's-complement overflow are correct?",
+      "options": [
+        "Adding same-sign operands can overflow",
+        "Adding opposite-sign operands cannot overflow",
+        "Carry-out alone is not a sufficient signed-overflow test",
+        "A positive plus positive result with sign bit 1 indicates overflow"
+      ],
+      "answer": [
+        "Adding same-sign operands can overflow",
+        "Adding opposite-sign operands cannot overflow",
+        "Carry-out alone is not a sufficient signed-overflow test",
+        "A positive plus positive result with sign bit 1 indicates overflow"
+      ],
+      "explanation": "Signed overflow occurs when same-sign operands produce the opposite sign. Opposite-sign addition stays within range; carry-out alone is not decisive."
+    },
+    {
+      "id": "dl-num-099",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which representations have two encodings for zero?",
+      "options": [
+        "Sign magnitude",
+        "one's complement",
+        "two's complement",
+        "Unsigned binary"
+      ],
+      "answer": [
+        "Sign magnitude",
+        "one's complement"
+      ],
+      "explanation": "Sign magnitude has -0; one's complement has all-zero and all-one zeros. two's complement and unsigned have a single zero."
+    },
+    {
+      "id": "dl-num-100",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about excess-3 code are correct?",
+      "options": [
+        "It is obtained by adding 3 to each decimal digit before binary encoding",
+        "Digit 0 maps to 0011",
+        "Digit 9 maps to 1100",
+        "It is a weighted 8421 code"
+      ],
+      "answer": [
+        "It is obtained by adding 3 to each decimal digit before binary encoding",
+        "Digit 0 maps to 0011",
+        "Digit 9 maps to 1100"
+      ],
+      "explanation": "Excess-3 encodes d as the 4-bit binary value d+3. It is a non-weighted, self-complementing decimal code."
+    }
+  ]
+}

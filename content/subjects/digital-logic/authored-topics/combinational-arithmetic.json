@@ -1,0 +1,1605 @@
+{
+  "topicIndex": 3,
+  "questions": [
+    {
+      "id": "dl-add-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For unsigned 7-bit addition of A=37 and B=53, what is the carry-out?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Add the operands: 37+53=90. The bit beyond the low seven-bit result 90 is carry-out 0."
+    },
+    {
+      "id": "dl-add-002",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The low seven bits of A=56 plus B=76 are requested. Give their unsigned decimal value.",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The total is 132; modulo 128, the seven-bit result is 132%128=4."
+    },
+    {
+      "id": "dl-add-003",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the unsigned 7-bit sum of 75 and 99 overflow its representable range? Answer 1 for yes, 0 for no.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A 7-bit unsigned value is at most 127. Since 75+99=174 exceeds 127, the overflow flag is 1."
+    },
+    {
+      "id": "dl-add-004",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is bit 6 (the most significant bit) of the 7-bit sum 94+122?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The low seven-bit result is 88, binary 1011000; its bit 6 is 1."
+    },
+    {
+      "id": "dl-add-005",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 1-bits occur in the low 7-bit result of 113+17?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The low result is 2, binary 0000010. Counting its set bits gives 1."
+    },
+    {
+      "id": "dl-add-006",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the 7-bit result of 4+40 odd or even? Answer 1 for odd, 0 for even.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "An integer is odd exactly when its least significant bit is 1. The low result 44 has bit 0 equal to 0."
+    },
+    {
+      "id": "dl-add-007",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the residue of 23+63 modulo 16?",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The full total is 86. Removing multiples of 16 leaves remainder 86%16=6."
+    },
+    {
+      "id": "dl-add-008",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When adding the low four bits of 42 and 86, what carry enters bit 4?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The low nibbles are 10 and 6. Their sum is 16, so the carry into bit 4 is 1."
+    },
+    {
+      "id": "dl-add-009",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the unsigned 7-bit sum of 61 and 109 modulo 128?",
+      "options": [
+        "42",
+        "43",
+        "41",
+        "44"
+      ],
+      "answer": [
+        "42"
+      ],
+      "explanation": "Fixed-width addition retains the low seven bits: (61+109) mod 128=42."
+    },
+    {
+      "id": "dl-add-010",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits are needed to represent the exact unsigned total 80+4=84?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "The exact sum is 84. Since 2^6 <= 84 < 2^7, it requires 7 bits."
+    },
+    {
+      "id": "dl-add-011",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Adding signed 8-bit values 45 and 91, what byte is stored?",
+      "options": [
+        "136",
+        "137",
+        "135",
+        "138"
+      ],
+      "answer": [
+        "136"
+      ],
+      "explanation": "The operands sum mathematically to 136. The adder retains the low byte, 136 (binary 10001000)."
+    },
+    {
+      "id": "dl-add-012",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For 8-bit two's-complement addition of 62 and 120, is signed overflow present?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Overflow occurs when the exact sum is outside [-128,127]. 182 is outside that range, so the overflow flag is 1."
+    },
+    {
+      "id": "dl-add-013",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Interpret the 8-bit sum of 79 and -107 as a signed value. What decimal value is stored?",
+      "options": [
+        "-28",
+        "-27",
+        "-29",
+        "-26"
+      ],
+      "answer": [
+        "-28"
+      ],
+      "explanation": "The stored byte is 228; because its sign bit is 1, its two's-complement value is -28."
+    },
+    {
+      "id": "dl-add-014",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the sign bit of the 8-bit sum of 96 and -78?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The low byte is 18, binary 00010010; the most significant bit is 0."
+    },
+    {
+      "id": "dl-add-015",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the encoded 8-bit sum of 113 and -49 equal zero?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The low-byte result is 64; it equals zero only if it were 0, so the zero flag is 0."
+    },
+    {
+      "id": "dl-add-016",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 1-bits are in the stored byte for -126+-20?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The stored byte is 01101110; it contains 5 set bits."
+    },
+    {
+      "id": "dl-add-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the stored byte for -109+9 odd? Answer 1 for odd and 0 for even.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The least significant bit of 156 is 0, which determines odd/even parity."
+    },
+    {
+      "id": "dl-add-018",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the unsigned carry-out from adding the raw bytes 164 and 38?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The raw unsigned total is 164+38=202; the carry beyond bit 7 is 0."
+    },
+    {
+      "id": "dl-add-019",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Do -75 and 67 have the same sign before addition?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Their sign bits are 1 and 0; they are different, giving 0."
+    },
+    {
+      "id": "dl-add-020",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the signed mathematical sum of -58 and 96 fit in 8-bit two's complement?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The legal signed range is -128 through 127. Exact sum 38 does fit; fit flag=1."
+    },
+    {
+      "id": "dl-add-021",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An 8-bit subtractor computes 91-28. What unsigned result byte is produced?",
+      "answer": [
+        "63"
+      ],
+      "explanation": "The result is modulo 256: 91-28=63, whose byte residue is 63.",
+      "options": [
+        "63",
+        "64",
+        "62",
+        "65"
+      ]
+    },
+    {
+      "id": "dl-add-022",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For unsigned subtraction 104-49, what is the borrow-out?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "A borrow is required exactly when minuend 104 is smaller than subtrahend 49; here borrow=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-add-023",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A subtractor reports carry=1 when no borrow occurs. For 117-70, what is carry-out?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "No borrow occurs iff 117>=70. Here 117 >= 70, so carry-out=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-add-024",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the most significant bit of the 8-bit result of 130-91?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "The byte result is 39, binary 00100111; its bit 7 is 0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-add-025",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is (143-112) modulo 16?",
+      "answer": [
+        "15"
+      ],
+      "explanation": "The low nibble is the residue modulo 16. 143-112 leaves 15.",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "17"
+      ]
+    },
+    {
+      "id": "dl-add-026",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many one-bits occur in the 8-bit subtraction result 156-133?",
+      "answer": [
+        "4"
+      ],
+      "explanation": "The byte result 23 is 00010111; its population count is 4.",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "dl-add-027",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is 169 less than 154 as unsigned integers?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "Unsigned comparison gives 169 >= 154; the less-than indicator is 0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-add-028",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the 8-bit two's-complement encoding of -175?",
+      "answer": [
+        "81"
+      ],
+      "explanation": "Negating 175 modulo 256 gives 256-175=81 (with zero represented as zero).",
+      "options": [
+        "81",
+        "82",
+        "80",
+        "83"
+      ]
+    },
+    {
+      "id": "dl-add-029",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does unsigned subtraction 195-196 require a borrow? Answer 1 for yes.",
+      "answer": [
+        "1"
+      ],
+      "explanation": "The minuend is 195 and the subtrahend is 196. Since 195<196, borrow=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-add-030",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits are needed to represent the unsigned magnitude |208-217|?",
+      "answer": [
+        "4"
+      ],
+      "explanation": "The magnitude is |208-217|=9. It requires 4 bits (one bit for zero).",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "dl-add-031",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A=17, B=42. What is the comparator output tuple (GT,EQ,LT)?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Since 17 is less than 42, the one-hot tuple is (0,0,1). Encode it as 1."
+    },
+    {
+      "id": "dl-add-032",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which unsigned input is larger for A=24, B=39? Answer 1 if A is larger, 0 if B is larger or equal.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "24 <= 39; hence the A-larger flag is 0. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-033",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is |A-B| for the comparator inputs 31 and 36?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The magnitude difference is |31-36|=5. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-034",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=38, B=33, is the equality output asserted?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Equality requires identical unsigned inputs. 38 != 33, so EQ=0."
+    },
+    {
+      "id": "dl-add-035",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=45, B=30, is the less-than output asserted?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Compare the values: 45 >= 30. Therefore LT=0."
+    },
+    {
+      "id": "dl-add-036",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the sign of A-B for A=52, B=27? Answer -1, 0, or 1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A-B=52-27=25, whose sign is 1. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-037",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits are needed to encode the larger of 59 and 24 in unsigned binary?",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The larger value is 59; its binary representation requires 6 bits."
+    },
+    {
+      "id": "dl-add-038",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the output code GT*4 + EQ*2 + LT for A=2, B=21?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Exactly one relation holds. The code is 0*4+0*2+1=1."
+    },
+    {
+      "id": "dl-add-039",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does A exceed B by at least 8 for A=9, B=18?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The difference A-B=-9; it is less than 8, so the indicator is 0."
+    },
+    {
+      "id": "dl-add-040",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the smaller unsigned value among 16 and 15?",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "17"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "The minimum of 16 and 15 is 15. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-041",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=57, B=103, what is the 8-bit propagate mask P=A XOR B?",
+      "options": [
+        "94",
+        "95",
+        "93",
+        "96"
+      ],
+      "answer": [
+        "94"
+      ],
+      "explanation": "Bitwise XOR sets P bits where inputs differ: 57 XOR 103=94."
+    },
+    {
+      "id": "dl-add-042",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=68, B=120, compute the 8-bit generate mask G=A AND B.",
+      "options": [
+        "64",
+        "65",
+        "63",
+        "66"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "AND is one only where both input bits are one; 68 AND 120=64."
+    },
+    {
+      "id": "dl-add-043",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=79, B=137, is the least-significant propagate bit P0 asserted?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "P0=A0 XOR B0. The least significant bits give 1 XOR 1=0."
+    },
+    {
+      "id": "dl-add-044",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=90, B=154, is the second-bit generate signal G1 asserted?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "G1=A1 AND B1. At bit one, A1=1, B1=1; their AND is 1."
+    },
+    {
+      "id": "dl-add-045",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many positions generate a carry directly in G=A AND B for 101 AND 171?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The generate mask is 33, binary 00100001; it contains 2 set bits."
+    },
+    {
+      "id": "dl-add-046",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many positions propagate an incoming carry in P=A XOR B for 112 XOR 188?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The propagate mask is 204, binary 11001100; it contains 4 set bits."
+    },
+    {
+      "id": "dl-add-047",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is P=A XOR B equal to 255 for 123, 205?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "P=182; it equals the all-ones 8-bit mask 255 only if every input bit differs, so the indicator is 0."
+    },
+    {
+      "id": "dl-add-048",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is P AND G for A=134, B=222?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For each bit, XOR and AND cannot both be one. Thus P AND G=88&134=0, namely zero."
+    },
+    {
+      "id": "dl-add-049",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "With Cin=0, what is the low-byte sum of A=145 and B=239?",
+      "options": [
+        "128",
+        "129",
+        "127",
+        "130"
+      ],
+      "answer": [
+        "128"
+      ],
+      "explanation": "The total is 145+239+0=384; retaining eight bits gives 128."
+    },
+    {
+      "id": "dl-add-050",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "With Cin=0, what carry-out results from adding A=156 and B=0 in eight bits?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The full sum is 156; the carry beyond bit 7 is 0."
+    },
+    {
+      "id": "dl-add-051",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the carry-out of a 7-bit addition A=49, B=86, Cin=0?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The full total 49+86+0=135 has carry 1 beyond 7 bits."
+    },
+    {
+      "id": "dl-add-052",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the 7-bit sum of A=58, B=101, Cin=1?",
+      "options": [
+        "32",
+        "33",
+        "31",
+        "34"
+      ],
+      "answer": [
+        "32"
+      ],
+      "explanation": "The low seven bits of 160 are 32. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-053",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is bit zero of the 7-bit sum 67+116+0?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The result 55 has least significant bit 1."
+    },
+    {
+      "id": "dl-add-054",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the most significant result bit (bit six) for 76+3+1 in seven bits?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The low-seven-bit result is 1010000; bit six is 1."
+    },
+    {
+      "id": "dl-add-055",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many one-bits are in the low-seven-bit sum 85+18+0?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The result is 1100111; its population count is 5."
+    },
+    {
+      "id": "dl-add-056",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the low-seven-bit sum 0 even? Answer 1 for yes, 0 for no.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The least significant bit of 0 is 0; the value is even iff that bit is zero."
+    },
+    {
+      "id": "dl-add-057",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the residue of 103+48+0 modulo 16?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Reducing the full total 151 modulo 16 gives 7."
+    },
+    {
+      "id": "dl-add-058",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What carry enters bit four when adding the low nibbles of 112 and 63 with Cin=1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Low nibbles sum to 16; dividing by 16 gives carry 1."
+    },
+    {
+      "id": "dl-add-059",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the 7-bit addition 121+78+0 require an unsigned overflow bit?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A carry beyond the seven retained bits is 1; that is the unsigned overflow bit."
+    },
+    {
+      "id": "dl-add-060",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits are required for the exact unsigned total 96?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Since 2^6 <= 96 < 2^7, the exact total needs 7 bits."
+    },
+    {
+      "id": "dl-add-061",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Valid BCD digits 0 and 3 are added. What is their decimal sum?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The decimal digits add directly: 0+3=3. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-062",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What corrected BCD ones digit results from 1+4?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The digit sum is 5; the ones digit is 5%10=5."
+    },
+    {
+      "id": "dl-add-063",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does BCD correction add 0110 to the raw nibble for 2+5?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The digit sum is 7. BCD correction is required exactly when the sum exceeds 9, so flag=0."
+    },
+    {
+      "id": "dl-add-064",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What decimal carry goes to the tens digit when adding BCD 3+6?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The sum 9 is below 10, so the tens carry is 0."
+    },
+    {
+      "id": "dl-add-065",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What decimal value does the corrected ones digit have for 4+7?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The corrected BCD ones digit is 1; its 4-bit representation is 0001."
+    },
+    {
+      "id": "dl-add-066",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many decimal digits are in the result of BCD addition 5+8?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Their sum is 13, which has 2 decimal digits."
+    },
+    {
+      "id": "dl-add-067",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the raw binary nibble sum before BCD correction for digit inputs 6 and 9?",
+      "options": [
+        "15",
+        "16",
+        "14",
+        "17"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "Treating the digit values as binary integers gives 6+9=15 before any BCD correction."
+    },
+    {
+      "id": "dl-add-068",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What value is added for BCD correction when 7+0 needs it?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Add 6 only if the digit sum exceeds 9. Here sum=7, so correction value=0."
+    },
+    {
+      "id": "dl-add-069",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What corrected packed-BCD byte represents the decimal result 9?",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "11"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "The tens digit is 0 and the ones digit is 9; packed BCD is 0x09."
+    },
+    {
+      "id": "dl-add-070",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the 4-bit sum nibble after BCD correction for 9+2?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Correction, when needed, leaves the corrected ones digit 1, encoded as 0001."
+    },
+    {
+      "id": "dl-add-071",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 6-bit adder-subtractor has A=19, B=11, M=0. What is its 6-bit output?",
+      "answer": [
+        "30"
+      ],
+      "explanation": "M=0 gives A+B. The circuit computes 19+11+0; retaining six bits produces 30.",
+      "options": [
+        "30",
+        "31",
+        "29",
+        "32"
+      ]
+    },
+    {
+      "id": "dl-add-072",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=26, B=20, M=1, what value is presented to the B-side XOR bank (B XOR M)?",
+      "answer": [
+        "43"
+      ],
+      "explanation": "Each B bit is complemented only when M=1. Effective B=~20 mod 64=43.",
+      "options": [
+        "43",
+        "44",
+        "42",
+        "45"
+      ]
+    },
+    {
+      "id": "dl-add-073",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What carry-in is applied by the adder-subtractor when M=0?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "The control is wired directly to Cin, so Cin=M=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-add-074",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the carry-out of the 6-bit adder-subtractor for A=40, B=38, M=1?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "Compute A+(B XOR M)+M=40+25+1=66; the carry beyond bit 5 is 1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-add-075",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Interpret the 6-bit output of A=47, B=47, M=0 as two's complement. What signed value is stored?",
+      "answer": [
+        "30"
+      ],
+      "explanation": "The output bits encode 30; as a signed 6-bit value this is 30.",
+      "options": [
+        "30",
+        "31",
+        "29",
+        "32"
+      ]
+    },
+    {
+      "id": "dl-add-076",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is bit five of the 6-bit output for A=54, B=56, M=1?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "The output is 111110; its sign/most significant bit is 1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-add-077",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ones appear in the output word from A=61, B=1, M=0?",
+      "answer": [
+        "5"
+      ],
+      "explanation": "The six-bit result is 111110, with 5 set bits.",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ]
+    },
+    {
+      "id": "dl-add-078",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the output modulo 8 for A=4, B=10, M=1?",
+      "answer": [
+        "2"
+      ],
+      "explanation": "The output is 58; its low three bits represent 58%8=2.",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ]
+    },
+    {
+      "id": "dl-add-079",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does mode M=0 select addition or subtraction? Answer 1 for subtraction, 0 for addition.",
+      "answer": [
+        "0"
+      ],
+      "explanation": "M=0 selects A+B and M=1 selects A-B. Therefore this mode's subtract flag is 0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-add-080",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the selected operation A - B, what is the low 6-bit result?",
+      "answer": [
+        "54"
+      ],
+      "explanation": "The circuit performs 18 - 28 modulo 64, yielding 54.",
+      "options": [
+        "54",
+        "55",
+        "53",
+        "56"
+      ]
+    },
+    {
+      "id": "dl-add-081",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For unsigned A=11, B=23, what is the GT comparator output?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "11 <= 23; thus GT=0. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-082",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For unsigned A=16, B=30, what is the EQ comparator output?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The inputs are different, so EQ=0. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-083",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For unsigned A=21, B=5, what is the LT comparator output?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "21 >= 5; therefore LT=0. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-084",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits are needed to write the larger of 26 and 12 in binary?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The larger input is 26; binary 11010 uses 5 bits."
+    },
+    {
+      "id": "dl-add-085",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the magnitude difference between 31 and 19?",
+      "options": [
+        "12",
+        "13",
+        "11",
+        "14"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "The absolute difference is |31-19|=12. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-086",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the signed result A-B for 4-26?",
+      "options": [
+        "-22",
+        "-21",
+        "-23",
+        "-20"
+      ],
+      "answer": [
+        "-22"
+      ],
+      "explanation": "Subtracting gives 4-26=-22. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-087",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the smaller input value among 9 and 1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The comparator orders 9 and 1; the smaller is 1."
+    },
+    {
+      "id": "dl-add-088",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many set bits are in the 5-bit encoding of the larger of 14 and 8?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The larger value 14 is 01110 in five bits, containing 3 ones."
+    },
+    {
+      "id": "dl-add-089",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Are the two unsigned inputs 19 and 15 adjacent integers?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Their absolute difference is 4; adjacent integers differ by exactly one."
+    },
+    {
+      "id": "dl-add-090",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the value of GT+EQ+LT for A=24, B=22?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Exactly one of greater, equal, or less holds for any integer pair, so GT+EQ+LT=1."
+    },
+    {
+      "id": "dl-add-091",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 4-bit adder receives A=1, B=9, Cin=0. What sum nibble is produced?",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "12"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "The total is 1+9+0=10; low four bits give 10."
+    },
+    {
+      "id": "dl-add-092",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the carry-out from A=6+0+Cin 1 in a 4-bit adder?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The full total 7 is 0*16+7, so Cout=0. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-093",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is bit zero of the 4-bit sum for 11+7+0?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The sum nibble is 0010; bit zero is 0. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-094",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the most significant bit of the 4-bit sum 0+14+1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The low nibble is 1111; bit three is 1. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-095",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many one-bits are in the 4-bit sum of 5, 5, and 0?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The result 1010 has 2 set bits. This result follows from the stated fixed-width arithmetic/comparison rule, with the operands interpreted exactly as specified."
+    },
+    {
+      "id": "dl-add-096",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the low 4-bit sum of 10+12+1 odd?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The low bit is 1; a binary integer is odd iff that bit is one."
+    },
+    {
+      "id": "dl-add-097",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the full unsigned total before truncating the 4-bit result?",
+      "options": [
+        "18",
+        "19",
+        "17",
+        "20"
+      ],
+      "answer": [
+        "18"
+      ],
+      "explanation": "Adding all three inputs gives 15+3+0=18."
+    },
+    {
+      "id": "dl-add-098",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What are the lowest three result bits of 4+10+1 modulo 8?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Modulo 8 keeps the low three bits: 15%8=7. Keeping the low three bits is equivalent to reducing modulo 8."
+    },
+    {
+      "id": "dl-add-099",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bits are required to encode exact sum 10 as unsigned binary?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Since 2^3 <= 10 < 2^4, exact sum uses 4 bits."
+    },
+    {
+      "id": "dl-add-100",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the 4-bit adder produce a nonzero carry-out for inputs 14, 8, 1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Carry-out is one exactly when total >=16. Here total 23 is at least 16, so the output is 1."
+    }
+  ]
+}

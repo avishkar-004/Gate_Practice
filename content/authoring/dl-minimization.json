@@ -1,0 +1,1487 @@
+{
+  "topicIndex": 2,
+  "questions": [
+    {
+      "id": "dl-min-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Using variable order A,B,C with A as the most significant bit, what is minterm m5?",
+      "options": [
+        "AB'C",
+        "A'BC",
+        "ABC'",
+        "A'B'C"
+      ],
+      "answer": [
+        "AB'C"
+      ],
+      "explanation": "Index 5 is binary 101, so A=1, B=0, C=1. The minterm is AB'C."
+    },
+    {
+      "id": "dl-min-002",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For variables A,B,C with A most significant, what is maxterm M5?",
+      "options": [
+        "A'+B+C'",
+        "A+B'+C",
+        "A'+B'+C",
+        "A+B+C"
+      ],
+      "answer": [
+        "A'+B+C'"
+      ],
+      "explanation": "Index 5 is 101. A maxterm is zero on this row: complement variables assigned 1 and leave variables assigned 0 uncomplemented, giving A'+B+C'."
+    },
+    {
+      "id": "dl-min-003",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For F(A,B,C) with on-set minterms {1,3,5,7}, what is the simplest expression?",
+      "options": [
+        "C",
+        "C'",
+        "A",
+        "B"
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "Minterm indices 1,3,5,7 are exactly the rows where the least-significant variable C is one. Hence F=C."
+    },
+    {
+      "id": "dl-min-004",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The on-set minterms of F(A,B,C) are {0,2,4,6}. Which single literal describes F?",
+      "options": [
+        "C'",
+        "C",
+        "A'",
+        "B'"
+      ],
+      "answer": [
+        "C'"
+      ],
+      "explanation": "These even indices have C=0 and include every A,B combination. Therefore F=C'."
+    },
+    {
+      "id": "dl-min-005",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "F(A,B,C) is zero at indices {1,3,5,7}. What is its simplest expression?",
+      "options": [
+        "C'",
+        "C",
+        "A",
+        "B"
+      ],
+      "answer": [
+        "C'"
+      ],
+      "explanation": "The listed maxterms specify zeros at indices with C=1. The function is therefore one when C=0, so F=C'."
+    },
+    {
+      "id": "dl-min-006",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "F(A,B,C) is zero at indices {0,2,4,6}. Which literal describes its on-set?",
+      "options": [
+        "C",
+        "C'",
+        "A'",
+        "B"
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "The function is zero for all rows with C=0 and one for rows with C=1. Thus F=C."
+    },
+    {
+      "id": "dl-min-007",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A group of eight adjacent 1-cells in a 4-variable K-map simplifies to a term containing how many literals?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A group of 2^3=8 eliminates three varying variables, leaving one of the four variables as a literal."
+    },
+    {
+      "id": "dl-min-008",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A group of four adjacent cells in a 4-variable K-map leaves how many literals?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A group of four eliminates log2(4)=2 variables. Two of the four variables remain constant and appear in the implicant."
+    },
+    {
+      "id": "dl-min-009",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a standard 4-variable K-map, what is the Gray-code order of columns?",
+      "options": [
+        "00, 01, 11, 10",
+        "00, 01, 10, 11",
+        "00, 10, 01, 11",
+        "00, 11, 01, 10"
+      ],
+      "answer": [
+        "00, 01, 11, 10"
+      ],
+      "explanation": "Gray ordering places adjacent columns at Hamming distance one; the sequence 00,01,11,10 satisfies this cyclic adjacency."
+    },
+    {
+      "id": "dl-min-010",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which K-map cells are adjacent across the left and right edges?",
+      "options": [
+        "They are adjacent by wrap-around",
+        "They are not adjacent",
+        "Only diagonal cells are adjacent",
+        "Only if they share a minterm number"
+      ],
+      "answer": [
+        "They are adjacent by wrap-around"
+      ],
+      "explanation": "K-map edges wrap around because the Gray-code sequence is cyclic. Opposite edge cells differ in one variable and are adjacent."
+    },
+    {
+      "id": "dl-min-011",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A group of two K-map cells differs only in variable D. Which variable is eliminated from their product term?",
+      "options": [
+        "D",
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "The two minterms differ in D while all other variables stay fixed. Combining them removes D from the implicant."
+    },
+    {
+      "id": "dl-min-012",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A Boolean function has minterms 0,1,2,3 for three variables A,B,C. Its simplified form is:",
+      "options": [
+        "A'",
+        "A",
+        "B'",
+        "C'"
+      ],
+      "answer": [
+        "A'"
+      ],
+      "explanation": "Minterms 0, 1, 2, and 3 are exactly the rows with A=0, regardless of B or C. Therefore the function simplifies to A'."
+    },
+    {
+      "id": "dl-min-013",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Boolean function has minterms 4,5,6,7 for A,B,C. Its simplified form is:",
+      "options": [
+        "A",
+        "A'",
+        "B",
+        "C"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "Indices 4 through 7 have A=1 for every combination of B,C, so the function simplifies to A."
+    },
+    {
+      "id": "dl-min-014",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a K-map, four 1-cells form a rectangle and two cells overlap another valid group. Is the overlap allowed?",
+      "options": [
+        "Yes, groups may overlap when it helps cover required 1-cells",
+        "No, every cell must appear in exactly one group",
+        "Only for don't-care cells",
+        "Only in POS minimization"
+      ],
+      "answer": [
+        "Yes, groups may overlap when it helps cover required 1-cells"
+      ],
+      "explanation": "K-map groups may overlap. The goal is a minimum cover, and overlapping can combine cells into larger implicants."
+    },
+    {
+      "id": "dl-min-015",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A don't-care input combination in minimization may be treated as:",
+      "options": [
+        "0 or 1, whichever helps simplify",
+        "always 0",
+        "always 1",
+        "a required output that must be covered"
+      ],
+      "answer": [
+        "0 or 1, whichever helps simplify"
+      ],
+      "explanation": "A don't-care imposes no required output. It can be assigned either value to produce a simpler implementation."
+    },
+    {
+      "id": "dl-min-016",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When minimizing an SOP using a K-map, which cells must be covered?",
+      "options": [
+        "All required 1-cells",
+        "All 0-cells",
+        "Only don't-care cells",
+        "Every cell exactly once"
+      ],
+      "answer": [
+        "All required 1-cells"
+      ],
+      "explanation": "An SOP must cover the required 1-minterms and exclude required zeros. Don't-cares can be included when they help form larger groups."
+    },
+    {
+      "id": "dl-min-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When minimizing a POS using a K-map, which cells are grouped?",
+      "options": [
+        "Required 0-cells",
+        "Required 1-cells only",
+        "Don't-care cells only",
+        "Every cell exactly once"
+      ],
+      "answer": [
+        "Required 0-cells"
+      ],
+      "explanation": "A POS expression is formed by grouping zeros into sum terms. Don't-cares can be used as needed to enlarge groups."
+    },
+    {
+      "id": "dl-min-018",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An implicant that cannot be combined into a larger implicant is called a:",
+      "options": [
+        "prime implicant",
+        "minterm index",
+        "maxterm index",
+        "literal complement"
+      ],
+      "answer": [
+        "prime implicant"
+      ],
+      "explanation": "A prime implicant is an implicant that cannot be expanded to cover additional adjacent required 1-cells without including a zero."
+    },
+    {
+      "id": "dl-min-019",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A prime implicant covers a minterm that no other prime implicant covers. It is:",
+      "options": [
+        "essential",
+        "redundant",
+        "a don't-care",
+        "a maxterm"
+      ],
+      "answer": [
+        "essential"
+      ],
+      "explanation": "That minterm can only be covered by this prime implicant, forcing the implicant into every valid minimum cover."
+    },
+    {
+      "id": "dl-min-020",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In Quine-McCluskey minimization, two terms can combine directly when they:",
+      "options": [
+        "differ in exactly one bit and have matching dash positions",
+        "differ in two or more bits",
+        "have different numbers of variables",
+        "contain complementary literals in any positions"
+      ],
+      "answer": [
+        "differ in exactly one bit and have matching dash positions"
+      ],
+      "explanation": "Terms combine when they differ in one specified bit and agree elsewhere; the differing bit becomes a dash."
+    },
+    {
+      "id": "dl-min-021",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Combining minterms 1010 and 1011 in the tabular method gives:",
+      "options": [
+        "101-",
+        "10-1",
+        "1-10",
+        "-010"
+      ],
+      "answer": [
+        "101-"
+      ],
+      "explanation": "The terms differ only in the last bit. Replacing that position by a dash gives 101-."
+    },
+    {
+      "id": "dl-min-022",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many literals remain after combining adjacent minterms 1010 and 1011?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The combined term 101- fixes three bit positions and eliminates the one differing position, leaving three literals."
+    },
+    {
+      "id": "dl-min-023",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many minterms are represented by implicant 1-0- for four variables?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Two dash positions are free, so the implicant covers 2^2=4 minterms."
+    },
+    {
+      "id": "dl-min-024",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A four-variable K-map group of 16 cells represents which function?",
+      "options": [
+        "1",
+        "0",
+        "A+B",
+        "A'B"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The group covers every input combination, so the function is constantly one and has no remaining literals."
+    },
+    {
+      "id": "dl-min-025",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A single 1-cell in a 4-variable K-map corresponds to an implicant with:",
+      "options": [
+        "4 literals",
+        "3 literals",
+        "2 literals",
+        "0 literals"
+      ],
+      "answer": [
+        "4 literals"
+      ],
+      "explanation": "A single minterm fixes all four variables, so its product term contains four literals."
+    },
+    {
+      "id": "dl-min-026",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The on-set of F(A,B,C,D) is {0,1,2,3,8,9,10,11}. What is the simplification?",
+      "options": [
+        "B'",
+        "B",
+        "A'",
+        "D'"
+      ],
+      "answer": [
+        "B'"
+      ],
+      "explanation": "These indices have B=0 while A,C,D vary over all values. The eight-cell group simplifies to B'."
+    },
+    {
+      "id": "dl-min-027",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the on-set {0,2,8,10} in variable order A,B,C,D, which term represents the four-cell group?",
+      "options": [
+        "B'D'",
+        "BD",
+        "A'C",
+        "AC'"
+      ],
+      "answer": [
+        "B'D'"
+      ],
+      "explanation": "The four indices 0000,0010,1000,1010 share B=0 and D=0; A and C vary. The implicant is B'D'."
+    },
+    {
+      "id": "dl-min-028",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about a prime implicant is correct?",
+      "options": [
+        "It cannot be enlarged while remaining an implicant",
+        "It must be essential",
+        "It always contains exactly one literal",
+        "It must include a don't-care"
+      ],
+      "answer": [
+        "It cannot be enlarged while remaining an implicant"
+      ],
+      "explanation": "A prime implicant is maximal: no literal can be removed to enlarge its covered region without including an off-set cell. Not every prime implicant is essential."
+    },
+    {
+      "id": "dl-min-029",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How is a function denoted using its required one-minterms and its don't-care set?",
+      "options": [
+        "F = sum(on-set minterms) with a separate d-list",
+        "F = product of on-set maxterms only",
+        "F = sum of off-set zero minterms",
+        "F = product of don't-cares only"
+      ],
+      "answer": [
+        "F = sum(on-set minterms) with a separate d-list"
+      ],
+      "explanation": "SOP notation lists required on-set minterms, and a separate d-list specifies combinations whose outputs are don't-cares."
+    },
+    {
+      "id": "dl-min-030",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which minimization objective is typical for two-level SOP form?",
+      "options": [
+        "Minimize product terms and total literals while covering all required 1s",
+        "Maximize the number of gates",
+        "Cover all zero minterms",
+        "Use every prime implicant"
+      ],
+      "answer": [
+        "Minimize product terms and total literals while covering all required 1s"
+      ],
+      "explanation": "A two-level SOP minimization seeks a low-cost cover of the on-set, usually minimizing product terms and then literal count."
+    },
+    {
+      "id": "dl-min-031",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For variables A,B,C, which term is obtained by grouping minterms 0,1,4,5?",
+      "options": [
+        "B'",
+        "B",
+        "A'",
+        "C"
+      ],
+      "answer": [
+        "B'"
+      ],
+      "explanation": "The indices 000,001,100,101 all have B=0 while A and C vary. Their four-cell implicant is B'."
+    },
+    {
+      "id": "dl-min-032",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For variables A,B,C, which term covers minterms 2,3,6,7?",
+      "options": [
+        "B",
+        "B'",
+        "A",
+        "C'"
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "These indices all have B=1, with A and C varying. The four minterms reduce to B."
+    },
+    {
+      "id": "dl-min-033",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A three-variable function contains every minterm from 0 through 7. Its minimized result is:",
+      "options": [
+        "1",
+        "0",
+        "A+B+C",
+        "ABC"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "All eight input combinations are in the on-set, so the function is constantly one."
+    },
+    {
+      "id": "dl-min-034",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For F(A,B,C) whose on-set is {0,2,5,7}, what is a minimum SOP?",
+      "options": [
+        "A'C' + AC",
+        "A'C + AC'",
+        "A+B+C",
+        "B'C' + BC"
+      ],
+      "answer": [
+        "A'C' + AC"
+      ],
+      "explanation": "Minterms 0 and 2 group to A'C'; minterms 5 and 7 group to AC. Their sum is the minimum SOP."
+    },
+    {
+      "id": "dl-min-035",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "F(A,B,C) is one at minterms {1,3,4,5,6,7}. What is its minimum expression?",
+      "options": [
+        "A+C",
+        "A'+C",
+        "A+B",
+        "B+C'"
+      ],
+      "answer": [
+        "A+C"
+      ],
+      "explanation": "Minterms 4 through 7 form implicant A. Minterms 1 and 3 pair as A'C. Their sum A+A'C simplifies to A+C."
+    },
+    {
+      "id": "dl-min-036",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The on-set of F(A,B,C) is {0,1,2,3,5,7}. Which expression is minimal?",
+      "options": [
+        "A'+C",
+        "A+C",
+        "A'+C'",
+        "B+C"
+      ],
+      "answer": [
+        "A'+C"
+      ],
+      "explanation": "The four minterms 0,1,2,3 form A'. Minterms 1,3,5,7 form C. The union is A'+C."
+    },
+    {
+      "id": "dl-min-037",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For on-set {1,3,7} and don't-care set {5} in F(A,B,C), what is the simplest implementation?",
+      "options": [
+        "C",
+        "A'C",
+        "AC",
+        "A+B"
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "Using the don't-care at 5, all four odd minterms 1,3,5,7 form a group. They share C=1, so F=C."
+    },
+    {
+      "id": "dl-min-038",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "F(A,B,C) has on-set {0,2,4} and don't-care {6}. What simplification uses the don't-care?",
+      "options": [
+        "C'",
+        "C",
+        "A'",
+        "B'"
+      ],
+      "answer": [
+        "C'"
+      ],
+      "explanation": "The don't-care 6 completes the even-index set 0,2,4,6, whose shared condition is C=0. Thus F=C'."
+    },
+    {
+      "id": "dl-min-039",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a K-map, a group containing cells at both extreme edges is valid because:",
+      "options": [
+        "The map wraps around in Gray-code order",
+        "Corners are always don't-cares",
+        "Only corners may be grouped",
+        "Variables are ignored at boundaries"
+      ],
+      "answer": [
+        "The map wraps around in Gray-code order"
+      ],
+      "explanation": "The Gray-code ordering is cyclic, making opposite edges adjacent. A wrap-around group is valid when all cells are adjacent under this rule."
+    },
+    {
+      "id": "dl-min-040",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A prime implicant covers minterms 1,3,5,7 in a three-variable map. Which literal is fixed?",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "No variable"
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "Indices 1,3,5,7 are the odd binary indices, all having least-significant bit C=1. The implicant is C."
+    },
+    {
+      "id": "dl-min-041",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A product term A'C covers which minterms in variable order A,B,C?",
+      "options": [
+        "1 and 3",
+        "0 and 2",
+        "4 and 6",
+        "5 and 7"
+      ],
+      "answer": [
+        "1 and 3"
+      ],
+      "explanation": "A=0 and C=1 while B is free, giving 001 (m1) and 011 (m3)."
+    },
+    {
+      "id": "dl-min-042",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which minterms are covered by product term AB' in a three-variable function A,B,C?",
+      "options": [
+        "4 and 5",
+        "2 and 3",
+        "0 and 1",
+        "6 and 7"
+      ],
+      "answer": [
+        "4 and 5"
+      ],
+      "explanation": "A=1 and B=0 fix the first two bits as 10; C is free, yielding 100=m4 and 101=m5."
+    },
+    {
+      "id": "dl-min-043",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A K-map implicant is A'B. How many minterms does it cover for a 4-variable function A,B,C,D?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A and B are fixed while C and D are free. The term covers 2^2=4 minterms."
+    },
+    {
+      "id": "dl-min-044",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A four-variable implicant contains three literals. How many minterms does it cover?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "One variable is omitted and can take either value, so the implicant covers two minterms."
+    },
+    {
+      "id": "dl-min-045",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A four-variable implicant contains one literal. How many minterms does it cover?",
+      "options": [
+        "8",
+        "4",
+        "2",
+        "16"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "One literal fixes one variable; the other three are free, yielding 2^3=8 minterms."
+    },
+    {
+      "id": "dl-min-046",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function is specified by minterms {0,2,4,6} for A,B,C. Which canonical SOP is correct?",
+      "options": [
+        "A'B'C' + A'BC' + AB'C' + ABC'",
+        "A'B'C + A'BC + AB'C + ABC",
+        "A'B'C' + A'BC + AB'C' + ABC",
+        "A'B'C + A'BC' + AB'C + ABC'"
+      ],
+      "answer": [
+        "A'B'C' + A'BC' + AB'C' + ABC'"
+      ],
+      "explanation": "Write each index as ABC: 000,010,100,110. In each minterm C=0, while A and B vary, giving the listed canonical terms."
+    },
+    {
+      "id": "dl-min-047",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which maxterm is zero for input A=0,B=1,C=0?",
+      "options": [
+        "A+B'+C",
+        "A'+B+C'",
+        "A+B+C",
+        "A'+B'+C'"
+      ],
+      "answer": [
+        "A+B'+C"
+      ],
+      "explanation": "A maxterm is zero for its matching row: complement variables that are 1 and leave variables that are 0 uncomplemented. For 010 this is A+B'+C."
+    },
+    {
+      "id": "dl-min-048",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function has zeros at minterms 0 and 2 for variables A,B,C. Which POS expression is the product of corresponding maxterms?",
+      "options": [
+        "(A+B+C)(A+B'+C)",
+        "(A'+B'+C')(A'+B+C')",
+        "(A+B'+C)(A'+B+C)",
+        "A'+C"
+      ],
+      "answer": [
+        "(A+B+C)(A+B'+C)"
+      ],
+      "explanation": "Index 0 (000) gives maxterm A+B+C. Index 2 (010) gives A+B'+C. Their product is the canonical POS."
+    },
+    {
+      "id": "dl-min-049",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the Quine-McCluskey tabular minimizer, how are minterms first organized?",
+      "options": [
+        "number of 1 bits",
+        "number of 0 bits only",
+        "decimal magnitude alone",
+        "variable names alphabetically"
+      ],
+      "answer": [
+        "number of 1 bits"
+      ],
+      "explanation": "The Quine-McCluskey method groups minterms by their number of one bits, then compares neighboring groups for terms differing in one position."
+    },
+    {
+      "id": "dl-min-050",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A minterm 10110 is combined with 10010. What implicant results?",
+      "options": [
+        "10-10",
+        "1-110",
+        "101-0",
+        "-0110"
+      ],
+      "answer": [
+        "10-10"
+      ],
+      "explanation": "The binary terms differ only in the third position from the left (1 versus 0). Replacing that bit by a dash gives 10-10."
+    },
+    {
+      "id": "dl-min-051",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When two terms combine in Quine-McCluskey, what does the resulting dash represent?",
+      "options": [
+        "A variable that can be either 0 or 1",
+        "A required zero output",
+        "A don't-care minterm only",
+        "An invalid input combination"
+      ],
+      "answer": [
+        "A variable that can be either 0 or 1"
+      ],
+      "explanation": "A dash marks a bit position eliminated during combination. The implicant is independent of that variable, so either value is covered."
+    },
+    {
+      "id": "dl-min-052",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A prime implicant chart has a column covered by exactly one row. What does that imply?",
+      "options": [
+        "That prime implicant is essential",
+        "The minterm is a don't-care",
+        "The function is constant zero",
+        "The row can be removed"
+      ],
+      "answer": [
+        "That prime implicant is essential"
+      ],
+      "explanation": "A minterm covered by only one prime implicant forces that row into every valid cover, making it essential."
+    },
+    {
+      "id": "dl-min-053",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An essential prime implicant is selected. What can be removed from the chart?",
+      "options": [
+        "Columns for minterms it covers",
+        "Every other prime implicant",
+        "All don't-care columns only",
+        "The function output column"
+      ],
+      "answer": [
+        "Columns for minterms it covers"
+      ],
+      "explanation": "Once an essential implicant is chosen, all minterm columns it covers are satisfied and can be removed from further cover selection."
+    },
+    {
+      "id": "dl-min-054",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may a K-map solution use fewer groups than 1-cells?",
+      "options": [
+        "A group can cover multiple adjacent 1-cells",
+        "A group covers only one cell",
+        "Groups can cover zeros freely in SOP",
+        "Every group is one literal"
+      ],
+      "answer": [
+        "A group can cover multiple adjacent 1-cells"
+      ],
+      "explanation": "An implicant group of size 2,4,8, etc. covers multiple 1-minterms simultaneously, so the number of groups can be much smaller than the number of ones."
+    },
+    {
+      "id": "dl-min-055",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an SOP K-map, may a group include a required 0-cell?",
+      "options": [
+        "No",
+        "Yes, if the group has four cells",
+        "Only at a map boundary",
+        "Only when using POS"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "An SOP implicant must be one for every cell it covers. Including a required zero would make the expression incorrect."
+    },
+    {
+      "id": "dl-min-056",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A don't-care cell is not used in any group. Is the minimization necessarily invalid?",
+      "options": [
+        "No; don't-cares need not be covered",
+        "Yes; every cell must be covered",
+        "Yes; all don't-cares must be treated as 1",
+        "No; required 1-cells may also be omitted"
+      ],
+      "answer": [
+        "No; don't-cares need not be covered"
+      ],
+      "explanation": "Don't-care assignments are optional. Only specified on-set cells must be covered for SOP minimization."
+    },
+    {
+      "id": "dl-min-057",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A K-map group has size 2^k. How many variables are eliminated from the product term?",
+      "options": [
+        "k",
+        "2^k",
+        "n-k",
+        "n"
+      ],
+      "answer": [
+        "k"
+      ],
+      "explanation": "Each doubling of group size frees one variable. A group of 2^k cells therefore eliminates k variables."
+    },
+    {
+      "id": "dl-min-058",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 5-variable function is minimized with a K-map group of 16 cells. How many literals remain in each implicant?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Sixteen equals 2^4, so four of five variables vary within the group and are eliminated. One literal remains."
+    },
+    {
+      "id": "dl-min-059",
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 4-variable function has a group of 8 cells in a K-map. How many variables are eliminated?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "A group of eight is 2^3 cells, so three variables vary and disappear from the term."
+    },
+    {
+      "id": "dl-min-060",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A minimum SOP contains products AB and A'C. Which minterm condition is not covered by either product?",
+      "options": [
+        "A=1,B=0,C=0",
+        "A=1,B=1,C=0",
+        "A=0,B=0,C=1",
+        "A=0,B=1,C=1"
+      ],
+      "answer": [
+        "A=1,B=0,C=0"
+      ],
+      "explanation": "AB covers A=1,B=1 for either C. A'C covers A=0,C=1 for either B. The assignment 100 satisfies neither term."
+    },
+    {
+      "id": "dl-min-061",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many minterms does a 4-variable K-map group of 8 cells represent?",
+      "answer": "8",
+      "explanation": "The group contains eight cells by definition, corresponding to eight covered minterms."
+    },
+    {
+      "id": "dl-min-062",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 5-variable implicant covers 16 minterms. How many literal positions are eliminated?",
+      "answer": "4",
+      "explanation": "The implicant covers 2^4=16 assignments, so four variables are free and their literals are eliminated."
+    },
+    {
+      "id": "dl-min-063",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What decimal index corresponds to binary minterm code 1011?",
+      "answer": "11",
+      "explanation": "Binary 1011 has value 8+2+1=11, so it is minterm m11."
+    },
+    {
+      "id": "dl-min-064",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "What decimal minterm index corresponds to assignment 1110?",
+      "answer": "14",
+      "explanation": "The binary assignment 1110 equals 8+4+2=14."
+    },
+    {
+      "id": "dl-min-065",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many rows are in a complete truth table for five variables?",
+      "answer": "32",
+      "explanation": "There are 2^5=32 possible assignments to five Boolean variables."
+    },
+    {
+      "id": "dl-min-066",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "For a 4-variable implicant A'C, how many minterms are covered?",
+      "answer": "4",
+      "explanation": "A and C are fixed, while B and D are free. Two free variables give 2^2=4 minterms."
+    },
+    {
+      "id": "dl-min-067",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many cells are in a 4-variable Karnaugh map?",
+      "answer": "16",
+      "explanation": "A four-variable function has 2^4=16 input combinations, represented by 16 K-map cells."
+    },
+    {
+      "id": "dl-min-068",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "How many literals are in a minterm of a 4-variable function?",
+      "answer": "4",
+      "explanation": "A minterm fixes every variable, so it contains four literals for four variables."
+    },
+    {
+      "id": "dl-min-069",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 3-variable K-map group contains four cells. How many literals remain in its implicant?",
+      "answer": "1",
+      "explanation": "A group of four eliminates log2(4)=2 of the three variables, leaving one literal."
+    },
+    {
+      "id": "dl-min-070",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "Combining minterms 1011 and 1001 produces a term with how many literals?",
+      "answer": "3",
+      "explanation": "They differ in one position, producing 10-1. Three bit positions remain fixed, so there are three literals."
+    },
+    {
+      "id": "dl-min-071",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 4-variable K-map has 7 on-set minterms. How many input combinations are in the off-set?",
+      "answer": "9",
+      "explanation": "There are 16 combinations total and seven on-set rows. The remaining 16-7=9 rows are off-set zeros."
+    },
+    {
+      "id": "dl-min-072",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 5-variable function has 3 specified zeros and 2 don't-cares. How many required one minterms remain?",
+      "answer": "27",
+      "explanation": "There are 32 combinations. Removing 3 zeros and 2 don't-cares leaves 27 required ones."
+    },
+    {
+      "id": "dl-min-073",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A term in a 6-variable function has two literals. How many minterms does it cover?",
+      "answer": "16",
+      "explanation": "Four variables are omitted and free, so the term covers 2^4=16 minterms."
+    },
+    {
+      "id": "dl-min-074",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A Quine-McCluskey combination eliminates one bit position. How many literals does it remove?",
+      "answer": "1",
+      "explanation": "The differing bit becomes a dash, so exactly one variable literal is removed in each combination step."
+    },
+    {
+      "id": "dl-min-075",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "An implicant covers 32 minterms in a 6-variable function. How many literals remain?",
+      "answer": "1",
+      "explanation": "Thirty-two is 2^5, so five variables vary freely and one of the six variables remains fixed."
+    },
+    {
+      "id": "dl-min-076",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 4-variable minterm index is 13. What is its 4-bit binary assignment?",
+      "answer": "13",
+      "explanation": "The numeric value 13 in four-bit binary is 1101."
+    },
+    {
+      "id": "dl-min-077",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "An SOP cover has product terms with 2, 3, and 1 literals. What is its total literal count?",
+      "answer": "6",
+      "explanation": "Summing literals over the products gives 2+3+1=6."
+    },
+    {
+      "id": "dl-min-078",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 4-variable truth table has 11 output-one rows. How many maxterms occur in the canonical POS?",
+      "answer": "5",
+      "explanation": "Canonical POS has one maxterm for every zero row. With 16 rows and 11 ones, there are 16-11=5 zero rows."
+    },
+    {
+      "id": "dl-min-079",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A 4-variable truth table has 6 zero rows. How many minterms occur in its canonical SOP?",
+      "answer": "10",
+      "explanation": "Canonical SOP includes every one row. With 16 total rows and six zeros, there are ten minterms."
+    },
+    {
+      "id": "dl-min-080",
+      "type": "NAT",
+      "difficulty": "MODERATE",
+      "prompt": "A K-map group has size 2 in a 5-variable function. How many literals remain?",
+      "answer": "4",
+      "explanation": "A pair eliminates one varying variable from five, leaving four fixed literals."
+    },
+    {
+      "id": "dl-min-081",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about canonical SOP are correct?",
+      "options": [
+        "It contains one minterm for each on-set row",
+        "Every minterm contains every input variable",
+        "It can be derived directly from a truth table",
+        "It contains one maxterm for each zero row"
+      ],
+      "answer": [
+        "It contains one minterm for each on-set row",
+        "Every minterm contains every input variable",
+        "It can be derived directly from a truth table"
+      ],
+      "explanation": "Canonical SOP lists all minterms where the function is one; each minterm contains every variable. Maxterms for zero rows form canonical POS."
+    },
+    {
+      "id": "dl-min-082",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about canonical POS are correct?",
+      "options": [
+        "It contains one maxterm for each zero row",
+        "Each maxterm contains every variable",
+        "It can be read from the function off-set",
+        "It is a sum of minterms"
+      ],
+      "answer": [
+        "It contains one maxterm for each zero row",
+        "Each maxterm contains every variable",
+        "It can be read from the function off-set"
+      ],
+      "explanation": "Canonical POS is the product of maxterms corresponding to zero rows. A maxterm is a sum containing every variable."
+    },
+    {
+      "id": "dl-min-083",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which facts about Karnaugh-map adjacency are correct?",
+      "options": [
+        "Adjacent cells differ in one variable",
+        "Opposite edges may be adjacent",
+        "Diagonal cells are not ordinary adjacency",
+        "Cell numbering is usually Gray ordered"
+      ],
+      "answer": [
+        "Adjacent cells differ in one variable",
+        "Opposite edges may be adjacent",
+        "Diagonal cells are not ordinary adjacency",
+        "Cell numbering is usually Gray ordered"
+      ],
+      "explanation": "K-maps use Gray ordering and wrap at edges so adjacent cells differ in one variable. Diagonal cells differ in more than one variable."
+    },
+    {
+      "id": "dl-min-084",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which group sizes are valid in a standard K-map minimization?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "6"
+      ],
+      "answer": [
+        "1",
+        "2",
+        "4"
+      ],
+      "explanation": "Groups must contain powers of two cells: 1, 2, 4, 8, and so on. A group of six is not valid."
+    },
+    {
+      "id": "dl-min-085",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which properties characterize an essential prime implicant?",
+      "options": [
+        "It covers at least one required minterm no other prime implicant covers",
+        "It must be included in every complete cover",
+        "It is maximal with respect to expansion",
+        "It always has the fewest literals"
+      ],
+      "answer": [
+        "It covers at least one required minterm no other prime implicant covers",
+        "It must be included in every complete cover",
+        "It is maximal with respect to expansion"
+      ],
+      "explanation": "An essential prime implicant uniquely covers a required minterm and is maximal. It need not have the fewest literals overall."
+    },
+    {
+      "id": "dl-min-086",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which uses of don't-care terms are valid?",
+      "options": [
+        "Include one in a group to enlarge an implicant",
+        "Ignore one if it does not help",
+        "Treat it as either 0 or 1 for minimization",
+        "Require it to be covered in every SOP"
+      ],
+      "answer": [
+        "Include one in a group to enlarge an implicant",
+        "Ignore one if it does not help",
+        "Treat it as either 0 or 1 for minimization"
+      ],
+      "explanation": "Don't-cares may be assigned whichever value simplifies the implementation, or left unused. They are not required to be covered."
+    },
+    {
+      "id": "dl-min-087",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about Quine-McCluskey are correct?",
+      "options": [
+        "It combines terms differing in one bit",
+        "A differing bit becomes a dash",
+        "Terms are grouped by number of ones in an iteration",
+        "It cannot handle don't-cares"
+      ],
+      "answer": [
+        "It combines terms differing in one bit",
+        "A differing bit becomes a dash",
+        "Terms are grouped by number of ones in an iteration"
+      ],
+      "explanation": "The tabular method groups by one-count and combines terms differing in one position. Don't-care terms can participate in combinations."
+    },
+    {
+      "id": "dl-min-088",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about SOP minimization are correct?",
+      "options": [
+        "Required one cells must be covered",
+        "Groups may overlap",
+        "A group cannot include a required zero",
+        "A don't-care may help enlarge a group"
+      ],
+      "answer": [
+        "Required one cells must be covered",
+        "Groups may overlap",
+        "A group cannot include a required zero",
+        "A don't-care may help enlarge a group"
+      ],
+      "explanation": "An SOP cover must include every required one and no required zero. Overlap is allowed, and don't-cares may be used."
+    },
+    {
+      "id": "dl-min-089",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about POS minimization are correct?",
+      "options": [
+        "Required zero cells are grouped",
+        "A group of zeros yields a sum term",
+        "Don't-cares may be used to enlarge zero groups",
+        "A required one may be included in a zero group"
+      ],
+      "answer": [
+        "Required zero cells are grouped",
+        "A group of zeros yields a sum term",
+        "Don't-cares may be used to enlarge zero groups"
+      ],
+      "explanation": "POS minimization groups zeros into maxterm factors and may use don't-cares. Including a required one would be incorrect."
+    },
+    {
+      "id": "dl-min-090",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about implicant size and literals are correct?",
+      "options": [
+        "A group of 2^k cells removes k literals",
+        "A larger valid group never has more literals than a contained smaller group",
+        "A group covering all cells represents constant 1",
+        "A singleton minterm removes all literals"
+      ],
+      "answer": [
+        "A group of 2^k cells removes k literals",
+        "A larger valid group never has more literals than a contained smaller group",
+        "A group covering all cells represents constant 1"
+      ],
+      "explanation": "Each doubling frees one variable. The full map reduces to 1, while a singleton fixes all variables and removes none."
+    },
+    {
+      "id": "dl-min-091",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which Boolean functions are represented by the on-set minterms 0,1,4,5 for A,B,C?",
+      "options": [
+        "B'",
+        "A'C' + AC",
+        "A'C + AC'",
+        "A=0 or B=0"
+      ],
+      "answer": [
+        "B'",
+        "A=0 or B=0"
+      ],
+      "explanation": "Indices 000,001,100,101 share B=0 while A and C vary, so the function is B'. The expression ?A=0 or B=0? is not equivalent."
+    },
+    {
+      "id": "dl-min-092",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expressions are equivalent to the function whose on-set is {1,3,5,7} for variables A,B,C?",
+      "options": [
+        "C",
+        "A'C + AC",
+        "C(A+A')",
+        "A+B+C"
+      ],
+      "answer": [
+        "C",
+        "A'C + AC",
+        "C(A+A')"
+      ],
+      "explanation": "All listed first three forms reduce to C. The OR of all variables is one for some C=0 rows and is not equivalent."
+    },
+    {
+      "id": "dl-min-093",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about Gray ordering in a K-map are correct?",
+      "options": [
+        "Adjacent row labels differ in one bit",
+        "Adjacent column labels differ in one bit",
+        "The first and last labels in a row/column order are adjacent",
+        "Ordinary binary ordering is always used"
+      ],
+      "answer": [
+        "Adjacent row labels differ in one bit",
+        "Adjacent column labels differ in one bit",
+        "The first and last labels in a row/column order are adjacent"
+      ],
+      "explanation": "Gray order provides one-bit adjacency, including wraparound between first and last labels. Ordinary binary order would break adjacency."
+    },
+    {
+      "id": "dl-min-094",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which tasks can be performed from a prime implicant chart?",
+      "options": [
+        "Identify essential prime implicants",
+        "Find uncovered minterms after essentials",
+        "Select additional implicants to cover the remainder",
+        "Determine output values of don't-cares as mandatory"
+      ],
+      "answer": [
+        "Identify essential prime implicants",
+        "Find uncovered minterms after essentials",
+        "Select additional implicants to cover the remainder"
+      ],
+      "explanation": "The chart records which primes cover which required minterms, enabling essential selection and residual cover search. Don't-cares are optional."
+    },
+    {
+      "id": "dl-min-095",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about K-map grouping are true?",
+      "options": [
+        "A group may wrap across an edge",
+        "A group may overlap another group",
+        "Every group must be rectangular in the Gray map",
+        "A group may have an odd number of cells"
+      ],
+      "answer": [
+        "A group may wrap across an edge",
+        "A group may overlap another group",
+        "Every group must be rectangular in the Gray map"
+      ],
+      "explanation": "Valid groups are rectangular powers of two under Gray adjacency and may wrap or overlap. Odd non-power-of-two sizes are invalid."
+    },
+    {
+      "id": "dl-min-096",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which are valid ways to represent a fully specified Boolean function?",
+      "options": [
+        "Truth table",
+        "Canonical SOP",
+        "Canonical POS",
+        "A list of only its don't-care terms"
+      ],
+      "answer": [
+        "Truth table",
+        "Canonical SOP",
+        "Canonical POS"
+      ],
+      "explanation": "A truth table, on-set minterms, and off-set maxterms fully define a function. A don't-care list alone does not."
+    },
+    {
+      "id": "dl-min-097",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about minterm indices are correct when A is the most significant variable?",
+      "options": [
+        "For A,B,C, index 5 corresponds to 101",
+        "The least significant index bit corresponds to C",
+        "Minterm m0 corresponds to all variables zero",
+        "Index order depends on a stated variable convention"
+      ],
+      "answer": [
+        "For A,B,C, index 5 corresponds to 101",
+        "The least significant index bit corresponds to C",
+        "Minterm m0 corresponds to all variables zero",
+        "Index order depends on a stated variable convention"
+      ],
+      "explanation": "With A as MSB, m5 is 101 and the low bit is C. A different variable ordering changes index interpretation, so the convention matters."
+    },
+    {
+      "id": "dl-min-098",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about minimum covers are correct?",
+      "options": [
+        "A minimum cover may use overlapping implicants",
+        "Every prime implicant must be selected",
+        "Essential prime implicants must be selected",
+        "Equivalent-cost covers can exist"
+      ],
+      "answer": [
+        "A minimum cover may use overlapping implicants",
+        "Essential prime implicants must be selected",
+        "Equivalent-cost covers can exist"
+      ],
+      "explanation": "Covers may overlap and can have ties. Essential primes are forced, but nonessential primes need only be selected when needed for a minimum cover."
+    },
+    {
+      "id": "dl-min-099",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which options can reduce a K-map expression?",
+      "options": [
+        "Use the largest valid groups",
+        "Use don't-cares when they enlarge a group",
+        "Cover an on-cell more than once if useful",
+        "Create groups of six cells"
+      ],
+      "answer": [
+        "Use the largest valid groups",
+        "Use don't-cares when they enlarge a group",
+        "Cover an on-cell more than once if useful"
+      ],
+      "explanation": "Large power-of-two groups remove more literals; don't-cares and overlap can help. A six-cell group is not a valid K-map group."
+    },
+    {
+      "id": "dl-min-100",
+      "type": "MSQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statements about tabular minimization are correct?",
+      "options": [
+        "It can scale beyond four variables more systematically than visual K-maps",
+        "It can identify prime implicants",
+        "A prime implicant chart can find minimum covers",
+        "It guarantees a unique minimum expression"
+      ],
+      "answer": [
+        "It can scale beyond four variables more systematically than visual K-maps",
+        "It can identify prime implicants",
+        "A prime implicant chart can find minimum covers"
+      ],
+      "explanation": "Quine-McCluskey provides a systematic tabular process and cover chart. Multiple minimum expressions may tie, so uniqueness is not guaranteed."
+    }
+  ]
+}

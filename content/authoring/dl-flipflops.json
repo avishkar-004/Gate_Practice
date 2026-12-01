@@ -1,0 +1,1605 @@
+{
+  "topicIndex": 5,
+  "questions": [
+    {
+      "id": "dl-ff-001",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a NOR SR latch with Q=0, S=0, R=0, is the state held?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is hold; the requested indicator/state is 1."
+    },
+    {
+      "id": "dl-ff-002",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does NOR SR input S=1, R=0 request the set operation?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is set; the requested indicator/state is 1."
+    },
+    {
+      "id": "dl-ff-003",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does NOR SR input S=0, R=1 request the reset operation?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is reset; the requested indicator/state is 1."
+    },
+    {
+      "id": "dl-ff-004",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the input pair S=1, R=1 the forbidden NOR SR condition?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is invalid; the requested indicator/state is 1."
+    },
+    {
+      "id": "dl-ff-005",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is next Q for the NOR SR latch starting at 1 with S=0, R=0?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is hold; the requested indicator/state is 1."
+    },
+    {
+      "id": "dl-ff-006",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is next Q-bar for the NOR SR latch with S=1, R=0, Q=1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is set; the requested indicator/state is 0."
+    },
+    {
+      "id": "dl-ff-007",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is Q+ high after this NOR SR latch event?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is reset; the requested indicator/state is 0."
+    },
+    {
+      "id": "dl-ff-008",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Did Q change from 1 after the NOR SR latch event?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is invalid; the requested indicator/state is 0."
+    },
+    {
+      "id": "dl-ff-009",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the set input S asserted in this SR latch case?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is hold; the requested indicator/state is 0."
+    },
+    {
+      "id": "dl-ff-010",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the reset input R asserted in this SR latch case?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is set; the requested indicator/state is 0."
+    },
+    {
+      "id": "dl-ff-011",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A D latch has E=0, D=1, Q=0. What is Q after settling?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-012",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "With E=1, does the latch retain its prior state?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-013",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What value is presented at D=1, independent of the enable?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=1, so next Q=1; requested value=1."
+    },
+    {
+      "id": "dl-ff-014",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What was Q before this latch interval?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=1, so next Q=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-015",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the post-interval Q high?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-016",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the latch state change during this interval?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-017",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the enable level for this D latch case?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=1, so next Q=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-018",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the complement of E=1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=1, so next Q=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-019",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Do D and old Q differ for D=1, Q=0?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-020",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the post-interval Q low?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-021",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "JK flip-flop J=0, K=0, Q=0: find the next state Q+.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-022",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is hold selected for JK inputs J=1, K=0?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-023",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=01 set the state regardless of Q?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=0, operation=reset, Q+=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-024",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=11 reset the state regardless of Q?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=0, operation=toggle, Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-025",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=00 request toggling?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=1, operation=hold, Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-026",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the resulting Q+ high for the current state 1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=1, operation=set, Q+=1; requested value=1."
+    },
+    {
+      "id": "dl-ff-027",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Will the state transition from 1 to a different value?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=1, operation=reset, Q+=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-028",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What value is applied to J in this case?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=1, operation=toggle, Q+=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-029",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What value is applied to K in this case?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-030",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the state sampled before the active edge?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-031",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "T flip-flop with T=0, Q=0: compute Q+.",
+      "answer": [
+        "0"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-ff-032",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What control value T is supplied to this flip-flop?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-ff-033",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the T input a hold command in this case?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-ff-034",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the T input a toggle command in this case?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-ff-035",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the next state high after this clock edge?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-ff-036",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does this clock edge change Q?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-ff-037",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the present state before the edge?",
+      "answer": [
+        "1"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-ff-038",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the complement of Q=1?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-ff-039",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate Q XOR T for Q=0 and T=0.",
+      "answer": [
+        "0"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-ff-040",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the next state low?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-ff-041",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For JK=00, present Q=0, what is next state Q+?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-042",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=10 command the hold operation?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-043",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=01 command a reset?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=0, operation=reset and Q+=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-044",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=11 command a set?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=0, operation=toggle and Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-045",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does JK=00 command a toggle?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=1, operation=hold and Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-046",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is Q+ high for J=1, K=0, Q=1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=1, operation=set and Q+=1; requested value=1."
+    },
+    {
+      "id": "dl-ff-047",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the state change after this JK edge?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=1, operation=reset and Q+=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-048",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the J input in the stated transition?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=1, operation=toggle and Q+=0; requested value=1."
+    },
+    {
+      "id": "dl-ff-049",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the K input in the stated transition?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0; requested value=0."
+    },
+    {
+      "id": "dl-ff-050",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the current state before this edge?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1; requested value=0."
+    },
+    {
+      "id": "dl-ff-051",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A T flip-flop must transition Q=0 to Q+=1. What input T is required?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=1."
+    },
+    {
+      "id": "dl-ff-052",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the requested transition retain the same state?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+    },
+    {
+      "id": "dl-ff-053",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does the requested transition change the state?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 1=0. Requested transition property=0."
+    },
+    {
+      "id": "dl-ff-054",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the target next state for 1 to 0?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 0=1. Requested transition property=0."
+    },
+    {
+      "id": "dl-ff-055",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the present state in transition 0 to 1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=0."
+    },
+    {
+      "id": "dl-ff-056",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the complement of the target state 0?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+    },
+    {
+      "id": "dl-ff-057",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does this transition require toggling T=1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 1=0. Requested transition property=0."
+    },
+    {
+      "id": "dl-ff-058",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is Q XOR Q+ for transition 1 to 0?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 0=1. Requested transition property=1."
+    },
+    {
+      "id": "dl-ff-059",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the target state zero?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=0."
+    },
+    {
+      "id": "dl-ff-060",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is T zero for the requested transition?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+    },
+    {
+      "id": "dl-ff-061",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a positive-edge D flip-flop, D=1; what is Q+?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 1."
+    },
+    {
+      "id": "dl-ff-062",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does D=0 leave present Q=0 unchanged?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 1."
+    },
+    {
+      "id": "dl-ff-063",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does D=1 change present Q=1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-064",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the present Q before this active edge?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-065",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the complement of D=1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-066",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is D high for this clock event?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-067",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is D low for this clock event?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-068",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is D XOR Q for D=0, Q=0?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-069",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is Q XOR D for D=1, Q=1?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-070",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the present state Q high?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+    },
+    {
+      "id": "dl-ff-071",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the minimum setup-limited period for tCQ=2, tlogic=3, tsetup=1, adverse skew=0 ns.",
+      "answer": [
+        "6"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+3+1+0=6 ns. Requested timing value=6.",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ]
+    },
+    {
+      "id": "dl-ff-072",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Add clock-to-Q and logic delays (3+5) ns.",
+      "answer": [
+        "8"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+5+2+1=11 ns. Requested timing value=8.",
+      "options": [
+        "8",
+        "9",
+        "7",
+        "10"
+      ]
+    },
+    {
+      "id": "dl-ff-073",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is logic delay plus setup time (7+3) ns?",
+      "answer": [
+        "10"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+7+3+0=14 ns. Requested timing value=10.",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "12"
+      ]
+    },
+    {
+      "id": "dl-ff-074",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the sum of tCQ and setup time (5+1) ns?",
+      "answer": [
+        "6"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+4+1+1=11 ns. Requested timing value=6.",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "8"
+      ]
+    },
+    {
+      "id": "dl-ff-075",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What adverse skew is included in this timing path?",
+      "answer": [
+        "0"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+6+2+0=10 ns. Requested timing value=0.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ]
+    },
+    {
+      "id": "dl-ff-076",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does a 10 ns period satisfy the path setup constraint? Answer 1 for yes.",
+      "answer": [
+        "1"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns. Requested timing value=1.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "dl-ff-077",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Give a period 1 ns above the calculated setup minimum.",
+      "answer": [
+        "11"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+5+1+0=10 ns. Requested timing value=11.",
+      "options": [
+        "11",
+        "12",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "id": "dl-ff-078",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Give a period 1 ns below the calculated setup minimum.",
+      "answer": [
+        "14"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+7+2+1=15 ns. Requested timing value=14.",
+      "options": [
+        "14",
+        "15",
+        "13",
+        "16"
+      ]
+    },
+    {
+      "id": "dl-ff-079",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What maximum frequency in MHz corresponds to this minimum period?",
+      "answer": [
+        "111.11111111111111"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+4+3+0=9 ns. Requested timing value=111.11111111111111.",
+      "options": [
+        "111.11111111111111",
+        "112.11111111111111",
+        "110.11111111111111",
+        "113.11111111111111"
+      ]
+    },
+    {
+      "id": "dl-ff-080",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What clock-to-Q delay is specified for the register?",
+      "answer": [
+        "3"
+      ],
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+6+1+1=11 ns. Requested timing value=3.",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "dl-ff-081",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Compute hold slack for tCQ(min)=2, tcomb(min)=1, thold=1, capture skew=0 ns.",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Arrival=2+1=3 ns; requirement=1+0=1 ns. Slack=arrival-requirement=2 ns; requested value=2."
+    },
+    {
+      "id": "dl-ff-082",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the earliest data arrival delay, tCQ(min)+tcomb(min)?",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Arrival=3+4=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns; requested value=7."
+    },
+    {
+      "id": "dl-ff-083",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the hold requirement including capture skew?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Arrival=4+2=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=1."
+    },
+    {
+      "id": "dl-ff-084",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Does this path meet hold timing? Answer 1 for yes.",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Arrival=2+5=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns; requested value=1."
+    },
+    {
+      "id": "dl-ff-085",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What minimum extra delay removes a hold violation?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Arrival=3+3=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=0."
+    },
+    {
+      "id": "dl-ff-086",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the clock-to-Q minimum delay?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Arrival=4+1=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=4."
+    },
+    {
+      "id": "dl-ff-087",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the combinational minimum delay?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Arrival=2+4=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=4."
+    },
+    {
+      "id": "dl-ff-088",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the flip-flop hold-time requirement?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Arrival=3+2=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=2."
+    },
+    {
+      "id": "dl-ff-089",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the capture clock skew?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Arrival=4+5=9 ns; requirement=1+0=1 ns. Slack=arrival-requirement=8 ns; requested value=0."
+    },
+    {
+      "id": "dl-ff-090",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What arrival delay would give exactly zero hold slack?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Arrival=2+3=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=5."
+    },
+    {
+      "id": "dl-ff-091",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is fmax for tCQ=1, logic=2, setup=1 ns and zero skew?",
+      "options": [
+        "250",
+        "251",
+        "249",
+        "252"
+      ],
+      "answer": [
+        "250"
+      ],
+      "explanation": "Tmin=1+2+1=4 ns; fmax=1000/4=250.0000 MHz. Requested timing quantity=250."
+    },
+    {
+      "id": "dl-ff-092",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What minimum period is required by tCQ=2, logic=4, setup=2 ns?",
+      "options": [
+        "8",
+        "9",
+        "7",
+        "10"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "Tmin=2+4+2=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=8."
+    },
+    {
+      "id": "dl-ff-093",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is tCQ plus logic delay (3+6) ns?",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "11"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "Tmin=3+6+1=10 ns; fmax=1000/10=100.0000 MHz. Requested timing quantity=9."
+    },
+    {
+      "id": "dl-ff-094",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is logic plus setup delay (3+2) ns?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Tmin=1+3+2=6 ns; fmax=1000/6=166.6667 MHz. Requested timing quantity=5."
+    },
+    {
+      "id": "dl-ff-095",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is tCQ plus setup time (2+1) ns?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Tmin=2+5+1=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=3."
+    },
+    {
+      "id": "dl-ff-096",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Would a 5 ns period satisfy setup timing? Answer 1 for yes.",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Tmin=3+2+2=7 ns; fmax=1000/7=142.8571 MHz. Requested timing quantity=0."
+    },
+    {
+      "id": "dl-ff-097",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What frequency corresponds to a period one ns longer than minimum?",
+      "options": [
+        "142.85714285714286",
+        "143.85714285714286",
+        "141.85714285714286",
+        "144.85714285714286"
+      ],
+      "answer": [
+        "142.85714285714286"
+      ],
+      "explanation": "Tmin=1+4+1=6 ns; fmax=1000/6=166.6667 MHz. Requested timing quantity=142.85714285714286."
+    },
+    {
+      "id": "dl-ff-098",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What frequency corresponds to a period one ns shorter than minimum?",
+      "options": [
+        "111.11111111111111",
+        "112.11111111111111",
+        "110.11111111111111",
+        "113.11111111111111"
+      ],
+      "answer": [
+        "111.11111111111111"
+      ],
+      "explanation": "Tmin=2+6+2=10 ns; fmax=1000/10=100.0000 MHz. Requested timing quantity=111.11111111111111."
+    },
+    {
+      "id": "dl-ff-099",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What clock-to-Q delay is given?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Tmin=3+3+1=7 ns; fmax=1000/7=142.8571 MHz. Requested timing quantity=3."
+    },
+    {
+      "id": "dl-ff-100",
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What setup time is given?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Tmin=1+5+2=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=2."
+    }
+  ]
+}
