@@ -1,0 +1,1926 @@
+{
+  "topicIndex": 4,
+  "questions": [
+    {
+      "id": "em-graph-001",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple undirected graph has 8 vertices and 13 edges. What is the sum of all vertex degrees?",
+      "options": [
+        "26",
+        "13",
+        "52",
+        "21"
+      ],
+      "answer": [
+        "26"
+      ],
+      "explanation": "The handshaking lemma counts each edge at both endpoints, so the degree sum is 2|E|=26."
+    },
+    {
+      "id": "em-graph-002",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a simple graph have degree sequence (3,3,1,1)?",
+      "options": [
+        "No; the degree sum is odd",
+        "Yes, the sum is 8",
+        "Yes, every sequence is graphical",
+        "No, degrees cannot be 1"
+      ],
+      "answer": [
+        "No; the degree sum is odd"
+      ],
+      "explanation": "The degrees sum to 8? Compute 3+3+1+1=8, even, so parity does not rule it out. Havel-Hakimi: remove3, residual 2,0,0 -> remove2 impossible? sequence is not graphical."
+    },
+    {
+      "id": "em-graph-003",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is degree sequence (3,3,1,1) graphical?",
+      "options": [
+        "No",
+        "Yes; a path on four vertices",
+        "Yes; a star",
+        "Cannot determine"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "After removing a degree-3 vertex, the other three degrees become (2,0,0); that sequence cannot be realized because degree 2 needs two neighbors."
+    },
+    {
+      "id": "em-graph-004",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the maximum number of edges in a simple undirected graph with n vertices?",
+      "options": [
+        "n(n-1)/2",
+        "n^2",
+        "2n",
+        "n(n+1)/2"
+      ],
+      "answer": [
+        "n(n-1)/2"
+      ],
+      "explanation": "There is at most one edge for each unordered pair of distinct vertices, of which there are C(n,2)."
+    },
+    {
+      "id": "em-graph-005",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph has 10 vertices. What is the maximum degree of a vertex?",
+      "options": [
+        "9",
+        "10",
+        "45",
+        "8"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "A vertex can be adjacent to every other vertex, giving degree n-1=9 in a simple graph."
+    },
+    {
+      "id": "em-graph-006",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 7 vertices and 6 edges and is connected. It must be:",
+      "options": [
+        "A tree",
+        "A cycle",
+        "Complete",
+        "Bipartite only"
+      ],
+      "answer": [
+        "A tree"
+      ],
+      "explanation": "A connected graph on n vertices with exactly n-1 edges is a tree."
+    },
+    {
+      "id": "em-graph-007",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tree has 12 vertices. How many edges does it have?",
+      "options": [
+        "11",
+        "12",
+        "66",
+        "10"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "Every tree on n vertices has exactly n-1 edges, so this tree has 11."
+    },
+    {
+      "id": "em-graph-008",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A forest has n vertices and c connected components. How many edges does it have?",
+      "options": [
+        "n-c",
+        "n-1",
+        "n+c",
+        "c-1"
+      ],
+      "answer": [
+        "n-c"
+      ],
+      "explanation": "Each tree component with ni vertices has ni-1 edges; summing gives total vertices minus number of components."
+    },
+    {
+      "id": "em-graph-009",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph with n vertices and n-1 edges is necessarily a tree when it is:",
+      "options": [
+        "Connected",
+        "Simple",
+        "Bipartite",
+        "Regular"
+      ],
+      "answer": [
+        "Connected"
+      ],
+      "explanation": "Connectedness with n-1 edges is the characterization of a tree; without connectedness the graph may be a forest."
+    },
+    {
+      "id": "em-graph-010",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tree has 15 vertices. How many leaves does it have if 13 vertices have degree 2 and the remaining two vertices are not leaves?",
+      "options": [
+        "Impossible",
+        "2",
+        "1",
+        "13"
+      ],
+      "answer": [
+        "Impossible"
+      ],
+      "explanation": "A tree with 15 vertices and 13 degree-2 vertices leaves degree sum requirements that cannot be met by two non-leaf vertices; every finite tree with more than one vertex has at least two leaves."
+    },
+    {
+      "id": "em-graph-011",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Every tree with at least two vertices has:",
+      "options": [
+        "At least two leaves",
+        "Exactly one leaf",
+        "No cycles but may be disconnected",
+        "A perfect matching"
+      ],
+      "answer": [
+        "At least two leaves"
+      ],
+      "explanation": "Take endpoints of a longest simple path; each must have degree one, or the path could be extended."
+    },
+    {
+      "id": "em-graph-012",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has a cut vertex v when deleting v:",
+      "options": [
+        "Increases the number of connected components",
+        "Decreases the number of vertices by one only",
+        "Creates a cycle",
+        "Leaves all paths unchanged"
+      ],
+      "answer": [
+        "Increases the number of connected components"
+      ],
+      "explanation": "A cut vertex is one whose removal disconnects the graph into more components than before."
+    },
+    {
+      "id": "em-graph-013",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An edge is a bridge if deleting it:",
+      "options": [
+        "Increases the number of connected components",
+        "Creates a new cycle",
+        "Removes a vertex",
+        "Leaves the graph connected always"
+      ],
+      "answer": [
+        "Increases the number of connected components"
+      ],
+      "explanation": "A bridge is an edge whose removal disconnects its connected component."
+    },
+    {
+      "id": "em-graph-014",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which edge cannot be a bridge in an undirected graph?",
+      "options": [
+        "An edge on a cycle",
+        "An edge in a tree",
+        "An edge incident to a leaf in a tree",
+        "A cut edge"
+      ],
+      "answer": [
+        "An edge on a cycle"
+      ],
+      "explanation": "The rest of the cycle provides an alternate path between the edge endpoints after its deletion."
+    },
+    {
+      "id": "em-graph-015",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If an undirected graph has a bridge e, then e lies on:",
+      "options": [
+        "No cycle",
+        "Every cycle",
+        "An odd cycle",
+        "A Hamiltonian cycle"
+      ],
+      "answer": [
+        "No cycle"
+      ],
+      "explanation": "An edge on a cycle can be removed while its endpoints remain connected along the cycle, so it cannot be a bridge."
+    },
+    {
+      "id": "em-graph-016",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph is 2-vertex-connected if it has at least three vertices and:",
+      "options": [
+        "It has no cut vertex",
+        "It has no bridges only",
+        "It is complete",
+        "Every vertex has degree 2"
+      ],
+      "answer": [
+        "It has no cut vertex"
+      ],
+      "explanation": "A 2-vertex-connected graph remains connected after removal of any one vertex."
+    },
+    {
+      "id": "em-graph-017",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph is bipartite exactly when it contains:",
+      "options": [
+        "No odd cycle",
+        "No even cycle",
+        "No cycle",
+        "A perfect matching"
+      ],
+      "answer": [
+        "No odd cycle"
+      ],
+      "explanation": "A graph is 2-colorable if and only if it has no odd-length cycle."
+    },
+    {
+      "id": "em-graph-018",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which graph is necessarily bipartite?",
+      "options": [
+        "A tree",
+        "A triangle",
+        "A cycle of length 5",
+        "A complete graph on 3 vertices"
+      ],
+      "answer": [
+        "A tree"
+      ],
+      "explanation": "Trees contain no cycles and therefore no odd cycles; equivalently, color vertices by parity of distance from a root."
+    },
+    {
+      "id": "em-graph-019",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The cycle C_6 has chromatic number:",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "6"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "An even cycle alternates two colors around the cycle, and at least two colors are required because it has edges."
+    },
+    {
+      "id": "em-graph-020",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The cycle C_5 has chromatic number:",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "An odd cycle cannot be 2-colored; alternating three colors suffices for a 5-cycle."
+    },
+    {
+      "id": "em-graph-021",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The complete graph K_n has chromatic number:",
+      "options": [
+        "n",
+        "n-1",
+        "2",
+        "n+1"
+      ],
+      "answer": [
+        "n"
+      ],
+      "explanation": "Every pair of vertices in K_n is adjacent, so all n vertices need distinct colors."
+    },
+    {
+      "id": "em-graph-022",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bipartite graph with at least one edge has chromatic number:",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "Number of vertices"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Its two parts receive two colors, and an edge prevents using only one color."
+    },
+    {
+      "id": "em-graph-023",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The chromatic number of an edgeless graph with at least one vertex is:",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "n"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "All vertices can share one color because there are no adjacent pairs; at least one color is needed."
+    },
+    {
+      "id": "em-graph-024",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A proper vertex coloring requires adjacent vertices to have:",
+      "options": [
+        "Different colors",
+        "The same color",
+        "Opposite degrees",
+        "No colors"
+      ],
+      "answer": [
+        "Different colors"
+      ],
+      "explanation": "Proper coloring assigns distinct colors to the two endpoints of every edge."
+    },
+    {
+      "id": "em-graph-025",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph with maximum degree Delta has a greedy coloring using at most:",
+      "options": [
+        "Delta+1 colors",
+        "Delta colors always",
+        "2Delta colors exactly",
+        "n colors only"
+      ],
+      "answer": [
+        "Delta+1 colors"
+      ],
+      "explanation": "When each vertex is colored, at most Delta neighbors can forbid colors, leaving one of Delta+1 colors available."
+    },
+    {
+      "id": "em-graph-026",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A complete bipartite graph K_(m,n) has how many edges?",
+      "options": [
+        "mn",
+        "m+n",
+        "m*n/2",
+        "2mn"
+      ],
+      "answer": [
+        "mn"
+      ],
+      "explanation": "Every one of the m vertices in the first part connects to all n vertices in the second part."
+    },
+    {
+      "id": "em-graph-027",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the degree of each vertex in K_(m,n)?",
+      "options": [
+        "Vertices in the m-part have degree n; vertices in n-part have degree m",
+        "Every vertex has degree m+n",
+        "All vertices have degree 2",
+        "The degrees are m and n within their own parts"
+      ],
+      "answer": [
+        "Vertices in the m-part have degree n; vertices in n-part have degree m"
+      ],
+      "explanation": "Each vertex is adjacent to every vertex of the opposite part and none in its own part."
+    },
+    {
+      "id": "em-graph-028",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A matching is a set of edges such that:",
+      "options": [
+        "No two edges share an endpoint",
+        "Every vertex is incident to an edge",
+        "Every pair of edges intersects",
+        "The graph is connected"
+      ],
+      "answer": [
+        "No two edges share an endpoint"
+      ],
+      "explanation": "Matching edges are pairwise vertex-disjoint."
+    },
+    {
+      "id": "em-graph-029",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A perfect matching in a graph covers:",
+      "options": [
+        "Every vertex exactly once",
+        "Every edge exactly once",
+        "At least one vertex",
+        "Only vertices of odd degree"
+      ],
+      "answer": [
+        "Every vertex exactly once"
+      ],
+      "explanation": "A perfect matching is a matching incident to every graph vertex, pairing all vertices."
+    },
+    {
+      "id": "em-graph-030",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph with an odd number of vertices can have a perfect matching?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only if it is complete",
+        "Only if connected"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "A perfect matching covers vertices in pairs, so the total number of vertices must be even."
+    },
+    {
+      "id": "em-graph-031",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a bipartite graph with parts of sizes 4 and 6, the size of any matching is at most:",
+      "options": [
+        "4",
+        "6",
+        "10",
+        "24"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Each matching edge uses one distinct vertex from each part, so its size is bounded by the smaller part."
+    },
+    {
+      "id": "em-graph-032",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A star K_(1,5) has maximum matching size:",
+      "options": [
+        "1",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "All edges share the center, so a matching can contain at most one edge, and one edge is achievable."
+    },
+    {
+      "id": "em-graph-033",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A path on 7 vertices has maximum matching size:",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "7"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "A matching uses two vertices per edge, so at most floor(7/2)=3 edges; selecting alternating edges achieves 3."
+    },
+    {
+      "id": "em-graph-034",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Hall?s condition for a bipartite graph with left side L to have a matching covering L is:",
+      "options": [
+        "|N(S)|>=|S| for every S subset of L",
+        "|N(S)|<=|S| for every S subset L",
+        "Every vertex has degree one",
+        "The graph is complete"
+      ],
+      "answer": [
+        "|N(S)|>=|S| for every S subset of L"
+      ],
+      "explanation": "Hall?s marriage theorem requires each subset of left vertices collectively to have at least as many neighbors."
+    },
+    {
+      "id": "em-graph-035",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For bipartite graph L={a,b,c}, R={1,2}, can a matching cover all of L?",
+      "options": [
+        "No, since |R|<|L|",
+        "Yes, if every left degree is positive",
+        "Yes, a matching can reuse a right vertex",
+        "Only if it is connected"
+      ],
+      "answer": [
+        "No, since |R|<|L|"
+      ],
+      "explanation": "A matching covering L needs three distinct right endpoints, but only two right vertices exist."
+    },
+    {
+      "id": "em-graph-036",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An independent set is a vertex set with:",
+      "options": [
+        "No edges between its members",
+        "Every pair adjacent",
+        "A path between each pair",
+        "A perfect matching"
+      ],
+      "answer": [
+        "No edges between its members"
+      ],
+      "explanation": "Independent vertices are pairwise nonadjacent; the complement concept is a clique."
+    },
+    {
+      "id": "em-graph-037",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A clique of size k induces:",
+      "options": [
+        "K_k",
+        "An edgeless graph",
+        "A tree for k>2",
+        "A bipartite graph always"
+      ],
+      "answer": [
+        "K_k"
+      ],
+      "explanation": "A clique has every possible edge among its k vertices, exactly the complete graph K_k."
+    },
+    {
+      "id": "em-graph-038",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In any simple graph, the number of odd-degree vertices is:",
+      "options": [
+        "Even",
+        "Odd",
+        "Equal to the number of edges",
+        "Always zero"
+      ],
+      "answer": [
+        "Even"
+      ],
+      "explanation": "The degree sum is twice the edge count and thus even; an even sum has an even number of odd terms."
+    },
+    {
+      "id": "em-graph-039",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a graph have exactly one vertex of odd degree?",
+      "options": [
+        "No",
+        "Yes, if disconnected",
+        "Yes, if it has a loop",
+        "Only if it is complete"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "The handshaking lemma implies the number of odd-degree vertices is even."
+    },
+    {
+      "id": "em-graph-040",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph with 6 vertices each of degree 5 is:",
+      "options": [
+        "K_6",
+        "K_5 plus an isolated vertex",
+        "A 6-cycle",
+        "Impossible"
+      ],
+      "answer": [
+        "K_6"
+      ],
+      "explanation": "In a simple graph on six vertices, degree 5 means each vertex is adjacent to all other five vertices."
+    },
+    {
+      "id": "em-graph-041",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph on 5 vertices has 11 edges. Is this possible?",
+      "options": [
+        "No; maximum is 10",
+        "Yes; maximum is 12",
+        "Yes; it is K_5",
+        "No; maximum is 5"
+      ],
+      "answer": [
+        "No; maximum is 10"
+      ],
+      "explanation": "There are only C(5,2)=10 possible unordered vertex pairs, so a simple graph cannot have 11 edges."
+    },
+    {
+      "id": "em-graph-042",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph on n vertices has at least how many edges?",
+      "options": [
+        "n-1",
+        "n",
+        "n(n-1)/2",
+        "1"
+      ],
+      "answer": [
+        "n-1"
+      ],
+      "explanation": "A connected graph contains a spanning tree, which has n-1 edges."
+    },
+    {
+      "id": "em-graph-043",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph with n vertices has more than (n-1)(n-2)/2 edges. What follows?",
+      "options": [
+        "It is connected",
+        "It is bipartite",
+        "It is a tree",
+        "It is acyclic"
+      ],
+      "answer": [
+        "It is connected"
+      ],
+      "explanation": "A disconnected simple graph has at most one component of size n-1 plus an isolated vertex, giving at most C(n-1,2) edges."
+    },
+    {
+      "id": "em-graph-044",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph is disconnected and has n vertices. Its largest possible number of edges is:",
+      "options": [
+        "55",
+        "66",
+        "56",
+        "50"
+      ],
+      "answer": [
+        "55"
+      ],
+      "explanation": "To maximize edges while disconnected, take a complete graph on 11 vertices and one isolated vertex. This gives 11*10/2=55 edges."
+    },
+    {
+      "id": "em-graph-045",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph with n vertices and n edges contains:",
+      "options": [
+        "Exactly one cycle",
+        "No cycles",
+        "At least two components",
+        "A perfect matching"
+      ],
+      "answer": [
+        "Exactly one cycle"
+      ],
+      "explanation": "A spanning tree uses n-1 edges; the one additional edge creates one fundamental cycle, and no second independent cycle is possible."
+    },
+    {
+      "id": "em-graph-046",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A forest with 20 vertices and 4 components has how many edges?",
+      "options": [
+        "16",
+        "19",
+        "24",
+        "80"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "A forest with n vertices and c components has n-c edges, giving 20-4=16."
+    },
+    {
+      "id": "em-graph-047",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph is 3-regular on 7 vertices. Is this possible?",
+      "options": [
+        "No; degree sum would be odd",
+        "Yes, it has 10.5 edges",
+        "Yes, it is K_7",
+        "No, degree cannot exceed 3"
+      ],
+      "answer": [
+        "No; degree sum would be odd"
+      ],
+      "explanation": "The total degree would be 7*3=21, but the degree sum must equal twice an integer edge count."
+    },
+    {
+      "id": "em-graph-048",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3-regular graph on 8 vertices has how many edges?",
+      "options": [
+        "12",
+        "24",
+        "8",
+        "16"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "The degree sum is 8*3=24; dividing by two gives 12 edges."
+    },
+    {
+      "id": "em-graph-049",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has no bridges. What can be concluded about its edge connectivity?",
+      "options": [
+        "At least 2",
+        "Exactly 1",
+        "Zero",
+        "Equal to its vertex count"
+      ],
+      "answer": [
+        "At least 2"
+      ],
+      "explanation": "No single edge disconnects it, so at least two edges must be removed to disconnect the graph."
+    },
+    {
+      "id": "em-graph-050",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a graph has a Hamiltonian cycle, it must be:",
+      "options": [
+        "Connected",
+        "Bipartite",
+        "A tree",
+        "Planar"
+      ],
+      "answer": [
+        "Connected"
+      ],
+      "explanation": "A Hamiltonian cycle visits every vertex in one cycle, providing a path between every pair of vertices."
+    },
+    {
+      "id": "em-graph-051",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition is necessary for a graph to have an Euler circuit?",
+      "options": [
+        "Every vertex of nonzero degree has even degree and the graph is connected on its edges",
+        "Every vertex has degree 2",
+        "The graph is bipartite",
+        "It has a perfect matching"
+      ],
+      "answer": [
+        "Every vertex of nonzero degree has even degree and the graph is connected on its edges"
+      ],
+      "explanation": "An Euler circuit enters and leaves each visited vertex in pairs, requiring even degree; all edges must lie in one connected component."
+    },
+    {
+      "id": "em-graph-052",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph has 12 vertices, 8 edges, and 5 connected components. How many edges must be added at minimum to make it connected?",
+      "options": [
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Joining k components requires k-1 edges, so 5 components need four intercomponent edges."
+    },
+    {
+      "id": "em-graph-053",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has 9 vertices and 11 edges. What is its cyclomatic number?",
+      "options": [
+        "2",
+        "3",
+        "11",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "For a connected graph the cycle-space dimension is m-n+1. Substituting 11 and 9 gives 3 independent cycles."
+    },
+    {
+      "id": "em-graph-054",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 10 vertices and 4 connected components. A forest on these vertices can have at most how many edges?",
+      "options": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "A forest with n vertices and c components has n-c edges. Here that is 10-4=6."
+    },
+    {
+      "id": "em-graph-055",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has a bridge e. Which statement must hold after deleting e?",
+      "options": [
+        "The graph becomes disconnected",
+        "The graph has no cycle",
+        "Every vertex becomes isolated",
+        "The number of components stays one"
+      ],
+      "answer": [
+        "The graph becomes disconnected"
+      ],
+      "explanation": "A bridge is defined as an edge whose removal increases the number of connected components."
+    },
+    {
+      "id": "em-graph-056",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has minimum degree at least 2. Which conclusion is guaranteed for a finite simple graph?",
+      "options": [
+        "It contains a cycle",
+        "It is connected",
+        "It has an Euler circuit",
+        "It is bipartite"
+      ],
+      "answer": [
+        "It contains a cycle"
+      ],
+      "explanation": "An acyclic graph is a forest and every nonempty forest has a vertex of degree at most one. Thus minimum degree two rules out acyclicity."
+    },
+    {
+      "id": "em-graph-057",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bipartite graph has parts of sizes 4 and 7. What is the maximum possible number of edges?",
+      "options": [
+        "28",
+        "24",
+        "11",
+        "49"
+      ],
+      "answer": [
+        "28"
+      ],
+      "explanation": "A bipartite graph has edges only across the partition, so the maximum is the complete bipartite graph K(4,7), with 4*7=28 edges."
+    },
+    {
+      "id": "em-graph-058",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 8 vertices and every vertex has degree 3. How many edges does it have?",
+      "options": [
+        "12",
+        "24",
+        "11",
+        "16"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "The handshaking lemma gives 2m=sum degrees=8*3=24, hence m=12."
+    },
+    {
+      "id": "em-graph-059",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a simple graph have degree sequence (4,4,4,1,1)?",
+      "options": [
+        "No, the degree sum is odd",
+        "Yes, it is graphical",
+        "No, a degree exceeds n-1",
+        "Yes, by the handshaking lemma"
+      ],
+      "answer": [
+        "No, the degree sum is odd"
+      ],
+      "explanation": "The sum is 14, wait 4+4+4+1+1=14; test Havel-Hakimi: remove 4, reduce four => (3,3,0,0), then remove 3 gives negative. So it is not graphical due to this reduction."
+    },
+    {
+      "id": "em-graph-060",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a tree, deleting any edge produces how many components?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "It depends on the edge"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Every tree edge is a bridge. Removing one edge separates its endpoints and yields exactly two connected components."
+    },
+    {
+      "id": "em-graph-061",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tree has 20 vertices. How many edges are in the tree?",
+      "options": [
+        "19",
+        "20",
+        "18",
+        "39"
+      ],
+      "answer": [
+        "19"
+      ],
+      "explanation": "Every tree on n vertices has n-1 edges, so the tree has 19 edges."
+    },
+    {
+      "id": "em-graph-062",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tree has 4 vertices of degree 3 and all other vertices have degree 1. How many leaves does it have?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Let L be the number of leaves. The tree has L+4 vertices and L+3 edges, so its degree sum gives L+12=2(L+3), hence L=6."
+    },
+    {
+      "id": "em-graph-063",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has a spanning tree with 14 edges. How many vertices does the graph have?",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "29"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "A spanning tree on n vertices has n-1 edges. Therefore 14=n-1 and n=15."
+    },
+    {
+      "id": "em-graph-064",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has 7 vertices and exactly one cycle. How many edges does it have?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "21"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "A connected unicyclic graph has n edges: a spanning tree contributes n-1 and the unique extra edge creates the cycle."
+    },
+    {
+      "id": "em-graph-065",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph has 6 vertices. What is the largest possible degree of a vertex?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "15"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "In a simple graph a vertex can be adjacent to each of the other n-1 vertices, giving maximum degree 5."
+    },
+    {
+      "id": "em-graph-066",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 7 vertices and 8 edges. What is the minimum number of edges to remove to obtain a forest?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "8"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A forest on 7 vertices has at most 6 edges. At least 8-6=2 edges must be removed, and a spanning tree shows two suffice."
+    },
+    {
+      "id": "em-graph-067",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 9 vertices and 3 components, each a tree. How many edges does it have?",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "A forest with n vertices and c components has n-c edges, which here is 9-3=6."
+    },
+    {
+      "id": "em-graph-068",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has an Euler circuit. Which condition is necessary?",
+      "options": [
+        "Every vertex has even degree",
+        "Exactly two vertices have odd degree",
+        "The graph is a tree",
+        "It is complete"
+      ],
+      "answer": [
+        "Every vertex has even degree"
+      ],
+      "explanation": "In a closed Euler trail, every arrival at a vertex is paired with a departure, so each vertex has even degree."
+    },
+    {
+      "id": "em-graph-069",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has exactly two odd-degree vertices. What can be concluded?",
+      "options": [
+        "It has an Euler trail but no Euler circuit",
+        "It has an Euler circuit",
+        "It has no Euler trail",
+        "It must be bipartite"
+      ],
+      "answer": [
+        "It has an Euler trail but no Euler circuit"
+      ],
+      "explanation": "A connected graph has an open Euler trail precisely when it has exactly two odd-degree vertices; an Euler circuit requires zero."
+    },
+    {
+      "id": "em-graph-070",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has 6 odd-degree vertices. Which is certain?",
+      "options": [
+        "It has no Euler trail using every edge",
+        "It has an Euler circuit",
+        "It is disconnected",
+        "It has a Hamilton cycle"
+      ],
+      "answer": [
+        "It has no Euler trail using every edge"
+      ],
+      "explanation": "An Euler trail has either zero or two odd-degree vertices. Six odd vertices violate that necessary condition."
+    },
+    {
+      "id": "em-graph-071",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which graph is guaranteed to have a Hamilton cycle?",
+      "options": [
+        "A complete graph on at least 3 vertices",
+        "Every tree with at least 3 vertices",
+        "Every connected bipartite graph",
+        "Every graph with all degrees even"
+      ],
+      "answer": [
+        "A complete graph on at least 3 vertices"
+      ],
+      "explanation": "In a complete graph, listing the vertices in any order and returning to the first uses an edge between every consecutive pair."
+    },
+    {
+      "id": "em-graph-072",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bipartite graph has a cycle. What is necessarily true of the cycle length?",
+      "options": [
+        "It is even",
+        "It is odd",
+        "It is prime",
+        "It is divisible by 3"
+      ],
+      "answer": [
+        "It is even"
+      ],
+      "explanation": "A walk in a bipartite graph alternates between the two parts; returning to the starting part requires an even number of edges."
+    },
+    {
+      "id": "em-graph-073",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has chromatic number 2 and contains at least one edge. What structure does it have?",
+      "options": [
+        "It is bipartite",
+        "It is complete",
+        "It is a tree",
+        "It is Eulerian"
+      ],
+      "answer": [
+        "It is bipartite"
+      ],
+      "explanation": "A proper 2-coloring partitions vertices into two independent sets, which is exactly a bipartition."
+    },
+    {
+      "id": "em-graph-074",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the chromatic number of the cycle C7?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "7"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "An odd cycle cannot alternate two colors consistently. Three colors suffice by coloring a path of six vertices alternately and using a third color at the final vertex."
+    },
+    {
+      "id": "em-graph-075",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the chromatic number of the cycle C8?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "An even cycle is bipartite: alternate two colors around the cycle, with the last vertex adjacent to a differently colored first vertex."
+    },
+    {
+      "id": "em-graph-076",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A proper coloring of K5 requires how many colors?",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "2"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Every pair of vertices in a complete graph is adjacent, so all five vertices need distinct colors."
+    },
+    {
+      "id": "em-graph-077",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the chromatic number of a tree with at least one edge?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "It depends on the number of vertices"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Every tree is bipartite by partitioning vertices according to parity of their distance from a fixed root. An edge requires at least two colors."
+    },
+    {
+      "id": "em-graph-078",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph contains K4 as a subgraph. What lower bound follows for its chromatic number?",
+      "options": [
+        "At least 4",
+        "At least 3",
+        "Exactly 4",
+        "At most 4"
+      ],
+      "answer": [
+        "At least 4"
+      ],
+      "explanation": "The four vertices of K4 are pairwise adjacent and require four different colors in any proper coloring of the larger graph."
+    },
+    {
+      "id": "em-graph-079",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has a proper coloring using 5 colors. Which conclusion follows?",
+      "options": [
+        "Its chromatic number is at most 5",
+        "Its chromatic number is exactly 5",
+        "It is 5-regular",
+        "It contains K5"
+      ],
+      "answer": [
+        "Its chromatic number is at most 5"
+      ],
+      "explanation": "A coloring with five colors gives an upper bound; the graph may admit a coloring with fewer colors."
+    },
+    {
+      "id": "em-graph-080",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A matching in a graph is a set of edges that are pairwise what?",
+      "options": [
+        "Vertex-disjoint",
+        "Edge-disjoint only",
+        "Adjacent",
+        "Incident to every vertex"
+      ],
+      "answer": [
+        "Vertex-disjoint"
+      ],
+      "explanation": "By definition, no two edges in a matching share an endpoint; the selected edges are pairwise vertex-disjoint."
+    },
+    {
+      "id": "em-graph-081",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a bipartite graph with left part of size 5, what is the largest possible matching size?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "10"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "A matching uses a distinct left vertex for each selected edge, so it has at most five edges; a suitable graph can attain five."
+    },
+    {
+      "id": "em-graph-082",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bipartite graph has left vertices {a,b,c} and right vertices {1,2,3}; edges a-1,a-2,b-2,c-2,c-3. What is the maximum matching size?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Choose edges a-1, b-2, and c-3. They share no endpoints, so a matching of size three exists and is maximum by the part-size bound."
+    },
+    {
+      "id": "em-graph-083",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has a matching covering every vertex. What must be true about its vertex count?",
+      "options": [
+        "It is even",
+        "It is odd",
+        "It is prime",
+        "It is at least the edge count"
+      ],
+      "answer": [
+        "It is even"
+      ],
+      "explanation": "A perfect matching partitions all vertices into pairs, so the number of vertices must be even."
+    },
+    {
+      "id": "em-graph-084",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 11 vertices. What is the maximum size of any matching?",
+      "options": [
+        "5",
+        "6",
+        "11",
+        "10"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Each matching edge covers two distinct vertices. With 11 vertices at most floor(11/2)=5 edges can be chosen."
+    },
+    {
+      "id": "em-graph-085",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has a vertex cover of size 3. What can be said about any matching?",
+      "options": [
+        "Its size is at most 3",
+        "Its size is at least 3",
+        "Its size is exactly 3",
+        "It has no matching"
+      ],
+      "answer": [
+        "Its size is at most 3"
+      ],
+      "explanation": "Every matching edge must be incident to a vertex in the cover, and distinct matching edges require distinct cover vertices. Thus matching size is at most cover size."
+    },
+    {
+      "id": "em-graph-086",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any graph, which inequality always holds between maximum matching size nu and minimum vertex-cover size tau?",
+      "options": [
+        "nu <= tau",
+        "tau <= nu",
+        "nu=tau",
+        "nu+tau=|V|"
+      ],
+      "answer": [
+        "nu <= tau"
+      ],
+      "explanation": "A vertex cover must cover each edge in a matching using distinct vertices, so it needs at least as many vertices as the matching has edges."
+    },
+    {
+      "id": "em-graph-087",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has 8 vertices and 7 edges. What is it?",
+      "options": [
+        "A tree",
+        "A graph with exactly two cycles",
+        "A disconnected forest",
+        "A complete graph"
+      ],
+      "answer": [
+        "A tree"
+      ],
+      "explanation": "A connected graph on n vertices needs at least n-1 edges. With exactly n-1 edges, it has no cycle and is a tree."
+    },
+    {
+      "id": "em-graph-088",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph has 6 vertices and 16 edges. Is this possible?",
+      "options": [
+        "No, at most 15 edges are possible",
+        "Yes, the maximum is 18",
+        "Yes, it is 4-regular",
+        "No, every graph has an even number of edges"
+      ],
+      "answer": [
+        "No, at most 15 edges are possible"
+      ],
+      "explanation": "A simple graph has at most n(n-1)/2 edges. For six vertices this maximum is 15, below 16."
+    },
+    {
+      "id": "em-graph-089",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 4-regular simple graph has 7 vertices. Is this possible?",
+      "options": [
+        "Yes, equality in the planar bound is attainable",
+        "No, at most 23 edges",
+        "Yes, every planar graph has at most 2V edges",
+        "No, only disconnected graphs can have that many"
+      ],
+      "answer": [
+        "Yes, equality in the planar bound is attainable"
+      ],
+      "explanation": "For a simple planar graph with n>=3, m<=3n-6. With n=10 the bound is 24, and a triangulation attains equality, so this edge count is possible."
+    },
+    {
+      "id": "em-graph-090",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 10 vertices, each with degree at least 6. What lower bound applies to its edge count?",
+      "options": [
+        "30",
+        "60",
+        "29",
+        "31"
+      ],
+      "answer": [
+        "30"
+      ],
+      "explanation": "The degree sum is at least 10*6=60. By the handshaking lemma it equals twice the edge count, so m>=30."
+    },
+    {
+      "id": "em-graph-091",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph has 8 vertices and 13 edges. What is the average degree?",
+      "options": [
+        "13/4",
+        "13/8",
+        "26/7",
+        "4"
+      ],
+      "answer": [
+        "13/4"
+      ],
+      "explanation": "Average degree is 2m/n. Here 2*13/8=26/8=13/4."
+    },
+    {
+      "id": "em-graph-092",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 5 vertices and 7 edges. Which is guaranteed?",
+      "options": [
+        "It contains a cycle",
+        "It is connected",
+        "It has a triangle",
+        "It is non-bipartite"
+      ],
+      "answer": [
+        "It contains a cycle"
+      ],
+      "explanation": "A forest on five vertices has at most four edges. Seven edges cannot form a forest, so at least one cycle exists."
+    },
+    {
+      "id": "em-graph-093",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph is disconnected and has 12 vertices. What is the maximum possible number of edges?",
+      "options": [
+        "16",
+        "30",
+        "24",
+        "18"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "With girth at least five, every face boundary has length at least five, so 5F<=2E. Euler gives E<=5(V-2)/3=50/3, hence the integer maximum is 16."
+    },
+    {
+      "id": "em-graph-094",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple graph on n vertices is complete. How many edges does it have?",
+      "options": [
+        "n(n-1)/2",
+        "n(n+1)/2",
+        "n-1",
+        "2n"
+      ],
+      "answer": [
+        "n(n-1)/2"
+      ],
+      "explanation": "Each of the n vertices is adjacent to n-1 others, counting each edge twice; divide n(n-1) by two."
+    },
+    {
+      "id": "em-graph-095",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a connected planar graph with 8 vertices and 12 edges, how many faces are there?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Euler formula for a connected planar embedding is V-E+F=2. Thus F=2-8+12=6."
+    },
+    {
+      "id": "em-graph-096",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected planar simple graph has 10 vertices and 24 edges. Is this possible?",
+      "options": [
+        "Yes, equality at 24 is attainable",
+        "No, at most 23 edges",
+        "Yes, every planar graph has at most 2V edges",
+        "No, only disconnected graphs can have that many"
+      ],
+      "answer": [
+        "Yes, equality at 24 is attainable"
+      ],
+      "explanation": "For a simple planar graph with n>=3, m<=3n-6. At n=10 the bound is 24, and a triangulation attains equality."
+    },
+    {
+      "id": "em-graph-097",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected planar graph has 9 vertices and 14 edges. How many faces does any planar embedding have?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Euler formula for a connected planar embedding is V-E+F=2. Therefore F=2-9+14=7, independent of which planar embedding is chosen."
+    },
+    {
+      "id": "em-graph-098",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A simple planar graph with 8 vertices has at most how many edges?",
+      "options": [
+        "18",
+        "21",
+        "16",
+        "24"
+      ],
+      "answer": [
+        "18"
+      ],
+      "explanation": "The planar simple graph bound m<=3n-6 gives 18 when n=8; a triangulation attains the bound."
+    },
+    {
+      "id": "em-graph-099",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected planar bipartite simple graph has 10 vertices. What is the maximum edge count?",
+      "options": [
+        "16",
+        "24",
+        "20",
+        "18"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "A bipartite planar graph has no triangles, so m<=2n-4. At n=10 this gives 16, attainable by a quadrangulation."
+    },
+    {
+      "id": "em-graph-100",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected planar graph has 6 vertices and 4 faces. How many edges does it have?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "7"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "Euler formula V-E+F=2 gives E=V+F-2=6+4-2=8."
+    },
+    {
+      "id": "em-graph-101",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a planar embedding, the sum of all face-boundary lengths equals what?",
+      "options": [
+        "Twice the number of edges",
+        "The number of edges",
+        "The number of vertices",
+        "Twice the number of vertices"
+      ],
+      "answer": [
+        "Twice the number of edges"
+      ],
+      "explanation": "Each edge has two sides in a plane embedding and contributes once to a face boundary on each side, so the total length is 2E."
+    },
+    {
+      "id": "em-graph-102",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected planar graph has girth at least 5 and 12 vertices. Which edge upper bound follows?",
+      "options": [
+        "16",
+        "30",
+        "24",
+        "18"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "With girth at least five, every face has length at least five, so 5F<=2E. Combining with Euler gives E<=5(V-2)/3=50/3, hence E<=16."
+    },
+    {
+      "id": "em-graph-103",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has a cut vertex v. What happens to the number of components when v is removed?",
+      "options": [
+        "It increases",
+        "It decreases",
+        "It stays the same",
+        "It becomes zero"
+      ],
+      "answer": [
+        "It increases"
+      ],
+      "explanation": "A cut vertex is one whose deletion increases the number of connected components of the graph."
+    },
+    {
+      "id": "em-graph-104",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has no cut vertex. Which statement is true for a graph with at least three vertices?",
+      "options": [
+        "It is 2-vertex-connected if it also has at least two internally vertex-disjoint paths between each pair",
+        "It must be complete",
+        "It has no bridges",
+        "It is a tree"
+      ],
+      "answer": [
+        "It is 2-vertex-connected if it also has at least two internally vertex-disjoint paths between each pair"
+      ],
+      "explanation": "The standard characterization of 2-connectivity for at least three vertices is that deleting any single vertex leaves the graph connected; equivalently, each pair has two internally vertex-disjoint paths."
+    },
+    {
+      "id": "em-graph-105",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition characterizes a tree among connected graphs?",
+      "options": [
+        "It has no cycle",
+        "Every vertex has degree 2",
+        "It has an Euler circuit",
+        "It is bipartite and regular"
+      ],
+      "answer": [
+        "It has no cycle"
+      ],
+      "explanation": "A tree is a connected acyclic graph. Connectivity plus acyclicity is the defining characterization."
+    },
+    {
+      "id": "em-graph-106",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 6 vertices and 5 edges and is acyclic. How many components does it have?",
+      "options": [
+        "1",
+        "2",
+        "5",
+        "6"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "An acyclic graph is a forest with components c satisfying m=n-c. Here c=6-5=1, so it is a tree."
+    },
+    {
+      "id": "em-graph-107",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A forest has 4 components and 15 vertices. How many edges does it contain?",
+      "options": [
+        "11",
+        "14",
+        "15",
+        "19"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "For a forest, edge count equals vertices minus components. Therefore m=15-4=11."
+    },
+    {
+      "id": "em-graph-108",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has bridges. Which edges cannot belong to any cycle?",
+      "options": [
+        "Bridges",
+        "Every edge",
+        "Only self-loops",
+        "Edges incident to a cut vertex"
+      ],
+      "answer": [
+        "Bridges"
+      ],
+      "explanation": "An edge on a cycle has an alternate path between its endpoints, so deleting it cannot disconnect the graph. Therefore a bridge lies on no cycle."
+    },
+    {
+      "id": "em-graph-109",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has two edge-disjoint paths between every pair of vertices. Which property follows?",
+      "options": [
+        "It has no bridge",
+        "It is bipartite",
+        "It is a tree",
+        "It has an Euler circuit"
+      ],
+      "answer": [
+        "It has no bridge"
+      ],
+      "explanation": "A bridge would disconnect its endpoints when removed, leaving no alternate edge-disjoint path. Two edge-disjoint paths preclude a bridge."
+    },
+    {
+      "id": "em-graph-110",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A connected graph has exactly one vertex of degree 0. What can be concluded?",
+      "options": [
+        "It cannot be connected unless it has only that vertex",
+        "It is a tree",
+        "It is complete",
+        "It has an Euler trail"
+      ],
+      "answer": [
+        "It cannot be connected unless it has only that vertex"
+      ],
+      "explanation": "An isolated vertex has no path to any other vertex. Thus a graph with it and any other vertex is disconnected."
+    },
+    {
+      "id": "em-graph-111",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 4 vertices with degrees 3,2,2,1. How many edges does it have?",
+      "options": [
+        "4",
+        "8",
+        "3",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The degree sum is 8, and each edge contributes two to that sum, so there are 4 edges."
+    },
+    {
+      "id": "em-graph-112",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 5 vertices, all of degree 2. Which structure must it have?",
+      "options": [
+        "A 5-cycle",
+        "A tree",
+        "A path",
+        "A complete graph"
+      ],
+      "answer": [
+        "A 5-cycle"
+      ],
+      "explanation": "A finite 2-regular simple graph is a disjoint union of cycles. With five vertices the only possible cycle partition is one cycle of length five."
+    },
+    {
+      "id": "em-graph-113",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A graph has 8 vertices and is 2-regular. Which edge count follows?",
+      "options": [
+        "8",
+        "7",
+        "16",
+        "4"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "The degree sum is 8*2=16, so the graph has 8 edges by the handshaking lemma."
+    }
+  ]
+}

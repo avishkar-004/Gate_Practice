@@ -1,0 +1,2079 @@
+{
+  "topicIndex": 5,
+  "questions": [
+    {
+      "id": "em-count-001",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many 5-digit numbers can be formed from digits 1,2,3,4,5 without repetition?",
+      "options": [
+        "120",
+        "125",
+        "60",
+        "240"
+      ],
+      "answer": [
+        "120"
+      ],
+      "explanation": "All five distinct digits must be arranged, so the number of choices is 5!=120."
+    },
+    {
+      "id": "em-count-002",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many distinct arrangements are there of the letters in BANANA?",
+      "options": [
+        "60",
+        "120",
+        "180",
+        "720"
+      ],
+      "answer": [
+        "60"
+      ],
+      "explanation": "There are six letters with A repeated three times and N twice. The number of arrangements is 6!/(3!2!)=60."
+    },
+    {
+      "id": "em-count-003",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Eight people sit around a circular table. Rotations are considered identical. How many seatings are possible?",
+      "options": [
+        "5040",
+        "40320",
+        "720",
+        "2520"
+      ],
+      "answer": [
+        "5040"
+      ],
+      "explanation": "Fix one person to remove rotational symmetry, then arrange the remaining seven people in 7!=5040 ways."
+    },
+    {
+      "id": "em-count-004",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Six distinct books are arranged on a shelf. In how many arrangements are two specified books not adjacent?",
+      "options": [
+        "480",
+        "240",
+        "360",
+        "600"
+      ],
+      "answer": [
+        "480"
+      ],
+      "explanation": "There are 6!=720 total arrangements. Treating the specified pair as one block gives 2*5!=240 adjacent arrangements; subtract to obtain 480."
+    },
+    {
+      "id": "em-count-005",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 7-bit strings contain exactly three 1s and have no two 1s adjacent?",
+      "options": [
+        "10",
+        "20",
+        "15",
+        "35"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "For k nonadjacent selected positions among n positions, the count is C(n-k+1,k). Here C(5,3)=10."
+    },
+    {
+      "id": "em-count-006",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many nonnegative integer solutions satisfy x1+x2+x3=10?",
+      "options": [
+        "66",
+        "55",
+        "36",
+        "120"
+      ],
+      "answer": [
+        "66"
+      ],
+      "explanation": "Stars and bars gives C(10+3-1,3-1)=C(12,2)=66 solutions."
+    },
+    {
+      "id": "em-count-007",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many positive integer solutions satisfy x1+x2+x3=10?",
+      "options": [
+        "36",
+        "45",
+        "28",
+        "66"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "Set yi=xi-1, so the nonnegative variables sum to 7. Stars and bars gives C(9,2)=36."
+    },
+    {
+      "id": "em-count-008",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x1+x2+x3=10 with x1<=3?",
+      "options": [
+        "38",
+        "36",
+        "24",
+        "40"
+      ],
+      "answer": [
+        "38"
+      ],
+      "explanation": "For x1=0,1,2,3, the remaining pair has respectively 11, 10, 9, and 8 solutions. Their sum is 11+10+9+8=38."
+    },
+    {
+      "id": "em-count-009",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integer solutions satisfy x1+x2+x3=12 with each xi>=2?",
+      "options": [
+        "28",
+        "45",
+        "36",
+        "66"
+      ],
+      "answer": [
+        "28"
+      ],
+      "explanation": "Set yi=xi-2. Then y1+y2+y3=6 with yi nonnegative, giving C(6+3-1,2)=C(8,2)=28."
+    },
+    {
+      "id": "em-count-010",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 10 identical balls be distributed among 4 distinct boxes if each box receives at least one?",
+      "options": [
+        "84",
+        "120",
+        "56",
+        "35"
+      ],
+      "answer": [
+        "84"
+      ],
+      "explanation": "Subtract one ball per box. Distributing the remaining six gives C(6+4-1,3)=C(9,3)=84."
+    },
+    {
+      "id": "em-count-011",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A committee of 4 is selected from 7 women and 5 men. How many committees contain exactly two women?",
+      "options": [
+        "210",
+        "350",
+        "140",
+        "420"
+      ],
+      "answer": [
+        "210"
+      ],
+      "explanation": "Choose two of the seven women and two of the five men: C(7,2)C(5,2)=21*10=210."
+    },
+    {
+      "id": "em-count-012",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "From 8 people, how many 4-person committees contain at least one of two specified people?",
+      "options": [
+        "55",
+        "50",
+        "60",
+        "70"
+      ],
+      "answer": [
+        "55"
+      ],
+      "explanation": "There are C(8,4)=70 committees. Excluding both specified people leaves C(6,4)=15, so the required count is 70-15=55."
+    },
+    {
+      "id": "em-count-013",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 5-card hands from a standard 52-card deck contain exactly one ace?",
+      "options": [
+        "778320",
+        "778050",
+        "886656",
+        "7783200"
+      ],
+      "answer": [
+        "778320"
+      ],
+      "explanation": "Choose one of four aces and four of the 48 non-aces: C(4,1)C(48,4)=4*194580=778320."
+    },
+    {
+      "id": "em-count-014",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A 6-member team is chosen from 10 candidates. Two particular candidates cannot both be on the team. How many teams are possible?",
+      "options": [
+        "140",
+        "168",
+        "180",
+        "210"
+      ],
+      "answer": [
+        "140"
+      ],
+      "explanation": "Start with C(10,6)=210 teams. Teams containing both specified candidates choose four of the other eight, giving C(8,4)=70; subtract to get 140."
+    },
+    {
+      "id": "em-count-015",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many permutations of {1,2,3,4,5} have 1 before 2?",
+      "options": [
+        "60",
+        "120",
+        "24",
+        "40"
+      ],
+      "answer": [
+        "60"
+      ],
+      "explanation": "Swapping labels 1 and 2 pairs every permutation with one where their order is reversed. Exactly half of 5!=120 permutations have 1 before 2."
+    },
+    {
+      "id": "em-count-016",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many derangements of four distinct objects are there?",
+      "options": [
+        "9",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "Inclusion-exclusion gives 4!-C(4,1)3!+C(4,2)2!-C(4,3)1!+1=9 derangements."
+    },
+    {
+      "id": "em-count-017",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many permutations of five elements have exactly one fixed point?",
+      "options": [
+        "45",
+        "40",
+        "60",
+        "24"
+      ],
+      "answer": [
+        "45"
+      ],
+      "explanation": "Choose the fixed element in 5 ways, then derange the remaining four in !4=9 ways. The count is 5*9=45."
+    },
+    {
+      "id": "em-count-018",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many onto functions map a 4-element set to a 3-element set?",
+      "options": [
+        "36",
+        "81",
+        "24",
+        "48"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "Inclusion-exclusion gives 3^4-C(3,1)2^4+C(3,2)1^4=81-48+3=36."
+    },
+    {
+      "id": "em-count-019",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many functions map a 5-element set to a 3-element set and use exactly two values?",
+      "options": [
+        "90",
+        "180",
+        "60",
+        "150"
+      ],
+      "answer": [
+        "90"
+      ],
+      "explanation": "Choose the two image values in C(3,2)=3 ways. Onto maps from five elements to those two values number 2^5-2=30, giving 90."
+    },
+    {
+      "id": "em-count-020",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many equivalence relations are there on a 3-element set?",
+      "options": [
+        "5",
+        "3",
+        "6",
+        "8"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Equivalence relations correspond to set partitions. The five partitions of a 3-element set are the Bell number B3=5."
+    },
+    {
+      "id": "em-count-021",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A relation on an n-element set is reflexive. How many ordered pairs are still optional?",
+      "options": [
+        "n(n-1)",
+        "n^2",
+        "n(n+1)/2",
+        "2n"
+      ],
+      "answer": [
+        "n(n-1)"
+      ],
+      "explanation": "All n diagonal pairs are forced in the relation. The remaining n^2-n=n(n-1) ordered pairs can be chosen independently."
+    },
+    {
+      "id": "em-count-022",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of a 10-element set have even cardinality?",
+      "options": [
+        "512",
+        "511",
+        "500",
+        "256"
+      ],
+      "answer": [
+        "512"
+      ],
+      "explanation": "For a nonempty finite set, toggling membership of a fixed element pairs even-sized and odd-sized subsets. Half of 2^10=1024 have even size."
+    },
+    {
+      "id": "em-count-023",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of {1,...,8} have size at most 2?",
+      "options": [
+        "37",
+        "36",
+        "29",
+        "45"
+      ],
+      "answer": [
+        "37"
+      ],
+      "explanation": "Sum the choices of size zero, one, or two: C(8,0)+C(8,1)+C(8,2)=1+8+28=37."
+    },
+    {
+      "id": "em-count-024",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Among 13 integers, what is the minimum number guaranteed to have the same remainder modulo 4?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "10"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "There are four residue classes. By the pigeonhole principle, 13 objects in four classes force one class to contain at least ceil(13/4)=4 integers."
+    },
+    {
+      "id": "em-count-025",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many people are sufficient to guarantee that at least two share a birth month?",
+      "options": [
+        "13",
+        "12",
+        "14",
+        "24"
+      ],
+      "answer": [
+        "13"
+      ],
+      "explanation": "There are 12 months. By the pigeonhole principle, 13 people force two into one month; 12 people could occupy distinct months."
+    },
+    {
+      "id": "em-count-026",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A set of 11 distinct integers is chosen from {1,...,20}. What is the minimum number of consecutive pairs it must contain?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Partition the numbers into ten pairs (1,2),(3,4),...,(19,20). Choosing 11 numbers forces both elements of at least one pair, which are consecutive."
+    },
+    {
+      "id": "em-count-027",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers from 1 through 100 are divisible by 2 or 3?",
+      "options": [
+        "67",
+        "83",
+        "50",
+        "66"
+      ],
+      "answer": [
+        "67"
+      ],
+      "explanation": "Inclusion-exclusion gives floor(100/2)+floor(100/3)-floor(100/6)=50+33-16=67."
+    },
+    {
+      "id": "em-count-028",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers from 1 through 200 are divisible by none of 2, 3, or 5?",
+      "options": [
+        "54",
+        "53",
+        "67",
+        "60"
+      ],
+      "answer": [
+        "54"
+      ],
+      "explanation": "Inclusion-exclusion counts 100+66+40-33-20-13+6=146 integers divisible by at least one of 2, 3, or 5. The complement contains 200-146=54."
+    },
+    {
+      "id": "em-count-029",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many strings of length 6 over {a,b,c} contain at least one a?",
+      "options": [
+        "665",
+        "729",
+        "486",
+        "243"
+      ],
+      "answer": [
+        "665"
+      ],
+      "explanation": "There are 3^6=729 total strings. Strings with no a use only b,c, giving 2^6=64; subtract to get 665."
+    },
+    {
+      "id": "em-count-030",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many length-8 binary strings contain exactly four 1s?",
+      "options": [
+        "70",
+        "56",
+        "64",
+        "28"
+      ],
+      "answer": [
+        "70"
+      ],
+      "explanation": "Choose which four of the eight positions hold 1s. This gives C(8,4)=70 strings."
+    },
+    {
+      "id": "em-count-031",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many binary strings of length 8 have no consecutive 1s?",
+      "options": [
+        "55",
+        "34",
+        "64",
+        "45"
+      ],
+      "answer": [
+        "55"
+      ],
+      "explanation": "Let a_n count length-n strings without adjacent 1s. Splitting by the first bit gives a_n=a_(n-1)+a_(n-2), with a_1=2,a_2=3; hence a_8=55."
+    },
+    {
+      "id": "em-count-032",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 7 distinct people form an unordered pair and a remaining group of 5?",
+      "options": [
+        "21",
+        "42",
+        "7",
+        "105"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "Choose the two people in the pair; the rest are determined. There are C(7,2)=21 choices, and the pair is unordered."
+    },
+    {
+      "id": "em-count-033",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 8 distinct people be divided into two unlabeled groups of 4?",
+      "options": [
+        "35",
+        "70",
+        "28",
+        "14"
+      ],
+      "answer": [
+        "35"
+      ],
+      "explanation": "Choose four people for one group in C(8,4)=70 ways, then divide by two because interchanging the two unlabeled groups changes nothing. Result: 35."
+    },
+    {
+      "id": "em-count-034",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 9 distinct people be partitioned into three unlabeled groups of 3?",
+      "options": [
+        "280",
+        "1680",
+        "84",
+        "1260"
+      ],
+      "answer": [
+        "280"
+      ],
+      "explanation": "First count ordered groups: 9!/(3!)^3. Since the groups are unlabeled, divide by 3!, giving 9!/(3!^3*3!)=280."
+    },
+    {
+      "id": "em-count-035",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 5 identical balls be placed into 3 distinct boxes, with no box empty?",
+      "options": [
+        "6",
+        "10",
+        "15",
+        "21"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Positive integer solutions to x1+x2+x3=5 are counted by C(5-1,3-1)=C(4,2)=6."
+    },
+    {
+      "id": "em-count-036",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x1+x2+x3+x4=7?",
+      "options": [
+        "120",
+        "84",
+        "210",
+        "35"
+      ],
+      "answer": [
+        "120"
+      ],
+      "explanation": "Stars and bars gives C(7+4-1,4-1)=C(10,3)=120."
+    },
+    {
+      "id": "em-count-037",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x1+x2+x3=8 and x1 is even?",
+      "options": [
+        "25",
+        "15",
+        "18",
+        "20"
+      ],
+      "answer": [
+        "25"
+      ],
+      "explanation": "Write x1=2k for k=0,...,4. For each k, x2+x3=8-2k has 9-2k solutions; summing 9+7+5+3+1 gives 25."
+    },
+    {
+      "id": "em-count-038",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 12 identical objects be distributed among 3 distinct boxes if no box gets more than 5?",
+      "options": [
+        "10",
+        "12",
+        "18",
+        "21"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Use inclusion-exclusion on nonnegative solutions to x1+x2+x3=12. The count is C(14,2)-3C(8,2)+3C(2,2)=91-84+3=10."
+    },
+    {
+      "id": "em-count-039",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many terms appear in the expansion of (x+y+z)^5 after like terms are collected?",
+      "options": [
+        "21",
+        "15",
+        "35",
+        "243"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "Each distinct monomial corresponds to nonnegative exponents a+b+c=5. Stars and bars gives C(7,2)=21."
+    },
+    {
+      "id": "em-count-040",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the coefficient of x^3 y^2 in (x+y)^5?",
+      "options": [
+        "10",
+        "20",
+        "5",
+        "30"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "The binomial theorem gives coefficient C(5,3)=C(5,2)=10 for x^3y^2."
+    },
+    {
+      "id": "em-count-041",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^2 y^3 z in (x+y+z)^6?",
+      "options": [
+        "60",
+        "120",
+        "30",
+        "20"
+      ],
+      "answer": [
+        "60"
+      ],
+      "explanation": "The multinomial coefficient is 6!/(2!3!1!)=60, counting assignments of the six factors to the indicated powers."
+    },
+    {
+      "id": "em-count-042",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the sum of the coefficients of all terms in (2x-3y)^7?",
+      "options": [
+        "-1",
+        "1",
+        "128",
+        "-2187"
+      ],
+      "answer": [
+        "-1"
+      ],
+      "explanation": "Set x=1 and y=1 in the polynomial. The coefficient sum is (2-3)^7=(-1)^7=-1."
+    },
+    {
+      "id": "em-count-043",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^4 in (1+x)^10?",
+      "options": [
+        "210",
+        "120",
+        "504",
+        "252"
+      ],
+      "answer": [
+        "210"
+      ],
+      "explanation": "By the binomial theorem, the coefficient of x^4 is C(10,4)=210."
+    },
+    {
+      "id": "em-count-044",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate sum from k=0 to 8 of C(8,k).",
+      "options": [
+        "256",
+        "128",
+        "512",
+        "70"
+      ],
+      "answer": [
+        "256"
+      ],
+      "explanation": "The binomial theorem with x=y=1 gives sum C(8,k)=(1+1)^8=256."
+    },
+    {
+      "id": "em-count-045",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate the alternating sum sum from k=0 to 9 of (-1)^k C(9,k).",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "512"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "By the binomial theorem, the sum equals (1-1)^9=0."
+    },
+    {
+      "id": "em-count-046",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 6 distinct tasks be assigned injectively to 8 distinct processors?",
+      "options": [
+        "20160",
+        "262144",
+        "336",
+        "40320"
+      ],
+      "answer": [
+        "20160"
+      ],
+      "explanation": "An injective assignment chooses a distinct processor for each task, giving the falling factorial 8*7*6*5*4*3=8!/2!=20160."
+    },
+    {
+      "id": "em-count-047",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-digit strings over decimal digits have no repeated digit? Leading zero is allowed.",
+      "options": [
+        "5040",
+        "4536",
+        "9000",
+        "6561"
+      ],
+      "answer": [
+        "5040"
+      ],
+      "explanation": "As strings, the first position has 10 choices, then 9, 8, and 7 choices. The total is 10*9*8*7=5040."
+    },
+    {
+      "id": "em-count-048",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-digit positive integers have pairwise distinct digits?",
+      "options": [
+        "4536",
+        "5040",
+        "3024",
+        "9000"
+      ],
+      "answer": [
+        "4536"
+      ],
+      "explanation": "The thousands digit has 9 nonzero choices. The next positions have 9, 8, and 7 choices, so the count is 9*9*8*7=4536."
+    },
+    {
+      "id": "em-count-049",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 6-digit integers can be formed using digits 0 through 9 with no repetition and divisible by 5?",
+      "options": [
+        "28560",
+        "57120",
+        "15120",
+        "6048"
+      ],
+      "answer": [
+        "28560"
+      ],
+      "explanation": "If the last digit is 0, the other positions can be filled in 9*8*7*6*5=15120 ways. If it is 5, there are 8 choices for the first digit and 8*7*6*5 for the rest, giving 13440. Total: 28560."
+    },
+    {
+      "id": "em-count-050",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 5-digit integers have strictly increasing digits?",
+      "options": [
+        "126",
+        "252",
+        "120",
+        "210"
+      ],
+      "answer": [
+        "126"
+      ],
+      "explanation": "Once the five distinct digits are selected from 0 through 9, their increasing order is forced. Zero cannot be selected because it would have to appear first, so choose five from 1 through 9: C(9,5)=126."
+    },
+    {
+      "id": "em-count-051",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 5-element subsets of {1,...,12} contain both 2 and 9?",
+      "options": [
+        "2,9 included; choose 3 of 10",
+        "220",
+        "120",
+        "252"
+      ],
+      "answer": [
+        "2,9 included; choose 3 of 10"
+      ],
+      "explanation": "Fix the two required elements, then choose the other three from the remaining ten: C(10,3)=120."
+    },
+    {
+      "id": "em-count-052",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-element subsets of {1,...,9} contain exactly one of 1 and 2?",
+      "options": [
+        "70",
+        "84",
+        "126",
+        "56"
+      ],
+      "answer": [
+        "70"
+      ],
+      "explanation": "Choose which of 1 and 2 is included in 2 ways, then choose three of the other seven elements: 2*C(7,3)=70."
+    },
+    {
+      "id": "em-count-053",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 5-person group is chosen from 8 people. How many choices include a specified pair together?",
+      "options": [
+        "20",
+        "56",
+        "28",
+        "15"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "The specified pair is already included. Choose the remaining three members from the other six people: C(6,3)=20."
+    },
+    {
+      "id": "em-count-054",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 6-letter strings can be formed from 26 letters if exactly two positions contain vowels, using distinct letters?",
+      "options": [
+        "43092000",
+        "129276000",
+        "64540800",
+        "1436400"
+      ],
+      "answer": [
+        "43092000"
+      ],
+      "explanation": "Choose the two vowel positions, arrange two distinct vowels in them, and fill the four remaining positions with distinct consonants: C(6,2)*5*4*21*20*19*18=43,092,000."
+    },
+    {
+      "id": "em-count-055",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many length-4 strings over a 3-symbol alphabet use all three symbols?",
+      "options": [
+        "36",
+        "24",
+        "18",
+        "12"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "Choose the symbol appearing twice in 3 ways, choose its two positions in C(4,2)=6 ways, then arrange the other two symbols in the remaining positions in 2 ways, totaling 36."
+    },
+    {
+      "id": "em-count-056",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many length-5 strings over {a,b} contain exactly two occurrences of a?",
+      "options": [
+        "10",
+        "5",
+        "20",
+        "32"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Choose the two positions occupied by a; the remaining positions are b. There are C(5,2)=10 strings."
+    },
+    {
+      "id": "em-count-057",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many length-7 binary strings have exactly three 1s, with the first bit equal to 1?",
+      "options": [
+        "15",
+        "20",
+        "35",
+        "10"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "The first position is fixed as 1. Choose the other two 1 positions among the remaining six, giving C(6,2)=15."
+    },
+    {
+      "id": "em-count-058",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many binary strings of length 6 contain an even number of 1s?",
+      "options": [
+        "32",
+        "31",
+        "16",
+        "64"
+      ],
+      "answer": [
+        "32"
+      ],
+      "explanation": "Complementing the first bit pairs strings with even and odd numbers of 1s. Hence half of the 2^6 strings, or 32, have even parity."
+    },
+    {
+      "id": "em-count-059",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of a 9-element set have odd cardinality?",
+      "options": [
+        "256",
+        "255",
+        "128",
+        "512"
+      ],
+      "answer": [
+        "256"
+      ],
+      "explanation": "For a nonempty set, toggling membership of one fixed element pairs odd and even subsets. Thus half of 2^9=512, namely 256, have odd size."
+    },
+    {
+      "id": "em-count-060",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 10-bit word has exactly four 1s. How many such words end in 1?",
+      "options": [
+        "84",
+        "126",
+        "210",
+        "70"
+      ],
+      "answer": [
+        "84"
+      ],
+      "explanation": "Fix the last bit as 1 and choose the other three 1 positions among the first nine: C(9,3)=84."
+    },
+    {
+      "id": "em-count-061",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 7 distinct people be split into groups of sizes 2 and 5, where the groups are distinguished by role?",
+      "options": [
+        "21",
+        "42",
+        "7",
+        "35"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "Choose the two people assigned to the first role. The remaining five form the other group, giving C(7,2)=21."
+    },
+    {
+      "id": "em-count-062",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 8 distinct people be partitioned into four unlabeled pairs?",
+      "options": [
+        "105",
+        "1680",
+        "420",
+        "210"
+      ],
+      "answer": [
+        "105"
+      ],
+      "explanation": "Arrange the people and divide by two for each pair order and by 4! for pair order: 8!/(2^4*4!)=105."
+    },
+    {
+      "id": "em-count-063",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 6 distinct people be partitioned into three unlabeled pairs?",
+      "options": [
+        "15",
+        "90",
+        "30",
+        "45"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "The number of pairings is 6!/(2^3*3!)=720/48=15."
+    },
+    {
+      "id": "em-count-064",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 3-element subsets can be chosen from {1,...,15} with no two consecutive?",
+      "options": [
+        "286",
+        "220",
+        "364",
+        "165"
+      ],
+      "answer": [
+        "286"
+      ],
+      "explanation": "Use the nonconsecutive subset formula C(n-k+1,k): C(15-3+1,3)=C(13,3)=286."
+    },
+    {
+      "id": "em-count-065",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 4 rooks be placed on a 4 by 7 board so that no two attack each other?",
+      "options": [
+        "840",
+        "35",
+        "1680",
+        "210"
+      ],
+      "answer": [
+        "840"
+      ],
+      "explanation": "Choose four columns and permute the four row assignments: C(7,4)*4!=35*24=840."
+    },
+    {
+      "id": "em-count-066",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many permutations of 1,...,7 have 1,2,3 appearing in that relative order?",
+      "options": [
+        "840",
+        "5040",
+        "1680",
+        "720"
+      ],
+      "answer": [
+        "840"
+      ],
+      "explanation": "Among all 7! permutations, the three specified elements appear in each of their 3! relative orders equally often. Divide by 6 to get 840."
+    },
+    {
+      "id": "em-count-067",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many permutations of six distinct objects have the first two positions occupied by a specified pair in either order?",
+      "options": [
+        "48",
+        "240",
+        "120",
+        "24"
+      ],
+      "answer": [
+        "48"
+      ],
+      "explanation": "Arrange the specified pair in the first two positions in 2 ways, then arrange the other four objects in 4! ways, giving 48."
+    },
+    {
+      "id": "em-count-068",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 6-digit numbers can be made from digits 1 through 9 with strictly decreasing digits?",
+      "options": [
+        "84",
+        "126",
+        "720",
+        "504"
+      ],
+      "answer": [
+        "84"
+      ],
+      "explanation": "Choose any six digits from the nine available; their decreasing order is uniquely determined. The count is C(9,6)=84."
+    },
+    {
+      "id": "em-count-069",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-digit integers with distinct digits end in 0?",
+      "options": [
+        "504",
+        "720",
+        "648",
+        "900"
+      ],
+      "answer": [
+        "504"
+      ],
+      "explanation": "Fix the final digit as zero. The leading digit has nine nonzero choices, then the middle positions have eight and seven choices. The count is 9*8*7=504."
+    },
+    {
+      "id": "em-count-070",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers from 1 through 1000 are divisible by 7?",
+      "options": [
+        "142",
+        "143",
+        "140",
+        "150"
+      ],
+      "answer": [
+        "142"
+      ],
+      "explanation": "The positive multiples are 7,14,...,994. Their count is floor(1000/7)=142."
+    },
+    {
+      "id": "em-count-071",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers from 1 through 500 are divisible by 8 but not by 12?",
+      "options": [
+        "42",
+        "62",
+        "21",
+        "41"
+      ],
+      "answer": [
+        "42"
+      ],
+      "explanation": "There are floor(500/8)=62 multiples of 8. Those also divisible by 12 are multiples of lcm(8,12)=24, of which there are 20. Difference: 42."
+    },
+    {
+      "id": "em-count-072",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers from 1 through 100 are relatively prime to 10?",
+      "options": [
+        "40",
+        "50",
+        "30",
+        "60"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "Exclude multiples of 2 and 5. Inclusion-exclusion leaves 100-50-20+10=40 integers coprime to 10."
+    },
+    {
+      "id": "em-count-073",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers from 1 through 60 are divisible by neither 4 nor 6?",
+      "options": [
+        "40",
+        "30",
+        "25",
+        "35"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "There are 15 multiples of 4, 10 of 6, and 5 of their lcm 12. The union has 15+10-5=20 numbers, so 60-20=40 are divisible by neither."
+    },
+    {
+      "id": "em-count-074",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Among 101 integers, what is the minimum guaranteed number with the same remainder modulo 10?",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "9"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "The integers fall into ten residue classes. The pigeonhole principle guarantees at least ceil(101/10)=11 in one class."
+    },
+    {
+      "id": "em-count-075",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers must be selected from {1,...,20} to guarantee two have sum 21?",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "20"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "The numbers form ten complementary pairs summing to 21. Selecting 11 numbers forces both members of one pair."
+    },
+    {
+      "id": "em-count-076",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integers must be selected from {1,...,30} to guarantee two differ by 15?",
+      "options": [
+        "16",
+        "15",
+        "17",
+        "30"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "Partition into 15 pairs (1,16),...,(15,30). Selecting 16 numbers forces a complete pair, whose elements differ by 15."
+    },
+    {
+      "id": "em-count-077",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 8 identical balls be placed into 3 distinct boxes with each box receiving at least 2?",
+      "options": [
+        "6",
+        "21",
+        "28",
+        "10"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Subtract two from each box. Two balls remain for three nonnegative counts, giving C(2+3-1,2)=C(4,2)=6."
+    },
+    {
+      "id": "em-count-078",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many positive integer solutions satisfy a+b+c+d=10?",
+      "options": [
+        "84",
+        "120",
+        "56",
+        "36"
+      ],
+      "answer": [
+        "84"
+      ],
+      "explanation": "Subtract one from each variable; four nonnegative variables then sum to 6. Stars and bars gives C(9,3)=84."
+    },
+    {
+      "id": "em-count-079",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x+y+z=9 with x<=2?",
+      "options": [
+        "27",
+        "24",
+        "30",
+        "21"
+      ],
+      "answer": [
+        "27"
+      ],
+      "explanation": "For x=0,1,2, the remaining pair has 10, 9, and 8 solutions respectively. Total 27."
+    },
+    {
+      "id": "em-count-080",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x+y+z=9 with x>=3?",
+      "options": [
+        "28",
+        "36",
+        "21",
+        "45"
+      ],
+      "answer": [
+        "28"
+      ],
+      "explanation": "Set u=x-3. Then u+y+z=6 in nonnegative integers, giving C(8,2)=28."
+    },
+    {
+      "id": "em-count-081",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x+y+z=10 with x,y,z all even?",
+      "options": [
+        "21",
+        "15",
+        "28",
+        "6"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "Write x=2a,y=2b,z=2c. Then a+b+c=5 in nonnegative integers, giving C(7,2)=21."
+    },
+    {
+      "id": "em-count-082",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many integer solutions satisfy x+y+z=8 where x is positive and y,z are nonnegative?",
+      "options": [
+        "36",
+        "45",
+        "28",
+        "21"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "Set x1=x-1. Then x1+y+z=7 in nonnegative integers, counted by C(9,2)=36."
+    },
+    {
+      "id": "em-count-083",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^3 in (1+x)^8?",
+      "options": [
+        "56",
+        "28",
+        "70",
+        "84"
+      ],
+      "answer": [
+        "56"
+      ],
+      "explanation": "The binomial theorem gives coefficient C(8,3)=56."
+    },
+    {
+      "id": "em-count-084",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^2 in (1+x+x^2)^4?",
+      "options": [
+        "10",
+        "6",
+        "16",
+        "4"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Select exponents from four factors that sum to two: either one factor contributes x^2 (4 choices) or two factors contribute x (C(4,2)=6). Total 10."
+    },
+    {
+      "id": "em-count-085",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many sequences of 5 A symbols and 4 B symbols have every prefix containing at least as many A symbols as B symbols?",
+      "options": [
+        "42",
+        "70",
+        "56",
+        "35"
+      ],
+      "answer": [
+        "42"
+      ],
+      "explanation": "The ballot theorem gives (p-q+1)/(p+1)*C(p+q,q) for p=5 and q=4. This is 2/6*C(9,4)=42."
+    },
+    {
+      "id": "em-count-086",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^2 y^4 in (x+y)^6?",
+      "options": [
+        "15",
+        "20",
+        "6",
+        "10"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "By the binomial theorem the coefficient is C(6,2)=15, since two of the six factors must contribute x and the other four contribute y."
+    },
+    {
+      "id": "em-count-087",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many triangulations does a convex heptagon have?",
+      "options": [
+        "42",
+        "14",
+        "35",
+        "132"
+      ],
+      "answer": [
+        "42"
+      ],
+      "explanation": "Triangulations of a convex n-gon are counted by Catalan C_(n-2). For a heptagon this is C5=42."
+    },
+    {
+      "id": "em-count-088",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate sum k*C(6,k) over k=0,...,6.",
+      "options": [
+        "192",
+        "64",
+        "96",
+        "384"
+      ],
+      "answer": [
+        "192"
+      ],
+      "explanation": "Use sum k*C(n,k)=n*2^(n-1). For n=6, this is 6*32=192."
+    },
+    {
+      "id": "em-count-089",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate sum C(7,k) over even k.",
+      "options": [
+        "64",
+        "63",
+        "128",
+        "35"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "Even and odd binomial coefficient sums are equal, and together they total 2^7=128. Each sum is 64."
+    },
+    {
+      "id": "em-count-090",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is C(n,0)+C(n,1)+...+C(n,n)?",
+      "options": [
+        "2^n",
+        "n!",
+        "2n",
+        "n*2^(n-1)"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "By the binomial theorem, setting x=y=1 in (x+y)^n gives the sum of all binomial coefficients as 2^n."
+    },
+    {
+      "id": "em-count-091",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many regions can 6 lines in general position form in the plane, with no two parallel and no three concurrent?",
+      "options": [
+        "22",
+        "21",
+        "16",
+        "32"
+      ],
+      "answer": [
+        "22"
+      ],
+      "explanation": "The maximum region count is 1+n+C(n,2). For six lines this is 1+6+15=22."
+    },
+    {
+      "id": "em-count-092",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many intersection points are formed by 9 lines in general position?",
+      "options": [
+        "36",
+        "72",
+        "18",
+        "45"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "No two lines are parallel and no three are concurrent, so each pair intersects at a distinct point: C(9,2)=36."
+    },
+    {
+      "id": "em-count-093",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many diagonals does a convex 15-gon have?",
+      "options": [
+        "90",
+        "105",
+        "75",
+        "120"
+      ],
+      "answer": [
+        "90"
+      ],
+      "explanation": "There are C(15,2)=105 vertex pairs. Removing the 15 sides leaves 90 diagonals."
+    },
+    {
+      "id": "em-count-094",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many triangles are determined by 8 points, no three collinear?",
+      "options": [
+        "56",
+        "28",
+        "64",
+        "336"
+      ],
+      "answer": [
+        "56"
+      ],
+      "explanation": "Every triple of points forms a triangle, so the number is C(8,3)=56."
+    },
+    {
+      "id": "em-count-095",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-cycles are there in the complete graph K6?",
+      "options": [
+        "45",
+        "15",
+        "90",
+        "360"
+      ],
+      "answer": [
+        "45"
+      ],
+      "explanation": "Choose four vertices in C(6,4)=15 ways. On a fixed set of four vertices, there are (4-1)!/2=3 distinct undirected cycles. Total 45."
+    },
+    {
+      "id": "em-count-096",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many spanning trees does the complete graph K4 have?",
+      "options": [
+        "16",
+        "12",
+        "4",
+        "24"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "Cayley formula gives n^(n-2) labeled trees on n vertices. For K4 the count is 4^2=16."
+    },
+    {
+      "id": "em-count-097",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 5 matrices be multiplied using a full parenthesization?",
+      "options": [
+        "14",
+        "5",
+        "42",
+        "120"
+      ],
+      "answer": [
+        "14"
+      ],
+      "explanation": "The count for n ordered factors is Catalan C_(n-1). For five matrices this is C4=14."
+    },
+    {
+      "id": "em-count-098",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many balanced parenthesis strings with 3 pairs are there?",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "3"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The Catalan number C3 is C(6,3)/4=20/4=5."
+    },
+    {
+      "id": "em-count-099",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many full binary tree shapes have 3 internal nodes?",
+      "options": [
+        "5",
+        "3",
+        "6",
+        "14"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Full ordered binary tree shapes with n internal nodes are counted by Catalan C_n, so C3=5."
+    },
+    {
+      "id": "em-count-100",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Six distinct people sit around a circular table. How many seatings up to rotation have two specified people not adjacent?",
+      "options": [
+        "72",
+        "48",
+        "60",
+        "96"
+      ],
+      "answer": [
+        "72"
+      ],
+      "explanation": "There are 5!=120 circular arrangements. If the pair is adjacent, treat it as a block to get 2*4!=48 arrangements. Thus 120-48=72 are nonadjacent."
+    },
+    {
+      "id": "em-count-101",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many arrangements of the letters in LEVEL are distinct?",
+      "options": [
+        "30",
+        "60",
+        "120",
+        "20"
+      ],
+      "answer": [
+        "30"
+      ],
+      "explanation": "LEVEL has five letters with L and E each repeated twice. The distinct arrangements number 5!/(2!2!)=30."
+    },
+    {
+      "id": "em-count-102",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 3 distinct prizes be awarded to 8 students if no student receives more than one?",
+      "options": [
+        "336",
+        "512",
+        "56",
+        "24"
+      ],
+      "answer": [
+        "336"
+      ],
+      "explanation": "Assign recipients in order because the prizes are distinct: 8*7*6=336."
+    },
+    {
+      "id": "em-count-103",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many functions from a 3-element set to a 5-element set are injective?",
+      "options": [
+        "60",
+        "125",
+        "15",
+        "243"
+      ],
+      "answer": [
+        "60"
+      ],
+      "explanation": "Choose distinct images for the three domain elements in order: 5*4*3=60."
+    },
+    {
+      "id": "em-count-104",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many relations from a 3-element set to a 2-element set are there?",
+      "options": [
+        "64",
+        "32",
+        "6",
+        "8"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "The Cartesian product has 3*2=6 ordered pairs. Any subset is a relation, giving 2^6=64 relations."
+    },
+    {
+      "id": "em-count-105",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many reflexive relations are there on a 4-element set?",
+      "options": [
+        "2^12",
+        "2^16",
+        "2^10",
+        "4^4"
+      ],
+      "answer": [
+        "2^12"
+      ],
+      "explanation": "The four diagonal pairs are forced, while the other 16-4=12 ordered pairs are independently included or omitted. Thus there are 2^12."
+    },
+    {
+      "id": "em-count-106",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many symmetric relations are there on a 4-element set?",
+      "options": [
+        "2^10",
+        "2^12",
+        "2^6",
+        "2^16"
+      ],
+      "answer": [
+        "2^10"
+      ],
+      "explanation": "Each of four diagonal pairs is independently chosen. For each of six unordered off-diagonal pairs, both directions must be chosen together or omitted together: 2^(4+6)=2^10."
+    },
+    {
+      "id": "em-count-107",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many reflexive and symmetric relations are there on a 3-element set?",
+      "options": [
+        "2^3",
+        "2^6",
+        "2^9",
+        "2^4"
+      ],
+      "answer": [
+        "2^3"
+      ],
+      "explanation": "Reflexivity fixes the three diagonal pairs. Each of the three unordered off-diagonal pairs can be included in both directions or excluded, giving 2^3 relations."
+    },
+    {
+      "id": "em-count-108",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many equivalence relations are there on a 4-element set?",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "24"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "Equivalence relations correspond to set partitions. The number of partitions of a four-element set is the Bell number B4=15."
+    },
+    {
+      "id": "em-count-109",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 7 distinct objects be distributed into 2 labeled boxes if both boxes must be nonempty?",
+      "options": [
+        "126",
+        "128",
+        "64",
+        "120"
+      ],
+      "answer": [
+        "126"
+      ],
+      "explanation": "There are 2^7 assignments; subtract the two assignments with an empty box to get 126."
+    },
+    {
+      "id": "em-count-110",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of a 12-element set have size divisible by 3?",
+      "options": [
+        "1+C(12,3)+C(12,6)+C(12,9)+C(12,12)",
+        "256",
+        "512",
+        "4096"
+      ],
+      "answer": [
+        "1+C(12,3)+C(12,6)+C(12,9)+C(12,12)"
+      ],
+      "explanation": "Count sizes 0,3,6,9,12: 1+220+924+220+1=1366. The option encodes this exact sum."
+    },
+    {
+      "id": "em-count-111",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 4 identical balls be distributed among 3 distinct boxes, with at least one box empty?",
+      "options": [
+        "12",
+        "15",
+        "6",
+        "9"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "There are C(6,2)=15 unrestricted distributions. With all boxes nonempty there are C(3,2)=3, so 12 have at least one empty box."
+    },
+    {
+      "id": "em-count-112",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 5 distinct people be arranged in a line if A must appear before B?",
+      "options": [
+        "60",
+        "120",
+        "24",
+        "40"
+      ],
+      "answer": [
+        "60"
+      ],
+      "explanation": "Swapping A and B pairs permutations with opposite relative order. Half of 5!=120 permutations have A before B, giving 60."
+    },
+    {
+      "id": "em-count-113",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 7-member committee is chosen from 10 people. Two specified people must either both serve or both be excluded. How many committees are possible?",
+      "options": [
+        "64",
+        "120",
+        "56",
+        "84"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "Count committees containing both: choose five of the other eight, giving C(8,5)=56. Count committees containing neither: choose seven of the remaining eight, giving C(8,7)=8. Total 64."
+    },
+    {
+      "id": "em-count-114",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of {1,...,9} contain 1 or 2, possibly both?",
+      "options": [
+        "384",
+        "256",
+        "448",
+        "128"
+      ],
+      "answer": [
+        "384"
+      ],
+      "explanation": "Of 2^9=512 subsets, those containing neither 1 nor 2 are arbitrary subsets of the other seven elements: 2^7=128. Difference: 384."
+    },
+    {
+      "id": "em-count-115",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-digit decimal strings have all digits distinct and are divisible by 2? Leading zero is allowed.",
+      "options": [
+        "2520",
+        "2296",
+        "2016",
+        "3024"
+      ],
+      "answer": [
+        "2520"
+      ],
+      "explanation": "If the last digit is 0, the first three positions have 9*8*7=504 choices. If the last digit is one of 2,4,6,8, the first digit has 9 choices and the middle positions 8*7, giving 4*9*8*7=2016. Total 2520."
+    },
+    {
+      "id": "em-count-116",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 5-digit positive integers have distinct digits and end in 0?",
+      "options": [
+        "3024",
+        "4536",
+        "5040",
+        "15120"
+      ],
+      "answer": [
+        "3024"
+      ],
+      "explanation": "Fix the last digit as zero. The leading digit has 9 choices, then the next three positions have 8,7,6 choices: 9*8*7*6=3024."
+    },
+    {
+      "id": "em-count-117",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 5-digit strings over {0,1} have at least one 0 and at least one 1?",
+      "options": [
+        "30",
+        "32",
+        "31",
+        "16"
+      ],
+      "answer": [
+        "30"
+      ],
+      "explanation": "There are 2^5=32 binary strings. Excluding the all-zero and all-one strings leaves 30 strings containing both symbols."
+    },
+    {
+      "id": "em-count-118",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many length-6 strings over {a,b,c} contain exactly one a?",
+      "options": [
+        "192",
+        "96",
+        "64",
+        "243"
+      ],
+      "answer": [
+        "192"
+      ],
+      "explanation": "Choose the position of a in 6 ways; each remaining position is b or c, giving 6*2^5=192."
+    },
+    {
+      "id": "em-count-119",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 5 distinct people be assigned to 3 distinct jobs if every job is filled?",
+      "options": [
+        "150",
+        "243",
+        "120",
+        "60"
+      ],
+      "answer": [
+        "150"
+      ],
+      "explanation": "Assignments are onto functions from five people to three jobs. Inclusion-exclusion gives 3^5-3*2^5+3=150."
+    },
+    {
+      "id": "em-count-120",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 8 people be divided into groups of sizes 3, 3, and 2, where the two groups of size 3 are unlabeled?",
+      "options": [
+        "560",
+        "1120",
+        "280",
+        "1680"
+      ],
+      "answer": [
+        "560"
+      ],
+      "explanation": "The count is 8!/(3!3!2!*2!) because the two size-3 groups are interchangeable. This evaluates to 560."
+    },
+    {
+      "id": "em-count-121",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 10 distinct objects be partitioned into 5 unlabeled pairs?",
+      "options": [
+        "945",
+        "3840",
+        "9450",
+        "120"
+      ],
+      "answer": [
+        "945"
+      ],
+      "explanation": "Pairings are counted by 10!/(2^5*5!)=945, dividing by pair order and by the order of the five pairs."
+    },
+    {
+      "id": "em-count-122",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many 4-element subsets of {1,...,10} have sum 22?",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "6"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "Enumerating increasing quadruples gives (1,5,7,9),(1,6,7,8),(2,4,7,9),(2,5,6,9),(2,5,7,8),(3,4,6,9),(3,4,7,8),(3,5,6,8),(4,5,6,7), for a total of 9."
+    }
+  ]
+}
