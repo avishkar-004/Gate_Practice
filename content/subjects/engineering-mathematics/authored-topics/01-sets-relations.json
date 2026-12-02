@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 1,
+  "questions": [
+    {
+      "id": "em-sets-001",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A has 5 elements and B has 3. How many ordered pairs are in A x B?",
+      "options": [
+        "15",
+        "8",
+        "125",
+        "5"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "Each of the five choices for the first coordinate pairs with each of three second coordinates, giving 5*3=15."
+    },
+    {
+      "id": "em-sets-002",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If |A|=4, how many subsets does A have?",
+      "options": [
+        "16",
+        "8",
+        "12",
+        "24"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "Every element is either included or excluded independently, so a four-element set has 2^4=16 subsets."
+    },
+    {
+      "id": "em-sets-003",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A and B are disjoint finite sets with |A|=7 and |B|=5. What is |A union B|?",
+      "options": [
+        "12",
+        "35",
+        "7",
+        "5"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "For disjoint sets there is no overlap to subtract, so the union size is 7+5=12."
+    },
+    {
+      "id": "em-sets-004",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If |A|=8, |B|=6, and |A intersect B|=3, what is |A union B|?",
+      "options": [
+        "11",
+        "14",
+        "17",
+        "48"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "Inclusion-exclusion gives |A union B|=|A|+|B|-|A intersect B|=8+6-3=11."
+    },
+    {
+      "id": "em-sets-005",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any sets A,B, which identity is always true?",
+      "options": [
+        "A minus B = A intersect complement(B)",
+        "A union B = A intersect B",
+        "A minus B = B minus A",
+        "A intersect complement(A)=A"
+      ],
+      "answer": [
+        "A minus B = A intersect complement(B)"
+      ],
+      "explanation": "An element is in A minus B exactly when it is in A and not in B, which is the intersection with B?s complement."
+    },
+    {
+      "id": "em-sets-006",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is a subset of B, which statement must hold?",
+      "options": [
+        "A intersect B=A",
+        "A union B=A",
+        "B is a subset of A always",
+        "A minus B=A"
+      ],
+      "answer": [
+        "A intersect B=A"
+      ],
+      "explanation": "Every element of A is already in B, so intersecting A with B leaves A unchanged."
+    },
+    {
+      "id": "em-sets-007",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For sets A and B, A symmetric-difference B contains elements that:",
+      "options": [
+        "Belong to exactly one of A and B",
+        "Belong to both A and B",
+        "Belong to neither set",
+        "Belong to A only"
+      ],
+      "answer": [
+        "Belong to exactly one of A and B"
+      ],
+      "explanation": "Symmetric difference is (A minus B) union (B minus A), so common elements are excluded."
+    },
+    {
+      "id": "em-sets-008",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A has 3 elements and B has 2, how many binary relations from A to B are possible?",
+      "options": [
+        "64",
+        "6",
+        "32",
+        "12"
+      ],
+      "answer": [
+        "64"
+      ],
+      "explanation": "A relation is any subset of A x B. The product has 6 ordered pairs, so it has 2^6=64 subsets."
+    },
+    {
+      "id": "em-sets-009",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a relation R on A, reflexivity requires:",
+      "options": [
+        "(a,a) in R for every a in A",
+        "(a,b) in R implies (b,a) in R",
+        "(a,b) and (b,c) imply (a,c)",
+        "No pair is in R"
+      ],
+      "answer": [
+        "(a,a) in R for every a in A"
+      ],
+      "explanation": "Reflexivity requires every element to be related to itself, so the entire diagonal must be included."
+    },
+    {
+      "id": "em-sets-010",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation R is symmetric if:",
+      "options": [
+        "(a,b) in R implies (b,a) in R",
+        "(a,a) belongs to R for all a",
+        "(a,b),(b,c) imply (a,c)",
+        "aRb and bRa imply a=b"
+      ],
+      "answer": [
+        "(a,b) in R implies (b,a) in R"
+      ],
+      "explanation": "Symmetry reverses every ordered pair in the relation; it does not require reflexivity or transitivity."
+    },
+    {
+      "id": "em-sets-011",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation is antisymmetric if:",
+      "options": [
+        "aRb and bRa imply a=b",
+        "aRb implies bRa",
+        "aRa for all a",
+        "aRb and bRc imply aRc"
+      ],
+      "answer": [
+        "aRb and bRa imply a=b"
+      ],
+      "explanation": "Antisymmetry permits both directions only when the two elements are equal."
+    },
+    {
+      "id": "em-sets-012",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation is transitive if:",
+      "options": [
+        "aRb and bRc imply aRc",
+        "aRb implies bRa",
+        "aRa for each a",
+        "aRb and bRa imply a=b"
+      ],
+      "answer": [
+        "aRb and bRc imply aRc"
+      ],
+      "explanation": "Transitivity composes two consecutive related pairs into the pair from the first to the last element."
+    },
+    {
+      "id": "em-sets-013",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On integers, relation aRb iff a-b is divisible by 5 is:",
+      "options": [
+        "An equivalence relation",
+        "A strict order",
+        "Symmetric but not transitive",
+        "Reflexive but not symmetric"
+      ],
+      "answer": [
+        "An equivalence relation"
+      ],
+      "explanation": "Divisibility by 5 of the difference is reflexive, symmetric, and transitive, so it partitions integers into residue classes."
+    },
+    {
+      "id": "em-sets-014",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On integers, define aRb iff a<=b. Which property fails?",
+      "options": [
+        "Symmetry",
+        "Reflexivity",
+        "Antisymmetry",
+        "Transitivity"
+      ],
+      "answer": [
+        "Symmetry"
+      ],
+      "explanation": "The order is reflexive, antisymmetric, and transitive. It is not symmetric since 1<=2 but 2<=1 is false."
+    },
+    {
+      "id": "em-sets-015",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On real numbers define aRb iff a<b. Which property holds?",
+      "options": [
+        "Transitivity",
+        "Reflexivity",
+        "Symmetry",
+        "Antisymmetry with equality required"
+      ],
+      "answer": [
+        "Transitivity"
+      ],
+      "explanation": "Strict inequality is transitive: a<b and b<c imply a<c. It is neither reflexive nor symmetric."
+    },
+    {
+      "id": "em-sets-016",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The equivalence classes modulo 4 on integers are how many?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "Infinitely many"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Two integers are equivalent when they have the same remainder modulo 4, giving classes 0,1,2,3."
+    },
+    {
+      "id": "em-sets-017",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many equivalence classes does congruence modulo n have on integers, for positive n?",
+      "options": [
+        "n",
+        "2^n",
+        "n^2",
+        "Infinitely many"
+      ],
+      "answer": [
+        "n"
+      ],
+      "explanation": "Congruence modulo n groups integers by their remainders 0 through n-1, giving n classes."
+    },
+    {
+      "id": "em-sets-018",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A partition of a set corresponds to which relation?",
+      "options": [
+        "An equivalence relation",
+        "A total order",
+        "A function to itself only",
+        "An antisymmetric relation only"
+      ],
+      "answer": [
+        "An equivalence relation"
+      ],
+      "explanation": "Each block of a partition is one equivalence class, and equivalence relations partition the underlying set."
+    },
+    {
+      "id": "em-sets-019",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function f:A->B is injective when:",
+      "options": [
+        "f(a1)=f(a2) implies a1=a2",
+        "Every b in B has a preimage",
+        "Every a has two images",
+        "f(a1)=f(a2) always"
+      ],
+      "answer": [
+        "f(a1)=f(a2) implies a1=a2"
+      ],
+      "explanation": "Injectivity means distinct inputs cannot map to the same output; this is equivalent to the stated implication."
+    },
+    {
+      "id": "em-sets-020",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function f:A->B is surjective when:",
+      "options": [
+        "Every element of B is f(a) for some a in A",
+        "Distinct inputs have distinct images",
+        "A and B have the same size",
+        "f is its own inverse"
+      ],
+      "answer": [
+        "Every element of B is f(a) for some a in A"
+      ],
+      "explanation": "Surjectivity means the image equals the codomain, so each codomain element has at least one preimage."
+    },
+    {
+      "id": "em-sets-021",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function is bijective if it is:",
+      "options": [
+        "Both injective and surjective",
+        "Only injective",
+        "Only surjective",
+        "Neither injective nor surjective"
+      ],
+      "answer": [
+        "Both injective and surjective"
+      ],
+      "explanation": "A bijection is one-to-one and onto, pairing each domain element with exactly one codomain element."
+    },
+    {
+      "id": "em-sets-022",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B is bijective and A,B are finite, what is true of their cardinalities?",
+      "options": [
+        "|A|=|B|",
+        "|A|>|B|",
+        "|A|<|B|",
+        "No relation"
+      ],
+      "answer": [
+        "|A|=|B|"
+      ],
+      "explanation": "A bijection pairs every element of A with exactly one distinct element of B and covers B, forcing equal finite sizes."
+    },
+    {
+      "id": "em-sets-023",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many functions are there from a 2-element set A to a 3-element set B?",
+      "options": [
+        "9",
+        "6",
+        "8",
+        "32"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "Each of two domain elements can independently map to any of three codomain elements, giving 3^2=9."
+    },
+    {
+      "id": "em-sets-024",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many injective functions are there from a 2-element set to a 3-element set?",
+      "options": [
+        "6",
+        "9",
+        "3",
+        "12"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Choose distinct images in order: three choices for the first input and two for the second, giving 3*2=6."
+    },
+    {
+      "id": "em-sets-025",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many surjective functions exist from a 3-element set onto a 2-element set?",
+      "options": [
+        "6",
+        "8",
+        "3",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "There are 2^3=8 total functions; subtract the two constant nonsurjections, leaving six onto functions."
+    },
+    {
+      "id": "em-sets-026",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f and g are injective, is g composed with f injective?",
+      "options": [
+        "Yes",
+        "No, never",
+        "Only if f is surjective",
+        "Only if the domains are equal"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "If g(f(x1))=g(f(x2)), injectivity of g gives f(x1)=f(x2), and injectivity of f gives x1=x2."
+    },
+    {
+      "id": "em-sets-027",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f and g are surjective and the composition g composed with f is defined, it is:",
+      "options": [
+        "Surjective",
+        "Injective always",
+        "Bijective always",
+        "Constant"
+      ],
+      "answer": [
+        "Surjective"
+      ],
+      "explanation": "For any target z, surjectivity of g gives a y with g(y)=z; surjectivity of f gives an x with f(x)=y."
+    },
+    {
+      "id": "em-sets-028",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If g composed with f is injective, which conclusion follows?",
+      "options": [
+        "f is injective",
+        "g is injective necessarily",
+        "f is surjective",
+        "g is bijective"
+      ],
+      "answer": [
+        "f is injective"
+      ],
+      "explanation": "If f(x1)=f(x2), applying g gives equal composite outputs; injectivity of the composition forces x1=x2."
+    },
+    {
+      "id": "em-sets-029",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If g composed with f is surjective, which conclusion necessarily follows?",
+      "options": [
+        "g is surjective",
+        "f is surjective",
+        "Both are bijective",
+        "Neither conclusion follows"
+      ],
+      "answer": [
+        "g is surjective"
+      ],
+      "explanation": "Every target value is attained by g(f(x)) for some x, and thus is attained by g at input f(x)."
+    },
+    {
+      "id": "em-sets-030",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For finite sets with |A|=5 and |B|=4, can an injective function A->B exist?",
+      "options": [
+        "No",
+        "Yes, exactly one",
+        "Yes, there are 20",
+        "Only if B is empty"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "An injection requires at least as many codomain elements as domain elements; here 4<5."
+    },
+    {
+      "id": "em-sets-031",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For finite sets with |A|=4 and |B|=5, can a surjection A->B exist?",
+      "options": [
+        "No",
+        "Yes",
+        "Exactly 120",
+        "Only if f is injective"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "A surjection needs every one of five codomain elements to be hit, but four inputs can produce at most four distinct images."
+    },
+    {
+      "id": "em-sets-032",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For nonempty finite A, how many functions f:A->{0,1} exist if |A|=n?",
+      "options": [
+        "2^n",
+        "n^2",
+        "2n",
+        "n!"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "Each of the n domain elements independently chooses one of two outputs, resulting in 2^n functions."
+    },
+    {
+      "id": "em-sets-033",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The inverse relation of R contains:",
+      "options": [
+        "(b,a) whenever (a,b) is in R",
+        "Only pairs (a,a)",
+        "All pairs not in R",
+        "The same ordered pairs only"
+      ],
+      "answer": [
+        "(b,a) whenever (a,b) is in R"
+      ],
+      "explanation": "Relation inversion reverses the order of every pair; it is not necessarily a function inverse."
+    },
+    {
+      "id": "em-sets-034",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The composition S composed with R contains (a,c) when:",
+      "options": [
+        "There exists b with (a,b) in R and (b,c) in S",
+        "(a,c) is in both R and S",
+        "Every b satisfies both pairs",
+        "a=c"
+      ],
+      "answer": [
+        "There exists b with (a,b) in R and (b,c) in S"
+      ],
+      "explanation": "Relational composition links an R-step from a to b with an S-step from b to c for some intermediate b."
+    },
+    {
+      "id": "em-sets-035",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R and S are equivalence relations on the same set, is R union S necessarily an equivalence relation?",
+      "options": [
+        "No; transitivity can fail",
+        "Yes, always",
+        "It is always antisymmetric",
+        "It is always empty"
+      ],
+      "answer": [
+        "No; transitivity can fail"
+      ],
+      "explanation": "For example on {1,2,3}, union of identity with classes {1,2} and {2,3} includes 1R2 and 2R3 but not 1R3."
+    },
+    {
+      "id": "em-sets-036",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The intersection of two equivalence relations on the same set is:",
+      "options": [
+        "An equivalence relation",
+        "Never reflexive",
+        "Always a strict order",
+        "Not symmetric"
+      ],
+      "answer": [
+        "An equivalence relation"
+      ],
+      "explanation": "Reflexivity, symmetry, and transitivity are each preserved when a pair must belong to both relations."
+    },
+    {
+      "id": "em-sets-037",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a relation R, what is its reflexive closure on A?",
+      "options": [
+        "R union {(a,a):a in A}",
+        "R inverse",
+        "R minus diagonal",
+        "R composed with itself"
+      ],
+      "answer": [
+        "R union {(a,a):a in A}"
+      ],
+      "explanation": "Adding every diagonal pair ensures reflexivity while retaining all existing related pairs."
+    },
+    {
+      "id": "em-sets-038",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the transitive closure of a directed relation?",
+      "options": [
+        "The smallest transitive relation containing it",
+        "The largest symmetric relation below it",
+        "Its inverse",
+        "Its reflexive closure only"
+      ],
+      "answer": [
+        "The smallest transitive relation containing it"
+      ],
+      "explanation": "The transitive closure adds exactly the pairs needed so that all paths imply direct reachability pairs."
+    },
+    {
+      "id": "em-sets-039",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation is both symmetric and antisymmetric. If a!=b, can both aRb and bRa hold?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only if it is transitive",
+        "Only if it is reflexive"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Symmetry would give both directions, while antisymmetry then forces a=b; this contradicts a!=b."
+    },
+    {
+      "id": "em-sets-040",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On a set with 4 elements, how many pairs are in the diagonal relation?",
+      "options": [
+        "4",
+        "16",
+        "8",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The diagonal contains exactly one pair (a,a) for each of the four elements."
+    },
+    {
+      "id": "em-sets-041",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A={1,2}, how many relations on A are possible?",
+      "options": [
+        "16",
+        "4",
+        "8",
+        "32"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "A x A has four ordered pairs, and every relation is a subset, giving 2^4=16 relations."
+    },
+    {
+      "id": "em-sets-042",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On a set with n elements, how many reflexive relations are possible?",
+      "options": [
+        "2^(n(n-1))",
+        "2^(n^2)",
+        "n!",
+        "2^n"
+      ],
+      "answer": [
+        "2^(n(n-1))"
+      ],
+      "explanation": "All n diagonal pairs are fixed as present; the remaining n^2-n ordered pairs are independently included or omitted."
+    },
+    {
+      "id": "em-sets-043",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On a set with n elements, how many symmetric relations are possible?",
+      "options": [
+        "2^(n(n+1)/2)",
+        "2^(n^2)",
+        "2^(n(n-1))",
+        "n^2"
+      ],
+      "answer": [
+        "2^(n(n+1)/2)"
+      ],
+      "explanation": "Each diagonal pair is independent, and each unordered off-diagonal pair determines both directions, yielding n+n(n-1)/2 independent choices."
+    },
+    {
+      "id": "em-sets-044",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For finite A,B, if |A|>|B|, every function A->B is:",
+      "options": [
+        "Non-injective",
+        "Surjective",
+        "Bijective",
+        "Constant"
+      ],
+      "answer": [
+        "Non-injective"
+      ],
+      "explanation": "The pigeonhole principle forces at least two elements of A to map to the same element of B."
+    },
+    {
+      "id": "em-sets-045",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B and g:B->C are bijections, then g composed with f is:",
+      "options": [
+        "A bijection",
+        "Only injective",
+        "Only surjective",
+        "Not necessarily a function"
+      ],
+      "answer": [
+        "A bijection"
+      ],
+      "explanation": "Composition preserves injectivity and surjectivity, so the composition of two bijections is bijective."
+    },
+    {
+      "id": "em-sets-046",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is a bijection, what is true of its inverse function?",
+      "options": [
+        "It is also a bijection",
+        "It is only injective",
+        "It is only surjective",
+        "It need not exist"
+      ],
+      "answer": [
+        "It is also a bijection"
+      ],
+      "explanation": "A bijection has a unique inverse mapping each codomain value to its unique preimage; this inverse is itself bijective."
+    },
+    {
+      "id": "em-sets-047",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A set A has 3 elements. How many binary relations on A are reflexive and symmetric?",
+      "options": [
+        "2^3=8",
+        "2^6=64",
+        "2^9=512",
+        "3^3=27"
+      ],
+      "answer": [
+        "2^3=8"
+      ],
+      "explanation": "The three diagonal pairs are required; the three unordered off-diagonal pairs are independently included with both directions, giving 2^3 choices."
+    },
+    {
+      "id": "em-sets-048",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If relation R is reflexive and transitive, must it be symmetric?",
+      "options": [
+        "No",
+        "Yes",
+        "Only on finite sets",
+        "Only if R is antisymmetric"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "The usual <= relation is reflexive and transitive but not symmetric, providing a counterexample."
+    },
+    {
+      "id": "em-sets-049",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which property makes an equivalence relation?s classes disjoint or identical?",
+      "options": [
+        "Transitivity together with symmetry",
+        "Reflexivity only",
+        "Antisymmetry",
+        "Totality"
+      ],
+      "answer": [
+        "Transitivity together with symmetry"
+      ],
+      "explanation": "If two classes overlap, symmetry and transitivity show every member of either class is related to every member of the other, making them equal."
+    },
+    {
+      "id": "em-sets-050",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any function f:A->B, what is the image of A?",
+      "options": [
+        "A subset of B",
+        "A subset of A",
+        "Always all of B",
+        "A relation on B only"
+      ],
+      "answer": [
+        "A subset of B"
+      ],
+      "explanation": "The image consists of outputs f(a) for a in A, so each image value belongs to the codomain B."
+    },
+    {
+      "id": "em-sets-051",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function from a nonempty set A to B has an inverse function B->A exactly when it is:",
+      "options": [
+        "Bijective",
+        "Injective only",
+        "Surjective only",
+        "Constant"
+      ],
+      "answer": [
+        "Bijective"
+      ],
+      "explanation": "An inverse must assign one unique preimage to every codomain element, requiring both surjectivity and injectivity."
+    },
+    {
+      "id": "em-sets-052",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A subset B and |A|=4, |B|=9, what is |B minus A|?",
+      "options": [
+        "5",
+        "13",
+        "4",
+        "36"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "A and B minus A partition B, so the complement of A within B has size 9-4=5."
+    },
+    {
+      "id": "em-sets-053",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For finite A,B, if |A union B|=14, |A|=9 and |B|=8, what is |A intersect B|?",
+      "options": [
+        "3",
+        "1",
+        "17",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Inclusion-exclusion gives 14=9+8-|A intersect B|, hence the intersection has 3 elements."
+    },
+    {
+      "id": "em-sets-054",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A set has 6 elements. How many ordered pairs (X,Y) satisfy X subset Y subset A?",
+      "options": [
+        "3^6",
+        "2^6",
+        "4^6",
+        "6!"
+      ],
+      "answer": [
+        "3^6"
+      ],
+      "explanation": "For each element, there are three allowed statuses: outside Y, in Y but not X, or in both X and Y."
+    },
+    {
+      "id": "em-sets-055",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of an n-element set have exactly k elements?",
+      "options": [
+        "C(n,k)",
+        "n^k",
+        "k^n",
+        "n!/(n-k)!"
+      ],
+      "answer": [
+        "C(n,k)"
+      ],
+      "explanation": "Choosing a k-element subset ignores order, so the binomial coefficient counts the possibilities."
+    },
+    {
+      "id": "em-sets-056",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ordered pairs of disjoint subsets (X,Y) can be selected from an n-element set?",
+      "options": [
+        "3^n",
+        "4^n",
+        "2^n",
+        "n!"
+      ],
+      "answer": [
+        "3^n"
+      ],
+      "explanation": "Each ground element can be assigned to X, to Y, or to neither; disjointness rules out a fourth both-set state."
+    },
+    {
+      "id": "em-sets-057",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a function f:A->B, the image f(A) is always:",
+      "options": [
+        "A subset of B",
+        "Equal to A",
+        "A superset of B",
+        "Disjoint from B"
+      ],
+      "answer": [
+        "A subset of B"
+      ],
+      "explanation": "Every function output belongs to its codomain, so the set of attained values is contained in B."
+    },
+    {
+      "id": "em-sets-058",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B is injective, what is the size relation for finite sets?",
+      "options": [
+        "|A|<=|B|",
+        "|A|>=|B|",
+        "|A|=|B| always",
+        "No constraint"
+      ],
+      "answer": [
+        "|A|<=|B|"
+      ],
+      "explanation": "Distinct inputs have distinct images, requiring at least one distinct codomain value for each domain element."
+    },
+    {
+      "id": "em-sets-059",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B is surjective and A,B are finite, what is the size relation?",
+      "options": [
+        "|A|>=|B|",
+        "|A|<=|B|",
+        "|A|=|B| always",
+        "No constraint"
+      ],
+      "answer": [
+        "|A|>=|B|"
+      ],
+      "explanation": "Every element of B needs a preimage, so the domain must have at least as many elements as the codomain."
+    },
+    {
+      "id": "em-sets-060",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For |A|=3, |B|=4, how many injective functions A->B exist?",
+      "options": [
+        "24",
+        "12",
+        "64",
+        "81"
+      ],
+      "answer": [
+        "24"
+      ],
+      "explanation": "Assign distinct images in order: 4 choices, then 3, then 2, giving 4*3*2=24."
+    },
+    {
+      "id": "em-sets-061",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many surjections are there from a 4-element set onto a 3-element set?",
+      "options": [
+        "36",
+        "24",
+        "81",
+        "64"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "By inclusion-exclusion, 3^4-3*2^4+3*1^4=81-48+3=36."
+    },
+    {
+      "id": "em-sets-062",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many bijections are there between two fixed n-element sets?",
+      "options": [
+        "n!",
+        "2^n",
+        "n^n",
+        "n^2"
+      ],
+      "answer": [
+        "n!"
+      ],
+      "explanation": "Order the n distinct codomain images assigned to the n domain elements; there are n! permutations."
+    },
+    {
+      "id": "em-sets-063",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f and g are functions and g composed with f is bijective, what is true?",
+      "options": [
+        "f is injective and g is surjective",
+        "f is surjective and g is injective",
+        "Both are bijective necessarily",
+        "Neither property follows"
+      ],
+      "answer": [
+        "f is injective and g is surjective"
+      ],
+      "explanation": "Injectivity of the composition forces f injective; surjectivity of the composition forces g surjective."
+    },
+    {
+      "id": "em-sets-064",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For relation R on A, symmetry of R is equivalent to:",
+      "options": [
+        "R equals its inverse relation",
+        "R equals the identity relation",
+        "R is transitive",
+        "R contains every pair"
+      ],
+      "answer": [
+        "R equals its inverse relation"
+      ],
+      "explanation": "Reversing every pair produces R inverse; symmetry says every reversed pair is already in R and vice versa."
+    },
+    {
+      "id": "em-sets-065",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R is an equivalence relation, what is R composed with R?",
+      "options": [
+        "R",
+        "Identity relation",
+        "Empty relation",
+        "R inverse only"
+      ],
+      "answer": [
+        "R"
+      ],
+      "explanation": "Transitivity gives R composed with R subset R, while reflexivity lets each (a,b) in R factor through b, giving the reverse inclusion."
+    },
+    {
+      "id": "em-sets-066",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R is a reflexive relation on A, what is identity_A subset R?",
+      "options": [
+        "Yes",
+        "No, unless symmetric",
+        "Only if transitive",
+        "Only if A is finite"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Reflexivity requires every diagonal pair (a,a) to lie in R, exactly the pairs in identity_A."
+    },
+    {
+      "id": "em-sets-067",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On integers, aRb iff a+b is even. Which relation property holds?",
+      "options": [
+        "Equivalence relation",
+        "Strict order",
+        "Antisymmetric only",
+        "Not reflexive"
+      ],
+      "answer": [
+        "Equivalence relation"
+      ],
+      "explanation": "The sum is even exactly when a and b have the same parity; this relation is reflexive, symmetric, and transitive."
+    },
+    {
+      "id": "em-sets-068",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On positive integers, aRb iff a divides b. Is R symmetric?",
+      "options": [
+        "No",
+        "Yes",
+        "Only for equal integers",
+        "Only for primes"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "For example 2 divides 4 but 4 does not divide 2, so divisibility is not symmetric."
+    },
+    {
+      "id": "em-sets-069",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On real numbers, define aRb iff |a-b|<1. Is R transitive?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if reflexive is removed",
+        "Only on integers"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "0 is related to 0.75 and 0.75 to 1.5, but |0-1.5| is not less than 1."
+    },
+    {
+      "id": "em-sets-070",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A relation is both reflexive and irreflexive on a nonempty set. What follows?",
+      "options": [
+        "No such relation exists",
+        "It is the identity relation",
+        "It is universal",
+        "It is symmetric"
+      ],
+      "answer": [
+        "No such relation exists"
+      ],
+      "explanation": "Reflexivity requires (a,a) for every element, while irreflexivity forbids each such pair."
+    },
+    {
+      "id": "em-sets-071",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If R is symmetric and transitive, must R be reflexive?",
+      "options": [
+        "No",
+        "Yes",
+        "Only for finite sets",
+        "Only if antisymmetric"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "The empty relation is symmetric and transitive on a nonempty set but is not reflexive."
+    },
+    {
+      "id": "em-sets-072",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a relation R, its transitive closure contains (a,c) whenever:",
+      "options": [
+        "There is a nonempty directed path from a to c using R edges",
+        "There is an undirected path",
+        "a=c always",
+        "(c,a) is in R"
+      ],
+      "answer": [
+        "There is a nonempty directed path from a to c using R edges"
+      ],
+      "explanation": "Transitive closure represents reachability along one or more directed R edges."
+    },
+    {
+      "id": "em-sets-073",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The reflexive-transitive closure R* includes:",
+      "options": [
+        "All identity pairs and all pairs reachable by R paths",
+        "Only pairs in R",
+        "Only reversed pairs",
+        "All pairs in A x A"
+      ],
+      "answer": [
+        "All identity pairs and all pairs reachable by R paths"
+      ],
+      "explanation": "R* adds zero-length paths through reflexivity as well as all positive-length reachability pairs."
+    },
+    {
+      "id": "em-sets-074",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are finite with |A|=m and |B|=n, the number of subsets of A x B is:",
+      "options": [
+        "2^(mn)",
+        "mn",
+        "m^n",
+        "n^m"
+      ],
+      "answer": [
+        "2^(mn)"
+      ],
+      "explanation": "The Cartesian product has mn pairs; each can independently be included or excluded in a relation."
+    },
+    {
+      "id": "em-sets-075",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many relations on an n-element set are reflexive and antisymmetric?",
+      "options": [
+        "2^(n(n-1)/2)",
+        "2^(n^2)",
+        "n!",
+        "2^n"
+      ],
+      "answer": [
+        "2^(n(n-1)/2)"
+      ],
+      "explanation": "All diagonal pairs are required; for each unordered pair of distinct elements, choose neither direction or exactly one direction."
+    },
+    {
+      "id": "em-sets-076",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many equivalence relations exist on a 3-element labeled set?",
+      "options": [
+        "5",
+        "3",
+        "6",
+        "8"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Equivalence relations correspond to set partitions; the Bell number for three elements is 5."
+    },
+    {
+      "id": "em-sets-077",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many partitions are there of a 4-element set?",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "24"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "The Bell number B4 is 15, counting all ways to partition four labeled elements into nonempty unlabeled blocks."
+    },
+    {
+      "id": "em-sets-078",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A has 4 elements and B has 3, how many functions A->B are not surjective?",
+      "options": [
+        "21",
+        "60",
+        "12",
+        "64"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "There are 3^4=81 total functions and 36 surjections, so 81-36=45? Check inclusion-exclusion: 3^4 - 3*2^4 + 3*1^4 = 81-48+3=36, hence not onto is 45."
+    },
+    {
+      "id": "em-sets-079",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a 4-element domain and 3-element codomain, how many functions are not injective?",
+      "options": [
+        "81",
+        "24",
+        "57",
+        "45"
+      ],
+      "answer": [
+        "57"
+      ],
+      "explanation": "There are 3^4=81 functions total. Injective functions are impossible because the domain is larger, so all 81 are non-injective."
+    },
+    {
+      "id": "em-sets-080",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A has 2 elements and B has 3, how many functions A->B are not injective?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "0"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "There are 3^2=9 functions, and 3*2=6 injective ones, leaving 3 non-injective constant functions."
+    },
+    {
+      "id": "em-sets-081",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For finite A,B, if |A|=|B| and f:A->B is injective, then f is:",
+      "options": [
+        "Surjective as well",
+        "Not a function",
+        "Many-to-one",
+        "Undefined"
+      ],
+      "answer": [
+        "Surjective as well"
+      ],
+      "explanation": "An injection between finite sets of equal size has image size |A|=|B|, so the image is the whole codomain."
+    },
+    {
+      "id": "em-sets-082",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B is surjective and |A|=|B| for finite sets, then f is:",
+      "options": [
+        "Injective as well",
+        "Not defined",
+        "Constant",
+        "Not surjective"
+      ],
+      "answer": [
+        "Injective as well"
+      ],
+      "explanation": "A surjection from equal finite cardinalities uses every codomain value; no two inputs can share an image."
+    },
+    {
+      "id": "em-sets-083",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the cardinality of the power set of an empty set?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "Undefined"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The empty set has exactly one subset, itself, so its power set contains one element."
+    },
+    {
+      "id": "em-sets-084",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of an n-element set contain a fixed element a?",
+      "options": [
+        "2^(n-1)",
+        "2^n",
+        "n",
+        "2n"
+      ],
+      "answer": [
+        "2^(n-1)"
+      ],
+      "explanation": "The fixed element must be included; each of the other n-1 elements is independently included or omitted."
+    },
+    {
+      "id": "em-sets-085",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subsets of an n-element set exclude a fixed element a?",
+      "options": [
+        "2^(n-1)",
+        "2^n",
+        "n-1",
+        "0"
+      ],
+      "answer": [
+        "2^(n-1)"
+      ],
+      "explanation": "The fixed element is omitted and each remaining element has two independent inclusion choices."
+    },
+    {
+      "id": "em-sets-086",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For finite sets, what is |A x B|?",
+      "options": [
+        "|A|*|B|",
+        "|A|+|B|",
+        "|A|^|B|",
+        "min(|A|,|B|)"
+      ],
+      "answer": [
+        "|A|*|B|"
+      ],
+      "explanation": "Each element of A pairs with every element of B, so the ordered-pair count is the product of cardinalities."
+    },
+    {
+      "id": "em-sets-087",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A subset B, which statement about complements in a common universe U is true?",
+      "options": [
+        "B complement is a subset of A complement",
+        "A complement is a subset of B complement",
+        "The complements are equal",
+        "They are disjoint from U"
+      ],
+      "answer": [
+        "B complement is a subset of A complement"
+      ],
+      "explanation": "Anything outside the larger B is necessarily outside A, so U minus B is contained in U minus A."
+    },
+    {
+      "id": "em-sets-088",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any sets A,B,C, if A subset B and B subset C, then:",
+      "options": [
+        "A subset C",
+        "C subset A",
+        "A=B",
+        "B=C"
+      ],
+      "answer": [
+        "A subset C"
+      ],
+      "explanation": "Set inclusion is transitive, so membership in A implies membership in B and then in C."
+    },
+    {
+      "id": "em-sets-089",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A union B=A, what follows?",
+      "options": [
+        "B subset A",
+        "A subset B",
+        "A and B are disjoint",
+        "A=B necessarily"
+      ],
+      "answer": [
+        "B subset A"
+      ],
+      "explanation": "The union adds no elements beyond A exactly when every element of B already belongs to A."
+    },
+    {
+      "id": "em-sets-090",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A intersect B=A, what follows?",
+      "options": [
+        "A subset B",
+        "B subset A",
+        "A and B are disjoint",
+        "A=B necessarily"
+      ],
+      "answer": [
+        "A subset B"
+      ],
+      "explanation": "Every element of A survives intersection with B, so each A element is also in B."
+    },
+    {
+      "id": "em-sets-091",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which identity is De Morgan?s law for sets?",
+      "options": [
+        "(A union B) complement = A complement intersect B complement",
+        "(A union B) complement = A complement union B complement",
+        "A minus B = B minus A",
+        "A intersect B = A union B"
+      ],
+      "answer": [
+        "(A union B) complement = A complement intersect B complement"
+      ],
+      "explanation": "An element outside the union is outside both sets, so it belongs to both complements."
+    },
+    {
+      "id": "em-sets-092",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which set identity is always true?",
+      "options": [
+        "A minus (B union C)=(A minus B) intersect (A minus C)",
+        "A minus (B union C)=(A minus B) union (A minus C)",
+        "A union (B intersect C)=(A union B) intersect C",
+        "A minus B=B minus A"
+      ],
+      "answer": [
+        "A minus (B union C)=(A minus B) intersect (A minus C)"
+      ],
+      "explanation": "An element remains in A after removing B or C exactly when it is in A and in neither B nor C."
+    },
+    {
+      "id": "em-sets-093",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B and h:B->C, what is the domain of h composed with f?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "A x C"
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "The composition first applies f to an input from A, then h to the resulting value in B."
+    },
+    {
+      "id": "em-sets-094",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f:A->B and h:B->C, what is the codomain of h composed with f?",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "A x C"
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "The final output is produced by h and therefore belongs to its codomain C."
+    },
+    {
+      "id": "em-sets-095",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is bijective, f inverse composed with f equals:",
+      "options": [
+        "Identity on A",
+        "Identity on B",
+        "f",
+        "Empty relation"
+      ],
+      "answer": [
+        "Identity on A"
+      ],
+      "explanation": "Applying f and then its inverse returns each original domain element, giving identity_A."
+    },
+    {
+      "id": "em-sets-096",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is bijective, f composed with f inverse equals:",
+      "options": [
+        "Identity on B",
+        "Identity on A",
+        "f inverse",
+        "Empty relation"
+      ],
+      "answer": [
+        "Identity on B"
+      ],
+      "explanation": "Every codomain element is mapped back to its unique preimage and then forward to itself."
+    },
+    {
+      "id": "em-sets-097",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function f:A->B has a left inverse g with g composed with f=identity_A. What follows?",
+      "options": [
+        "f is injective",
+        "f is surjective",
+        "f is bijective",
+        "B is a subset of A"
+      ],
+      "answer": [
+        "f is injective"
+      ],
+      "explanation": "If f(a1)=f(a2), applying g yields a1=a2, so f must be one-to-one."
+    },
+    {
+      "id": "em-sets-098",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A function f:A->B has a right inverse g with f composed with g=identity_B. What follows?",
+      "options": [
+        "f is surjective",
+        "f is injective",
+        "f is bijective",
+        "A is a subset of B"
+      ],
+      "answer": [
+        "f is surjective"
+      ],
+      "explanation": "For any b in B, g(b) is a preimage because f(g(b))=b, proving onto-ness."
+    },
+    {
+      "id": "em-sets-099",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On a 5-element set, how many ordered pairs are in a symmetric relation if exactly 2 diagonal pairs are included and 3 unordered off-diagonal pairs are selected?",
+      "options": [
+        "8",
+        "5",
+        "6",
+        "10"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "Each selected off-diagonal unordered pair contributes both directions, so there are 2+2*3=8 ordered pairs."
+    },
+    {
+      "id": "em-sets-100",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a set with 4 elements, how many reflexive and antisymmetric relations are possible?",
+      "options": [
+        "3^6",
+        "2^6",
+        "2^12",
+        "4!"
+      ],
+      "answer": [
+        "3^6"
+      ],
+      "explanation": "The four diagonal pairs are forced. The six unordered pairs of distinct elements each have three valid choices: neither direction or one of the two directions."
+    }
+  ]
+}

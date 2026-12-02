@@ -1,0 +1,1977 @@
+{
+  "topicIndex": 9,
+  "questions": [
+    {
+      "id": "em-prob-001",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A fair coin is tossed three times. What is the probability of exactly two heads?",
+      "options": [
+        "3/8",
+        "1/2",
+        "1/4",
+        "5/8"
+      ],
+      "answer": [
+        "3/8"
+      ],
+      "explanation": "There are C(3,2)=3 favorable sequences among 2^3=8 equally likely outcomes, so the probability is 3/8."
+    },
+    {
+      "id": "em-prob-002",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A fair coin is tossed four times. What is the probability of at least one head?",
+      "options": [
+        "15/16",
+        "1/16",
+        "1/2",
+        "3/4"
+      ],
+      "answer": [
+        "15/16"
+      ],
+      "explanation": "Use the complement: the only outcome with no heads is TTTT, of probability 1/16. Thus the required probability is 1-1/16=15/16."
+    },
+    {
+      "id": "em-prob-003",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Two fair dice are rolled. What is the probability that their sum is 7?",
+      "options": [
+        "1/6",
+        "1/12",
+        "1/9",
+        "1/3"
+      ],
+      "answer": [
+        "1/6"
+      ],
+      "explanation": "The six ordered pairs summing to 7 are (1,6),(2,5),(3,4),(4,3),(5,2),(6,1), out of 36 outcomes."
+    },
+    {
+      "id": "em-prob-004",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Two fair dice are rolled. What is the probability that the sum is at least 10?",
+      "options": [
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/12"
+      ],
+      "answer": [
+        "1/6"
+      ],
+      "explanation": "Sums 10, 11, and 12 have respectively 3, 2, and 1 outcomes, giving 6/36=1/6."
+    },
+    {
+      "id": "em-prob-005",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two fair dice are rolled. Given that the first die shows 3, what is the probability that their sum is 7?",
+      "options": [
+        "1/6",
+        "1/36",
+        "1/3",
+        "1/2"
+      ],
+      "answer": [
+        "1/6"
+      ],
+      "explanation": "With the first die fixed at 3, the second die has six equally likely values. Only a 4 makes the sum 7, so the conditional probability is 1/6."
+    },
+    {
+      "id": "em-prob-006",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bag has 3 red and 2 blue balls. Two are drawn without replacement. Given the first is blue, what is the probability the second is red?",
+      "options": [
+        "3/4",
+        "3/5",
+        "1/2",
+        "2/3"
+      ],
+      "answer": [
+        "3/4"
+      ],
+      "explanation": "After a blue ball is removed, three red and one blue remain among four balls. The probability of red on the second draw is 3/4."
+    },
+    {
+      "id": "em-prob-007",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bag has 2 red and 3 blue balls. Two are drawn without replacement. What is the probability both are red?",
+      "options": [
+        "1/10",
+        "1/5",
+        "2/5",
+        "1/4"
+      ],
+      "answer": [
+        "1/10"
+      ],
+      "explanation": "The sequential probability is (2/5)(1/4)=1/10, equivalently C(2,2)/C(5,2)=1/10."
+    },
+    {
+      "id": "em-prob-008",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bag has 2 red and 3 blue balls. Two are drawn without replacement. What is the probability of at least one red?",
+      "options": [
+        "7/10",
+        "3/10",
+        "1/2",
+        "4/5"
+      ],
+      "answer": [
+        "7/10"
+      ],
+      "explanation": "The complement is drawing two blue balls, with probability (3/5)(2/4)=3/10. Therefore at least one red has probability 1-3/10=7/10."
+    },
+    {
+      "id": "em-prob-009",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Events A and B have P(A)=0.4, P(B)=0.5, and P(A intersection B)=0.2. What is P(A union B)?",
+      "options": [
+        "0.7",
+        "0.9",
+        "0.2",
+        "0.4"
+      ],
+      "answer": [
+        "0.7"
+      ],
+      "explanation": "Inclusion-exclusion gives P(A union B)=P(A)+P(B)-P(A intersection B)=0.4+0.5-0.2=0.7."
+    },
+    {
+      "id": "em-prob-010",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A)=0.6 and P(B|A)=0.25, find P(A intersection B).",
+      "options": [
+        "0.15",
+        "0.25",
+        "0.35",
+        "0.85"
+      ],
+      "answer": [
+        "0.15"
+      ],
+      "explanation": "By definition P(B|A)=P(A intersection B)/P(A). Therefore the joint probability is 0.6*0.25=0.15."
+    },
+    {
+      "id": "em-prob-011",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Events A and B are independent with P(A)=0.3 and P(B)=0.4. What is P(A intersection B)?",
+      "options": [
+        "0.12",
+        "0.7",
+        "0.1",
+        "0.4"
+      ],
+      "answer": [
+        "0.12"
+      ],
+      "explanation": "For independent events, the intersection probability is the product: 0.3*0.4=0.12."
+    },
+    {
+      "id": "em-prob-012",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "P(A)=0.5, P(B)=0.4, and P(A intersection B)=0.2. Are A and B independent?",
+      "options": [
+        "Yes",
+        "No, because P(A union B)=0.7",
+        "No, because their probabilities differ",
+        "Cannot be decided"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Independence requires P(A intersection B)=P(A)P(B). Here 0.5*0.4=0.2, equal to the given intersection probability."
+    },
+    {
+      "id": "em-prob-013",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are independent, with P(A)>0, what is P(B|A)?",
+      "options": [
+        "P(B)",
+        "P(A)",
+        "P(A)P(B)",
+        "P(B)/P(A)"
+      ],
+      "answer": [
+        "P(B)"
+      ],
+      "explanation": "Independence gives P(A intersection B)=P(A)P(B). Divide by P(A)>0 in the conditional probability definition to get P(B|A)=P(B)."
+    },
+    {
+      "id": "em-prob-014",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are mutually exclusive and P(A),P(B)>0, are they independent?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if P(A)=P(B)",
+        "Only if P(A)+P(B)=1"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Mutual exclusivity gives P(A intersection B)=0, while independence would require P(A)P(B)>0. These cannot both hold when each event has positive probability."
+    },
+    {
+      "id": "em-prob-015",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A)=0.7, what is P(A complement)?",
+      "options": [
+        "0.3",
+        "0.7",
+        "1.7",
+        "0"
+      ],
+      "answer": [
+        "0.3"
+      ],
+      "explanation": "An event and its complement have probabilities summing to one, so P(A^c)=1-0.7=0.3."
+    },
+    {
+      "id": "em-prob-016",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Given P(A)=0.6, P(B)=0.5, and P(A union B)=0.8, find P(A intersection B).",
+      "options": [
+        "0.3",
+        "0.1",
+        "0.8",
+        "0.5"
+      ],
+      "answer": [
+        "0.3"
+      ],
+      "explanation": "Rearrange inclusion-exclusion: P(A intersection B)=P(A)+P(B)-P(A union B)=0.6+0.5-0.8=0.3."
+    },
+    {
+      "id": "em-prob-017",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled. Given that the result is even, what is the probability it is greater than 3?",
+      "options": [
+        "2/3",
+        "1/2",
+        "1/3",
+        "1/6"
+      ],
+      "answer": [
+        "2/3"
+      ],
+      "explanation": "Conditioning on even outcomes restricts the sample space to {2,4,6}. Two of these, 4 and 6, exceed 3, giving probability 2/3."
+    },
+    {
+      "id": "em-prob-018",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A card is drawn from a standard deck. Given that it is a face card, what is the probability it is a king?",
+      "options": [
+        "1/3",
+        "1/13",
+        "1/4",
+        "4/13"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "There are 12 face cards (J,Q,K in four suits), of which four are kings. Thus the conditional probability is 4/12=1/3."
+    },
+    {
+      "id": "em-prob-019",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two cards are drawn without replacement. What is the probability the second is an ace, given the first is not an ace?",
+      "options": [
+        "4/51",
+        "1/13",
+        "1/17",
+        "4/52"
+      ],
+      "answer": [
+        "4/51"
+      ],
+      "explanation": "After a non-ace is drawn, 51 cards remain, including all four aces. Therefore the conditional probability that the second card is an ace is 4/51."
+    },
+    {
+      "id": "em-prob-020",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed twice. Given at least one head, what is the probability of two heads?",
+      "options": [
+        "1/3",
+        "1/2",
+        "1/4",
+        "2/3"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "Conditioned outcomes are HH, HT, and TH, each equally likely. Only HH has two heads, so the probability is 1/3."
+    },
+    {
+      "id": "em-prob-021",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed three times. Given the first toss is head, what is the probability of exactly two heads overall?",
+      "options": [
+        "1/2",
+        "3/8",
+        "1/4",
+        "2/3"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "With the first toss fixed as H, the remaining two tosses have four equally likely outcomes. Exactly one additional head occurs in two of them, so the probability is 1/2."
+    },
+    {
+      "id": "em-prob-022",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A box contains 4 good and 2 defective items. Two are selected without replacement. What is the probability both are good?",
+      "options": [
+        "2/5",
+        "1/3",
+        "3/5",
+        "4/15"
+      ],
+      "answer": [
+        "2/5"
+      ],
+      "explanation": "The probability is (4/6)(3/5)=12/30=2/5, equivalently C(4,2)/C(6,2)=6/15."
+    },
+    {
+      "id": "em-prob-023",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A box contains 4 good and 2 defective items. Two are selected without replacement. Given the first is good, what is the probability the second is defective?",
+      "options": [
+        "2/5",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answer": [
+        "2/5"
+      ],
+      "explanation": "After one good item is removed, 3 good and 2 defective remain out of 5. Thus the conditional probability of a defective second item is 2/5."
+    },
+    {
+      "id": "em-prob-024",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled twice. What is the probability the first result is greater than the second?",
+      "options": [
+        "5/12",
+        "1/2",
+        "1/3",
+        "1/6"
+      ],
+      "answer": [
+        "5/12"
+      ],
+      "explanation": "There are 6 diagonal equal pairs and 30 unequal ordered pairs. Symmetry splits unequal pairs equally, so 15 of 36 have first greater: 5/12."
+    },
+    {
+      "id": "em-prob-025",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled twice. Given that the results differ, what is the probability the first is greater?",
+      "options": [
+        "1/2",
+        "5/12",
+        "1/3",
+        "2/3"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Among unequal ordered pairs, swapping the two results pairs each first-greater outcome with one second-greater outcome. The conditional probability is one half."
+    },
+    {
+      "id": "em-prob-026",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Events A and B satisfy P(A)=0.5 and P(B|A)=0.6. Find P(A intersection B).",
+      "options": [
+        "0.3",
+        "0.6",
+        "0.1",
+        "0.8"
+      ],
+      "answer": [
+        "0.3"
+      ],
+      "explanation": "By the conditional probability identity, P(A intersection B)=P(A)P(B|A)=0.5*0.6=0.3."
+    },
+    {
+      "id": "em-prob-027",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A intersection B)=0.12 and P(A)=0.3, what is P(B|A)?",
+      "options": [
+        "0.4",
+        "0.36",
+        "0.12",
+        "0.7"
+      ],
+      "answer": [
+        "0.4"
+      ],
+      "explanation": "P(B|A)=P(A intersection B)/P(A)=0.12/0.3=0.4."
+    },
+    {
+      "id": "em-prob-028",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A partition has P(A1)=0.4, P(A2)=0.6, P(B|A1)=0.2, and P(B|A2)=0.5. Find P(B).",
+      "options": [
+        "0.38",
+        "0.35",
+        "0.7",
+        "0.2"
+      ],
+      "answer": [
+        "0.38"
+      ],
+      "explanation": "By total probability, P(B)=0.4*0.2+0.6*0.5=0.08+0.30=0.38."
+    },
+    {
+      "id": "em-prob-029",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Using P(A1)=0.4, P(A2)=0.6, P(B|A1)=0.2, P(B|A2)=0.5, find P(A1|B).",
+      "options": [
+        "4/19",
+        "2/5",
+        "1/4",
+        "8/19"
+      ],
+      "answer": [
+        "4/19"
+      ],
+      "explanation": "Bayes' theorem gives P(A1|B)=0.4*0.2/0.38=0.08/0.38=4/19."
+    },
+    {
+      "id": "em-prob-030",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A disease affects 1% of a population. A test has sensitivity 90% and false-positive rate 5%. What is P(disease | positive)?",
+      "options": [
+        "2/13",
+        "0.90",
+        "9/14",
+        "1/20"
+      ],
+      "answer": [
+        "2/13"
+      ],
+      "explanation": "Bayes gives 0.01*0.90/[0.01*0.90+0.99*0.05]=0.009/0.0585=2/13, about 15.4%."
+    },
+    {
+      "id": "em-prob-031",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A factory has machines A and B producing 60% and 40% of items. Their defect rates are 1% and 3%. Given a defective item, what is the probability it came from B?",
+      "options": [
+        "2/3",
+        "1/2",
+        "3/4",
+        "3/5"
+      ],
+      "answer": [
+        "2/3"
+      ],
+      "explanation": "P(defective)=0.6*0.01+0.4*0.03=0.018. The B-defective joint probability is 0.4*0.03=0.012, so the posterior is 0.012/0.018=2/3."
+    },
+    {
+      "id": "em-prob-032",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Urn I has 2 red and 1 blue ball; urn II has 1 red and 2 blue. An urn is chosen uniformly and a red ball drawn. What is the probability urn I was chosen?",
+      "options": [
+        "2/3",
+        "1/2",
+        "1/3",
+        "3/4"
+      ],
+      "answer": [
+        "2/3"
+      ],
+      "explanation": "The red probability is 2/3 from urn I and 1/3 from urn II. Bayes gives (1/2*2/3)/[(1/2*2/3)+(1/2*1/3)]=2/3."
+    },
+    {
+      "id": "em-prob-033",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A box is selected uniformly from two boxes: one has 3 red and 1 blue, the other 1 red and 3 blue. A ball drawn is red. What is the posterior probability the first box was chosen?",
+      "options": [
+        "3/4",
+        "1/2",
+        "1/4",
+        "2/3"
+      ],
+      "answer": [
+        "3/4"
+      ],
+      "explanation": "The likelihoods of red are 3/4 and 1/4. With equal prior probabilities, Bayes gives (3/4)/[(3/4)+(1/4)]=3/4."
+    },
+    {
+      "id": "em-prob-034",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A screening test is 99% sensitive and has 1% false-positive rate. Disease prevalence is 10%. Given a positive result, what is the disease probability?",
+      "options": [
+        "11/12",
+        "99/100",
+        "1/2",
+        "9/10"
+      ],
+      "answer": [
+        "11/12"
+      ],
+      "explanation": "Positive probability is 0.1*0.99+0.9*0.01=0.108. The disease-positive joint probability is 0.099, so posterior=0.099/0.108=11/12."
+    },
+    {
+      "id": "em-prob-035",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Events A and B form a partition with P(A)=1/3. If P(C|A)=1/2 and P(C|B)=1/4, find P(C).",
+      "options": [
+        "1/3",
+        "1/4",
+        "1/2",
+        "5/12"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "P(B)=2/3. Total probability gives P(C)=(1/3)(1/2)+(2/3)(1/4)=1/6+1/6=1/3."
+    },
+    {
+      "id": "em-prob-036",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A|B)=0.4 and P(B)=0.5, what is P(A intersection B)?",
+      "options": [
+        "0.2",
+        "0.4",
+        "0.9",
+        "0.1"
+      ],
+      "answer": [
+        "0.2"
+      ],
+      "explanation": "Use P(A intersection B)=P(A|B)P(B)=0.4*0.5=0.2."
+    },
+    {
+      "id": "em-prob-037",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are independent, P(A)=0.2, and P(A union B)=0.6, find P(B).",
+      "options": [
+        "1/2",
+        "0.4",
+        "0.6",
+        "2/5"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Let p=P(B). Independence gives 0.6=0.2+p-0.2p=0.2+0.8p, so p=0.5."
+    },
+    {
+      "id": "em-prob-038",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are independent with P(A)=1/2 and P(B)=1/3, what is the probability neither occurs?",
+      "options": [
+        "1/3",
+        "1/6",
+        "1/2",
+        "2/3"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "Independence also applies to complements. The probability is P(A^c)P(B^c)=(1/2)(2/3)=1/3."
+    },
+    {
+      "id": "em-prob-039",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Events A and B are independent with P(A)=0.4 and P(B)=0.25. Find P(A union B).",
+      "options": [
+        "0.55",
+        "0.65",
+        "0.10",
+        "0.75"
+      ],
+      "answer": [
+        "0.55"
+      ],
+      "explanation": "The intersection is 0.4*0.25=0.1. Thus the union probability is 0.4+0.25-0.1=0.55."
+    },
+    {
+      "id": "em-prob-040",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are independent, what is P(A^c intersection B)?",
+      "options": [
+        "(1-P(A))P(B)",
+        "P(A)P(B)",
+        "1-P(A)P(B)",
+        "P(A)-P(B)"
+      ],
+      "answer": [
+        "(1-P(A))P(B)"
+      ],
+      "explanation": "A^c is independent of B as well, so the intersection probability factors as P(A^c)P(B)=(1-P(A))P(B)."
+    },
+    {
+      "id": "em-prob-041",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X takes values 0,1,2 with probabilities 1/4,1/2,1/4. Find E[X].",
+      "options": [
+        "1",
+        "1/2",
+        "3/2",
+        "2"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Weight each possible value by its probability: 0*(1/4)+1*(1/2)+2*(1/4)=1. The expected value is one."
+    },
+    {
+      "id": "em-prob-042",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X with values 0,1,2 and probabilities 1/4,1/2,1/4, find E[X^2].",
+      "options": [
+        "3/2",
+        "1",
+        "2",
+        "1/2"
+      ],
+      "answer": [
+        "3/2"
+      ],
+      "explanation": "Square each possible value before weighting: 0+1*(1/2)+4*(1/4)=1/2+1=3/2."
+    },
+    {
+      "id": "em-prob-043",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X with values 0,1,2 and probabilities 1/4,1/2,1/4, find Var(X).",
+      "options": [
+        "1/2",
+        "1",
+        "3/2",
+        "1/4"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "From the distribution, E[X]=1 and E[X^2]=3/2. Therefore Var(X)=E[X^2]-(E[X])^2=3/2-1=1/2."
+    },
+    {
+      "id": "em-prob-044",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X equals 1 with probability p and 0 otherwise. What is E[X]?",
+      "options": [
+        "p",
+        "1-p",
+        "p(1-p)",
+        "1"
+      ],
+      "answer": [
+        "p"
+      ],
+      "explanation": "The variable is one with probability p and zero otherwise, so E[X]=1*p+0*(1-p)=p."
+    },
+    {
+      "id": "em-prob-045",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a Bernoulli random variable with success probability p, what is its variance?",
+      "options": [
+        "p(1-p)",
+        "p^2",
+        "1-p",
+        "p"
+      ],
+      "answer": [
+        "p(1-p)"
+      ],
+      "explanation": "Since X^2=X, E[X^2]=p and E[X]=p. Thus Var(X)=p-p^2=p(1-p)."
+    },
+    {
+      "id": "em-prob-046",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If E[X]=3 and E[X^2]=11, what is Var(X)?",
+      "options": [
+        "2",
+        "11",
+        "9",
+        "5"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Use Var(X)=E[X^2]-(E[X])^2. Substituting the given moments gives 11-3^2=2."
+    },
+    {
+      "id": "em-prob-047",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If Y=2X+3, E[X]=4 and Var(X)=5, find E[Y] and Var(Y).",
+      "options": [
+        "11 and 20",
+        "11 and 5",
+        "8 and 20",
+        "14 and 10"
+      ],
+      "answer": [
+        "11 and 20"
+      ],
+      "explanation": "Linearity gives E[Y]=2*4+3=11. Adding a constant does not change variance, while scaling by 2 multiplies variance by 4, giving 20."
+    },
+    {
+      "id": "em-prob-048",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent with variances 2 and 3, what is Var(X+Y)?",
+      "options": [
+        "5",
+        "1",
+        "6",
+        "13"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Independent variables have zero covariance, so Var(X+Y)=Var(X)+Var(Y)=2+3=5."
+    },
+    {
+      "id": "em-prob-049",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any random variable X with finite variance, what is Var(3X-7)?",
+      "options": [
+        "9 Var(X)",
+        "3 Var(X)",
+        "9 Var(X)-7",
+        "3 Var(X)-7"
+      ],
+      "answer": [
+        "9 Var(X)"
+      ],
+      "explanation": "Adding or subtracting a constant does not affect variance; scaling by 3 multiplies variance by 3^2=9."
+    },
+    {
+      "id": "em-prob-050",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent, E[X]=2 and E[Y]=5. What is E[XY]?",
+      "options": [
+        "10",
+        "7",
+        "3",
+        "0"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "For independent random variables, E[XY]=E[X]E[Y]=2*5=10."
+    },
+    {
+      "id": "em-prob-051",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Three fair dice are rolled. Given their sum is 4, what is the probability all three show 1?",
+      "options": [
+        "1/4",
+        "1/216",
+        "1/3",
+        "1/2"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "The ordered triples summing to 4 are permutations of (1,1,2), three outcomes, and (1,1,1), one outcome. Exactly one of the four has all ones."
+    },
+    {
+      "id": "em-prob-052",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two fair dice are rolled. Given that at least one shows 6, what is the probability both show 6?",
+      "options": [
+        "1/11",
+        "1/6",
+        "1/12",
+        "1/36"
+      ],
+      "answer": [
+        "1/11"
+      ],
+      "explanation": "There are 11 ordered outcomes with at least one six: (6,1)...(6,6), with (6,6) counted once. Only one is double six."
+    },
+    {
+      "id": "em-prob-053",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A card is drawn from a standard deck. What is the probability it is a queen or a heart?",
+      "options": [
+        "4/13",
+        "1/4",
+        "17/52",
+        "1/13"
+      ],
+      "answer": [
+        "4/13"
+      ],
+      "explanation": "There are four queens and thirteen hearts, with the queen of hearts in both groups. The union has 4+13-1=16 cards, so probability 16/52=4/13."
+    },
+    {
+      "id": "em-prob-054",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two cards are drawn without replacement. What is the probability both are kings?",
+      "options": [
+        "1/221",
+        "1/169",
+        "1/13",
+        "2/52"
+      ],
+      "answer": [
+        "1/221"
+      ],
+      "explanation": "The probability is (4/52)(3/51)=12/2652=1/221."
+    },
+    {
+      "id": "em-prob-055",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Three cards are drawn without replacement. What is the probability all are aces?",
+      "options": [
+        "1/5525",
+        "1/2704",
+        "1/169",
+        "1/221"
+      ],
+      "answer": [
+        "1/5525"
+      ],
+      "explanation": "The probability is (4/52)(3/51)(2/50)=24/132600=1/5525."
+    },
+    {
+      "id": "em-prob-056",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 5-card hand is selected uniformly. What is the probability it contains no ace?",
+      "options": [
+        "C(48,5)/C(52,5)",
+        "1-C(48,5)/C(52,5)",
+        "C(4,1)/C(52,5)",
+        "48/52"
+      ],
+      "answer": [
+        "C(48,5)/C(52,5)"
+      ],
+      "explanation": "All five cards must be selected from the 48 non-aces. There are C(48,5) such hands among C(52,5) total hands."
+    },
+    {
+      "id": "em-prob-057",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An urn has 5 white and 3 black balls. Two are drawn without replacement. What is P(first white and second black)?",
+      "options": [
+        "15/56",
+        "15/64",
+        "3/8",
+        "5/14"
+      ],
+      "answer": [
+        "15/56"
+      ],
+      "explanation": "The sequential probability is (5/8)(3/7)=15/56."
+    },
+    {
+      "id": "em-prob-058",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An urn has 5 white and 3 black balls. Two are drawn without replacement. What is P(one of each color)?",
+      "options": [
+        "15/28",
+        "15/56",
+        "3/8",
+        "5/8"
+      ],
+      "answer": [
+        "15/28"
+      ],
+      "explanation": "Either order is possible: WB has probability 15/56 and BW has the same probability. Their disjoint sum is 30/56=15/28."
+    },
+    {
+      "id": "em-prob-059",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A box contains 6 items, 2 defective. Two are selected without replacement. Given that at least one is defective, what is the probability both are defective?",
+      "options": [
+        "1/9",
+        "1/15",
+        "2/5",
+        "1/3"
+      ],
+      "answer": [
+        "1/9"
+      ],
+      "explanation": "There are C(6,2)=15 pairs total and C(4,2)=6 all-good pairs, so 9 pairs contain a defect. Only one pair contains both defective items, giving 1/9."
+    },
+    {
+      "id": "em-prob-060",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled. Let A={result even} and B={result greater than 3}. Find P(A intersection B).",
+      "options": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "1/6"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "A intersection B={4,6}, containing two of the six equally likely outcomes, so its probability is 1/3."
+    },
+    {
+      "id": "em-prob-061",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a fair die, are events {even} and {greater than 3} independent?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if the die is biased",
+        "They are mutually exclusive"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "P(even)=1/2 and P(greater than 3)=1/2, whose product is 1/4. Their intersection probability is 1/3, so they are not independent."
+    },
+    {
+      "id": "em-prob-062",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled. Let A={1,2,3} and B={2,4,6}. Are A and B independent?",
+      "options": [
+        "No, their intersection probability is not the product",
+        "Yes",
+        "No, they are disjoint",
+        "Cannot be determined"
+      ],
+      "answer": [
+        "No, their intersection probability is not the product"
+      ],
+      "explanation": "P(A)=P(B)=1/2, so the product is 1/4. But P(A intersection B)=P({2})=1/6, hence they are not independent."
+    },
+    {
+      "id": "em-prob-063",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A)=0.4 and P(B)=0.3, what is the largest possible value of P(A intersection B)?",
+      "options": [
+        "0.3",
+        "0.7",
+        "0.12",
+        "0.4"
+      ],
+      "answer": [
+        "0.3"
+      ],
+      "explanation": "An intersection cannot have probability larger than either event, so it is at most min(0.4,0.3)=0.3; this is attainable when B is contained in A."
+    },
+    {
+      "id": "em-prob-064",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A)=0.7 and P(B)=0.6, what is the smallest possible value of P(A intersection B)?",
+      "options": [
+        "0.3",
+        "0",
+        "0.6",
+        "0.7"
+      ],
+      "answer": [
+        "0.3"
+      ],
+      "explanation": "Since P(A union B)<=1, inclusion-exclusion implies P(A intersection B)>=0.7+0.6-1=0.3."
+    },
+    {
+      "id": "em-prob-065",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Events A and B satisfy P(A)=0.6,P(B)=0.5,P(A intersection B)=0.3. Find P(A|B).",
+      "options": [
+        "0.6",
+        "0.3",
+        "0.5",
+        "0.9"
+      ],
+      "answer": [
+        "0.6"
+      ],
+      "explanation": "By definition P(A|B)=P(A intersection B)/P(B)=0.3/0.5=0.6."
+    },
+    {
+      "id": "em-prob-066",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A|B)=P(A) and P(B)>0, what does this imply?",
+      "options": [
+        "A and B are independent",
+        "A and B are disjoint",
+        "A is contained in B",
+        "B is contained in A"
+      ],
+      "answer": [
+        "A and B are independent"
+      ],
+      "explanation": "Multiplying the equality by P(B) gives P(A intersection B)=P(A)P(B), which is the independence condition."
+    },
+    {
+      "id": "em-prob-067",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are independent, with P(A)=0.2 and P(B)=0.7, find P(A^c intersection B^c).",
+      "options": [
+        "0.24",
+        "0.14",
+        "0.1",
+        "0.56"
+      ],
+      "answer": [
+        "0.24"
+      ],
+      "explanation": "The complements are independent, so the probability is (1-0.2)(1-0.7)=0.8*0.3=0.24."
+    },
+    {
+      "id": "em-prob-068",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Three independent events each occur with probability 1/2. What is the probability none occurs?",
+      "options": [
+        "1/8",
+        "3/8",
+        "1/2",
+        "7/8"
+      ],
+      "answer": [
+        "1/8"
+      ],
+      "explanation": "Independence gives P(all three fail)=(1/2)^3=1/8."
+    },
+    {
+      "id": "em-prob-069",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed until the first head. What is the probability the first head occurs on toss 4?",
+      "options": [
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "answer": [
+        "1/16"
+      ],
+      "explanation": "The first three tosses must be tails and the fourth a head, with probability (1/2)^4=1/16."
+    },
+    {
+      "id": "em-prob-070",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed 5 times. What is the probability of at most one head?",
+      "options": [
+        "3/16",
+        "1/8",
+        "5/32",
+        "1/2"
+      ],
+      "answer": [
+        "3/16"
+      ],
+      "explanation": "There is one outcome with zero heads and C(5,1)=5 with one head, so probability (1+5)/2^5=6/32=3/16."
+    },
+    {
+      "id": "em-prob-071",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed 6 times. What is the probability of an even number of heads?",
+      "options": [
+        "1/2",
+        "31/64",
+        "1/4",
+        "3/4"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "For any positive number of fair tosses, complementing the first toss pairs even-head outcomes with odd-head outcomes, so each has probability one half."
+    },
+    {
+      "id": "em-prob-072",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled three times. What is the probability all results are distinct?",
+      "options": [
+        "5/9",
+        "1/6",
+        "2/3",
+        "25/36"
+      ],
+      "answer": [
+        "5/9"
+      ],
+      "explanation": "There are 6*5*4 ordered triples with distinct values among 6^3 total triples. The probability is 120/216=5/9."
+    },
+    {
+      "id": "em-prob-073",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair die is rolled twice. What is the probability the product is even?",
+      "options": [
+        "3/4",
+        "1/2",
+        "5/6",
+        "1/4"
+      ],
+      "answer": [
+        "3/4"
+      ],
+      "explanation": "The product is odd only if both rolls are odd. That probability is (1/2)^2=1/4, so the complement is 3/4."
+    },
+    {
+      "id": "em-prob-074",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two fair dice are rolled. What is the probability their maximum is 5?",
+      "options": [
+        "1/4",
+        "5/36",
+        "11/36",
+        "25/36"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "The maximum is at most 5 in 25 outcomes and at most 4 in 16 outcomes. Exactly maximum 5 gives 25-16=9 of 36, or 1/4."
+    },
+    {
+      "id": "em-prob-075",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A card is drawn uniformly. What is the probability it is a spade given it is black?",
+      "options": [
+        "1/2",
+        "1/4",
+        "1/13",
+        "13/26"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "There are 26 black cards, 13 of which are spades. Thus the conditional probability is 13/26=1/2."
+    },
+    {
+      "id": "em-prob-076",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two cards are drawn without replacement. Given the first is a heart, what is the probability the second is also a heart?",
+      "options": [
+        "12/51",
+        "13/52",
+        "1/4",
+        "1/17"
+      ],
+      "answer": [
+        "12/51"
+      ],
+      "explanation": "After one heart is removed, 12 hearts remain among 51 cards. The probability is 12/51=4/17."
+    },
+    {
+      "id": "em-prob-077",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A bag contains 4 red and 6 green balls. Two are drawn without replacement. Given the first is red, what is the probability the second is red?",
+      "options": [
+        "1/3",
+        "2/5",
+        "4/9",
+        "1/5"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "After a red is drawn, 3 red balls remain among 9 total, giving probability 3/9=1/3."
+    },
+    {
+      "id": "em-prob-078",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two events satisfy P(A)=0.5 and P(B)=0.5. If they are independent, what is P(A union B)?",
+      "options": [
+        "0.75",
+        "1",
+        "0.5",
+        "0.25"
+      ],
+      "answer": [
+        "0.75"
+      ],
+      "explanation": "Independence gives intersection probability 0.25. The union is 0.5+0.5-0.25=0.75."
+    },
+    {
+      "id": "em-prob-079",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A population is 2% infected. A test has 95% sensitivity and 10% false-positive rate. Find P(infected | positive).",
+      "options": [
+        "19/117",
+        "0.95",
+        "1/10",
+        "19/20"
+      ],
+      "answer": [
+        "19/117"
+      ],
+      "explanation": "Bayes gives (0.02*0.95)/[0.02*0.95+0.98*0.10]=0.019/0.117=19/117, about 16.2%."
+    },
+    {
+      "id": "em-prob-080",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A factory uses machines A and B in equal proportions. Defect rates are 2% for A and 6% for B. Given a defective item, what is P(B produced it)?",
+      "options": [
+        "3/4",
+        "1/2",
+        "2/3",
+        "1/4"
+      ],
+      "answer": [
+        "3/4"
+      ],
+      "explanation": "The B-defective probability is 0.5*0.06=0.03. Total defect probability is 0.5*0.02+0.03=0.04. The posterior is 0.03/0.04=3/4."
+    },
+    {
+      "id": "em-prob-081",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A box is selected from two with equal prior probabilities. Box I has 2 red, 2 blue; Box II has 3 red, 1 blue. A red ball is observed. Find P(Box II | red).",
+      "options": [
+        "3/5",
+        "1/2",
+        "2/5",
+        "3/4"
+      ],
+      "answer": [
+        "3/5"
+      ],
+      "explanation": "The likelihoods are 1/2 and 3/4. Bayes gives (1/2*3/4)/[(1/2*1/2)+(1/2*3/4)]=(3/8)/(5/8)=3/5."
+    },
+    {
+      "id": "em-prob-082",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Three suppliers provide 20%, 30%, and 50% of components, with defect rates 1%, 2%, and 4%. What is the overall defect probability?",
+      "options": [
+        "0.028",
+        "0.03",
+        "0.025",
+        "0.02"
+      ],
+      "answer": [
+        "0.028"
+      ],
+      "explanation": "Total probability gives 0.2*0.01+0.3*0.02+0.5*0.04=0.002+0.006+0.020=0.028."
+    },
+    {
+      "id": "em-prob-083",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A component is defective with prior probability 0.1. Two independent tests each have sensitivity 0.8 and false-positive rate 0.1. Given both tests are positive, find the posterior probability defective.",
+      "options": [
+        "64/73",
+        "0.8",
+        "8/17",
+        "16/25"
+      ],
+      "answer": [
+        "64/73"
+      ],
+      "explanation": "The joint positive likelihoods are 0.8^2 for defective and 0.1^2 for nondefective. Posterior=(0.1*0.64)/(0.1*0.64+0.9*0.01)=0.064/0.073=64/73."
+    },
+    {
+      "id": "em-prob-084",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X has P(X=0)=1/2 and P(X=2)=1/2. Find E[X].",
+      "options": [
+        "1",
+        "1/2",
+        "2",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Weight each value by its probability: 0*(1/2)+2*(1/2)=1, so the expected value is one."
+    },
+    {
+      "id": "em-prob-085",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X takes values -1 and 1 with equal probability. Find E[X^2].",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "1/2"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Both possible values have square one, so X^2=1 with certainty and its expectation is one."
+    },
+    {
+      "id": "em-prob-086",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X equal to -1 or 1 with equal probability, find Var(X).",
+      "options": [
+        "1",
+        "0",
+        "1/2",
+        "2"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "E[X]=0 and E[X^2]=1, so Var(X)=E[X^2]-(E[X])^2=1."
+    },
+    {
+      "id": "em-prob-087",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X takes values 1,2,3 with equal probabilities. Find E[X].",
+      "options": [
+        "2",
+        "3/2",
+        "1",
+        "6"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "For equally likely values, the mean is their arithmetic average: (1+2+3)/3=2."
+    },
+    {
+      "id": "em-prob-088",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X uniform on {1,2,3}, find Var(X).",
+      "options": [
+        "2/3",
+        "1",
+        "1/3",
+        "4/3"
+      ],
+      "answer": [
+        "2/3"
+      ],
+      "explanation": "E[X]=2 and E[X^2]=(1+4+9)/3=14/3. Thus variance=14/3-4=2/3."
+    },
+    {
+      "id": "em-prob-089",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A discrete random variable has P(X=0)=0.2, P(X=1)=0.5, P(X=3)=0.3. Find E[X].",
+      "options": [
+        "1.4",
+        "1.2",
+        "1.5",
+        "2"
+      ],
+      "answer": [
+        "1.4"
+      ],
+      "explanation": "Multiply each possible value by its probability and add: 0*0.2+1*0.5+3*0.3=1.4."
+    },
+    {
+      "id": "em-prob-090",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X with probabilities P(0)=0.2,P(1)=0.5,P(3)=0.3, find E[X^2].",
+      "options": [
+        "3.2",
+        "1.4",
+        "2.5",
+        "3.6"
+      ],
+      "answer": [
+        "3.2"
+      ],
+      "explanation": "Square the outcomes before weighting: 0^2*0.2+1^2*0.5+3^2*0.3=0.5+2.7=3.2."
+    },
+    {
+      "id": "em-prob-091",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X with P(0)=0.2,P(1)=0.5,P(3)=0.3, find Var(X).",
+      "options": [
+        "1.24",
+        "3.2",
+        "1.4",
+        "0.96"
+      ],
+      "answer": [
+        "1.24"
+      ],
+      "explanation": "Using E[X]=1.4 and E[X^2]=3.2 gives Var(X)=3.2-(1.4)^2=3.2-1.96=1.24."
+    },
+    {
+      "id": "em-prob-092",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is a random variable and c is constant, what is E[X+c]?",
+      "options": [
+        "E[X]+c",
+        "cE[X]",
+        "E[X]",
+        "E[X]+E[c]^2"
+      ],
+      "answer": [
+        "E[X]+c"
+      ],
+      "explanation": "Expectation is linear. Since E[c]=c, E[X+c]=E[X]+E[c]=E[X]+c."
+    },
+    {
+      "id": "em-prob-093",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y have finite expectations, what is E[2X-3Y+4]?",
+      "options": [
+        "2E[X]-3E[Y]+4",
+        "2E[X] - 3E[Y]",
+        "E[X]E[Y]+4",
+        "2E[X]-3E[Y]+12"
+      ],
+      "answer": [
+        "2E[X]-3E[Y]+4"
+      ],
+      "explanation": "Linearity holds regardless of dependence, and the constant contributes 4. Thus E[2X-3Y+4]=2E[X]-3E[Y]+4."
+    },
+    {
+      "id": "em-prob-094",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent, E[X]=3 and E[Y]=4, find E[X+Y].",
+      "options": [
+        "7",
+        "12",
+        "1",
+        "7/12"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Expectation is additive even without independence: E[X+Y]=E[X]+E[Y]=3+4=7."
+    },
+    {
+      "id": "em-prob-095",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent, E[X]=3 and E[Y]=4, find E[XY].",
+      "options": [
+        "12",
+        "7",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "Independence factors the product expectation: E[XY]=E[X]E[Y]=12."
+    },
+    {
+      "id": "em-prob-096",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If Var(X)=4, what is Var(5-X)?",
+      "options": [
+        "4",
+        "20",
+        "25",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Variance is unchanged by adding a constant and by multiplying by -1; Var(5-X)=Var(-X)=Var(X)=4."
+    },
+    {
+      "id": "em-prob-097",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If Var(X)=2, Var(Y)=5, and Cov(X,Y)=1, find Var(X+Y).",
+      "options": [
+        "9",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y)=2+5+2=9."
+    },
+    {
+      "id": "em-prob-098",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If Var(X)=6, Var(Y)=2, and Cov(X,Y)=-1, find Var(X-Y).",
+      "options": [
+        "10",
+        "6",
+        "8",
+        "4"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Var(X-Y)=Var(X)+Var(Y)-2Cov(X,Y)=6+2-2(-1)=10."
+    },
+    {
+      "id": "em-prob-099",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For any random variable X, which is always true?",
+      "options": [
+        "Var(X)>=0",
+        "Var(X)<0",
+        "Var(X)=E[X]",
+        "Var(X)>=E[X]"
+      ],
+      "answer": [
+        "Var(X)>=0"
+      ],
+      "explanation": "Variance is E[(X-E[X])^2], the expectation of a nonnegative quantity, so it cannot be negative."
+    },
+    {
+      "id": "em-prob-100",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If P(A)=0.25, what is the variance of the indicator variable 1_A?",
+      "options": [
+        "3/16",
+        "1/4",
+        "1/2",
+        "1/16"
+      ],
+      "answer": [
+        "3/16"
+      ],
+      "explanation": "An indicator is Bernoulli with p=1/4. Its variance is p(1-p)=(1/4)(3/4)=3/16."
+    },
+    {
+      "id": "em-prob-101",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let X be the indicator of event A. What is E[X]?",
+      "options": [
+        "P(A)",
+        "1-P(A)",
+        "P(A)^2",
+        "1"
+      ],
+      "answer": [
+        "P(A)"
+      ],
+      "explanation": "The indicator equals one on A and zero otherwise, so its expectation is 1*P(A)+0*P(A^c)=P(A)."
+    },
+    {
+      "id": "em-prob-102",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two indicator variables 1_A and 1_B have covariance zero when:",
+      "options": [
+        "P(A intersection B)=P(A)P(B)",
+        "A and B are disjoint",
+        "A=B",
+        "P(A)=P(B)"
+      ],
+      "answer": [
+        "P(A intersection B)=P(A)P(B)"
+      ],
+      "explanation": "Their covariance is E[1_A1_B]-E[1_A]E[1_B]=P(A intersection B)-P(A)P(B), which is zero exactly under independence."
+    },
+    {
+      "id": "em-prob-103",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent with finite variances, what is Cov(X,Y)?",
+      "options": [
+        "0",
+        "1",
+        "Var(X)+Var(Y)",
+        "E[X]E[Y]"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Independence implies E[XY]=E[X]E[Y]. Substituting into covariance gives Cov(X,Y)=0."
+    },
+    {
+      "id": "em-prob-104",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X equals 2 with probability 1/3 and -1 with probability 2/3. Find E[X].",
+      "options": [
+        "0",
+        "1/3",
+        "-1/3",
+        "1"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The expectation is 2*(1/3)+(-1)*(2/3)=0."
+    },
+    {
+      "id": "em-prob-105",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X equal to 2 with probability 1/3 and -1 with probability 2/3, find Var(X).",
+      "options": [
+        "2",
+        "1",
+        "2/3",
+        "4/3"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "E[X]=0 and E[X^2]=4/3+2/3=2. Therefore Var(X)=2."
+    },
+    {
+      "id": "em-prob-106",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X has mean 5 and variance 0. What is P(X=5)?",
+      "options": [
+        "1",
+        "0",
+        "1/2",
+        "Cannot be determined"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Zero variance means E[(X-5)^2]=0. A nonnegative random variable with zero expectation is zero almost surely, so X=5 with probability one."
+    },
+    {
+      "id": "em-prob-107",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X takes values 0 and 2 with probabilities 3/4 and 1/4, find Var(X).",
+      "options": [
+        "3/4",
+        "1/2",
+        "1",
+        "1/4"
+      ],
+      "answer": [
+        "3/4"
+      ],
+      "explanation": "E[X]=1/2 and E[X^2]=1. Variance is 1-(1/2)^2=3/4."
+    },
+    {
+      "id": "em-prob-108",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed twice. Let X be the number of heads. What is E[X]?",
+      "options": [
+        "1",
+        "1/2",
+        "3/2",
+        "2"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Write X as the sum of two head indicators. Each has expectation 1/2, so E[X]=1."
+    },
+    {
+      "id": "em-prob-109",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A fair coin is tossed twice. For X the number of heads, what is Var(X)?",
+      "options": [
+        "1/2",
+        "1",
+        "1/4",
+        "2"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "X is the sum of two independent Bernoulli(1/2) variables. Their variances add to 1/4+1/4=1/2."
+    },
+    {
+      "id": "em-prob-110",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is the number of successes in n independent Bernoulli trials with success probability p, what is E[X]?",
+      "options": [
+        "np",
+        "p^n",
+        "n/p",
+        "n(1-p)"
+      ],
+      "answer": [
+        "np"
+      ],
+      "explanation": "Write X as the sum of n success indicators. Linearity gives E[X]=n*p, regardless of dependence; here trials are independent by assumption."
+    },
+    {
+      "id": "em-prob-111",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a sum X of n independent Bernoulli(p) indicators, what is Var(X)?",
+      "options": [
+        "np(1-p)",
+        "np",
+        "n^2p(1-p)",
+        "p(1-p)"
+      ],
+      "answer": [
+        "np(1-p)"
+      ],
+      "explanation": "Each indicator has variance p(1-p), and independence makes variances add, yielding np(1-p)."
+    },
+    {
+      "id": "em-prob-112",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent and identically distributed with mean mu, what is E[(X+Y)/2]?",
+      "options": [
+        "mu",
+        "2mu",
+        "mu/2",
+        "0"
+      ],
+      "answer": [
+        "mu"
+      ],
+      "explanation": "By linearity, E[(X+Y)/2]=(E[X]+E[Y])/2=(mu+mu)/2=mu."
+    },
+    {
+      "id": "em-prob-113",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X,Y are independent with variance sigma^2 each, what is Var((X+Y)/2)?",
+      "options": [
+        "sigma^2/2",
+        "sigma^2",
+        "2sigma^2",
+        "sigma^2/4"
+      ],
+      "answer": [
+        "sigma^2/2"
+      ],
+      "explanation": "The variance is (1/4)(Var(X)+Var(Y))=(1/4)(2sigma^2)=sigma^2/2."
+    },
+    {
+      "id": "em-prob-114",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A random variable X has possible values 1 and 4 with probabilities 0.8 and 0.2. Find E[2X+1].",
+      "options": [
+        "4.2",
+        "4.4",
+        "3.4",
+        "2.6"
+      ],
+      "answer": [
+        "4.2"
+      ],
+      "explanation": "First E[X]=0.8*1+0.2*4=1.6. Then E[2X+1]=2*1.6+1=4.2."
+    },
+    {
+      "id": "em-prob-115",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A discrete random variable has P(X=1)=p and P(X=0)=1-p. Find E[(X-p)^2].",
+      "options": [
+        "p(1-p)",
+        "p^2",
+        "1-p",
+        "0"
+      ],
+      "answer": [
+        "p(1-p)"
+      ],
+      "explanation": "This is the variance of a Bernoulli(p) variable, equal to p(1-p)."
+    },
+    {
+      "id": "em-prob-116",
+      "topicIndex": 9,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If E[X]=0 and E[X^2]=4, what is Var(3X+2)?",
+      "options": [
+        "36",
+        "12",
+        "4",
+        "40"
+      ],
+      "answer": [
+        "36"
+      ],
+      "explanation": "Var(3X+2)=9Var(X). Here Var(X)=4-0=4, so the result is 36."
+    }
+  ]
+}

@@ -1,0 +1,2181 @@
+{
+  "topicIndex": 8,
+  "questions": [
+    {
+      "id": "em-calc-001",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->0 of sin(3x)/x.",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "1/3"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Using lim_(u->0) sin(u)/u=1 with u=3x, the expression equals 3*sin(3x)/(3x), whose limit is 3."
+    },
+    {
+      "id": "em-calc-002",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->0 of (1-cos(2x))/x^2.",
+      "options": [
+        "2",
+        "4",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Use 1-cos(2x)=2sin^2(x). Dividing by x^2 and using sin(x)/x->1 gives limit 2."
+    },
+    {
+      "id": "em-calc-003",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->0 of (sqrt(1+x)-1)/x.",
+      "options": [
+        "1/2",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Rationalizing gives 1/(sqrt(1+x)+1), which tends to 1/2."
+    },
+    {
+      "id": "em-calc-004",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->1 of (x^3-1)/(x-1).",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Factor x^3-1=(x-1)(x^2+x+1). The remaining expression tends to 1+1+1=3."
+    },
+    {
+      "id": "em-calc-005",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->2 of (x^2-4)/(x^2-3x+2).",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "-4"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Factor the denominator as (x-1)(x-2), and the numerator as (x-2)(x+2). After cancellation the ratio is (x+2)/(x-1), tending to 4."
+    },
+    {
+      "id": "em-calc-006",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->0 of (e^x-1)/x.",
+      "options": [
+        "1",
+        "0",
+        "e",
+        "-1"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "This is the derivative of e^x at x=0 from the definition, equal to e^0=1."
+    },
+    {
+      "id": "em-calc-007",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Evaluate lim as x->0 of ln(1+2x)/x.",
+      "options": [
+        "2",
+        "1",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Let u=2x. Then ln(1+2x)/x=2*ln(1+u)/u, and ln(1+u)/u tends to 1."
+    },
+    {
+      "id": "em-calc-008",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->infinity of (3x^2+x)/(x^2-1).",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "infinity"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Divide numerator and denominator by x^2. The lower-order terms vanish, leaving the ratio of leading coefficients, 3."
+    },
+    {
+      "id": "em-calc-009",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->infinity of (2x^3-x)/(x^3+4).",
+      "options": [
+        "2",
+        "0",
+        "1/2",
+        "infinity"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The numerator and denominator have the same degree. Their ratio tends to the ratio of leading coefficients, 2/1=2."
+    },
+    {
+      "id": "em-calc-010",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (sin(5x))/(sin(2x)).",
+      "options": [
+        "5/2",
+        "2/5",
+        "5",
+        "1"
+      ],
+      "answer": [
+        "5/2"
+      ],
+      "explanation": "Write the ratio as (5/2)*[sin(5x)/(5x)]/[sin(2x)/(2x)]. Both bracketed ratios tend to one, leaving 5/2."
+    },
+    {
+      "id": "em-calc-011",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (tan x-x)/x^3.",
+      "options": [
+        "1/3",
+        "1/2",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "The Taylor expansion tan x=x+x^3/3+O(x^5). Subtract x and divide by x^3 to obtain limit 1/3."
+    },
+    {
+      "id": "em-calc-012",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (e^(2x)-1-2x)/x^2.",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Expand e^(2x)=1+2x+2x^2+O(x^3). After subtracting 1+2x and dividing by x^2, the limit is 2."
+    },
+    {
+      "id": "em-calc-013",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (1+x)^(1/x).",
+      "options": [
+        "e",
+        "1",
+        "0",
+        "infinity"
+      ],
+      "answer": [
+        "e"
+      ],
+      "explanation": "Take logarithms: ln of the expression is ln(1+x)/x, which tends to 1. Exponentiating gives e."
+    },
+    {
+      "id": "em-calc-014",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as n->infinity of (1+3/n)^n.",
+      "options": [
+        "e^3",
+        "e",
+        "3",
+        "1"
+      ],
+      "answer": [
+        "e^3"
+      ],
+      "explanation": "The standard exponential limit (1+a/n)^n tends to e^a. With a=3 the limit is e^3."
+    },
+    {
+      "id": "em-calc-015",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=|x|, which statement is true at x=0?",
+      "options": [
+        "Continuous but not differentiable",
+        "Differentiable but not continuous",
+        "Neither continuous nor differentiable",
+        "Both continuous and differentiable"
+      ],
+      "answer": [
+        "Continuous but not differentiable"
+      ],
+      "explanation": "The left and right limits equal f(0)=0, so f is continuous. The one-sided derivatives are -1 and 1, so the derivative does not exist."
+    },
+    {
+      "id": "em-calc-016",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For what value of a is f(x)=ax+1 for x<1 and f(x)=x^2 for x>=1 continuous at x=1?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "-1"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The left-hand limit at 1 is a+1 and the function value/right limit is 1. Equating them gives a=0."
+    },
+    {
+      "id": "em-calc-017",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Define f(x)=(x^2-1)/(x-1) for x not equal to 1 and f(1)=c. Which c makes f continuous at 1?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "-2"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "For x not equal to 1, the quotient simplifies to x+1. Its limit at 1 is 2, so continuity requires f(1)=c=2."
+    },
+    {
+      "id": "em-calc-018",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is differentiable at a point, which property must hold there?",
+      "options": [
+        "f is continuous there",
+        "f has a local maximum there",
+        "f is twice differentiable there",
+        "f is monotone nearby"
+      ],
+      "answer": [
+        "f is continuous there"
+      ],
+      "explanation": "Differentiability implies continuity: the difference f(x)-f(a) can be written as (x-a) times a quotient with a finite limit, so it tends to zero."
+    },
+    {
+      "id": "em-calc-019",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which function is continuous everywhere but not differentiable at x=0?",
+      "options": [
+        "|x|",
+        "x^2",
+        "sin x",
+        "e^x"
+      ],
+      "answer": [
+        "|x|"
+      ],
+      "explanation": "The absolute value function is continuous at zero, but its left and right slopes are -1 and 1. The other listed functions are differentiable everywhere."
+    },
+    {
+      "id": "em-calc-020",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find d/dx of x^5-3x^2+4.",
+      "options": [
+        "5x^4-6x",
+        "5x^4-3x",
+        "x^4-6x",
+        "5x^5-6x"
+      ],
+      "answer": [
+        "5x^4-6x"
+      ],
+      "explanation": "Apply the power rule termwise: derivative of x^5 is 5x^4, of -3x^2 is -6x, and the constant derivative is zero."
+    },
+    {
+      "id": "em-calc-021",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate (x^2+1)(x^3-2).",
+      "options": [
+        "5x^4+3x^2-4x",
+        "5x^4+3x^2+4x",
+        "2x(x^3-2)",
+        "(x^2+1)3x^2"
+      ],
+      "answer": [
+        "5x^4+3x^2-4x"
+      ],
+      "explanation": "Expand to x^5+x^3-2x^2-2, then differentiate to get 5x^4+3x^2-4x."
+    },
+    {
+      "id": "em-calc-022",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the derivative of (x^2+1)/x for x not equal to 0.",
+      "options": [
+        "1-1/x^2",
+        "1+1/x^2",
+        "2x",
+        "1/x^2-1"
+      ],
+      "answer": [
+        "1-1/x^2"
+      ],
+      "explanation": "Rewrite as x+x^(-1). Differentiating gives 1-x^(-2)=1-1/x^2."
+    },
+    {
+      "id": "em-calc-023",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate sin(x^2).",
+      "options": [
+        "2x cos(x^2)",
+        "cos(x^2)",
+        "2x sin(x^2)",
+        "-2x cos(x^2)"
+      ],
+      "answer": [
+        "2x cos(x^2)"
+      ],
+      "explanation": "By the chain rule, derivative of sin(u) is cos(u)u'. Here u=x^2 and u'=2x."
+    },
+    {
+      "id": "em-calc-024",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate ln(1+x^2).",
+      "options": [
+        "2x/(1+x^2)",
+        "1/(1+x^2)",
+        "2x ln(x)",
+        "1/(1+x^2)^2"
+      ],
+      "answer": [
+        "2x/(1+x^2)"
+      ],
+      "explanation": "Use d/dx ln(u)=u'/u with u=1+x^2 and u'=2x."
+    },
+    {
+      "id": "em-calc-025",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find d/dx of e^(3x).",
+      "options": [
+        "3e^(3x)",
+        "e^(3x)",
+        "3e^x",
+        "e^(x/3)"
+      ],
+      "answer": [
+        "3e^(3x)"
+      ],
+      "explanation": "The chain rule multiplies e^(3x) by the derivative of its exponent, 3."
+    },
+    {
+      "id": "em-calc-026",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f(x)=x^x for x>0, what is f'(x)?",
+      "options": [
+        "x^x(ln x+1)",
+        "x^(x-1)",
+        "x^x ln x",
+        "x^(x+1)"
+      ],
+      "answer": [
+        "x^x(ln x+1)"
+      ],
+      "explanation": "Logarithmic differentiation gives ln f=x ln x. Thus f'/f=ln x+1, so f'=x^x(ln x+1)."
+    },
+    {
+      "id": "em-calc-027",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For y=x^3-2x, find d^2y/dx^2.",
+      "options": [
+        "6x",
+        "3x^2-2",
+        "6",
+        "6x-2"
+      ],
+      "answer": [
+        "6x"
+      ],
+      "explanation": "The first derivative is 3x^2-2. Differentiating again gives 6x."
+    },
+    {
+      "id": "em-calc-028",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f(x)=x^2 sin x, find f'(x).",
+      "options": [
+        "2x sin x+x^2 cos x",
+        "2x cos x+x^2 sin x",
+        "x^2 cos x",
+        "2x sin x"
+      ],
+      "answer": [
+        "2x sin x+x^2 cos x"
+      ],
+      "explanation": "Apply the product rule: derivative of x^2 times sin x plus x^2 times derivative of sin x."
+    },
+    {
+      "id": "em-calc-029",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=1/(1+x), what is f'(0)?",
+      "options": [
+        "-1",
+        "1",
+        "0",
+        "-2"
+      ],
+      "answer": [
+        "-1"
+      ],
+      "explanation": "f'(x)=-(1+x)^(-2). Evaluating at zero gives -1."
+    },
+    {
+      "id": "em-calc-030",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the slope of y=x^2 at x=3.",
+      "options": [
+        "6",
+        "9",
+        "3",
+        "12"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The derivative is 2x, and at x=3 the slope is 6."
+    },
+    {
+      "id": "em-calc-031",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "At which x is the tangent to y=x^2-4x+1 horizontal?",
+      "options": [
+        "2",
+        "4",
+        "-2",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A horizontal tangent requires y'=0. Since y'=2x-4, solving gives x=2."
+    },
+    {
+      "id": "em-calc-032",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the critical points of f(x)=x^3-3x.",
+      "options": [
+        "x=-1 and x=1",
+        "x=0 only",
+        "x=-3 and x=3",
+        "x=1 only"
+      ],
+      "answer": [
+        "x=-1 and x=1"
+      ],
+      "explanation": "f'(x)=3x^2-3=3(x-1)(x+1), so the derivative vanishes at x=-1 and x=1."
+    },
+    {
+      "id": "em-calc-033",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^2-6x+5, where does the global minimum occur?",
+      "options": [
+        "x=3",
+        "x=6",
+        "x=5",
+        "x=0"
+      ],
+      "answer": [
+        "x=3"
+      ],
+      "explanation": "Complete the square: f(x)=(x-3)^2-4, whose minimum occurs at x=3."
+    },
+    {
+      "id": "em-calc-034",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the local maximum value of f(x)=-x^2+4x+1.",
+      "options": [
+        "5",
+        "4",
+        "1",
+        "-3"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The vertex is at x=-b/(2a)=2. Evaluating gives f(2)=-4+8+1=5; the parabola opens downward."
+    },
+    {
+      "id": "em-calc-035",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the minimum value of x^2+4x+7 over real x?",
+      "options": [
+        "3",
+        "7",
+        "-4",
+        "0"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Complete the square: x^2+4x+7=(x+2)^2+3. Its minimum is 3 at x=-2."
+    },
+    {
+      "id": "em-calc-036",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^3, what does the second derivative test say at x=0?",
+      "options": [
+        "It is inconclusive",
+        "There is a local maximum",
+        "There is a local minimum",
+        "The point is not critical"
+      ],
+      "answer": [
+        "It is inconclusive"
+      ],
+      "explanation": "f'(0)=0 and f''(0)=0, so the second derivative test does not classify the point. In fact, x=0 is a stationary inflection point."
+    },
+    {
+      "id": "em-calc-037",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let f(x)=x^3-3x. Classify its critical point x=1.",
+      "options": [
+        "Local minimum",
+        "Local maximum",
+        "Neither",
+        "Global maximum"
+      ],
+      "answer": [
+        "Local minimum"
+      ],
+      "explanation": "f''(x)=6x, so f''(1)=6>0. The second derivative test gives a local minimum at x=1."
+    },
+    {
+      "id": "em-calc-038",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which interval is f(x)=x^3-3x increasing on?",
+      "options": [
+        "(-infinity,-1) and (1,infinity)",
+        "(-1,1) only",
+        "(-infinity,1)",
+        "All real numbers"
+      ],
+      "answer": [
+        "(-infinity,-1) and (1,infinity)"
+      ],
+      "explanation": "f'(x)=3(x^2-1), which is positive for |x|>1 and negative for |x|<1. Thus f increases on the two stated intervals."
+    },
+    {
+      "id": "em-calc-039",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Apply Rolle's theorem to f(x)=x^2-1 on [-1,1]. Which c satisfies the conclusion?",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "1/2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The function is continuous on [-1,1], differentiable inside, and f(-1)=f(1)=0. Since f'(x)=2x, c=0 has derivative zero."
+    },
+    {
+      "id": "em-calc-040",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^2 on [1,3], what value c is guaranteed by the Mean Value Theorem?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The secant slope is (9-1)/(3-1)=4. Since f'(c)=2c, setting 2c=4 gives c=2."
+    },
+    {
+      "id": "em-calc-041",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=1/x on [1,2], what c satisfies the Mean Value Theorem equation?",
+      "options": [
+        "sqrt(2)",
+        "3/2",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "sqrt(2)"
+      ],
+      "explanation": "The secant slope is (1/2-1)/(2-1)=-1/2. Since f'(c)=-1/c^2, equating gives c^2=2, hence c=sqrt(2) in the interval."
+    },
+    {
+      "id": "em-calc-042",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is continuous on [a,b] and differentiable on (a,b), which conclusion follows from the Mean Value Theorem?",
+      "options": [
+        "Some c in (a,b) has f'(c)=(f(b)-f(a))/(b-a)",
+        "f'(x) is constant on (a,b)",
+        "f(a)=f(b)",
+        "f has a maximum at an endpoint"
+      ],
+      "answer": [
+        "Some c in (a,b) has f'(c)=(f(b)-f(a))/(b-a)"
+      ],
+      "explanation": "The theorem guarantees at least one interior point where the instantaneous derivative equals the average slope across the interval."
+    },
+    {
+      "id": "em-calc-043",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f'(x)=0 for every x in an interval, what follows?",
+      "options": [
+        "f is constant on the interval",
+        "f is strictly increasing",
+        "f is strictly decreasing",
+        "f is unbounded"
+      ],
+      "answer": [
+        "f is constant on the interval"
+      ],
+      "explanation": "For any two points in the interval, the Mean Value Theorem gives their difference as f'(c) times the interval length, which is zero. Thus all function values are equal."
+    },
+    {
+      "id": "em-calc-044",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 2 of (3x^2+1) dx.",
+      "options": [
+        "10",
+        "8",
+        "6",
+        "12"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "An antiderivative is x^3+x. Evaluating from 0 to 2 gives 8+2=10."
+    },
+    {
+      "id": "em-calc-045",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of x^2 dx.",
+      "options": [
+        "1/3",
+        "1/2",
+        "1",
+        "2/3"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "An antiderivative is x^3/3. Its values at 1 and 0 differ by 1/3."
+    },
+    {
+      "id": "em-calc-046",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to pi/2 of cos x dx.",
+      "options": [
+        "1",
+        "0",
+        "pi/2",
+        "-1"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "An antiderivative of cos x is sin x, so the integral is sin(pi/2)-sin(0)=1."
+    },
+    {
+      "id": "em-calc-047",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from -1 to 1 of x^3 dx.",
+      "options": [
+        "0",
+        "1/2",
+        "2",
+        "-1/2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The integrand is odd and the interval is symmetric about zero, so the integral vanishes."
+    },
+    {
+      "id": "em-calc-048",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "By symmetry, what is integral from -1 to 1 of x^3?",
+      "options": [
+        "0",
+        "1/2",
+        "2",
+        "-1/2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The integrand x^3 is odd, so its values at x and -x cancel across the symmetric interval."
+    },
+    {
+      "id": "em-calc-049",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (2x+1) dx.",
+      "options": [
+        "2",
+        "1",
+        "3/2",
+        "1/2"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "An antiderivative is x^2+x. Evaluating at 1 and 0 gives 2."
+    },
+    {
+      "id": "em-calc-050",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 1 to e of 1/x dx.",
+      "options": [
+        "1",
+        "e-1",
+        "ln 2",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "An antiderivative of 1/x is ln x. The value is ln(e)-ln(1)=1."
+    },
+    {
+      "id": "em-calc-051",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (sqrt(1+3x)-1)/x.",
+      "options": [
+        "3/2",
+        "3",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "3/2"
+      ],
+      "explanation": "Rationalize to get 3/(sqrt(1+3x)+1). The denominator tends to 2, so the limit is 3/2."
+    },
+    {
+      "id": "em-calc-052",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of ln(1+x)/sin(2x).",
+      "options": [
+        "1/2",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Use ln(1+x)/x->1 and sin(2x)/x->2. Their ratio tends to 1/2."
+    },
+    {
+      "id": "em-calc-053",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (1-cos x)/x.",
+      "options": [
+        "0",
+        "1/2",
+        "1",
+        "infinity"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Since 1-cos x is asymptotic to x^2/2, division by x leaves a quantity tending to zero."
+    },
+    {
+      "id": "em-calc-054",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (x-sin x)/x^3.",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "1/6"
+      ],
+      "explanation": "The expansion sin x=x-x^3/6+O(x^5) gives x-sin x=x^3/6+O(x^5), so the limit is 1/6."
+    },
+    {
+      "id": "em-calc-055",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (tan x-sin x)/x^3.",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/6",
+        "0"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Using tan x=x+x^3/3+O(x^5) and sin x=x-x^3/6+O(x^5), the difference has leading term x^3/2."
+    },
+    {
+      "id": "em-calc-056",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (cos x)^(1/x^2).",
+      "options": [
+        "e^(-1/2)",
+        "e",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "e^(-1/2)"
+      ],
+      "explanation": "Take logarithms: ln(cos x)/x^2 tends to -1/2 from the expansion cos x=1-x^2/2+O(x^4). Exponentiating gives e^(-1/2)."
+    },
+    {
+      "id": "em-calc-057",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->infinity of (sqrt(x^2+3x)-x).",
+      "options": [
+        "3/2",
+        "3",
+        "0",
+        "infinity"
+      ],
+      "answer": [
+        "3/2"
+      ],
+      "explanation": "Rationalize to obtain 3x/(sqrt(x^2+3x)+x). Divide top and bottom by x; the limit is 3/(1+1)=3/2."
+    },
+    {
+      "id": "em-calc-058",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For what c is f(x)=x^2 for x<=1 and f(x)=cx+1 for x>1 continuous at x=1?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "-1"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The value at 1 is 1. The right limit is c+1, so continuity requires c+1=1 and c=0."
+    },
+    {
+      "id": "em-calc-059",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=|x-2|, at which point is f not differentiable?",
+      "options": [
+        "x=2",
+        "x=0",
+        "x=1",
+        "Nowhere"
+      ],
+      "answer": [
+        "x=2"
+      ],
+      "explanation": "The absolute value graph has a corner where its argument is zero, at x=2; the one-sided derivatives differ there."
+    },
+    {
+      "id": "em-calc-060",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the curve x^2+y^2=25, find dy/dx at (3,4).",
+      "options": [
+        "-3/4",
+        "-4/3",
+        "3/4",
+        "4/3"
+      ],
+      "answer": [
+        "-3/4"
+      ],
+      "explanation": "Implicit differentiation gives 2x+2y*y'=0, so y'=-x/y. At (3,4) this is -3/4."
+    },
+    {
+      "id": "em-calc-061",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate x ln x for x>0.",
+      "options": [
+        "ln x+1",
+        "ln x",
+        "1/x",
+        "x+1"
+      ],
+      "answer": [
+        "ln x+1"
+      ],
+      "explanation": "The product rule gives derivative ln x+x*(1/x)=ln x+1."
+    },
+    {
+      "id": "em-calc-062",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate ln(sin x) where sin x>0.",
+      "options": [
+        "cot x",
+        "tan x",
+        "cos x",
+        "1/sin x"
+      ],
+      "answer": [
+        "cot x"
+      ],
+      "explanation": "By the chain rule, the derivative is cos x/sin x=cot x."
+    },
+    {
+      "id": "em-calc-063",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate tan x.",
+      "options": [
+        "sec^2 x",
+        "csc^2 x",
+        "sec x tan x",
+        "1+tan x"
+      ],
+      "answer": [
+        "sec^2 x"
+      ],
+      "explanation": "The standard derivative of tangent is secant squared, obtained by differentiating sin x/cos x."
+    },
+    {
+      "id": "em-calc-064",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Differentiate (x^2+1)/(x-1).",
+      "options": [
+        "(x^2-2x-1)/(x-1)^2",
+        "(x^2+2x+1)/(x-1)^2",
+        "2x/(x-1)",
+        "1/(x-1)^2"
+      ],
+      "answer": [
+        "(x^2-2x-1)/(x-1)^2"
+      ],
+      "explanation": "The quotient rule gives [2x(x-1)-(x^2+1)]/(x-1)^2=(x^2-2x-1)/(x-1)^2."
+    },
+    {
+      "id": "em-calc-065",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the maximum value of x(1-x) on [0,1]?",
+      "options": [
+        "1/4",
+        "1",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "The function is x-x^2, a downward parabola with vertex x=1/2. Its value there is 1/4."
+    },
+    {
+      "id": "em-calc-066",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For x>0, what is the minimum of x+4/x?",
+      "options": [
+        "4",
+        "2",
+        "5",
+        "4sqrt(2)"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "By AM-GM, x+4/x>=2sqrt(4)=4, with equality at x=2."
+    },
+    {
+      "id": "em-calc-067",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the global maximum of f(x)=x^3-3x on [-2,2].",
+      "options": [
+        "2",
+        " -2",
+        "0",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Check endpoints and critical points x=±1. Values are f(-2)=-2, f(2)=2, f(-1)=2, and f(1)=-2; the maximum is 2."
+    },
+    {
+      "id": "em-calc-068",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the global minimum of f(x)=x^3-3x on [-2,2].",
+      "options": [
+        "-2",
+        "2",
+        "0",
+        "-4"
+      ],
+      "answer": [
+        "-2"
+      ],
+      "explanation": "At endpoints and critical points ±1 the values are -2, 2, 2, and -2, respectively. The global minimum is -2."
+    },
+    {
+      "id": "em-calc-069",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On which interval is f(x)=x^3 increasing?",
+      "options": [
+        "All real numbers",
+        "Only x>0",
+        "Only x<0",
+        "It is decreasing on all real numbers"
+      ],
+      "answer": [
+        "All real numbers"
+      ],
+      "explanation": "f'(x)=3x^2 is nonnegative everywhere. For any x1<x2, the cubic increases, so f is increasing on R."
+    },
+    {
+      "id": "em-calc-070",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^4-4x^2, find the critical points.",
+      "options": [
+        "x=0 and x=+/-sqrt(2)",
+        "x=+/-2 only",
+        "x=0 only",
+        "x=+/-sqrt(2) only"
+      ],
+      "answer": [
+        "x=0 and x=+/-sqrt(2)"
+      ],
+      "explanation": "f'=4x^3-8x=4x(x^2-2), which vanishes at 0 and ±sqrt(2)."
+    },
+    {
+      "id": "em-calc-071",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^4-4x^2, what is f''(0)?",
+      "options": [
+        "-8",
+        "0",
+        "8",
+        "4"
+      ],
+      "answer": [
+        "-8"
+      ],
+      "explanation": "f''=4x^3-8x, so f'' =12x^2-8. At zero this equals -8."
+    },
+    {
+      "id": "em-calc-072",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^4, classify x=0.",
+      "options": [
+        "Local minimum",
+        "Local maximum",
+        "Neither extremum",
+        "Stationary inflection point"
+      ],
+      "answer": [
+        "Local minimum"
+      ],
+      "explanation": "The function is nonnegative and equals zero at x=0, so zero is a local (and global) minimum. Although f''(0)=0, direct inspection classifies it."
+    },
+    {
+      "id": "em-calc-073",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f'(x)>0 throughout an interval, which conclusion follows?",
+      "options": [
+        "f is strictly increasing there",
+        "f is strictly decreasing there",
+        "f is constant there",
+        "f has a local maximum at every point"
+      ],
+      "answer": [
+        "f is strictly increasing there"
+      ],
+      "explanation": "By the Mean Value Theorem, for x1<x2 the difference f(x2)-f(x1)=f'(c)(x2-x1)>0, so f is strictly increasing."
+    },
+    {
+      "id": "em-calc-074",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^3-6x^2+9x, find its stationary points.",
+      "options": [
+        "x=1 and x=3",
+        "x=0 and x=3",
+        "x=2 only",
+        "x=1 only"
+      ],
+      "answer": [
+        "x=1 and x=3"
+      ],
+      "explanation": "f'=3x^2-12x+9=3(x-1)(x-3), giving stationary points at 1 and 3."
+    },
+    {
+      "id": "em-calc-075",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "At x=1, classify f(x)=x^3-6x^2+9x.",
+      "options": [
+        "Local maximum",
+        "Local minimum",
+        "Neither",
+        "Global minimum"
+      ],
+      "answer": [
+        "Local maximum"
+      ],
+      "explanation": "The second derivative is f''=6x-12, so f''(1)=-6<0, establishing a local maximum."
+    },
+    {
+      "id": "em-calc-076",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which type of stationary point is located at x=3 for f(x)=x^3-6x^2+9x?",
+      "options": [
+        "Local minimum",
+        "Local maximum",
+        "Neither",
+        "Global maximum"
+      ],
+      "answer": [
+        "Local minimum"
+      ],
+      "explanation": "Here f''(3)=18-12=6>0, so the second derivative test gives a local minimum."
+    },
+    {
+      "id": "em-calc-077",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^3, what is the inflection point?",
+      "options": [
+        "x=0",
+        "x=1",
+        "x=-1",
+        "There is none"
+      ],
+      "answer": [
+        "x=0"
+      ],
+      "explanation": "f''=6x changes sign from negative to positive at zero, so the graph changes concavity there."
+    },
+    {
+      "id": "em-calc-078",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (x+1)^2 dx.",
+      "options": [
+        "7/3",
+        "3",
+        "5/3",
+        "2"
+      ],
+      "answer": [
+        "7/3"
+      ],
+      "explanation": "An antiderivative is (x+1)^3/3. The endpoint difference is (8-1)/3=7/3."
+    },
+    {
+      "id": "em-calc-079",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of x e^(x^2) dx.",
+      "options": [
+        "(e-1)/2",
+        "e-1",
+        "e/2",
+        "1/2"
+      ],
+      "answer": [
+        "(e-1)/2"
+      ],
+      "explanation": "Substitute u=x^2, du=2x dx. The integral becomes one half the integral of e^u from 0 to 1, yielding (e-1)/2."
+    },
+    {
+      "id": "em-calc-080",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to pi of sin x dx.",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "pi"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "An antiderivative is -cos x. Evaluating gives -cos(pi)+cos(0)=1+1=2."
+    },
+    {
+      "id": "em-calc-081",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to pi/2 of sin x cos x dx.",
+      "options": [
+        "1/2",
+        "1",
+        "1/4",
+        "0"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Use u=sin x, du=cos x dx. The integral is [u^2/2] from 0 to 1, giving 1/2."
+    },
+    {
+      "id": "em-calc-082",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of 1/(1+x)^2 dx.",
+      "options": [
+        "1/2",
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "An antiderivative is -1/(1+x). Its endpoint difference is -1/2-(-1)=1/2."
+    },
+    {
+      "id": "em-calc-083",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (2x+1)^3 dx.",
+      "options": [
+        "10",
+        "15/4",
+        "4",
+        "7/4"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Let u=2x+1, so dx=du/2 and bounds become 1 to 3. The integral is one half integral u^3 du = (3^4-1)/8=10."
+    },
+    {
+      "id": "em-calc-084",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of x/(1+x^2) dx.",
+      "options": [
+        "(ln 2)/2",
+        "ln 2",
+        "1/2",
+        "2 ln 2"
+      ],
+      "answer": [
+        "(ln 2)/2"
+      ],
+      "explanation": "Substitute u=1+x^2, du=2x dx. The integral is (1/2)ln(u) from 1 to 2, equal to (ln 2)/2."
+    },
+    {
+      "id": "em-calc-085",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the area under y=x^3 from x=0 to x=1?",
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "1"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "The area is integral_0^1 x^3 dx. An antiderivative is x^4/4, giving 1/4."
+    },
+    {
+      "id": "em-calc-086",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 1 to 2 of 2x dx.",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "An antiderivative is x^2. The endpoint difference is 4-1=3."
+    },
+    {
+      "id": "em-calc-087",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from -1 to 1 of (x^2+1) dx.",
+      "options": [
+        "8/3",
+        "2",
+        "4/3",
+        "0"
+      ],
+      "answer": [
+        "8/3"
+      ],
+      "explanation": "The integral of x^2 is 2/3 over [-1,1], and the integral of 1 is 2. Their sum is 8/3."
+    },
+    {
+      "id": "em-calc-088",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is odd, what is integral from -a to a of f(x) dx?",
+      "options": [
+        "0",
+        "2 integral from 0 to a f(x) dx",
+        "a f(0)",
+        "It depends only on a"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "For an odd function f(-x)=-f(x), contributions at x and -x cancel on a symmetric interval."
+    },
+    {
+      "id": "em-calc-089",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is even, how does integral from -a to a of f(x) dx simplify?",
+      "options": [
+        "2 integral from 0 to a f(x) dx",
+        "0",
+        "Integral from 0 to a f(x) dx",
+        "a f(a)"
+      ],
+      "answer": [
+        "2 integral from 0 to a f(x) dx"
+      ],
+      "explanation": "For even f, f(-x)=f(x), so the two halves contribute equally and the symmetric integral is twice the positive half."
+    },
+    {
+      "id": "em-calc-090",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Use symmetry to evaluate integral from -2 to 2 of (x^3+1).",
+      "options": [
+        "4",
+        "0",
+        "8",
+        "2"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The x^3 term is odd and integrates to zero over symmetric bounds. The constant integrates to 4."
+    },
+    {
+      "id": "em-calc-091",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If F(x)=integral from 0 to x of t^2 dt, what is F'(x)?",
+      "options": [
+        "x^2",
+        "2x",
+        "x^3/3",
+        "0"
+      ],
+      "answer": [
+        "x^2"
+      ],
+      "explanation": "By the Fundamental Theorem of Calculus, the derivative of the accumulated integral is the integrand evaluated at the upper limit, x^2."
+    },
+    {
+      "id": "em-calc-092",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If F(x)=integral from 1 to x of sin(t^2) dt, what is F'(x)?",
+      "options": [
+        "sin(x^2)",
+        "2x cos(x^2)",
+        "cos(x^2)",
+        "sin(2x)"
+      ],
+      "answer": [
+        "sin(x^2)"
+      ],
+      "explanation": "The Fundamental Theorem of Calculus gives F'(x)=sin(x^2), since the integrand is continuous."
+    },
+    {
+      "id": "em-calc-093",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For G(x)=integral from 0 to x^2 of e^t dt, find G'(x).",
+      "options": [
+        "2x e^(x^2)",
+        "e^(x^2)",
+        "2x e^x",
+        "e^(2x)"
+      ],
+      "answer": [
+        "2x e^(x^2)"
+      ],
+      "explanation": "Apply the chain rule to the upper limit: G'(x)=e^(x^2)*(2x)."
+    },
+    {
+      "id": "em-calc-094",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (3x^2+2x) dx.",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "5/2"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "An antiderivative is x^3+x^2. At 1 it equals 2, and at 0 it equals 0."
+    },
+    {
+      "id": "em-calc-095",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (1-2x) dx.",
+      "options": [
+        "0",
+        "1",
+        " -1",
+        "1/2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "An antiderivative is x-x^2. It is zero at both endpoints, so the definite integral is zero."
+    },
+    {
+      "id": "em-calc-096",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 2 of |x-1| dx.",
+      "options": [
+        "1",
+        "2",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Split at x=1. The two pieces are congruent triangles each with area 1/2, giving total area 1."
+    },
+    {
+      "id": "em-calc-097",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the average value of f(x)=x^2 on [0,3]?",
+      "options": [
+        "3",
+        "9",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The average value is (1/3) integral_0^3 x^2 dx=(1/3)*(27/3)=3."
+    },
+    {
+      "id": "em-calc-098",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "By the integral mean value theorem, the average value of a continuous f on [a,b] equals f(c) for some c. For f(x)=x^2 on [0,2], what is the average value?",
+      "options": [
+        "4/3",
+        "2",
+        "1",
+        "8/3"
+      ],
+      "answer": [
+        "4/3"
+      ],
+      "explanation": "The average value is (1/2) integral_0^2 x^2 dx=(1/2)*(8/3)=4/3."
+    },
+    {
+      "id": "em-calc-099",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which substitution evaluates integral x*cos(x^2) dx?",
+      "options": [
+        "u=x^2",
+        "u=cos x",
+        "u=x cos x",
+        "u=x^3"
+      ],
+      "answer": [
+        "u=x^2"
+      ],
+      "explanation": "The differential du=2x dx matches the factor x dx up to a constant, leaving an integral of cos u."
+    },
+    {
+      "id": "em-calc-100",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of 2x*cos(x^2) dx.",
+      "options": [
+        "sin(1)",
+        "cos(1)",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "sin(1)"
+      ],
+      "explanation": "Let u=x^2, so du=2x dx. The bounds stay 0 and 1, and the integral is sin u evaluated from 0 to 1, equal to sin(1)."
+    },
+    {
+      "id": "em-calc-101",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (1-x)^2 dx.",
+      "options": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "1"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "An antiderivative is -(1-x)^3/3. Evaluating from zero to one gives 1/3."
+    },
+    {
+      "id": "em-calc-102",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of x(1-x) dx.",
+      "options": [
+        "1/6",
+        "1/4",
+        "1/3",
+        "1/2"
+      ],
+      "answer": [
+        "1/6"
+      ],
+      "explanation": "Integrate x-x^2: the value is 1/2-1/3=1/6."
+    },
+    {
+      "id": "em-calc-103",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the area under y=2x from x=0 to x=3.",
+      "options": [
+        "9",
+        "6",
+        "3",
+        "18"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "The area is integral_0^3 2x dx=[x^2]_0^3=9."
+    },
+    {
+      "id": "em-calc-104",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^2, what is the tangent-line equation at x=1?",
+      "options": [
+        "y=2x-1",
+        "y=x+1",
+        "y=2x+1",
+        "y=x^2"
+      ],
+      "answer": [
+        "y=2x-1"
+      ],
+      "explanation": "The point is (1,1) and the slope is f'(1)=2. The tangent is y-1=2(x-1), or y=2x-1."
+    },
+    {
+      "id": "em-calc-105",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=sqrt(x), find f'(4).",
+      "options": [
+        "1/4",
+        "1/2",
+        "2",
+        "1/8"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "f'(x)=1/(2sqrt(x)). At x=4 this equals 1/4."
+    },
+    {
+      "id": "em-calc-106",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=e^x, what is the linear approximation at x=0?",
+      "options": [
+        "1+x",
+        "x",
+        "1-x",
+        "e*x"
+      ],
+      "answer": [
+        "1+x"
+      ],
+      "explanation": "The tangent approximation is f(0)+f'(0)x=1+1*x=1+x."
+    },
+    {
+      "id": "em-calc-107",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Use linearization at x=0 to approximate sqrt(1.04).",
+      "options": [
+        "1.02",
+        "1.04",
+        "1.01",
+        "1.2"
+      ],
+      "answer": [
+        "1.02"
+      ],
+      "explanation": "For g(x)=sqrt(1+x), g(0)=1 and g'(0)=1/2. Linearization gives 1+0.04/2=1.02."
+    },
+    {
+      "id": "em-calc-108",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^3-3x, what is f'(0)?",
+      "options": [
+        "-3",
+        "0",
+        "3",
+        "1"
+      ],
+      "answer": [
+        "-3"
+      ],
+      "explanation": "Differentiate to obtain f'(x)=3x^2-3. Evaluating at zero gives -3."
+    },
+    {
+      "id": "em-calc-109",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^4-2x^2, determine the intervals where f is decreasing.",
+      "options": [
+        "(-infinity,-1) and (0,1)",
+        "(-1,0) and (1,infinity)",
+        "(-infinity,0)",
+        "All real numbers"
+      ],
+      "answer": [
+        "(-infinity,-1) and (0,1)"
+      ],
+      "explanation": "f'=4x(x^2-1). Its sign is negative for x<-1 and for 0<x<1, and positive on the other two intervals."
+    },
+    {
+      "id": "em-calc-110",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the limit lim as x->0 of (sin x-x cos x)/x^3.",
+      "options": [
+        "1/3",
+        "1/6",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "Using expansions, sin x=x-x^3/6+... and x cos x=x-x^3/2+..., their difference is x^3/3+ higher order terms."
+    },
+    {
+      "id": "em-calc-111",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (1-cos(3x))/x^2.",
+      "options": [
+        "9/2",
+        "3/2",
+        "9",
+        "0"
+      ],
+      "answer": [
+        "9/2"
+      ],
+      "explanation": "Since 1-cos(3x) is asymptotic to (3x)^2/2, dividing by x^2 gives 9/2."
+    },
+    {
+      "id": "em-calc-112",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate lim as x->0 of (sqrt(1+x)-sqrt(1-x))/x.",
+      "options": [
+        "1",
+        "2",
+        "1/2",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Rationalize the numerator: the quotient becomes 2/(sqrt(1+x)+sqrt(1-x)), which tends to 1."
+    },
+    {
+      "id": "em-calc-113",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f(x)=x^2 and g(x)=3x+1, find (f composed with g)'(0).",
+      "options": [
+        "6",
+        "3",
+        "0",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The composition is (3x+1)^2, whose derivative is 6(3x+1). At zero it equals 6."
+    },
+    {
+      "id": "em-calc-114",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f(x)=sin x, what is the second derivative f'' (x)?",
+      "options": [
+        "-sin x",
+        "cos x",
+        "sin x",
+        "-cos x"
+      ],
+      "answer": [
+        "-sin x"
+      ],
+      "explanation": "The first derivative is cos x and differentiating again gives -sin x."
+    },
+    {
+      "id": "em-calc-115",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=ln x, find f''(x) for x>0.",
+      "options": [
+        "-1/x^2",
+        "1/x^2",
+        "-1/x",
+        "1/x"
+      ],
+      "answer": [
+        "-1/x^2"
+      ],
+      "explanation": "The first derivative is 1/x. Differentiating gives -1/x^2."
+    },
+    {
+      "id": "em-calc-116",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^3-3x, what is the inflection point coordinate?",
+      "options": [
+        "(0,0)",
+        "(1,-2)",
+        "(-1,2)",
+        "(0,1)"
+      ],
+      "answer": [
+        "(0,0)"
+      ],
+      "explanation": "The second derivative is 6x and changes sign at x=0. Since f(0)=0, the inflection point is (0,0)."
+    },
+    {
+      "id": "em-calc-117",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^2 on [-1,1], what is the absolute maximum value?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "No maximum"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The endpoint values are both 1 and the interior minimum occurs at 0. Hence the maximum on the closed interval is 1."
+    },
+    {
+      "id": "em-calc-118",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^2 on [-1,1], what is the absolute minimum value?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "No minimum"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Since squares are nonnegative and f(0)=0, the absolute minimum on the interval is zero."
+    },
+    {
+      "id": "em-calc-119",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is integral from 0 to 2 of (x+1) dx?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "An antiderivative is x^2/2+x. Evaluating at 2 gives 2+2=4, while at 0 it is zero."
+    },
+    {
+      "id": "em-calc-120",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is integral from 0 to 1 of 1/(1+x) dx?",
+      "options": [
+        "ln 2",
+        "1",
+        "1/2",
+        "e-1"
+      ],
+      "answer": [
+        "ln 2"
+      ],
+      "explanation": "An antiderivative is ln(1+x). The endpoint difference is ln 2-ln 1=ln 2."
+    },
+    {
+      "id": "em-calc-121",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f is continuous and nonnegative on [a,b], what does integral_a^b f(x) dx represent geometrically?",
+      "options": [
+        "Area under the curve and above the x-axis",
+        "The maximum value of f",
+        "The slope at b",
+        "The average derivative"
+      ],
+      "answer": [
+        "Area under the curve and above the x-axis"
+      ],
+      "explanation": "For a nonnegative continuous function, the definite integral is the limit of area sums and equals the region’s area above the x-axis."
+    },
+    {
+      "id": "em-calc-122",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition is sufficient to apply the Mean Value Theorem on [a,b]?",
+      "options": [
+        "Continuity on [a,b] and differentiability on (a,b)",
+        "Differentiability only at the endpoints",
+        "Continuity only at one interior point",
+        "f(a)=f(b) only"
+      ],
+      "answer": [
+        "Continuity on [a,b] and differentiability on (a,b)"
+      ],
+      "explanation": "These are exactly the hypotheses of the Mean Value Theorem, which guarantees an interior point matching the average slope."
+    },
+    {
+      "id": "em-calc-123",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If f(a)=f(b), which theorem guarantees some c in (a,b) with f'(c)=0, assuming continuity and differentiability?",
+      "options": [
+        "Rolle theorem",
+        "Fundamental Theorem of Calculus",
+        "Intermediate Value Theorem",
+        "Taylor theorem"
+      ],
+      "answer": [
+        "Rolle theorem"
+      ],
+      "explanation": "Rolle’s theorem is the special case of the Mean Value Theorem where the secant slope is zero because f(a)=f(b)."
+    },
+    {
+      "id": "em-calc-124",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For f(x)=x^2-4x on [0,4], what c satisfies Rolle theorem?",
+      "options": [
+        "2",
+        "0",
+        "4",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The endpoint values are both zero. Since f'=2x-4, setting it to zero gives c=2, which lies in (0,4)."
+    },
+    {
+      "id": "em-calc-125",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to 1 of (4x^3-2x) dx.",
+      "options": [
+        "0",
+        "1/2",
+        "1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "An antiderivative is x^4-x^2. Both endpoint values are zero, so the integral is zero."
+    },
+    {
+      "id": "em-calc-126",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to pi/2 of sin^2 x dx.",
+      "options": [
+        "pi/4",
+        "pi/2",
+        "1/2",
+        "1"
+      ],
+      "answer": [
+        "pi/4"
+      ],
+      "explanation": "Use sin^2 x=(1-cos 2x)/2. Integrating over [0,pi/2] gives pi/4 because the cosine term integrates to zero."
+    },
+    {
+      "id": "em-calc-127",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Evaluate integral from 0 to pi/2 of cos^2 x dx.",
+      "options": [
+        "pi/4",
+        "pi/2",
+        "1/2",
+        "1"
+      ],
+      "answer": [
+        "pi/4"
+      ],
+      "explanation": "Use cos^2 x=(1+cos 2x)/2. The cosine term contributes zero over these bounds, leaving pi/4."
+    },
+    {
+      "id": "em-calc-128",
+      "topicIndex": 8,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a differentiable function f, what does f'(a) represent?",
+      "options": [
+        "The limit of the difference quotient at a",
+        "The value f(a)",
+        "The area under f",
+        "The average value on an interval"
+      ],
+      "answer": [
+        "The limit of the difference quotient at a"
+      ],
+      "explanation": "By definition, f'(a)=lim_(h->0)[f(a+h)-f(a)]/h when the limit exists; it is the instantaneous rate of change."
+    }
+  ]
+}

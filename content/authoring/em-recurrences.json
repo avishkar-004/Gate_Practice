@@ -1111,17 +1111,17 @@
       "topicIndex": 6,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the coefficient of x^5 in 1/(1-x)^4?",
+      "prompt": "For nonnegative integer n, what is the coefficient of x^n in 1/(1-x)^4?",
       "options": [
-        "56",
-        "35",
-        "21",
-        "84"
+        "C(n+3,3)",
+        "C(n+2,2)",
+        "n+1",
+        "4^n"
       ],
       "answer": [
-        "56"
+        "C(n+3,3)"
       ],
-      "explanation": "The coefficient of x^n in (1-x)^(-4) is C(n+3,3). For n=5 this is C(8,3)=56."
+      "explanation": "The generalized binomial expansion gives (1-x)^(-4)=sum C(n+3,3)x^n, so this coefficient is C(n+3,3)."
     },
     {
       "id": "em-rec-067",

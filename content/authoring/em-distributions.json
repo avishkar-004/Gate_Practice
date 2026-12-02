@@ -1,0 +1,2045 @@
+{
+  "topicIndex": 10,
+  "questions": [
+    {
+      "id": "em-dist-001",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For X~Binomial(4,1/2), what is P(X=2)?",
+      "options": [
+        "3/8",
+        "1/4",
+        "1/2",
+        "1/8"
+      ],
+      "answer": [
+        "3/8"
+      ],
+      "explanation": "The binomial probability is C(4,2)(1/2)^2(1/2)^2=6/16=3/8."
+    },
+    {
+      "id": "em-dist-002",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If X~Binomial(5,0.2), what is E[X]?",
+      "options": [
+        "1",
+        "0.2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A binomial variable with n trials and success probability p has mean np. Here 5*0.2=1."
+    },
+    {
+      "id": "em-dist-003",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If X~Binomial(5,0.2), what is Var(X)?",
+      "options": [
+        "0.8",
+        "1",
+        "4",
+        "0.2"
+      ],
+      "answer": [
+        "0.8"
+      ],
+      "explanation": "For a binomial count, Var(X)=np(1-p). Substituting n=5 and p=0.2 gives 5*0.2*0.8=0.8."
+    },
+    {
+      "id": "em-dist-004",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let X~Binomial(3,0.4). What is P(X=0)?",
+      "options": [
+        "0.216",
+        "0.064",
+        "0.36",
+        "0.4"
+      ],
+      "answer": [
+        "0.216"
+      ],
+      "explanation": "Zero successes means all three trials fail. The probability is (1-0.4)^3=0.6^3=0.216."
+    },
+    {
+      "id": "em-dist-005",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A trial succeeds with probability 0.2, independently in 3 trials. What is the probability of at least one success?",
+      "options": [
+        "0.488",
+        "0.512",
+        "0.2",
+        "0.6"
+      ],
+      "answer": [
+        "0.488"
+      ],
+      "explanation": "The complement is no successes, with probability 0.8^3=0.512. Hence at least one success has probability 1-0.512=0.488."
+    },
+    {
+      "id": "em-dist-006",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(4,1/4), find P(X=1).",
+      "options": [
+        "27/64",
+        "9/16",
+        "3/8",
+        "1/4"
+      ],
+      "answer": [
+        "27/64"
+      ],
+      "explanation": "P(X=1)=C(4,1)(1/4)(3/4)^3=4*(1/4)*(27/64)=27/64."
+    },
+    {
+      "id": "em-dist-007",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(6,1/2), what is P(X>=5)?",
+      "options": [
+        "7/64",
+        "1/8",
+        "6/64",
+        "1/2"
+      ],
+      "answer": [
+        "7/64"
+      ],
+      "explanation": "P(X>=5)=P(X=5)+P(X=6)=[C(6,5)+C(6,6)]/2^6=(6+1)/64=7/64."
+    },
+    {
+      "id": "em-dist-008",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(8,1/4), what is its mode?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A binomial mode is floor((n+1)p) when (n+1)p is not an integer. Here 9/4=2.25, so the mode is 2."
+    },
+    {
+      "id": "em-dist-009",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(n,p), which expression is P(X=k)?",
+      "options": [
+        "C(n,k)p^k(1-p)^(n-k)",
+        "C(n,k)p^(n-k)(1-p)^k",
+        "p^k(1-p)^(n-k)",
+        "n*p^k"
+      ],
+      "answer": [
+        "C(n,k)p^k(1-p)^(n-k)"
+      ],
+      "explanation": "Choose the k successful trial locations in C(n,k) ways. Each such outcome has probability p^k(1-p)^(n-k)."
+    },
+    {
+      "id": "em-dist-010",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(n,p), which identity gives Var(X) in terms of its mean mu=np?",
+      "options": [
+        "mu(1-p)",
+        "mu^2",
+        "mu/p",
+        "np^2"
+      ],
+      "answer": [
+        "mu(1-p)"
+      ],
+      "explanation": "Var(X)=np(1-p). Since mu=np, this is mu(1-p)."
+    },
+    {
+      "id": "em-dist-011",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A binomial random variable has mean 6 and success probability 0.3. What is its number of trials?",
+      "options": [
+        "20",
+        "18",
+        "2",
+        "6.3"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "The mean is np. With 6=np and p=0.3, n=6/0.3=20."
+    },
+    {
+      "id": "em-dist-012",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A binomial random variable has n=10 and variance 2.5. Which success probability is possible?",
+      "options": [
+        "1/2",
+        "1/4",
+        "1/10",
+        "3/4"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Variance is np(1-p)=10p(1-p). Setting it to 2.5 gives p(1-p)=0.25, whose solution is p=1/2."
+    },
+    {
+      "id": "em-dist-013",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Binomial(10,0.1), what is P(X=1)?",
+      "options": [
+        "10(0.1)(0.9)^9",
+        "(0.9)^10",
+        "(0.1)^10",
+        "(0.9)^9"
+      ],
+      "answer": [
+        "10(0.1)(0.9)^9"
+      ],
+      "explanation": "There are C(10,1)=10 choices for the single success location, followed by probability 0.1 for success and 0.9^9 for failures."
+    },
+    {
+      "id": "em-dist-014",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(4,1/2), find P(X is even).",
+      "options": [
+        "1/2",
+        "3/8",
+        "5/8",
+        "1/4"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "The even counts k=0,2,4 have probabilities (1+6+1)/16=8/16=1/2."
+    },
+    {
+      "id": "em-dist-015",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Binomial(n,1/2), what is P(X=k) compared with P(X=n-k)?",
+      "options": [
+        "They are equal",
+        "The first is always larger",
+        "The second is always larger",
+        "Their sum is 1"
+      ],
+      "answer": [
+        "They are equal"
+      ],
+      "explanation": "The binomial coefficients satisfy C(n,k)=C(n,n-k), and the powers of 1/2 are identical, so the probabilities match."
+    },
+    {
+      "id": "em-dist-016",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson random variable has parameter lambda=2. What is P(X=0)?",
+      "options": [
+        "e^-2",
+        "2e^-2",
+        "1-e^-2",
+        "e^-1"
+      ],
+      "answer": [
+        "e^-2"
+      ],
+      "explanation": "The Poisson mass function gives P(X=0)=e^-lambda lambda^0/0!=e^-2."
+    },
+    {
+      "id": "em-dist-017",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Poisson(2), what is P(X=1)?",
+      "options": [
+        "2e^-2",
+        "e^-2",
+        "4e^-2",
+        "1-2e^-2"
+      ],
+      "answer": [
+        "2e^-2"
+      ],
+      "explanation": "The Poisson mass formula is P(X=k)=e^-lambda*lambda^k/k!. With lambda=2 and k=1 this evaluates to 2e^-2."
+    },
+    {
+      "id": "em-dist-018",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Poisson(3), find P(X=2).",
+      "options": [
+        "(9/2)e^-3",
+        "3e^-3",
+        "9e^-3",
+        "(3/2)e^-3"
+      ],
+      "answer": [
+        "(9/2)e^-3"
+      ],
+      "explanation": "Use the Poisson mass function: P(X=2)=e^-3*3^2/2!=(9/2)e^-3."
+    },
+    {
+      "id": "em-dist-019",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Poisson(lambda), what are E[X] and Var(X)?",
+      "options": [
+        "lambda and lambda",
+        "lambda and lambda^2",
+        "lambda^2 and lambda",
+        "1/lambda and 1/lambda^2"
+      ],
+      "answer": [
+        "lambda and lambda"
+      ],
+      "explanation": "A Poisson variable has both mean and variance equal to its parameter lambda."
+    },
+    {
+      "id": "em-dist-020",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson count has mean 4 per hour. What is the probability of no arrivals in one hour?",
+      "options": [
+        "e^-4",
+        "4e^-4",
+        "1-e^-4",
+        "e^-1"
+      ],
+      "answer": [
+        "e^-4"
+      ],
+      "explanation": "The count is modeled as Poisson(4). Its probability mass at zero is e^-4."
+    },
+    {
+      "id": "em-dist-021",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson process has rate 3 per hour. What is the expected number of events in 2 hours?",
+      "options": [
+        "6",
+        "3",
+        "1.5",
+        "9"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The mean count over duration t is lambda*t. Here it is 3*2=6."
+    },
+    {
+      "id": "em-dist-022",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Poisson(2), find P(X>=1).",
+      "options": [
+        "1-e^-2",
+        "e^-2",
+        "2e^-2",
+        "1-2e^-2"
+      ],
+      "answer": [
+        "1-e^-2"
+      ],
+      "explanation": "Use the complement of zero events: P(X>=1)=1-P(X=0)=1-e^-2."
+    },
+    {
+      "id": "em-dist-023",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Poisson(lambda), which value of k maximizes P(X=k) when lambda=4?",
+      "options": [
+        "3 or 4",
+        "4 only",
+        "0",
+        "5 or 6"
+      ],
+      "answer": [
+        "3 or 4"
+      ],
+      "explanation": "When lambda is a positive integer, a Poisson distribution has two modes lambda-1 and lambda. Thus the modes are 3 and 4."
+    },
+    {
+      "id": "em-dist-024",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a Poisson random variable with lambda=5, find P(X=2).",
+      "options": [
+        "(25/2)e^-5",
+        "5e^-5",
+        "25e^-5",
+        "(5/2)e^-5"
+      ],
+      "answer": [
+        "(25/2)e^-5"
+      ],
+      "explanation": "For lambda=5 and k=2, P(X=2)=e^-5*5^2/2!=(25/2)e^-5."
+    },
+    {
+      "id": "em-dist-025",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If independent X~Poisson(2) and Y~Poisson(3), what distribution does X+Y have?",
+      "options": [
+        "Poisson(5)",
+        "Poisson(6)",
+        "Binomial(5,1/2)",
+        "Poisson(1)"
+      ],
+      "answer": [
+        "Poisson(5)"
+      ],
+      "explanation": "The sum of independent Poisson variables is Poisson with parameter equal to the sum of parameters, 2+3=5."
+    },
+    {
+      "id": "em-dist-026",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson random variable has variance 7. What is its mean?",
+      "options": [
+        "7",
+        "49",
+        "sqrt(7)",
+        "1/7"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "For a Poisson distribution, mean and variance are both lambda. Therefore the mean is 7."
+    },
+    {
+      "id": "em-dist-027",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson variable has P(X=0)=e^-3. What is P(X=1)?",
+      "options": [
+        "3e^-3",
+        "e^-3",
+        "9e^-3",
+        "1-3e^-3"
+      ],
+      "answer": [
+        "3e^-3"
+      ],
+      "explanation": "The given zero probability identifies lambda=3. Then P(X=1)=lambda e^-lambda=3e^-3."
+    },
+    {
+      "id": "em-dist-028",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Poisson(4), what is E[X(X-1)]?",
+      "options": [
+        "16",
+        "4",
+        "20",
+        "12"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "The second factorial moment of a Poisson(lambda) variable is lambda^2. Here it equals 16."
+    },
+    {
+      "id": "em-dist-029",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let X~Poisson(lambda). What is E[X^2]?",
+      "options": [
+        "lambda^2+lambda",
+        "lambda^2",
+        "lambda",
+        "2lambda"
+      ],
+      "answer": [
+        "lambda^2+lambda"
+      ],
+      "explanation": "Use X^2=X(X-1)+X. The factorial moment is lambda^2 and E[X]=lambda, giving lambda^2+lambda."
+    },
+    {
+      "id": "em-dist-030",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson process has rate 2 per minute. What is the probability of zero events in 30 seconds?",
+      "options": [
+        "e^-1",
+        "e^-2",
+        "1-e^-1",
+        "2e^-1"
+      ],
+      "answer": [
+        "e^-1"
+      ],
+      "explanation": "Thirty seconds is half a minute, so the mean count is 2*(1/2)=1. A Poisson(1) variable is zero with probability e^-1."
+    },
+    {
+      "id": "em-dist-031",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is uniform on the continuous interval [2,8], what is E[X]?",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The mean of a continuous uniform distribution on [a,b] is (a+b)/2. Here it is (2+8)/2=5."
+    },
+    {
+      "id": "em-dist-032",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Uniform[2,8], find Var(X).",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "9"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Uniform[a,b] has variance (b-a)^2/12. Here (8-2)^2/12=36/12=3."
+    },
+    {
+      "id": "em-dist-033",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Uniform[2,8], what is P(3<X<5)?",
+      "options": [
+        "1/3",
+        "1/2",
+        "1/6",
+        "2/3"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "The interval [3,5] has length 2 while the support has length 6. The probability is 2/6=1/3."
+    },
+    {
+      "id": "em-dist-034",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A continuous uniform variable is supported on [a,b]. What is its density inside the interval?",
+      "options": [
+        "1/(b-a)",
+        "b-a",
+        "1/(a+b)",
+        "(b-a)/2"
+      ],
+      "answer": [
+        "1/(b-a)"
+      ],
+      "explanation": "The density is constant and must integrate to one over an interval of length b-a, so its value is 1/(b-a)."
+    },
+    {
+      "id": "em-dist-035",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Uniform[0,1], what is P(X<=0.3)?",
+      "options": [
+        "0.3",
+        "0.7",
+        "0.5",
+        "1"
+      ],
+      "answer": [
+        "0.3"
+      ],
+      "explanation": "The CDF of Uniform[0,1] is F(x)=x for 0<=x<=1. Thus P(X<=0.3)=0.3."
+    },
+    {
+      "id": "em-dist-036",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Uniform[0,10], find its median.",
+      "options": [
+        "5",
+        "2.5",
+        "10",
+        "0"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The uniform distribution is symmetric and its median is the midpoint (0+10)/2=5."
+    },
+    {
+      "id": "em-dist-037",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Uniform[a,b], what is the CDF for a<=x<=b?",
+      "options": [
+        "(x-a)/(b-a)",
+        "x/(b-a)",
+        "(b-x)/(b-a)",
+        "(x-a)^2/(b-a)"
+      ],
+      "answer": [
+        "(x-a)/(b-a)"
+      ],
+      "explanation": "Integrate the constant density 1/(b-a) from a to x to obtain F(x)=(x-a)/(b-a)."
+    },
+    {
+      "id": "em-dist-038",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Uniform[0,1], what is E[X^2]?",
+      "options": [
+        "1/3",
+        "1/2",
+        "1/4",
+        "2/3"
+      ],
+      "answer": [
+        "1/3"
+      ],
+      "explanation": "E[X^2]=integral_0^1 x^2 dx=1/3 for the unit uniform distribution."
+    },
+    {
+      "id": "em-dist-039",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Uniform[0,1], what is Var(X)?",
+      "options": [
+        "1/12",
+        "1/3",
+        "1/4",
+        "1/6"
+      ],
+      "answer": [
+        "1/12"
+      ],
+      "explanation": "E[X]=1/2 and E[X^2]=1/3, so Var(X)=1/3-(1/2)^2=1/12."
+    },
+    {
+      "id": "em-dist-040",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Uniform[0,1], find P(X^2<1/4).",
+      "options": [
+        "1/2",
+        "1/4",
+        "3/4",
+        "1/16"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "On [0,1], X^2<1/4 is equivalent to X<1/2. A unit uniform variable lies there with probability 1/2."
+    },
+    {
+      "id": "em-dist-041",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A continuous random variable has exponential rate lambda=2. What is its mean?",
+      "options": [
+        "1/2",
+        "2",
+        "1/4",
+        "4"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "An exponential distribution with rate lambda has mean 1/lambda. For lambda=2 this is 1/2."
+    },
+    {
+      "id": "em-dist-042",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an exponential random variable with rate lambda=2, what is P(X>1)?",
+      "options": [
+        "e^-2",
+        "1-e^-2",
+        "2e^-1",
+        "e^-1"
+      ],
+      "answer": [
+        "e^-2"
+      ],
+      "explanation": "The exponential survival function is P(X>t)=e^(-lambda*t). At t=1 and lambda=2 it is e^-2."
+    },
+    {
+      "id": "em-dist-043",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X exponential with rate lambda, what is its CDF for x>=0?",
+      "options": [
+        "1-e^(-lambda*x)",
+        "e^(-lambda*x)",
+        "lambda*e^(-lambda*x)",
+        "1-lambda*x"
+      ],
+      "answer": [
+        "1-e^(-lambda*x)"
+      ],
+      "explanation": "Integrating the density lambda e^(-lambda t) from 0 to x yields 1-e^(-lambda x)."
+    },
+    {
+      "id": "em-dist-044",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An exponential waiting time has rate 3 per hour. What is the probability it exceeds 2 hours?",
+      "options": [
+        "e^-6",
+        "1-e^-6",
+        "e^-3",
+        "3e^-2"
+      ],
+      "answer": [
+        "e^-6"
+      ],
+      "explanation": "For rate 3 and time 2, the survival probability is e^(-3*2)=e^-6."
+    },
+    {
+      "id": "em-dist-045",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is exponential with rate lambda, what is Var(X)?",
+      "options": [
+        "1/lambda^2",
+        "1/lambda",
+        "lambda",
+        "lambda^2"
+      ],
+      "answer": [
+        "1/lambda^2"
+      ],
+      "explanation": "An exponential variable has mean 1/lambda and variance 1/lambda^2."
+    },
+    {
+      "id": "em-dist-046",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An exponential random variable has rate 4. What is its standard deviation?",
+      "options": [
+        "1/4",
+        "1/16",
+        "4",
+        "2"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "The variance is 1/4^2=1/16. Taking the square root gives standard deviation 1/4."
+    },
+    {
+      "id": "em-dist-047",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is exponential, what is P(X>s+t | X>s) for s,t>=0?",
+      "options": [
+        "P(X>t)",
+        "P(X>s)",
+        "P(X>s+t)",
+        "P(X>t)/P(X>s)"
+      ],
+      "answer": [
+        "P(X>t)"
+      ],
+      "explanation": "The exponential distribution is memoryless: conditioning on survival to s leaves the same residual waiting-time distribution. Thus the conditional tail is P(X>t)."
+    },
+    {
+      "id": "em-dist-048",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An exponential variable has rate 2. Given X>1, what is P(X>3)?",
+      "options": [
+        "e^-4",
+        "e^-6",
+        "e^-2",
+        "1-e^-4"
+      ],
+      "answer": [
+        "e^-4"
+      ],
+      "explanation": "By memorylessness, P(X>3|X>1)=P(X>2)=e^(-2*2)=e^-4."
+    },
+    {
+      "id": "em-dist-049",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X is exponential with rate lambda, what is its median?",
+      "options": [
+        "ln(2)/lambda",
+        "1/lambda",
+        "lambda*ln(2)",
+        "ln(lambda)/2"
+      ],
+      "answer": [
+        "ln(2)/lambda"
+      ],
+      "explanation": "Set the CDF equal to 1/2: 1-e^(-lambda*m)=1/2, so e^(-lambda*m)=1/2 and m=ln(2)/lambda."
+    },
+    {
+      "id": "em-dist-050",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X exponential with rate lambda, what is P(X<=t) for t>=0?",
+      "options": [
+        "1-e^(-lambda*t)",
+        "e^(-lambda*t)",
+        "lambda*t",
+        "1/(lambda*t)"
+      ],
+      "answer": [
+        "1-e^(-lambda*t)"
+      ],
+      "explanation": "The cumulative distribution function is one minus the survival probability: F(t)=1-P(X>t)=1-e^(-lambda t)."
+    },
+    {
+      "id": "em-dist-051",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For Z~N(0,1), given Phi(1)=0.8413, what is P(Z>1)?",
+      "options": [
+        "0.1587",
+        "0.8413",
+        "0.3413",
+        "0.5"
+      ],
+      "answer": [
+        "0.1587"
+      ],
+      "explanation": "By symmetry and total probability, P(Z>1)=1-Phi(1)=1-0.8413=0.1587."
+    },
+    {
+      "id": "em-dist-052",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For Z~N(0,1), given Phi(1)=0.8413, find P(-1<Z<1).",
+      "options": [
+        "0.6826",
+        "0.8413",
+        "0.3174",
+        "0.9544"
+      ],
+      "answer": [
+        "0.6826"
+      ],
+      "explanation": "Symmetry gives Phi(-1)=1-Phi(1)=0.1587. The interval probability is 0.8413-0.1587=0.6826."
+    },
+    {
+      "id": "em-dist-053",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For Z~N(0,1), what is P(Z<0)?",
+      "options": [
+        "1/2",
+        "0",
+        "1",
+        "0.8413"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "The standard normal density is symmetric about zero, so half of its total probability lies below zero."
+    },
+    {
+      "id": "em-dist-054",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(10,4), where the second parameter denotes variance, what is its standard deviation?",
+      "options": [
+        "2",
+        "4",
+        "sqrt(10)",
+        "16"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The standard deviation is the square root of the variance. Thus sigma=sqrt(4)=2."
+    },
+    {
+      "id": "em-dist-055",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(10,4) with variance 4, standardize the value x=14.",
+      "options": [
+        "z=2",
+        "z=1",
+        "z=4",
+        "z=0.4"
+      ],
+      "answer": [
+        "z=2"
+      ],
+      "explanation": "Standardization gives z=(x-mu)/sigma=(14-10)/2=2."
+    },
+    {
+      "id": "em-dist-056",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~N(10,4), where variance is 4, and Phi(1)=0.8413, find P(8<X<12).",
+      "options": [
+        "0.6826",
+        "0.5",
+        "0.8413",
+        "0.9544"
+      ],
+      "answer": [
+        "0.6826"
+      ],
+      "explanation": "The standard deviation is 2. The bounds standardize to -1 and 1, whose standard normal probability is 0.6826."
+    },
+    {
+      "id": "em-dist-057",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For Z~N(0,1), given Phi(2)=0.9772, find P(Z>2).",
+      "options": [
+        "0.0228",
+        "0.9772",
+        "0.0456",
+        "0.5"
+      ],
+      "answer": [
+        "0.0228"
+      ],
+      "explanation": "The upper-tail probability is one minus the CDF: 1-0.9772=0.0228."
+    },
+    {
+      "id": "em-dist-058",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A normal variable has mean 5 and standard deviation 2. What is the z-score of x=1?",
+      "options": [
+        "-2",
+        "-1",
+        "2",
+        "4"
+      ],
+      "answer": [
+        "-2"
+      ],
+      "explanation": "Standardize using z=(x-mu)/sigma. Here (1-5)/2=-2, two standard deviations below the mean."
+    },
+    {
+      "id": "em-dist-059",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(mu,sigma^2), what is P(X<=mu)?",
+      "options": [
+        "1/2",
+        "0",
+        "1",
+        "Depends on sigma"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "A normal distribution is symmetric around its mean, so the probability on either side is one half."
+    },
+    {
+      "id": "em-dist-060",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a normal distribution, which measures coincide?",
+      "options": [
+        "Mean, median, and mode",
+        "Mean and variance only",
+        "Median and variance",
+        "Mode and standard deviation"
+      ],
+      "answer": [
+        "Mean, median, and mode"
+      ],
+      "explanation": "A normal density is symmetric and unimodal, with its center, median, and unique peak all at mu."
+    },
+    {
+      "id": "em-dist-061",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(3,4), where the second parameter is variance, what is the distribution of Y=2X+1?",
+      "options": [
+        "N(7,16)",
+        "N(7,9)",
+        "N(4,16)",
+        "N(7,4)"
+      ],
+      "answer": [
+        "N(7,16)"
+      ],
+      "explanation": "A linear transformation has mean 2*3+1=7 and variance 2^2*4=16, so Y is normal with those parameters."
+    },
+    {
+      "id": "em-dist-062",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(0,1), what is the distribution of -X?",
+      "options": [
+        "N(0,1)",
+        "N(1,0)",
+        "N(0,-1)",
+        "N(0,2)"
+      ],
+      "answer": [
+        "N(0,1)"
+      ],
+      "explanation": "Negating a normal variable negates its mean and preserves variance. Here both parameters remain 0 and 1."
+    },
+    {
+      "id": "em-dist-063",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent normal variables with means 2,3 and variances 4,9, what is X+Y distributed as?",
+      "options": [
+        "N(5,13)",
+        "N(5,5)",
+        "N(1,13)",
+        "N(5,36)"
+      ],
+      "answer": [
+        "N(5,13)"
+      ],
+      "explanation": "Independent normal variables sum to a normal variable. Means add to 5 and variances add to 13."
+    },
+    {
+      "id": "em-dist-064",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X and Y are independent with X~N(0,2), Y~N(1,3), what is Var(X-Y)?",
+      "options": [
+        "5",
+        "1",
+        "6",
+        "13"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "For independent variables, Var(X-Y)=Var(X)+Var(Y)=2+3=5."
+    },
+    {
+      "id": "em-dist-065",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~N(0,1), what is P(-2<Z<2) given Phi(2)=0.9772?",
+      "options": [
+        "0.9544",
+        "0.9772",
+        "0.0456",
+        "0.6826"
+      ],
+      "answer": [
+        "0.9544"
+      ],
+      "explanation": "By symmetry, Phi(-2)=1-0.9772=0.0228. Subtracting gives 0.9772-0.0228=0.9544."
+    },
+    {
+      "id": "em-dist-066",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(mu,sigma^2), what fraction of observations lie within one standard deviation of the mean approximately?",
+      "options": [
+        "0.6827",
+        "0.50",
+        "0.9545",
+        "0.9973"
+      ],
+      "answer": [
+        "0.6827"
+      ],
+      "explanation": "For the standard normal, P(-1<Z<1) is approximately 0.6827; standardization gives the same fraction for any normal variable."
+    },
+    {
+      "id": "em-dist-067",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(mu,sigma^2), what fraction lies within two standard deviations approximately?",
+      "options": [
+        "0.9545",
+        "0.6827",
+        "0.9973",
+        "0.50"
+      ],
+      "answer": [
+        "0.9545"
+      ],
+      "explanation": "The standard normal probability between -2 and 2 is approximately 0.9545, the usual two-standard-deviation coverage."
+    },
+    {
+      "id": "em-dist-068",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(mu,sigma^2), what fraction lies within three standard deviations approximately?",
+      "options": [
+        "0.9973",
+        "0.9545",
+        "0.6827",
+        "0.9999"
+      ],
+      "answer": [
+        "0.9973"
+      ],
+      "explanation": "The standard normal probability between -3 and 3 is approximately 0.9973 by the empirical normal coverage rule."
+    },
+    {
+      "id": "em-dist-069",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let X~N(100,15^2). What value is 2 standard deviations below the mean?",
+      "options": [
+        "70",
+        "85",
+        "115",
+        "130"
+      ],
+      "answer": [
+        "70"
+      ],
+      "explanation": "Two standard deviations below the mean is 100-2*15=70."
+    },
+    {
+      "id": "em-dist-070",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A normal measurement has mean 50 and standard deviation 5. What is the z-score for 60?",
+      "options": [
+        "2",
+        "1",
+        "10",
+        "0.5"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The z-score is (x-mu)/sigma=(60-50)/5=2, so the observation is two standard deviations above its mean."
+    },
+    {
+      "id": "em-dist-071",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(20,9), with variance 9, what is P(X>20)?",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "1"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "A normal distribution is symmetric about its mean 20, so exactly half its probability lies above 20."
+    },
+    {
+      "id": "em-dist-072",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(20,9) and Phi(1)=0.8413, find P(X<23).",
+      "options": [
+        "0.8413",
+        "0.1587",
+        "0.5",
+        "0.9772"
+      ],
+      "answer": [
+        "0.8413"
+      ],
+      "explanation": "The standard deviation is 3, so x=23 standardizes to z=1. The required CDF is Phi(1)=0.8413."
+    },
+    {
+      "id": "em-dist-073",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A normal variable has mean 10 and standard deviation 2. Given Phi(2)=0.9772, find P(X>14).",
+      "options": [
+        "0.0228",
+        "0.9772",
+        "0.0456",
+        "0.5"
+      ],
+      "answer": [
+        "0.0228"
+      ],
+      "explanation": "The standardized value is (14-10)/2=2. Thus the upper tail is 1-Phi(2)=0.0228."
+    },
+    {
+      "id": "em-dist-074",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(0,1), what is the 50th percentile?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "0.5"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The standard normal is symmetric about zero, making its median and 50th percentile zero."
+    },
+    {
+      "id": "em-dist-075",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about a normal distribution is true?",
+      "options": [
+        "Its density is symmetric about its mean",
+        "Its density is uniform",
+        "It has finite support",
+        "Its variance equals its mean always"
+      ],
+      "answer": [
+        "Its density is symmetric about its mean"
+      ],
+      "explanation": "The normal density has support over all real numbers and is symmetric around the mean; its variance is an independent parameter."
+    },
+    {
+      "id": "em-dist-076",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a data set 2,4,6,8, what is the arithmetic mean?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "20"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The sum is 20 and there are four observations, so the mean is 20/4=5."
+    },
+    {
+      "id": "em-dist-077",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For data 1,3,5,7,9, what is the median?",
+      "options": [
+        "5",
+        "3",
+        "7",
+        "25"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "There are five ordered values, so the middle, third value is the median: 5."
+    },
+    {
+      "id": "em-dist-078",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For data 2,2,3,4,4,4,5, what is the mode?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The value 4 occurs three times, more frequently than any other value, so it is the mode."
+    },
+    {
+      "id": "em-dist-079",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For data 1,2,3,4, what is the median?",
+      "options": [
+        "2.5",
+        "2",
+        "3",
+        "10"
+      ],
+      "answer": [
+        "2.5"
+      ],
+      "explanation": "With four ordered values, the median is the average of the middle two: (2+3)/2=2.5."
+    },
+    {
+      "id": "em-dist-080",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For data 1,2,2,3,7, what is the population variance?",
+      "options": [
+        "4.4",
+        "3.2",
+        "5.2",
+        "2.4"
+      ],
+      "answer": [
+        "4.4"
+      ],
+      "explanation": "The mean is 3. Squared deviations sum to 4+1+1+0+16=22, so population variance is 22/5=4.4."
+    },
+    {
+      "id": "em-dist-081",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If every observation in a data set is increased by 5, what happens to the mean and variance?",
+      "options": [
+        "Mean increases by 5; variance is unchanged",
+        "Both increase by 5",
+        "Mean unchanged; variance increases by 25",
+        "Both unchanged"
+      ],
+      "answer": [
+        "Mean increases by 5; variance is unchanged"
+      ],
+      "explanation": "Translation shifts all values and the mean equally, leaving each deviation from the mean unchanged. Therefore variance is unaffected."
+    },
+    {
+      "id": "em-dist-082",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If every observation is multiplied by 3, how do the mean and variance change?",
+      "options": [
+        "Mean is multiplied by 3; variance by 9",
+        "Both are multiplied by 3",
+        "Mean by 9; variance by 3",
+        "Neither changes"
+      ],
+      "answer": [
+        "Mean is multiplied by 3; variance by 9"
+      ],
+      "explanation": "Scaling observations by c scales the mean by c and each squared deviation by c^2, so variance scales by 9."
+    },
+    {
+      "id": "em-dist-083",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A population has mean 10 and standard deviation 2. If each value is transformed to Y=4X-1, what are the mean and standard deviation of Y?",
+      "options": [
+        "39 and 8",
+        "39 and 16",
+        "39 and 7",
+        "9 and 8"
+      ],
+      "answer": [
+        "39 and 8"
+      ],
+      "explanation": "The mean becomes 4*10-1=39. Standard deviation scales by |4|, giving 8; the shift does not affect spread."
+    },
+    {
+      "id": "em-dist-084",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two groups have sizes 10 and 20 with means 4 and 7. What is their combined mean?",
+      "options": [
+        "6",
+        "5.5",
+        "5",
+        "11"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The combined mean is the weighted average (10*4+20*7)/(10+20)=180/30=6."
+    },
+    {
+      "id": "em-dist-085",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A data set has 8 values with mean 5. What is the sum of its values?",
+      "options": [
+        "40",
+        "13",
+        "5",
+        "8"
+      ],
+      "answer": [
+        "40"
+      ],
+      "explanation": "Mean equals sum divided by count. Therefore the sum is 8*5=40."
+    },
+    {
+      "id": "em-dist-086",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A data set has mean 4. Adding a new value 10 to the four observations gives what new mean?",
+      "options": [
+        "5.2",
+        "4.5",
+        "6",
+        "14/5"
+      ],
+      "answer": [
+        "5.2"
+      ],
+      "explanation": "The original sum is 4*4=16. Adding 10 gives sum 26 over five values, so the new mean is 26/5=5.2."
+    },
+    {
+      "id": "em-dist-087",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a data set, the mean is 5 and the population variance is 4. What is the population standard deviation?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "sqrt(5)"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Standard deviation is the nonnegative square root of variance, so sqrt(4)=2."
+    },
+    {
+      "id": "em-dist-088",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A population has values 1,3,5. What is its population variance?",
+      "options": [
+        "8/3",
+        "4/3",
+        "2",
+        "3"
+      ],
+      "answer": [
+        "8/3"
+      ],
+      "explanation": "The mean is 3. Squared deviations are 4,0,4; their population average is 8/3."
+    },
+    {
+      "id": "em-dist-089",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For observations 1,3,5, what is the population standard deviation?",
+      "options": [
+        "sqrt(8/3)",
+        "8/3",
+        "sqrt(3)",
+        "2"
+      ],
+      "answer": [
+        "sqrt(8/3)"
+      ],
+      "explanation": "The population variance is 8/3, so its standard deviation is the positive square root sqrt(8/3)."
+    },
+    {
+      "id": "em-dist-090",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If the standard deviation of X is 3, what is the standard deviation of 2X+7?",
+      "options": [
+        "6",
+        "13",
+        "9",
+        "10"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Adding 7 does not change standard deviation, and scaling by 2 multiplies it by |2|. The result is 6."
+    },
+    {
+      "id": "em-dist-091",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two independent measurements have variances 4 and 9. What is the variance of their average?",
+      "options": [
+        "13/4",
+        "13/2",
+        "6.5",
+        "5"
+      ],
+      "answer": [
+        "13/4"
+      ],
+      "explanation": "For independent variables, Var((X+Y)/2)=(1/4)(4+9)=13/4."
+    },
+    {
+      "id": "em-dist-092",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The median is generally more robust than the mean to:",
+      "options": [
+        "Extreme outliers",
+        "Adding a constant",
+        "Changing units",
+        "Duplicating every observation"
+      ],
+      "answer": [
+        "Extreme outliers"
+      ],
+      "explanation": "A very large or small observation can substantially shift the mean, while the median depends mainly on order and is less sensitive to extremes."
+    },
+    {
+      "id": "em-dist-093",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a symmetric unimodal distribution, which quantities commonly coincide?",
+      "options": [
+        "Mean, median, and mode",
+        "Mean and variance",
+        "Median and standard deviation",
+        "Mode and variance"
+      ],
+      "answer": [
+        "Mean, median, and mode"
+      ],
+      "explanation": "Symmetry centers the mean and median, and unimodality places the single mode at that same center."
+    },
+    {
+      "id": "em-dist-094",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For data 2,4,4,6, what is the mean?",
+      "options": [
+        "4",
+        "3",
+        "4.5",
+        "16"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The sum is 16 over four observations, so the mean is 4."
+    },
+    {
+      "id": "em-dist-095",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For data 2,4,4,6, what is the population variance?",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "8"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The mean is 4; squared deviations are 4,0,0,4. Their average is 8/4=2."
+    },
+    {
+      "id": "em-dist-096",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A distribution has mean 12 and variance 9. What is its coefficient of variation?",
+      "options": [
+        "25%",
+        "75%",
+        "9%",
+        "3%"
+      ],
+      "answer": [
+        "25%"
+      ],
+      "explanation": "The coefficient of variation is standard deviation divided by mean. Here sigma=3, so 3/12=0.25=25%."
+    },
+    {
+      "id": "em-dist-097",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A data set has mean 10 and standard deviation 0. What can be concluded?",
+      "options": [
+        "Every observation equals 10",
+        "At least one observation differs from 10",
+        "The data set has one observation",
+        "Its variance is 10"
+      ],
+      "answer": [
+        "Every observation equals 10"
+      ],
+      "explanation": "Zero population variance means every squared deviation from the mean is zero, so all observations equal 10."
+    },
+    {
+      "id": "em-dist-098",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a Poisson distribution with parameter lambda, what is the standard deviation?",
+      "options": [
+        "sqrt(lambda)",
+        "lambda",
+        "lambda^2",
+        "1/lambda"
+      ],
+      "answer": [
+        "sqrt(lambda)"
+      ],
+      "explanation": "Its variance is lambda, and standard deviation is the square root of variance, sqrt(lambda)."
+    },
+    {
+      "id": "em-dist-099",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(9,1/3), what are its mean and variance?",
+      "options": [
+        "3 and 2",
+        "3 and 3",
+        "2 and 3",
+        "6 and 2"
+      ],
+      "answer": [
+        "3 and 2"
+      ],
+      "explanation": "Mean=np=9/3=3. Variance=np(1-p)=9*(1/3)*(2/3)=2."
+    },
+    {
+      "id": "em-dist-100",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A binomial variable has mean 4 and variance 3. What is its success probability p?",
+      "options": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "4/3"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "For a binomial variable, variance=mean*(1-p). Thus 3=4(1-p), so p=1/4."
+    },
+    {
+      "id": "em-dist-101",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A binomial random variable has mean 6 and variance 4. What is n?",
+      "options": [
+        "18",
+        "12",
+        "10",
+        "6"
+      ],
+      "answer": [
+        "18"
+      ],
+      "explanation": "Mean=np=6 and variance=np(1-p)=4 imply 1-p=4/6=2/3, so p=1/3 and n=6/(1/3)=18."
+    },
+    {
+      "id": "em-dist-102",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Poisson variable has mean 2. What is its variance and standard deviation?",
+      "options": [
+        "2 and sqrt(2)",
+        "2 and 2",
+        "sqrt(2) and 2",
+        "4 and 2"
+      ],
+      "answer": [
+        "2 and sqrt(2)"
+      ],
+      "explanation": "For Poisson, variance equals the mean, 2. Standard deviation is sqrt(2)."
+    },
+    {
+      "id": "em-dist-103",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~Uniform[1,5], what is the probability X lies in [2,4]?",
+      "options": [
+        "1/2",
+        "1/4",
+        "2/3",
+        "3/4"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "The event interval has length 2 and the support has length 4, so its probability is 2/4=1/2."
+    },
+    {
+      "id": "em-dist-104",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a continuous uniform variable on [1,5], compute its second raw moment E[X^2].",
+      "options": [
+        "31/3",
+        "9",
+        "25/3",
+        "31/4"
+      ],
+      "answer": [
+        "31/3"
+      ],
+      "explanation": "For uniform[a,b], E[X^2]=(a^2+ab+b^2)/3. Substituting 1 and 5 gives (1+5+25)/3=31/3."
+    },
+    {
+      "id": "em-dist-105",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A continuous uniform distribution has mean 6 and support [2,b]. Find b.",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "14"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "The mean is the midpoint: (2+b)/2=6, so b=10."
+    },
+    {
+      "id": "em-dist-106",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An exponential variable has mean 4. What is its rate parameter?",
+      "options": [
+        "1/4",
+        "4",
+        "1/16",
+        "2"
+      ],
+      "answer": [
+        "1/4"
+      ],
+      "explanation": "For an exponential distribution with rate lambda, mean=1/lambda. Thus lambda=1/4."
+    },
+    {
+      "id": "em-dist-107",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An exponential waiting time has rate 0.5 per minute. What is the probability it exceeds 2 minutes?",
+      "options": [
+        "e^-1",
+        "e^-0.5",
+        "1-e^-1",
+        "0.5e^-2"
+      ],
+      "answer": [
+        "e^-1"
+      ],
+      "explanation": "The survival function is exp(-lambda*t). With rate 0.5 and t=2 this gives e^-1."
+    },
+    {
+      "id": "em-dist-108",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~N(0,1), given Phi(1)=0.8413, find P(|X|>1).",
+      "options": [
+        "0.3174",
+        "0.1587",
+        "0.6826",
+        "0.5"
+      ],
+      "answer": [
+        "0.3174"
+      ],
+      "explanation": "By symmetry each tail beyond one standard deviation has probability 1-0.8413=0.1587. Both tails sum to 0.3174."
+    },
+    {
+      "id": "em-dist-109",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(5,16), where the second parameter is variance, what is P(X<5)?",
+      "options": [
+        "1/2",
+        "1/4",
+        "0.8413",
+        "1"
+      ],
+      "answer": [
+        "1/2"
+      ],
+      "explanation": "Every normal distribution is symmetric about its mean. Exactly half the probability lies below 5."
+    },
+    {
+      "id": "em-dist-110",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If X~N(5,16), where variance is 16, standardize x=9.",
+      "options": [
+        "z=1",
+        "z=4",
+        "z=0.25",
+        "z=-1"
+      ],
+      "answer": [
+        "z=1"
+      ],
+      "explanation": "The standard deviation is 4. The standardized value is (9-5)/4=1."
+    },
+    {
+      "id": "em-dist-111",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Given Phi(1)=0.8413, for X~N(5,16) find P(X<9).",
+      "options": [
+        "0.8413",
+        "0.1587",
+        "0.5",
+        "0.9772"
+      ],
+      "answer": [
+        "0.8413"
+      ],
+      "explanation": "The value 9 is one standard deviation above the mean because sigma=4. Thus its CDF is Phi(1)=0.8413."
+    },
+    {
+      "id": "em-dist-112",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a normal distribution, which parameter determines its spread?",
+      "options": [
+        "Variance (or standard deviation)",
+        "Mean only",
+        "Mode only",
+        "Median only"
+      ],
+      "answer": [
+        "Variance (or standard deviation)"
+      ],
+      "explanation": "The variance controls dispersion around the mean; its square root is the standard deviation."
+    },
+    {
+      "id": "em-dist-113",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a data set, the sum of squared deviations from a constant c is minimized when c equals:",
+      "options": [
+        "The arithmetic mean",
+        "The median",
+        "The mode",
+        "The maximum"
+      ],
+      "answer": [
+        "The arithmetic mean"
+      ],
+      "explanation": "The mean minimizes the sum of squared errors. Differentiating sum(x_i-c)^2 with respect to c gives c equal to the arithmetic average."
+    },
+    {
+      "id": "em-dist-114",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For absolute deviations, which central value minimizes the sum of absolute distances?",
+      "options": [
+        "A median",
+        "The mean",
+        "The mode always",
+        "The maximum"
+      ],
+      "answer": [
+        "A median"
+      ],
+      "explanation": "A median minimizes the sum of absolute deviations, while the arithmetic mean minimizes squared deviations."
+    },
+    {
+      "id": "em-dist-115",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If all data values are shifted by -3, what happens to the variance?",
+      "options": [
+        "It remains unchanged",
+        "It decreases by 3",
+        "It increases by 9",
+        "It is multiplied by -3"
+      ],
+      "answer": [
+        "It remains unchanged"
+      ],
+      "explanation": "Variance depends on deviations from the mean. Shifting every value and the mean equally leaves all deviations unchanged."
+    },
+    {
+      "id": "em-dist-116",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Binomial(4,1/2), what is the standard deviation?",
+      "options": [
+        "1",
+        "2",
+        "1/2",
+        "sqrt(2)"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The variance is np(1-p)=4*(1/2)*(1/2)=1, so the standard deviation is 1."
+    },
+    {
+      "id": "em-dist-117",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Poisson(9), what is the standard deviation?",
+      "options": [
+        "3",
+        "9",
+        "81",
+        "1/3"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Poisson variance equals 9, so standard deviation is sqrt(9)=3."
+    },
+    {
+      "id": "em-dist-118",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For X~Uniform[0,6], what is the standard deviation?",
+      "options": [
+        "sqrt(3)",
+        "3",
+        "sqrt(6)",
+        "6"
+      ],
+      "answer": [
+        "sqrt(3)"
+      ],
+      "explanation": "Uniform variance is (6-0)^2/12=3. Taking the square root gives sqrt(3)."
+    },
+    {
+      "id": "em-dist-119",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A normal variable has mean 0 and standard deviation 1. What is its mode?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "It has no mode"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The normal density reaches its unique maximum at its mean, which here is zero."
+    },
+    {
+      "id": "em-dist-120",
+      "topicIndex": 10,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A data set has values 3,3,3,3. What are its variance and standard deviation?",
+      "options": [
+        "0 and 0",
+        "3 and 3",
+        "0 and 3",
+        "1 and 0"
+      ],
+      "answer": [
+        "0 and 0"
+      ],
+      "explanation": "All observations equal their mean, so every deviation is zero. Both variance and standard deviation are zero."
+    }
+  ]
+}

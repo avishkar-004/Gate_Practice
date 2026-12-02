@@ -1,0 +1,2249 @@
+{
+  "topicIndex": 7,
+  "questions": [
+    {
+      "id": "em-la-001",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For A=[[1,2],[3,4]] and B=[[2,0],[1,5]], what is A+B?",
+      "options": [
+        "[[3,2],[4,9]]",
+        "[[3,0],[3,20]]",
+        "[[1,2],[3,20]]",
+        "[[2,2],[4,5]]"
+      ],
+      "answer": [
+        "[[3,2],[4,9]]"
+      ],
+      "explanation": "Matrix addition is entrywise: 1+2=3, 2+0=2, 3+1=4, and 4+5=9."
+    },
+    {
+      "id": "em-la-002",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let A=[[1,2],[0,1]]. What is A^2?",
+      "options": [
+        "[[1,4],[0,1]]",
+        "[[1,2],[0,1]]",
+        "[[1,0],[0,1]]",
+        "[[2,4],[0,2]]"
+      ],
+      "answer": [
+        "[[1,4],[0,1]]"
+      ],
+      "explanation": "Multiply A by itself: the upper-right entry is 1*2+2*1=4, with diagonal entries 1 and lower-left entry 0."
+    },
+    {
+      "id": "em-la-003",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A is 2 by 3 and B is 3 by 4, what is the dimension of AB?",
+      "options": [
+        "2 by 4",
+        "3 by 3",
+        "4 by 2",
+        "2 by 3"
+      ],
+      "answer": [
+        "2 by 4"
+      ],
+      "explanation": "The inner dimensions 3 and 3 match, and the product has the outer dimensions, namely 2 by 4."
+    },
+    {
+      "id": "em-la-004",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,2],[3,4]], compute det(A).",
+      "options": [
+        "-2",
+        "2",
+        "10",
+        "-10"
+      ],
+      "answer": [
+        "-2"
+      ],
+      "explanation": "For a 2 by 2 matrix, the determinant is ad-bc. Here it is 1*4-2*3=-2."
+    },
+    {
+      "id": "em-la-005",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is det([[2,1,0],[0,3,4],[0,0,5]])?",
+      "options": [
+        "30",
+        "10",
+        "25",
+        "0"
+      ],
+      "answer": [
+        "30"
+      ],
+      "explanation": "The matrix is upper triangular, so its determinant is the product of diagonal entries: 2*3*5=30."
+    },
+    {
+      "id": "em-la-006",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If det(A)=3 for a 3 by 3 matrix, what is det(2A)?",
+      "options": [
+        "24",
+        "6",
+        "12",
+        "18"
+      ],
+      "answer": [
+        "24"
+      ],
+      "explanation": "Scaling all rows of a 3 by 3 matrix by 2 scales the determinant by 2^3. Thus det(2A)=8*3=24."
+    },
+    {
+      "id": "em-la-007",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is an invertible 3 by 3 matrix with det(A)=-2, what is det(A^(-1))?",
+      "options": [
+        "-1/2",
+        "-2",
+        "1/2",
+        "-8"
+      ],
+      "answer": [
+        "-1/2"
+      ],
+      "explanation": "The determinant of an inverse is the reciprocal: det(A^(-1))=1/det(A)=-1/2."
+    },
+    {
+      "id": "em-la-008",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A and B are 3 by 3 and det(A)=2, det(B)=-3, find det(AB).",
+      "options": [
+        "-6",
+        "-1",
+        "6",
+        "-12"
+      ],
+      "answer": [
+        "-6"
+      ],
+      "explanation": "Determinants are multiplicative: det(AB)=det(A)det(B)=2*(-3)=-6."
+    },
+    {
+      "id": "em-la-009",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The rows of a square matrix are linearly dependent. What is its determinant?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "Cannot be determined"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Linear dependence makes the matrix singular, so its columns are not a basis and its determinant is zero."
+    },
+    {
+      "id": "em-la-010",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has determinant 5. What is the determinant after interchanging two rows?",
+      "options": [
+        "-5",
+        "5",
+        "0",
+        "25"
+      ],
+      "answer": [
+        "-5"
+      ],
+      "explanation": "A single row interchange changes the sign of the determinant, so the new determinant is -5."
+    },
+    {
+      "id": "em-la-011",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[4,1],[2,3]], what is tr(A)?",
+      "options": [
+        "7",
+        "10",
+        "5",
+        "12"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "The trace is the sum of diagonal entries: 4+3=7."
+    },
+    {
+      "id": "em-la-012",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What are the eigenvalues of the diagonal matrix diag(2,-1,4)?",
+      "options": [
+        "2,-1,4",
+        "5,0,0",
+        "-2,1,-4",
+        "2,1,4"
+      ],
+      "answer": [
+        "2,-1,4"
+      ],
+      "explanation": "For a diagonal matrix, the characteristic polynomial is the product of (lambda minus each diagonal entry), so its eigenvalues are the diagonal entries."
+    },
+    {
+      "id": "em-la-013",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the eigenvalues of [[3,0],[0,5]].",
+      "options": [
+        "3 and 5",
+        "8 and 0",
+        "15 and 1",
+        "-3 and -5"
+      ],
+      "answer": [
+        "3 and 5"
+      ],
+      "explanation": "This matrix is diagonal; each diagonal entry is an eigenvalue, with corresponding standard basis eigenvector."
+    },
+    {
+      "id": "em-la-014",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[2,1],[0,2]], what is the algebraic multiplicity of its eigenvalue 2?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "It is not an eigenvalue"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The characteristic polynomial is (lambda-2)^2, so eigenvalue 2 has algebraic multiplicity two."
+    },
+    {
+      "id": "em-la-015",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[2,1],[0,2]], what is the dimension of the eigenspace for lambda=2?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A-2I=[[0,1],[0,0]], so an eigenvector satisfies y=0 and x is free. The eigenspace is one-dimensional."
+    },
+    {
+      "id": "em-la-016",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What are the eigenvalues of [[0,1],[-2,3]]?",
+      "options": [
+        "1 and 2",
+        "0 and 3",
+        "-1 and -2",
+        "3 and 2"
+      ],
+      "answer": [
+        "1 and 2"
+      ],
+      "explanation": "The characteristic polynomial is lambda^2-3lambda+2=(lambda-1)(lambda-2), giving eigenvalues 1 and 2."
+    },
+    {
+      "id": "em-la-017",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The eigenvalues of a 3 by 3 matrix are 1,2,4. What is its determinant?",
+      "options": [
+        "8",
+        "7",
+        "14",
+        "-8"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "The determinant equals the product of eigenvalues counted with algebraic multiplicity: 1*2*4=8."
+    },
+    {
+      "id": "em-la-018",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has eigenvalues -1,2,5. What is its trace?",
+      "options": [
+        "6",
+        "10",
+        "-10",
+        "-4"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The trace is the sum of eigenvalues with multiplicity: -1+2+5=6."
+    },
+    {
+      "id": "em-la-019",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If v is an eigenvector of A with eigenvalue 3, what eigenvalue does v have for A^2?",
+      "options": [
+        "9",
+        "6",
+        "3",
+        "27"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "A^2v=A(Av)=A(3v)=3Av=9v, so the corresponding eigenvalue is 3^2=9."
+    },
+    {
+      "id": "em-la-020",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is invertible and lambda is an eigenvalue of A, what is the corresponding eigenvalue of A^(-1)?",
+      "options": [
+        "1/lambda",
+        "-lambda",
+        "lambda^2",
+        "lambda+1"
+      ],
+      "answer": [
+        "1/lambda"
+      ],
+      "explanation": "From Av=lambda v and invertibility, apply A^(-1) to obtain v=lambda A^(-1)v. Thus A^(-1)v=(1/lambda)v."
+    },
+    {
+      "id": "em-la-021",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a 2 by 2 matrix with trace 5 and determinant 6, what is its characteristic polynomial?",
+      "options": [
+        "lambda^2-5lambda+6",
+        "lambda^2+5lambda+6",
+        "lambda^2-6lambda+5",
+        "lambda^2-5lambda-6"
+      ],
+      "answer": [
+        "lambda^2-5lambda+6"
+      ],
+      "explanation": "For a 2 by 2 matrix, the characteristic polynomial is lambda^2-tr(A)lambda+det(A), giving lambda^2-5lambda+6."
+    },
+    {
+      "id": "em-la-022",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the determinant of [[1,2,0],[0,1,3],[0,0,1]]?",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "6"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "This upper triangular matrix has all diagonal entries equal to one, so its determinant is their product, one."
+    },
+    {
+      "id": "em-la-023",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If det(A)=0, which statement must hold?",
+      "options": [
+        "A is singular",
+        "A is orthogonal",
+        "A has full rank",
+        "A has no zero eigenvalue"
+      ],
+      "answer": [
+        "A is singular"
+      ],
+      "explanation": "A square matrix is invertible exactly when its determinant is nonzero. Thus det(A)=0 means A is singular."
+    },
+    {
+      "id": "em-la-024",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,2],[2,4]], what is rank(A)?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The second row is twice the first, while the first row is nonzero. Hence there is exactly one linearly independent row."
+    },
+    {
+      "id": "em-la-025",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the rank of the 3 by 3 identity matrix?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The identity matrix has three linearly independent columns, so its rank is three."
+    },
+    {
+      "id": "em-la-026",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 4 by 6 matrix has rank 4. What is the dimension of its null space?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "10"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Rank-nullity gives rank plus nullity equal to the number of columns. Thus nullity=6-4=2."
+    },
+    {
+      "id": "em-la-027",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A homogeneous system Ax=0 has 5 unknowns and rank(A)=3. What is the dimension of its solution space?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "8"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The solution space is the null space of A. Rank-nullity gives dimension 5-3=2."
+    },
+    {
+      "id": "em-la-028",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 5 matrix has rank 3. What is the maximum possible number of linearly independent columns?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "15"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The dimension of the column space is the rank, so at most three columns can be linearly independent; rank three means this bound is attained."
+    },
+    {
+      "id": "em-la-029",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A system Ax=b has rank(A)=rank([A|b])=3 with 4 unknowns. How many free variables are in its solution?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The equal ranks imply consistency. With four variables and rank three, there are 4-3=1 free variable."
+    },
+    {
+      "id": "em-la-030",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A linear system has 3 equations and 4 unknowns, and its coefficient matrix has rank 3. If consistent, how many solutions does it have?",
+      "options": [
+        "Infinitely many, with one free parameter",
+        "Exactly one",
+        "No solution",
+        "Exactly three"
+      ],
+      "answer": [
+        "Infinitely many, with one free parameter"
+      ],
+      "explanation": "There are four variables but only three pivot columns, leaving one free variable. Consistency then gives infinitely many solutions parameterized by that variable."
+    },
+    {
+      "id": "em-la-031",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which condition characterizes consistency of Ax=b using ranks?",
+      "options": [
+        "rank(A)=rank([A|b])",
+        "rank(A)=number of rows always",
+        "det(A)=1",
+        "rank(A)<rank([A|b])"
+      ],
+      "answer": [
+        "rank(A)=rank([A|b])"
+      ],
+      "explanation": "The Rouché-Capelli criterion states that the system is consistent exactly when augmenting by b does not increase the rank."
+    },
+    {
+      "id": "em-la-032",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a square system Ax=b, det(A) is nonzero. What follows?",
+      "options": [
+        "There is a unique solution for every b",
+        "There are no solutions for every b",
+        "There are infinitely many solutions",
+        "The system is homogeneous"
+      ],
+      "answer": [
+        "There is a unique solution for every b"
+      ],
+      "explanation": "Nonzero determinant makes A invertible. For each b, the unique solution is x=A^(-1)b."
+    },
+    {
+      "id": "em-la-033",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve x+y=3 and 2x-y=0.",
+      "options": [
+        "x=1,y=2",
+        "x=2,y=1",
+        "x=3,y=0",
+        "x=0,y=3"
+      ],
+      "answer": [
+        "x=1,y=2"
+      ],
+      "explanation": "Adding the equations gives 3x=3, so x=1. Substituting into x+y=3 gives y=2."
+    },
+    {
+      "id": "em-la-034",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For which value of k does the system x+y=2, 2x+2y=k have solutions?",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "Any real k"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The second left side is twice the first. Consistency requires its right side to be twice 2, so k=4."
+    },
+    {
+      "id": "em-la-035",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Consider x+y=1 and 2x+2y=3. How many solutions does the system have?",
+      "options": [
+        "No solution",
+        "Exactly one",
+        "Infinitely many",
+        "Exactly two"
+      ],
+      "answer": [
+        "No solution"
+      ],
+      "explanation": "The second equation has twice the left side of the first but a different right side (3 rather than 2), making the system inconsistent."
+    },
+    {
+      "id": "em-la-036",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the inverse of [[1,0],[0,2]]?",
+      "options": [
+        "[[1,0],[0,1/2]]",
+        "[[1,0],[0,2]]",
+        "[[0,1],[2,0]]",
+        "[[1,0],[0,-2]]"
+      ],
+      "answer": [
+        "[[1,0],[0,1/2]]"
+      ],
+      "explanation": "The inverse of an invertible diagonal matrix is diagonal with reciprocal entries, giving diag(1,1/2)."
+    },
+    {
+      "id": "em-la-037",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,2],[3,5]], compute A^(-1).",
+      "options": [
+        "[[-5,2],[3,-1]]",
+        "[[5,-2],[-3,1]]",
+        "[[-1,2],[3,-5]]",
+        "[[1,2],[3,5]]"
+      ],
+      "answer": [
+        "[[-5,2],[3,-1]]"
+      ],
+      "explanation": "The determinant is 1*5-2*3=-1. The inverse is (1/-1)[[5,-2],[-3,1]]=[[-5,2],[3,-1]]."
+    },
+    {
+      "id": "em-la-038",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is invertible, which identity is always true?",
+      "options": [
+        "(AB)^(-1)=B^(-1)A^(-1)",
+        "(AB)^(-1)=A^(-1)B^(-1)",
+        "(A+B)^(-1)=A^(-1)+B^(-1)",
+        "(A^T)^(-1)=A^(-1)"
+      ],
+      "answer": [
+        "(AB)^(-1)=B^(-1)A^(-1)"
+      ],
+      "explanation": "Multiplying AB by B^(-1)A^(-1) on either side gives the identity. The order reverses under inversion."
+    },
+    {
+      "id": "em-la-039",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the transpose of [[1,2,3],[4,5,6]]?",
+      "options": [
+        "[[1,4],[2,5],[3,6]]",
+        "[[1,2],[3,4],[5,6]]",
+        "[[1,2,3],[4,5,6]]",
+        "[[6,5,4],[3,2,1]]"
+      ],
+      "answer": [
+        "[[1,4],[2,5],[3,6]]"
+      ],
+      "explanation": "Transpose interchanges rows and columns: the first row becomes the first column and the second row becomes the second column."
+    },
+    {
+      "id": "em-la-040",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For matrices A and B of compatible dimensions, what is (AB)^T?",
+      "options": [
+        "B^T A^T",
+        "A^T B^T",
+        "AB^T",
+        "A^T B"
+      ],
+      "answer": [
+        "B^T A^T"
+      ],
+      "explanation": "The transpose reverses product order. Entrywise or by dimensions, (AB)^T=B^T A^T."
+    },
+    {
+      "id": "em-la-041",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A real symmetric matrix has which property concerning its eigenvalues?",
+      "options": [
+        "All eigenvalues are real",
+        "All eigenvalues are positive",
+        "All eigenvalues are distinct",
+        "All eigenvalues are zero"
+      ],
+      "answer": [
+        "All eigenvalues are real"
+      ],
+      "explanation": "The spectral theorem states that every real symmetric matrix is orthogonally diagonalizable and has only real eigenvalues."
+    },
+    {
+      "id": "em-la-042",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Eigenvectors of a real symmetric matrix corresponding to distinct eigenvalues are: ",
+      "options": [
+        "Orthogonal",
+        "Always equal",
+        "Linearly dependent",
+        "Both zero"
+      ],
+      "answer": [
+        "Orthogonal"
+      ],
+      "explanation": "For symmetric A, if Au=lambda u and Av=mu v with lambda not equal mu, symmetry implies (lambda-mu)u^T v=0, hence u^T v=0."
+    },
+    {
+      "id": "em-la-043",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A real 3 by 3 matrix has three distinct real eigenvalues. What follows?",
+      "options": [
+        "It is diagonalizable",
+        "It is singular",
+        "Its determinant is zero",
+        "It is symmetric"
+      ],
+      "answer": [
+        "It is diagonalizable"
+      ],
+      "explanation": "Eigenvectors corresponding to distinct eigenvalues are linearly independent. Three such vectors form a basis of R^3, so the matrix is diagonalizable."
+    },
+    {
+      "id": "em-la-044",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A= PDP^(-1), with D diagonal, which relation gives A^k for k>=1?",
+      "options": [
+        "P D^k P^(-1)",
+        "P^k D P^(-1)",
+        "D^k",
+        "P D P^(-k)"
+      ],
+      "answer": [
+        "P D^k P^(-1)"
+      ],
+      "explanation": "In multiplying A by itself, adjacent factors P^(-1)P cancel. Repeating this yields A^k=P D^k P^(-1)."
+    },
+    {
+      "id": "em-la-045",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 2 by 2 matrix has eigenvalues 2 and 3 and is diagonalizable. What are the eigenvalues of A^5?",
+      "options": [
+        "32 and 243",
+        "10 and 15",
+        "2 and 3",
+        "64 and 729"
+      ],
+      "answer": [
+        "32 and 243"
+      ],
+      "explanation": "If Av=lambda v, then A^5v=lambda^5v. The eigenvalues are 2^5=32 and 3^5=243."
+    },
+    {
+      "id": "em-la-046",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the LU factorization of [[2,1],[4,3]] using unit diagonal L and no pivoting?",
+      "options": [
+        "L=[[1,0],[2,1]], U=[[2,1],[0,1]]",
+        "L=[[1,0],[4,1]], U=[[2,1],[0,-1]]",
+        "L=[[2,0],[4,1]], U=[[1,1],[0,1]]",
+        "L=[[1,0],[2,1]], U=[[2,0],[0,1]]"
+      ],
+      "answer": [
+        "L=[[1,0],[2,1]], U=[[2,1],[0,1]]"
+      ],
+      "explanation": "Eliminate the 4 below the first pivot 2 using multiplier 2. The second row becomes [0,1], so the multiplier is L_21=2 and U has rows [2,1],[0,1]."
+    },
+    {
+      "id": "em-la-047",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Gaussian elimination, the multiplier used to eliminate entry a_21 with pivot a_11 is what?",
+      "options": [
+        "a_21/a_11",
+        "a_11/a_21",
+        "a_21*a_11",
+        "a_11-a_21"
+      ],
+      "answer": [
+        "a_21/a_11"
+      ],
+      "explanation": "Subtract l_21 times row 1 from row 2, choosing l_21 so a_21-l_21*a_11=0. Thus l_21=a_21/a_11."
+    },
+    {
+      "id": "em-la-048",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=LU and Ax=b, which sequence solves the system?",
+      "options": [
+        "Solve Ly=b, then Ux=y",
+        "Solve Uy=b, then Lx=y",
+        "Solve Lx=b, then Uy=x",
+        "Compute U^(-1)L^(-1)b"
+      ],
+      "answer": [
+        "Solve Ly=b, then Ux=y"
+      ],
+      "explanation": "Since LUx=b, define y=Ux? Correct substitution is y=Ux gives L y=b, then Ux=y. This is forward substitution followed by back substitution."
+    },
+    {
+      "id": "em-la-049",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "When does Gaussian elimination without row exchanges fail to produce an LU factorization with finite multipliers?",
+      "options": [
+        "A required pivot is zero",
+        "The matrix is symmetric",
+        "The determinant is nonzero",
+        "The matrix is upper triangular"
+      ],
+      "answer": [
+        "A required pivot is zero"
+      ],
+      "explanation": "Elimination divides by each pivot to form multipliers. A zero pivot prevents that step unless rows are exchanged or a different factorization is used."
+    },
+    {
+      "id": "em-la-050",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is det(L) for a unit lower triangular matrix L?",
+      "options": [
+        "1",
+        "0",
+        "Product of subdiagonal entries",
+        "-1"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "L is triangular with every diagonal entry equal to one. Its determinant is the product of diagonal entries, which is one."
+    },
+    {
+      "id": "em-la-051",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Compute det([[1,2,3],[0,1,4],[5,6,0]]).",
+      "options": [
+        "1",
+        "-1",
+        "5",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Expanding along the first row gives 1*(0-24)-2*(0-20)+3*(0-5)=-24+40-15=1."
+    },
+    {
+      "id": "em-la-052",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Using cofactor expansion, evaluate the determinant of [[1,2,0],[0,1,1],[2,0,1]].",
+      "options": [
+        "5",
+        "3",
+        "1",
+        "-5"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "Expanding along the first row gives 1*(1)-2*(-2)+0=5."
+    },
+    {
+      "id": "em-la-053",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 4 by 4 matrix is obtained by multiplying one row of A by -3. If det(A)=2, what is the new determinant?",
+      "options": [
+        "-6",
+        "6",
+        "-3",
+        "2"
+      ],
+      "answer": [
+        "-6"
+      ],
+      "explanation": "A determinant is linear in each row, so scaling one row by -3 multiplies the determinant by -3, giving -6."
+    },
+    {
+      "id": "em-la-054",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is a 3 by 3 matrix and det(A)=4, what is det(A^T)?",
+      "options": [
+        "4",
+        "12",
+        "1/4",
+        "-4"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A matrix and its transpose have the same determinant: det(A^T)=det(A)=4."
+    },
+    {
+      "id": "em-la-055",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is 2 by 2 with det(A)=3, what is det(5A)?",
+      "options": [
+        "75",
+        "15",
+        "30",
+        "125"
+      ],
+      "answer": [
+        "75"
+      ],
+      "explanation": "For an n by n matrix, det(cA)=c^n det(A). Here n=2, so det(5A)=25*3=75."
+    },
+    {
+      "id": "em-la-056",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is a 4 by 4 matrix with det(A)=2, what is det(-A)?",
+      "options": [
+        "2",
+        " -2",
+        " -8",
+        "8"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Scaling all four rows by -1 multiplies the determinant by (-1)^4=1, so det(-A)=2."
+    },
+    {
+      "id": "em-la-057",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A square matrix has two identical rows. Which value must its determinant have?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Interchanging the identical rows leaves the matrix unchanged but reverses determinant sign. Therefore the determinant equals its negative and is zero."
+    },
+    {
+      "id": "em-la-058",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If det(A)=0 for a square matrix, what can be said about the homogeneous system Ax=0?",
+      "options": [
+        "It has a nonzero solution",
+        "It has only the zero solution",
+        "It has no solution",
+        "It has exactly one nonzero solution"
+      ],
+      "answer": [
+        "It has a nonzero solution"
+      ],
+      "explanation": "A singular square matrix has rank below its order, so its null space has positive dimension and contains a nonzero vector."
+    },
+    {
+      "id": "em-la-059",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,2],[3,4]], find the determinant of A+I.",
+      "options": [
+        "4",
+        "0",
+        "10",
+        "-2"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A+I=[[2,2],[3,5]], whose determinant is 2*5-2*3=4."
+    },
+    {
+      "id": "em-la-060",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is triangular with diagonal entries 1,-2,3,4, what is det(A)?",
+      "options": [
+        "-24",
+        "24",
+        "6",
+        "-10"
+      ],
+      "answer": [
+        "-24"
+      ],
+      "explanation": "For a triangular matrix the determinant is the product of diagonal entries: 1*(-2)*3*4=-24."
+    },
+    {
+      "id": "em-la-061",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has eigenvalues 2,2,-1. What is its trace?",
+      "options": [
+        "3",
+        "4",
+        "-4",
+        "-1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The trace is the sum of eigenvalues counting multiplicity: 2+2-1=3."
+    },
+    {
+      "id": "em-la-062",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has eigenvalues 2,2,-1. What is its determinant?",
+      "options": [
+        "-4",
+        "4",
+        "3",
+        "-1"
+      ],
+      "answer": [
+        "-4"
+      ],
+      "explanation": "The determinant is the product of eigenvalues with multiplicity: 2*2*(-1)=-4."
+    },
+    {
+      "id": "em-la-063",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What are the eigenvalues of [[1,1],[0,1]]?",
+      "options": [
+        "1 with multiplicity 2",
+        "1 and 0",
+        "1 and -1",
+        "0 with multiplicity 2"
+      ],
+      "answer": [
+        "1 with multiplicity 2"
+      ],
+      "explanation": "The matrix is triangular, so its eigenvalues are the diagonal entries. Both are 1, giving algebraic multiplicity two."
+    },
+    {
+      "id": "em-la-064",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,1],[0,1]], what is the dimension of the eigenspace for eigenvalue 1?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "It depends on the field"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A-I=[[0,1],[0,0]], so eigenvectors satisfy y=0 with x free. The eigenspace has dimension one."
+    },
+    {
+      "id": "em-la-065",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find an eigenvector of [[2,0],[0,3]] for eigenvalue 3.",
+      "options": [
+        "[0,1]^T",
+        "[1,0]^T",
+        "[1,1]^T",
+        "[1,-1]^T"
+      ],
+      "answer": [
+        "[0,1]^T"
+      ],
+      "explanation": "Multiplying the second standard basis vector by this diagonal matrix gives 3[0,1]^T, so it is an eigenvector for eigenvalue 3."
+    },
+    {
+      "id": "em-la-066",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[0,1],[1,0]], which vectors are eigenvectors?",
+      "options": [
+        "[1,1]^T and [1,-1]^T",
+        "[1,0]^T and [0,1]^T",
+        "[1,1]^T only",
+        "[1,-1]^T only"
+      ],
+      "answer": [
+        "[1,1]^T and [1,-1]^T"
+      ],
+      "explanation": "The matrix swaps coordinates. It fixes [1,1]^T (eigenvalue 1) and negates [1,-1]^T (eigenvalue -1)."
+    },
+    {
+      "id": "em-la-067",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The characteristic polynomial of a 2 by 2 matrix is lambda^2+1. What are its eigenvalues over the complex numbers?",
+      "options": [
+        "i and -i",
+        "1 and -1",
+        "i and i",
+        "No eigenvalues over C"
+      ],
+      "answer": [
+        "i and -i"
+      ],
+      "explanation": "Solving lambda^2+1=0 yields lambda=±i. Over the complex field both roots are eigenvalues."
+    },
+    {
+      "id": "em-la-068",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A real 2 by 2 matrix has eigenvalues 2+i and 2-i. What is its determinant?",
+      "options": [
+        "5",
+        "4",
+        "2",
+        "-5"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The determinant is the product of the eigenvalues: (2+i)(2-i)=4+1=5."
+    },
+    {
+      "id": "em-la-069",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A real matrix has a nonreal eigenvalue 1+2i. What else must be an eigenvalue?",
+      "options": [
+        "1-2i",
+        "-1+2i",
+        "-1-2i",
+        "2+i"
+      ],
+      "answer": [
+        "1-2i"
+      ],
+      "explanation": "The characteristic polynomial of a real matrix has real coefficients, so nonreal roots occur in conjugate pairs. Thus 1-2i is also an eigenvalue."
+    },
+    {
+      "id": "em-la-070",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If v is an eigenvector of A for lambda, which equation defines that relationship?",
+      "options": [
+        "Av=lambda v",
+        "A+v=lambda",
+        "A lambda=v",
+        "A^T v=lambda A"
+      ],
+      "answer": [
+        "Av=lambda v"
+      ],
+      "explanation": "An eigenvector is a nonzero vector whose direction is preserved by A, expressed by Av=lambda v."
+    },
+    {
+      "id": "em-la-071",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[4,0],[0,-2]], find the eigenvalues of A+3I.",
+      "options": [
+        "7 and 1",
+        "4 and -2",
+        "12 and -6",
+        "1 and 7"
+      ],
+      "answer": [
+        "7 and 1"
+      ],
+      "explanation": "Adding 3I shifts every eigenvalue by 3. Thus 4 becomes 7 and -2 becomes 1."
+    },
+    {
+      "id": "em-la-072",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A with eigenvalues 1 and 3, what are the eigenvalues of 2A-I?",
+      "options": [
+        "1 and 5",
+        "2 and 6",
+        "0 and 2",
+        "1 and 3"
+      ],
+      "answer": [
+        "1 and 5"
+      ],
+      "explanation": "A polynomial transformation p(A) maps eigenvalue lambda to p(lambda). Here p(lambda)=2lambda-1, giving 1 and 5."
+    },
+    {
+      "id": "em-la-073",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A has eigenvalues 2 and -1. What is tr(A^2)?",
+      "options": [
+        "5",
+        "3",
+        "1",
+        "9"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The eigenvalues of A^2 are 4 and 1. Their sum, equal to tr(A^2), is 5."
+    },
+    {
+      "id": "em-la-074",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is diagonalizable with eigenvalues 1,2,3, what is tr(A^4)?",
+      "options": [
+        "98",
+        "36",
+        "100",
+        "90"
+      ],
+      "answer": [
+        "98"
+      ],
+      "explanation": "The eigenvalues of A^4 are 1,16,81. Their sum is 98, which equals its trace."
+    },
+    {
+      "id": "em-la-075",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has eigenvalues 0,2,5. Is A invertible?",
+      "options": [
+        "No, because zero is an eigenvalue",
+        "Yes, because the trace is nonzero",
+        "Yes, because two eigenvalues are nonzero",
+        "Cannot be decided from eigenvalues"
+      ],
+      "answer": [
+        "No, because zero is an eigenvalue"
+      ],
+      "explanation": "A matrix is invertible exactly when zero is not an eigenvalue. Since zero is present, A is singular."
+    },
+    {
+      "id": "em-la-076",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A matrix has eigenvalues 1,2,3. What are the eigenvalues of A^(-1)?",
+      "options": [
+        "1,1/2,1/3",
+        "1,2,3",
+        "-1,-2,-3",
+        "1,4,9"
+      ],
+      "answer": [
+        "1,1/2,1/3"
+      ],
+      "explanation": "For invertible A, each eigenvalue lambda maps to 1/lambda under inversion, giving 1,1/2,1/3."
+    },
+    {
+      "id": "em-la-077",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has characteristic polynomial (lambda-2)^2(lambda+1). What is det(A)?",
+      "options": [
+        "-4",
+        "4",
+        "-1",
+        "5"
+      ],
+      "answer": [
+        "-4"
+      ],
+      "explanation": "The determinant is the product of the eigenvalues counted with multiplicity: 2*2*(-1)=-4."
+    },
+    {
+      "id": "em-la-078",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is nilpotent, which statement about its eigenvalues is true?",
+      "options": [
+        "Every eigenvalue is zero",
+        "Every eigenvalue is one",
+        "It has no eigenvalues",
+        "It has a nonzero eigenvalue"
+      ],
+      "answer": [
+        "Every eigenvalue is zero"
+      ],
+      "explanation": "If A^k=0 and Av=lambda v for nonzero v, then 0=A^k v=lambda^k v, forcing lambda=0."
+    },
+    {
+      "id": "em-la-079",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 3 by 3 matrix has rank 2. What is its nullity?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Rank-nullity states rank+nullity=number of columns. Thus nullity=3-2=1."
+    },
+    {
+      "id": "em-la-080",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 5 by 3 matrix has rank 3. What is the dimension of its column space?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "8"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The dimension of the column space is the matrix rank, hence it is three."
+    },
+    {
+      "id": "em-la-081",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Three vectors in R^3 are linearly independent. What is the rank of the matrix having them as columns?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The column space has three independent vectors, so the column rank is three and the matrix is nonsingular."
+    },
+    {
+      "id": "em-la-082",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a 4 by 6 matrix of rank 2, how many free variables are in Ax=b when consistent?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "10"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "There are six variables and two pivot variables, leaving 6-2=4 free variables."
+    },
+    {
+      "id": "em-la-083",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the rank of [[1,2,3],[2,4,6],[1,1,1]]?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The second row is twice the first, while the third is independent of the first. Therefore there are two independent rows."
+    },
+    {
+      "id": "em-la-084",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which relation holds among the columns of [[1,0,1],[0,1,1],[1,1,2]]?",
+      "options": [
+        "c1+c2=c3",
+        "c1=c2+c3",
+        "c2=c1+c3",
+        "All columns are independent"
+      ],
+      "answer": [
+        "c1+c2=c3"
+      ],
+      "explanation": "The third column is (1,1,2)^T, the sum of the first two columns (1,0,1)^T and (0,1,1)^T."
+    },
+    {
+      "id": "em-la-085",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A homogeneous system has 6 variables and rank 6. How many solutions does it have?",
+      "options": [
+        "Only the zero solution",
+        "Infinitely many",
+        "No solutions",
+        "Exactly six"
+      ],
+      "answer": [
+        "Only the zero solution"
+      ],
+      "explanation": "Full column rank gives nullity zero. Therefore the homogeneous system has only x=0."
+    },
+    {
+      "id": "em-la-086",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A homogeneous system has 7 variables and rank 5. What is the dimension of its solution space?",
+      "options": [
+        "2",
+        "5",
+        "7",
+        "12"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The solution space is the null space, whose dimension is 7-5=2 by rank-nullity."
+    },
+    {
+      "id": "em-la-087",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A system with 3 unknowns has rank(A)=2 and rank([A|b])=3. What follows?",
+      "options": [
+        "The system is inconsistent",
+        "The system has one free variable",
+        "The system has infinitely many solutions",
+        "The coefficient matrix is invertible"
+      ],
+      "answer": [
+        "The system is inconsistent"
+      ],
+      "explanation": "Augmentation raises the rank, violating the consistency criterion rank(A)=rank([A|b]). Thus no solution exists."
+    },
+    {
+      "id": "em-la-088",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A system has 5 unknowns, rank(A)=rank([A|b])=4. How many dimensions does its solution set have?",
+      "options": [
+        "1",
+        "4",
+        "5",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The system is consistent and has five variables with rank four, so its affine solution set has one free parameter."
+    },
+    {
+      "id": "em-la-089",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For what value of k is [[1,2],[2,k]] singular?",
+      "options": [
+        "4",
+        "2",
+        "-4",
+        "0"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Its determinant is k-4. Singularity requires determinant zero, so k=4."
+    },
+    {
+      "id": "em-la-090",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For what value of k does [[k,1],[4,k]] have determinant zero?",
+      "options": [
+        "2 or -2",
+        "4 or -4",
+        "1 or -1",
+        "0 only"
+      ],
+      "answer": [
+        "2 or -2"
+      ],
+      "explanation": "The determinant is k^2-4. Setting it to zero gives k=±2."
+    },
+    {
+      "id": "em-la-091",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve 2x+y=5 and x-y=1.",
+      "options": [
+        "x=2,y=1",
+        "x=1,y=3",
+        "x=3,y=-1",
+        "x=2,y=3"
+      ],
+      "answer": [
+        "x=2,y=1"
+      ],
+      "explanation": "Adding the equations gives 3x=6, so x=2. Then x-y=1 gives y=1."
+    },
+    {
+      "id": "em-la-092",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve x+2y=0 and 3x-y=7.",
+      "options": [
+        "x=2,y=-1",
+        "x=1,y=-2",
+        "x=3,y=-1",
+        "x=2,y=1"
+      ],
+      "answer": [
+        "x=2,y=-1"
+      ],
+      "explanation": "From x=-2y, substitute into the second equation: -6y-y=7, so y=-1 and x=2."
+    },
+    {
+      "id": "em-la-093",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For what value of t is the system x+y=2, 2x+2y=t consistent?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "Any t"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The second left side is twice the first, so consistency requires t=2*2=4."
+    },
+    {
+      "id": "em-la-094",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many solutions satisfy x+y+z=1 and 2x+2y+2z=2 over R?",
+      "options": [
+        "Infinitely many",
+        "Exactly one",
+        "No solution",
+        "Exactly two"
+      ],
+      "answer": [
+        "Infinitely many"
+      ],
+      "explanation": "The equations are scalar multiples, so they describe the same plane in R^3. There are infinitely many solutions."
+    },
+    {
+      "id": "em-la-095",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the solution set of x+y=1, x-y=3?",
+      "options": [
+        "x=2,y=-1",
+        "x=1,y=0",
+        "x=3,y=2",
+        "x=2,y=1"
+      ],
+      "answer": [
+        "x=2,y=-1"
+      ],
+      "explanation": "Adding gives 2x=4, so x=2. Subtracting or substituting gives y=-1."
+    },
+    {
+      "id": "em-la-096",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,1],[0,1]], compute A^3.",
+      "options": [
+        "[[1,3],[0,1]]",
+        "[[1,1],[0,1]]",
+        "[[1,0],[0,1]]",
+        "[[1,3],[0,3]]"
+      ],
+      "answer": [
+        "[[1,3],[0,1]]"
+      ],
+      "explanation": "For this upper triangular Jordan block, the off-diagonal entry adds under powers. Direct multiplication yields A^3=[[1,3],[0,1]]."
+    },
+    {
+      "id": "em-la-097",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A=[[2,0],[0,3]], what is A^4?",
+      "options": [
+        "[[16,0],[0,81]]",
+        "[[8,0],[0,12]]",
+        "[[4,0],[0,9]]",
+        "[[16,0],[0,27]]"
+      ],
+      "answer": [
+        "[[16,0],[0,81]]"
+      ],
+      "explanation": "Powers of a diagonal matrix are taken entrywise on its diagonal: 2^4=16 and 3^4=81."
+    },
+    {
+      "id": "em-la-098",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[0,1],[1,0]], what is A^2?",
+      "options": [
+        "I",
+        "A",
+        "-I",
+        "0"
+      ],
+      "answer": [
+        "I"
+      ],
+      "explanation": "Applying A swaps the two coordinates; applying it twice restores every vector, so A^2=I."
+    },
+    {
+      "id": "em-la-099",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A matrix satisfies A^2=I. Which statement must hold for its eigenvalues?",
+      "options": [
+        "Each eigenvalue is 1 or -1",
+        "Each eigenvalue is 0 or 1",
+        "Each eigenvalue is positive",
+        "There are exactly two eigenvalues"
+      ],
+      "answer": [
+        "Each eigenvalue is 1 or -1"
+      ],
+      "explanation": "If Av=lambda v, then A^2v=lambda^2v=v. Thus lambda^2=1 and lambda=±1."
+    },
+    {
+      "id": "em-la-100",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is diagonalizable as PDP^(-1), with D=diag(2,3), what is tr(A^2)?",
+      "options": [
+        "13",
+        "5",
+        "25",
+        "36"
+      ],
+      "answer": [
+        "13"
+      ],
+      "explanation": "Similarity preserves trace. D^2=diag(4,9), whose trace is 4+9=13; therefore tr(A^2)=13."
+    },
+    {
+      "id": "em-la-101",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is det([[1,2],[3,4]]^2)?",
+      "options": [
+        "4",
+        "-2",
+        "-4",
+        "16"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The determinant of A is -2. By multiplicativity, det(A^2)=det(A)^2=4."
+    },
+    {
+      "id": "em-la-102",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an invertible matrix A, which equation is true for solving Ax=b?",
+      "options": [
+        "x=A^(-1)b",
+        "x=Ab",
+        "x=bA^(-1)",
+        "x=A^T b"
+      ],
+      "answer": [
+        "x=A^(-1)b"
+      ],
+      "explanation": "Left-multiplying Ax=b by A^(-1) gives x=A^(-1)b. Matrix order matters for these products."
+    },
+    {
+      "id": "em-la-103",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In an LU factorization A=LU without pivoting, what is det(A)?",
+      "options": [
+        "Product of diagonal entries of U",
+        "Product of diagonal entries of L only",
+        "Sum of diagonal entries of U",
+        "Zero"
+      ],
+      "answer": [
+        "Product of diagonal entries of U"
+      ],
+      "explanation": "Since det(A)=det(L)det(U), and unit lower triangular L has determinant one, det(A)=det(U), the product of U diagonal entries."
+    },
+    {
+      "id": "em-la-104",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For L=[[1,0],[3,1]], U=[[2,1],[0,4]], compute det(LU).",
+      "options": [
+        "8",
+        "5",
+        "4",
+        "24"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "det(L)=1 and det(U)=2*4=8. Multiplicativity gives det(LU)=8."
+    },
+    {
+      "id": "em-la-105",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A=[[1,0],[2,1]], what is its LU factorization with unit lower L?",
+      "options": [
+        "L=A, U=I",
+        "L=I, U=A",
+        "L=[[1,0],[0,1]], U=[[1,0],[2,1]]",
+        "L=[[1,0],[2,1]], U=[[1,0],[0,1]]"
+      ],
+      "answer": [
+        "L=A, U=I"
+      ],
+      "explanation": "A is already unit lower triangular. Therefore choose L=A and U=I, whose product is A."
+    },
+    {
+      "id": "em-la-106",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Using LU, solve [[2,1],[4,3]]x=[5,11]^T.",
+      "options": [
+        "x=[2,1]^T",
+        "x=[1,3]^T",
+        "x=[3,-1]^T",
+        "x=[1,2]^T"
+      ],
+      "answer": [
+        "x=[2,1]^T"
+      ],
+      "explanation": "The equations are 2x+y=5 and 4x+3y=11. Subtracting twice the first from the second gives y=1, then x=2."
+    },
+    {
+      "id": "em-la-107",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A pivoting strategy in Gaussian elimination is primarily used to:",
+      "options": [
+        "Avoid zero or numerically small pivots",
+        "Make every matrix symmetric",
+        "Increase the matrix determinant",
+        "Reduce the number of unknowns"
+      ],
+      "answer": [
+        "Avoid zero or numerically small pivots"
+      ],
+      "explanation": "Row pivoting exchanges rows to obtain a usable pivot, preventing division by zero and improving numerical stability."
+    },
+    {
+      "id": "em-la-108",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is orthogonal, what is A^T A?",
+      "options": [
+        "I",
+        "0",
+        "A",
+        "A^2"
+      ],
+      "answer": [
+        "I"
+      ],
+      "explanation": "Orthogonality means the columns form an orthonormal set, equivalently A^T A=I."
+    },
+    {
+      "id": "em-la-109",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is orthogonal, what are the possible values of det(A)?",
+      "options": [
+        "1 or -1",
+        "Any positive real number",
+        "0 only",
+        "Any real number"
+      ],
+      "answer": [
+        "1 or -1"
+      ],
+      "explanation": "Taking determinants of A^T A=I gives det(A)^2=1, so det(A)=±1."
+    },
+    {
+      "id": "em-la-110",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a real symmetric matrix, an orthonormal eigenvector basis exists. Which factorization follows?",
+      "options": [
+        "A=QDQ^T with Q orthogonal and D diagonal",
+        "A=QDQ with Q arbitrary",
+        "A=LU for every ordering",
+        "A=PDP^(-1) only when A is singular"
+      ],
+      "answer": [
+        "A=QDQ^T with Q orthogonal and D diagonal"
+      ],
+      "explanation": "The spectral theorem states that real symmetric A is orthogonally diagonalizable: A=QDQ^T, with Q^TQ=I."
+    },
+    {
+      "id": "em-la-111",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is symmetric positive definite, which statement is necessarily true?",
+      "options": [
+        "All eigenvalues are positive",
+        "All entries are positive",
+        "det(A)=0",
+        "A is singular"
+      ],
+      "answer": [
+        "All eigenvalues are positive"
+      ],
+      "explanation": "For symmetric A, positive definiteness x^T A x>0 for nonzero x is equivalent to every eigenvalue being positive."
+    },
+    {
+      "id": "em-la-112",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A is a 2 by 2 matrix with eigenvalues 1 and 4. If diagonalizable, what is det(A+2I)?",
+      "options": [
+        "18",
+        "20",
+        "10",
+        "3"
+      ],
+      "answer": [
+        "18"
+      ],
+      "explanation": "The eigenvalues of A+2I are 3 and 6. Their product is its determinant, 18."
+    },
+    {
+      "id": "em-la-113",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For A with eigenvalues -2 and 5, what is det(A-3I)?",
+      "options": [
+        "-10",
+        "-8",
+        "8",
+        "-5"
+      ],
+      "answer": [
+        "-10"
+      ],
+      "explanation": "The shifted eigenvalues are -5 and 2. Their product, equal to det(A-3I), is -10."
+    },
+    {
+      "id": "em-la-114",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 2 by 2 matrix has trace 4 and determinant 3. What are its eigenvalues?",
+      "options": [
+        "1 and 3",
+        "2 and 2",
+        "-1 and -3",
+        "0 and 4"
+      ],
+      "answer": [
+        "1 and 3"
+      ],
+      "explanation": "The characteristic polynomial is lambda^2-4lambda+3=(lambda-1)(lambda-3), so the eigenvalues are 1 and 3."
+    },
+    {
+      "id": "em-la-115",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 2 by 2 matrix has characteristic polynomial lambda^2-2lambda+5. What is the sum of its complex eigenvalues?",
+      "options": [
+        "2",
+        "5",
+        "-2",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The sum of roots equals the trace coefficient, 2. The roots are complex conjugates 1±2i, whose sum is 2."
+    },
+    {
+      "id": "em-la-116",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the rank of the 2 by 3 matrix [[1,0,1],[0,1,1]]?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The two rows are linearly independent, so the rank is two. There cannot be rank three with only two rows."
+    },
+    {
+      "id": "em-la-117",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If columns of a 3 by 3 matrix are linearly independent, what is its determinant?",
+      "options": [
+        "Nonzero",
+        "Zero",
+        "One",
+        "Negative"
+      ],
+      "answer": [
+        "Nonzero"
+      ],
+      "explanation": "Independent columns imply full rank and invertibility. A square matrix is invertible exactly when its determinant is nonzero."
+    },
+    {
+      "id": "em-la-118",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is singular, which system must have a nontrivial solution?",
+      "options": [
+        "Ax=0",
+        "Ax=b for every b",
+        "A^T x=0 has only zero",
+        "Ax=I"
+      ],
+      "answer": [
+        "Ax=0"
+      ],
+      "explanation": "A singular square matrix has nontrivial null space, so Ax=0 has a nonzero solution."
+    },
+    {
+      "id": "em-la-119",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For what value of k are the columns of [[1,k],[2,4]] dependent?",
+      "options": [
+        "2",
+        "4",
+        "-2",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Column dependence occurs when the determinant is zero: 4-2k=0, so k=2."
+    },
+    {
+      "id": "em-la-120",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let u=[1,2]^T and v=[2,-1]^T. What is u^T v?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "4"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "The dot product is 1*2+2*(-1)=0, so the two vectors are orthogonal."
+    },
+    {
+      "id": "em-la-121",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the squared Euclidean norm of [2,-1,2]^T?",
+      "options": [
+        "9",
+        "5",
+        "3",
+        "7"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "The squared norm is the sum of squared components: 2^2+(-1)^2+2^2=9."
+    },
+    {
+      "id": "em-la-122",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For vectors u,v with u^T v=0, what is norm(u+v)^2?",
+      "options": [
+        "norm(u)^2+norm(v)^2",
+        "norm(u)+norm(v)",
+        "norm(u)^2-norm(v)^2",
+        "0"
+      ],
+      "answer": [
+        "norm(u)^2+norm(v)^2"
+      ],
+      "explanation": "Expand (u+v)^T(u+v)=norm(u)^2+2u^Tv+norm(v)^2. Orthogonality removes the middle term."
+    },
+    {
+      "id": "em-la-123",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Apply one step of Gram-Schmidt to v2=[1,1]^T after u1=[1,0]^T. What orthogonal vector results?",
+      "options": [
+        "[0,1]^T",
+        "[1,1]^T",
+        "[1,0]^T",
+        "[-1,1]^T"
+      ],
+      "answer": [
+        "[0,1]^T"
+      ],
+      "explanation": "Subtract the projection onto u1: v2-((u1^T v2)/(u1^T u1))u1=[1,1]-[1,0]=[0,1]."
+    },
+    {
+      "id": "em-la-124",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A is an m by n matrix and rank(A)=r, what is rank(A^T)?",
+      "options": [
+        "r",
+        "m-r",
+        "n-r",
+        "m+n-r"
+      ],
+      "answer": [
+        "r"
+      ],
+      "explanation": "Row rank equals column rank, so transposing does not change rank: rank(A^T)=rank(A)=r."
+    },
+    {
+      "id": "em-la-125",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 2 by 2 matrix has one eigenvalue 3 and trace 7. What is the other eigenvalue?",
+      "options": [
+        "4",
+        "10",
+        "-4",
+        "21"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Trace equals the sum of eigenvalues, so the other eigenvalue is 7-3=4."
+    },
+    {
+      "id": "em-la-126",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A 2 by 2 matrix has eigenvalues 2 and 5. What is det(3A)?",
+      "options": [
+        "90",
+        "30",
+        "105",
+        "15"
+      ],
+      "answer": [
+        "90"
+      ],
+      "explanation": "For a 2 by 2 matrix, det(3A)=3^2 det(A). Since det(A)=2*5=10, the result is 90."
+    },
+    {
+      "id": "em-la-127",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which elementary row operation leaves the determinant unchanged?",
+      "options": [
+        "Add a multiple of one row to another",
+        "Interchange two rows",
+        "Multiply a row by 2",
+        "Multiply every row by -1 in a 3 by 3 matrix"
+      ],
+      "answer": [
+        "Add a multiple of one row to another"
+      ],
+      "explanation": "Replacing a row by itself plus a multiple of a different row preserves determinant. Row swaps and row scalings change it."
+    },
+    {
+      "id": "em-la-128",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An LU factorization has U diagonal entries 2, -1, and 5, while L is unit lower triangular. Find det(A).",
+      "options": [
+        "-10",
+        "10",
+        "-8",
+        "0"
+      ],
+      "answer": [
+        "-10"
+      ],
+      "explanation": "det(A)=det(L)det(U). Since det(L)=1 and det(U)=2*(-1)*5, det(A)=-10."
+    },
+    {
+      "id": "em-la-129",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a diagonalizable matrix A=PDP^(-1), what is tr(A)?",
+      "options": [
+        "Sum of diagonal entries of D",
+        "Product of diagonal entries of D",
+        "det(P)",
+        "Always zero"
+      ],
+      "answer": [
+        "Sum of diagonal entries of D"
+      ],
+      "explanation": "Trace is invariant under similarity transformations. Since A is similar to D, tr(A)=tr(D), the sum of its eigenvalues."
+    },
+    {
+      "id": "em-la-130",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A system has 2 equations in 3 unknowns with rank 2 and is consistent. What is the solution set dimension?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "There are three variables and two pivots. Consistency leaves one free variable, so the solution set is one-dimensional."
+    },
+    {
+      "id": "em-la-131",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an invertible 3 by 3 matrix A, what is det(2A^T A)?",
+      "options": [
+        "8 det(A)^2",
+        "2 det(A)",
+        "4 det(A)^2",
+        "16 det(A)"
+      ],
+      "answer": [
+        "8 det(A)^2"
+      ],
+      "explanation": "det(2A^T A)=2^3 det(A^T)det(A)=8 det(A)^2."
+    },
+    {
+      "id": "em-la-132",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A matrix A satisfies A^2-3A+2I=0. Which possible eigenvalues can A have?",
+      "options": [
+        "1 or 2",
+        "-1 or -2",
+        "0 or 3",
+        "Only 2"
+      ],
+      "answer": [
+        "1 or 2"
+      ],
+      "explanation": "If Av=lambda v, applying the polynomial equation gives (lambda^2-3lambda+2)v=0. Thus lambda is a root, 1 or 2."
+    }
+  ]
+}

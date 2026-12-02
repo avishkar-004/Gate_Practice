@@ -1,0 +1,1739 @@
+{
+  "topicIndex": 3,
+  "questions": [
+    {
+      "id": "em-group-001",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A binary operation * on S is closed when:",
+      "options": [
+        "a*b belongs to S for all a,b in S",
+        "a*b=a for all a",
+        "Every element has an inverse",
+        "The operation is commutative"
+      ],
+      "answer": [
+        "a*b belongs to S for all a,b in S"
+      ],
+      "explanation": "Closure requires applying the operation to two members of S to produce another member of S."
+    },
+    {
+      "id": "em-group-002",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which property defines associativity of *?",
+      "options": [
+        "(a*b)*c=a*(b*c) for all a,b,c",
+        "a*b=b*a",
+        "a*e=a",
+        "a*a=e"
+      ],
+      "answer": [
+        "(a*b)*c=a*(b*c) for all a,b,c"
+      ],
+      "explanation": "Associativity permits regrouping three operands without changing their order or the result."
+    },
+    {
+      "id": "em-group-003",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A semigroup is a set with a binary operation that is:",
+      "options": [
+        "Closed and associative",
+        "Closed and commutative",
+        "Associative with inverses",
+        "A group with identity"
+      ],
+      "answer": [
+        "Closed and associative"
+      ],
+      "explanation": "A semigroup requires a closed associative binary operation but need not have an identity or inverses."
+    },
+    {
+      "id": "em-group-004",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A monoid is a semigroup with:",
+      "options": [
+        "An identity element",
+        "An inverse for every element",
+        "Commutativity",
+        "Exactly two elements"
+      ],
+      "answer": [
+        "An identity element"
+      ],
+      "explanation": "A monoid adds a two-sided identity to a semigroup; inverses are not required."
+    },
+    {
+      "id": "em-group-005",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A group is a monoid in which:",
+      "options": [
+        "Every element has an inverse",
+        "The operation is commutative",
+        "There are no idempotents",
+        "The identity has an inverse only"
+      ],
+      "answer": [
+        "Every element has an inverse"
+      ],
+      "explanation": "A group has closure, associativity, identity, and an inverse for each element."
+    },
+    {
+      "id": "em-group-006",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A group is abelian when its operation is:",
+      "options": [
+        "Commutative",
+        "Idempotent",
+        "Nonassociative",
+        "Without identity"
+      ],
+      "answer": [
+        "Commutative"
+      ],
+      "explanation": "An abelian group satisfies a*b=b*a for every pair of elements."
+    },
+    {
+      "id": "em-group-007",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, the identity element is:",
+      "options": [
+        "Unique",
+        "Possibly many",
+        "Always the first listed element",
+        "Equal to every element"
+      ],
+      "answer": [
+        "Unique"
+      ],
+      "explanation": "If e and f are both identities, e=e*f=f, proving they must be equal."
+    },
+    {
+      "id": "em-group-008",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, the inverse of each element is:",
+      "options": [
+        "Unique",
+        "Possibly many",
+        "The identity always",
+        "Undefined for the identity"
+      ],
+      "answer": [
+        "Unique"
+      ],
+      "explanation": "If b and c are both inverses of a, associativity and identity laws give b=b*(a*c)=(b*a)*c=c."
+    },
+    {
+      "id": "em-group-009",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In any group, what is the inverse of the identity e?",
+      "options": [
+        "e",
+        "A different element",
+        "No inverse",
+        "Every element"
+      ],
+      "answer": [
+        "e"
+      ],
+      "explanation": "The identity satisfies e*e=e, so it is its own inverse."
+    },
+    {
+      "id": "em-group-010",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, (a*b)^-1 equals:",
+      "options": [
+        "b^-1*a^-1",
+        "a^-1*b^-1",
+        "a*b",
+        "b*a"
+      ],
+      "answer": [
+        "b^-1*a^-1"
+      ],
+      "explanation": "Multiplying a*b by b^-1*a^-1 in either order cancels adjacent inverse pairs and yields the identity."
+    },
+    {
+      "id": "em-group-011",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, solve a*x=b for x.",
+      "options": [
+        "a^-1*b",
+        "b*a^-1",
+        "a*b^-1",
+        "b^-1*a"
+      ],
+      "answer": [
+        "a^-1*b"
+      ],
+      "explanation": "Left-multiply both sides by a inverse: a^-1*(a*x)=a^-1*b, giving x=a^-1*b."
+    },
+    {
+      "id": "em-group-012",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, solve x*a=b for x.",
+      "options": [
+        "b*a^-1",
+        "a^-1*b",
+        "a*b^-1",
+        "b^-1*a"
+      ],
+      "answer": [
+        "b*a^-1"
+      ],
+      "explanation": "Right-multiply both sides by a inverse to obtain x=b*a^-1."
+    },
+    {
+      "id": "em-group-013",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, if a*b=e, then:",
+      "options": [
+        "b=a^-1 and a=b^-1",
+        "a=b",
+        "a=e",
+        "b=e"
+      ],
+      "answer": [
+        "b=a^-1 and a=b^-1"
+      ],
+      "explanation": "A right inverse in a group equals the unique inverse, so each element is the inverse of the other."
+    },
+    {
+      "id": "em-group-014",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a group have a zero element z such that a*z=z for all a and also an identity e distinct from z?",
+      "options": [
+        "No; a group with an absorbing element is trivial",
+        "Yes, in every nontrivial group",
+        "Only if the group is abelian",
+        "Only for finite groups"
+      ],
+      "answer": [
+        "No; a group with an absorbing element is trivial"
+      ],
+      "explanation": "If z is absorbing, then z*z=z. Multiplying by z inverse gives z=e; because a*z=z and z=e, every a equals e, so the group is trivial."
+    },
+    {
+      "id": "em-group-015",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, if a^2=e, what is a^-1?",
+      "options": [
+        "a",
+        "e necessarily",
+        "a^2",
+        "Undefined"
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The equation a*a=e shows a is an inverse of itself, and inverses are unique."
+    },
+    {
+      "id": "em-group-016",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For an element a of finite order n, which is true?",
+      "options": [
+        "a^n=e and n is the least positive such exponent",
+        "a^n=a",
+        "a has no inverse",
+        "n equals the group size always"
+      ],
+      "answer": [
+        "a^n=e and n is the least positive such exponent"
+      ],
+      "explanation": "The order of a is the smallest positive integer n for which its nth power equals the identity."
+    },
+    {
+      "id": "em-group-017",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the additive group Z_8, what is the inverse of 3?",
+      "options": [
+        "5",
+        "3",
+        "8",
+        "-3"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The additive inverse x satisfies 3+x=0 modulo 8; x=5 because 3+5=8."
+    },
+    {
+      "id": "em-group-018",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the multiplicative group U(10) of units modulo 10, inverse of 3 is:",
+      "options": [
+        "7",
+        "3",
+        "9",
+        "5"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "3*7=21 is congruent to 1 modulo 10, so 7 is the multiplicative inverse of 3."
+    },
+    {
+      "id": "em-group-019",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which residues form the group of units modulo 8 under multiplication?",
+      "options": [
+        "{1,3,5,7}",
+        "{0,1,2,3,4,5,6,7}",
+        "{1,2,4,6}",
+        "{3,5}"
+      ],
+      "answer": [
+        "{1,3,5,7}"
+      ],
+      "explanation": "The units modulo 8 are exactly residues relatively prime to 8, namely the odd residues."
+    },
+    {
+      "id": "em-group-020",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many elements are in the group of units modulo 12?",
+      "options": [
+        "4",
+        "12",
+        "6",
+        "2"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The residues coprime to 12 are 1, 5, 7, and 11, so the group has four elements."
+    },
+    {
+      "id": "em-group-021",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_6 under addition modulo 6, the order of element 2 is:",
+      "options": [
+        "3",
+        "2",
+        "6",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The multiples of 2 modulo 6 are 0,2,4,0; the first positive return to zero occurs after three additions."
+    },
+    {
+      "id": "em-group-022",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_8 under addition, which element generates the whole group?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Repeatedly adding 1 produces every residue modulo 8; 2,4,0 generate proper subgroups."
+    },
+    {
+      "id": "em-group-023",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_12 under addition, how many elements generate the whole cyclic group?",
+      "options": [
+        "4",
+        "12",
+        "6",
+        "2"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A residue k generates Z_12 exactly when gcd(k,12)=1; there are phi(12)=4 such residues."
+    },
+    {
+      "id": "em-group-024",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The order of element k in additive group Z_n is:",
+      "options": [
+        "n/gcd(n,k)",
+        "gcd(n,k)",
+        "n*k",
+        "n-k"
+      ],
+      "answer": [
+        "n/gcd(n,k)"
+      ],
+      "explanation": "The least positive t with tk=0 mod n is n divided by the gcd of n and k."
+    },
+    {
+      "id": "em-group-025",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, the order of any subgroup H divides the order of a finite group G. This is:",
+      "options": [
+        "Lagrange theorem",
+        "Cayley theorem",
+        "De Morgan law",
+        "Orbit-stabilizer theorem only"
+      ],
+      "answer": [
+        "Lagrange theorem"
+      ],
+      "explanation": "Left cosets of H partition finite G into equal-sized blocks, so |H| divides |G|."
+    },
+    {
+      "id": "em-group-026",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A group has order 10. Which cannot be the order of a subgroup?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "By Lagrange theorem subgroup order must divide 10; 4 is not a divisor, while 1,2,5 are."
+    },
+    {
+      "id": "em-group-027",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A subgroup of a group G must contain:",
+      "options": [
+        "The identity of G",
+        "Only nonidentity elements",
+        "Every element of G",
+        "Exactly half the elements"
+      ],
+      "answer": [
+        "The identity of G"
+      ],
+      "explanation": "A subgroup is itself a group under the same operation, so it contains the unique identity element."
+    },
+    {
+      "id": "em-group-028",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A nonempty finite subset H of a group is a subgroup if it is closed under:",
+      "options": [
+        "The operation and inverses",
+        "The operation only",
+        "Inverses only",
+        "Conjugation only"
+      ],
+      "answer": [
+        "The operation and inverses"
+      ],
+      "explanation": "A nonempty finite subset closed under the operation is already a subgroup; the standard test can also require closure under products and inverses."
+    },
+    {
+      "id": "em-group-029",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is a subgroup of additive Z_12?",
+      "options": [
+        "{0,4,8}",
+        "{0,2,5}",
+        "{1,3,5}",
+        "{0,1,2}"
+      ],
+      "answer": [
+        "{0,4,8}"
+      ],
+      "explanation": "This set contains zero and is closed under addition modulo 12; every element has its additive inverse within the set."
+    },
+    {
+      "id": "em-group-030",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In S_3, how many elements are there?",
+      "options": [
+        "6",
+        "3",
+        "9",
+        "12"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The symmetric group on three objects contains all 3!=6 permutations."
+    },
+    {
+      "id": "em-group-031",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The order of a permutation cycle (1 2 3 4) is:",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Applying the 4-cycle four times returns every symbol to its original position, and no smaller positive power does."
+    },
+    {
+      "id": "em-group-032",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The order of permutation (1 2 3)(4 5) is:",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Disjoint cycles commute, and the order is the least common multiple of their lengths: lcm(3,2)=6."
+    },
+    {
+      "id": "em-group-033",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, if a^m=e for some positive m, what can be said about order(a)?",
+      "options": [
+        "It divides m",
+        "It equals m necessarily",
+        "It is greater than m",
+        "It is infinite"
+      ],
+      "answer": [
+        "It divides m"
+      ],
+      "explanation": "Write m as a multiple of the least positive exponent producing e; division with remainder shows the remainder must be zero."
+    },
+    {
+      "id": "em-group-034",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If an element has order 12, what is the order of a^8?",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "12"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The order of a^k is n/gcd(n,k); here 12/gcd(12,8)=12/4=3."
+    },
+    {
+      "id": "em-group-035",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a cyclic group of order 15, the number of generators is:",
+      "options": [
+        "8",
+        "15",
+        "5",
+        "4"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "Generators correspond to exponents coprime to 15, so their number is Euler phi(15)=8."
+    },
+    {
+      "id": "em-group-036",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Every cyclic group is:",
+      "options": [
+        "Abelian",
+        "Nonabelian",
+        "Simple necessarily",
+        "Finite necessarily"
+      ],
+      "answer": [
+        "Abelian"
+      ],
+      "explanation": "Any two powers of the same generator commute because a^i*a^j=a^(i+j)=a^(j+i)."
+    },
+    {
+      "id": "em-group-037",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is every finite group cyclic?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if its order is prime",
+        "Only if it is abelian"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "For example, the Klein four group has four elements but no element of order four, so it is not cyclic."
+    },
+    {
+      "id": "em-group-038",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A group of prime order p is:",
+      "options": [
+        "Cyclic",
+        "Nonabelian necessarily",
+        "Without subgroups",
+        "Infinite"
+      ],
+      "answer": [
+        "Cyclic"
+      ],
+      "explanation": "Any nonidentity element has order dividing p and greater than one, so its order is p and it generates the group."
+    },
+    {
+      "id": "em-group-039",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A group of order 8 can have a subgroup of order:",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Lagrange requires subgroup orders to divide 8; 4 is a divisor and occurs in common groups of order 8."
+    },
+    {
+      "id": "em-group-040",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, cancellation holds because:",
+      "options": [
+        "Every element has an inverse",
+        "The operation is commutative",
+        "The group is finite",
+        "Every element is idempotent"
+      ],
+      "answer": [
+        "Every element has an inverse"
+      ],
+      "explanation": "If a*x=a*y, left-multiply by a inverse and use associativity to conclude x=y."
+    },
+    {
+      "id": "em-group-041",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a group operation is written additively, the identity is commonly denoted:",
+      "options": [
+        "0",
+        "1",
+        "e^2",
+        "-1"
+      ],
+      "answer": [
+        "0"
+      ],
+      "explanation": "Additive notation conventionally uses 0 for the identity and -a for the inverse of a."
+    },
+    {
+      "id": "em-group-042",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In an arbitrary group, is (a*b)^2 always a^2*b^2?",
+      "options": [
+        "No, not unless a and b commute",
+        "Yes, by associativity",
+        "Only for finite groups",
+        "Only if a=b"
+      ],
+      "answer": [
+        "No, not unless a and b commute"
+      ],
+      "explanation": "The left side is a*b*a*b; reordering the middle factors to a*a*b*b requires commutativity."
+    },
+    {
+      "id": "em-group-043",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a group operation, which statement is always true?",
+      "options": [
+        "(a^-1)^-1=a",
+        "(a*b)^-1=a^-1*b^-1",
+        "a*a^-1=a^-1",
+        "a*e=a^-1"
+      ],
+      "answer": [
+        "(a^-1)^-1=a"
+      ],
+      "explanation": "The inverse of a inverse is a because each is a two-sided inverse of the other."
+    },
+    {
+      "id": "em-group-044",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If G is a finite group and H is a subgroup of index 3, then |G| is:",
+      "options": [
+        "3|H|",
+        "|H|/3",
+        "|H|+3",
+        "3^|H|"
+      ],
+      "answer": [
+        "3|H|"
+      ],
+      "explanation": "The index is the number of cosets, and each coset has |H| elements, so |G|=3|H|."
+    },
+    {
+      "id": "em-group-045",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Two left cosets aH and bH are either:",
+      "options": [
+        "Equal or disjoint",
+        "Always intersecting",
+        "Always disjoint even when equal",
+        "Subgroups necessarily"
+      ],
+      "answer": [
+        "Equal or disjoint"
+      ],
+      "explanation": "If two cosets share an element, algebra with inverses shows their representatives differ by an element of H, making the cosets equal."
+    },
+    {
+      "id": "em-group-046",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If H is a subgroup of finite G, how many elements are in each left coset of H?",
+      "options": [
+        "|H|",
+        "|G|",
+        "|G|/|H|",
+        "1"
+      ],
+      "answer": [
+        "|H|"
+      ],
+      "explanation": "Multiplication by a fixed group element gives a bijection from H to the coset aH."
+    },
+    {
+      "id": "em-group-047",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, the equation a*x=b has how many solutions x?",
+      "options": [
+        "Exactly one",
+        "None always",
+        "Two",
+        "One for each group element"
+      ],
+      "answer": [
+        "Exactly one"
+      ],
+      "explanation": "The unique solution is a inverse times b, using the group inverse and cancellation."
+    },
+    {
+      "id": "em-group-048",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a^2=e in a group, the order of a is:",
+      "options": [
+        "1 or 2",
+        "Exactly 2",
+        "Exactly 1",
+        "Any positive integer"
+      ],
+      "answer": [
+        "1 or 2"
+      ],
+      "explanation": "If a=e its order is 1; otherwise the least positive exponent returning to e is 2."
+    },
+    {
+      "id": "em-group-049",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_9 under addition, what is the order of 6?",
+      "options": [
+        "3",
+        "9",
+        "6",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Multiples of 6 modulo 9 are 6,3,0, so the first positive number of additions returning to zero is 3."
+    },
+    {
+      "id": "em-group-050",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_10, the subgroup generated by 4 has how many elements?",
+      "options": [
+        "5",
+        "10",
+        "2",
+        "4"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The generated subgroup has order 10/gcd(10,4)=10/2=5."
+    },
+    {
+      "id": "em-group-051",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which subset of a group is always a subgroup?",
+      "options": [
+        "The singleton containing the identity",
+        "Any singleton",
+        "The set of all elements with order 2",
+        "Any two-element subset"
+      ],
+      "answer": [
+        "The singleton containing the identity"
+      ],
+      "explanation": "The identity alone is closed and contains its own inverse, so it forms the trivial subgroup."
+    },
+    {
+      "id": "em-group-052",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A finite nonempty subset H of a group is a subgroup if it is closed under:",
+      "options": [
+        "Products and inverses",
+        "Products only, without finiteness",
+        "Inverses only",
+        "Conjugation only"
+      ],
+      "answer": [
+        "Products and inverses"
+      ],
+      "explanation": "Closure under products and inverses ensures H inherits the group operation, identity, and inverses from the ambient group."
+    },
+    {
+      "id": "em-group-053",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a finite group, a nonempty subset closed under the operation is automatically:",
+      "options": [
+        "A subgroup",
+        "A coset only",
+        "A normal subgroup always",
+        "The entire group"
+      ],
+      "answer": [
+        "A subgroup"
+      ],
+      "explanation": "For finite H, powers of any element repeat; cancellation then yields the identity and inverses within H, so closure suffices."
+    },
+    {
+      "id": "em-group-054",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which subset is a subgroup of (Z,+)?",
+      "options": [
+        "The multiples of 4",
+        "The positive integers",
+        "The odd integers",
+        "The integers from 0 to 4"
+      ],
+      "answer": [
+        "The multiples of 4"
+      ],
+      "explanation": "Multiples of 4 contain zero and are closed under addition and additive inverses; the other sets fail one of these conditions."
+    },
+    {
+      "id": "em-group-055",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is the set of positive integers a subgroup of (Z,+)?",
+      "options": [
+        "No; it lacks additive inverses",
+        "Yes, it is closed under addition",
+        "Yes, it contains zero",
+        "Only if finite"
+      ],
+      "answer": [
+        "No; it lacks additive inverses"
+      ],
+      "explanation": "For example, 1 is in the set but its additive inverse -1 is not, violating subgroup closure under inverses."
+    },
+    {
+      "id": "em-group-056",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_12, the subgroup generated by 8 is:",
+      "options": [
+        "{0,4,8}",
+        "{0,8}",
+        "All of Z_12",
+        "{8}"
+      ],
+      "answer": [
+        "{0,4,8}"
+      ],
+      "explanation": "Repeated addition gives 8,4,0 modulo 12, so these and only these elements form the generated subgroup."
+    },
+    {
+      "id": "em-group-057",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_15, the order of element 10 is:",
+      "options": [
+        "3",
+        "5",
+        "15",
+        "2"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "For addition modulo n, the order of k is n/gcd(n,k). Thus the order of 10 in Z_15 is 15/5=3."
+    },
+    {
+      "id": "em-group-058",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a cyclic group of order 18, which power of a generator has order 6?",
+      "options": [
+        "a^3",
+        "a^2",
+        "a^6",
+        "a^9"
+      ],
+      "answer": [
+        "a^3"
+      ],
+      "explanation": "The order of a^k is 18/gcd(18,k); for k=3 it is 18/3=6."
+    },
+    {
+      "id": "em-group-059",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a cyclic group of order 20, how many elements have order 4?",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "A cyclic group has phi(d) elements of order d for each divisor d; phi(4)=2."
+    },
+    {
+      "id": "em-group-060",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many subgroups does a cyclic group of order 12 have?",
+      "options": [
+        "6",
+        "4",
+        "12",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Every subgroup of a cyclic group is cyclic, with exactly one subgroup for each positive divisor of its order. The divisors of 12 are 1, 2, 3, 4, 6, and 12, giving six subgroups."
+    },
+    {
+      "id": "em-group-061",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If G is cyclic of order 12, the order of its subgroup generated by a^8 is:",
+      "options": [
+        "3",
+        "12",
+        "8",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The order of a^8 is 12/gcd(12,8)=12/4=3; this is also the size of the generated subgroup."
+    },
+    {
+      "id": "em-group-062",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about subgroups of a cyclic group is true?",
+      "options": [
+        "Every subgroup is cyclic",
+        "No proper subgroup is cyclic",
+        "There is exactly one subgroup of every order",
+        "Every subgroup is normal only if G is abelian"
+      ],
+      "answer": [
+        "Every subgroup is cyclic"
+      ],
+      "explanation": "A subgroup of <a> consists of powers of a and is itself generated by the least positive power it contains."
+    },
+    {
+      "id": "em-group-063",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A cyclic group of order 12 has how many subgroups?",
+      "options": [
+        "6",
+        "12",
+        "4",
+        "2"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Subgroups correspond one-to-one with positive divisors of 12; there are six divisors."
+    },
+    {
+      "id": "em-group-064",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a cyclic group of order 12, the number of subgroups of order 4 is:",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "A cyclic group has exactly one subgroup for each divisor of its order, including the divisor 4."
+    },
+    {
+      "id": "em-group-065",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If |G|=12, can G have a subgroup of order 5?",
+      "options": [
+        "No",
+        "Yes, necessarily",
+        "Yes, if G is nonabelian",
+        "Only if G is cyclic"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Lagrange theorem requires subgroup order to divide group order, and 5 does not divide 12."
+    },
+    {
+      "id": "em-group-066",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If |G|=12 and H is a subgroup of order 4, how many left cosets of H are there?",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "12"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The index is |G|/|H|=12/4=3, so there are three distinct left cosets."
+    },
+    {
+      "id": "em-group-067",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a group homomorphism phi, what is phi(e_G)?",
+      "options": [
+        "e_H",
+        "Any element",
+        "phi(a) for fixed a",
+        "Undefined"
+      ],
+      "answer": [
+        "e_H"
+      ],
+      "explanation": "Since phi(e_G)=phi(e_G*e_G)=phi(e_G)*phi(e_G), cancellation gives phi(e_G)=e_H."
+    },
+    {
+      "id": "em-group-068",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a group homomorphism phi, what is phi(a^-1)?",
+      "options": [
+        "phi(a)^-1",
+        "phi(a)",
+        "e_H",
+        "phi(a)^2"
+      ],
+      "answer": [
+        "phi(a)^-1"
+      ],
+      "explanation": "The homomorphism maps a*a inverse=e to phi(a)*phi(a inverse)=e, so phi(a inverse) is the inverse image value."
+    },
+    {
+      "id": "em-group-069",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The kernel of a group homomorphism phi is:",
+      "options": [
+        "A subgroup of the domain",
+        "A subgroup of the codomain",
+        "Always the whole domain",
+        "Always trivial"
+      ],
+      "answer": [
+        "A subgroup of the domain"
+      ],
+      "explanation": "The kernel consists of domain elements mapped to the identity and is closed under products and inverses."
+    },
+    {
+      "id": "em-group-070",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The image of a group homomorphism phi is:",
+      "options": [
+        "A subgroup of the codomain",
+        "A subgroup of the domain",
+        "Always all of the codomain",
+        "The kernel"
+      ],
+      "answer": [
+        "A subgroup of the codomain"
+      ],
+      "explanation": "Homomorphism images are closed under products and inverses and contain the codomain identity."
+    },
+    {
+      "id": "em-group-071",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A homomorphism is injective exactly when its kernel is:",
+      "options": [
+        "The trivial subgroup containing only the identity",
+        "The whole domain",
+        "The whole codomain",
+        "Any subgroup of order 2"
+      ],
+      "answer": [
+        "The trivial subgroup containing only the identity"
+      ],
+      "explanation": "Two elements have the same image exactly when their quotient lies in the kernel; a trivial kernel therefore forces injectivity."
+    },
+    {
+      "id": "em-group-072",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If phi:G->H is a bijective homomorphism, G and H are:",
+      "options": [
+        "Isomorphic groups",
+        "Equal sets necessarily",
+        "Both cyclic necessarily",
+        "Both abelian necessarily"
+      ],
+      "answer": [
+        "Isomorphic groups"
+      ],
+      "explanation": "A bijective operation-preserving map is an isomorphism and expresses that the groups have the same algebraic structure."
+    },
+    {
+      "id": "em-group-073",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is Z_4 isomorphic to Z_2 x Z_2?",
+      "options": [
+        "No; Z_4 has an element of order 4, the product group does not",
+        "Yes, both have four elements",
+        "Yes, all groups of equal order are isomorphic",
+        "No, their sizes differ"
+      ],
+      "answer": [
+        "No; Z_4 has an element of order 4, the product group does not"
+      ],
+      "explanation": "Isomorphisms preserve element orders. Every nonidentity element of Z_2 x Z_2 has order 2, unlike a generator of Z_4."
+    },
+    {
+      "id": "em-group-074",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In Z_2 x Z_2, the order of every nonidentity element is:",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "Depends on the element"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Adding any nonzero bit vector to itself gives the zero vector, so each nonidentity element has order two."
+    },
+    {
+      "id": "em-group-075",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation makes the nonzero real numbers a group?",
+      "options": [
+        "Multiplication",
+        "Addition",
+        "Maximum",
+        "Squaring"
+      ],
+      "answer": [
+        "Multiplication"
+      ],
+      "explanation": "Nonzero reals are closed under multiplication, have identity 1, and each x has inverse 1/x; multiplication is associative."
+    },
+    {
+      "id": "em-group-076",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Are the positive integers a group under multiplication?",
+      "options": [
+        "No; most elements lack multiplicative inverses in the set",
+        "Yes, identity is 1",
+        "Yes, multiplication is associative",
+        "Only if finite"
+      ],
+      "answer": [
+        "No; most elements lack multiplicative inverses in the set"
+      ],
+      "explanation": "For example, 2 has no positive-integer multiplicative inverse, so the group inverse axiom fails."
+    },
+    {
+      "id": "em-group-077",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The integers modulo n under addition form:",
+      "options": [
+        "A cyclic group of order n",
+        "A non-group for composite n",
+        "A group only when n is prime",
+        "A monoid without inverses"
+      ],
+      "answer": [
+        "A cyclic group of order n"
+      ],
+      "explanation": "The residue class of 1 generates all residues, and addition modulo n supplies an abelian group of n elements."
+    },
+    {
+      "id": "em-group-078",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The nonzero residues modulo p under multiplication form a group when p is:",
+      "options": [
+        "Prime",
+        "Any positive integer",
+        "Even",
+        "A perfect square"
+      ],
+      "answer": [
+        "Prime"
+      ],
+      "explanation": "For prime p every nonzero residue is relatively prime to p and hence has a multiplicative inverse modulo p."
+    },
+    {
+      "id": "em-group-079",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which residues modulo 9 form a group under multiplication?",
+      "options": [
+        "Units {1,2,4,5,7,8}",
+        "All residues including 0",
+        "{0,3,6}",
+        "{1,3,5,7}"
+      ],
+      "answer": [
+        "Units {1,2,4,5,7,8}"
+      ],
+      "explanation": "The multiplicative group consists of residues coprime to 9; there are phi(9)=6 such residues."
+    },
+    {
+      "id": "em-group-080",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In U(9), the inverse of 2 is:",
+      "options": [
+        "5",
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "2*5=10 is congruent to 1 modulo 9, so 5 is the inverse."
+    },
+    {
+      "id": "em-group-081",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In U(11), what is the inverse of 3?",
+      "options": [
+        "4",
+        "7",
+        "8",
+        "3"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "An inverse b satisfies 3b congruent to 1 modulo 11. Since 3*4=12 congruent to 1, the inverse is 4."
+    },
+    {
+      "id": "em-group-082",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In S_4, how many permutations are there?",
+      "options": [
+        "24",
+        "16",
+        "12",
+        "4"
+      ],
+      "answer": [
+        "24"
+      ],
+      "explanation": "There are 4!=24 permutations of four distinct objects."
+    },
+    {
+      "id": "em-group-083",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In S_4, the order of (1 2)(3 4) is:",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The disjoint transpositions commute and each has order two; their product has order lcm(2,2)=2."
+    },
+    {
+      "id": "em-group-084",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In S_4, the order of (1 2 3)(4 5) is impossible because:",
+      "options": [
+        "The symbol 5 is not in S_4",
+        "All cycles have order 2",
+        "S_4 is abelian",
+        "Permutations cannot have disjoint cycles"
+      ],
+      "answer": [
+        "The symbol 5 is not in S_4"
+      ],
+      "explanation": "S_4 permutes exactly four symbols, so a permutation involving 5 is not an element of S_4."
+    },
+    {
+      "id": "em-group-085",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A transposition in S_n has order:",
+      "options": [
+        "2",
+        "n",
+        "n!",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Swapping the two symbols twice restores every symbol, while one application is not the identity."
+    },
+    {
+      "id": "em-group-086",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The identity permutation in S_n has order:",
+      "options": [
+        "1",
+        "0",
+        "n",
+        "n!"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The least positive exponent returning the identity permutation to itself is one."
+    },
+    {
+      "id": "em-group-087",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a finite group G, the order of a subgroup H must divide:",
+      "options": [
+        "|G|",
+        "|G|+1",
+        "The number of generators only",
+        "The order of every element"
+      ],
+      "answer": [
+        "|G|"
+      ],
+      "explanation": "Lagrange theorem states that the group order is the subgroup order multiplied by its integer index."
+    },
+    {
+      "id": "em-group-088",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If an element a has order 9, what is the order of a^6?",
+      "options": [
+        "3",
+        "9",
+        "6",
+        "1"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The order formula gives 9/gcd(9,6)=9/3=3."
+    },
+    {
+      "id": "em-group-089",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a has order 10, which power equals a^-1?",
+      "options": [
+        "a^9",
+        "a^5",
+        "a^2",
+        "a^10"
+      ],
+      "answer": [
+        "a^9"
+      ],
+      "explanation": "Since a^10=e, a^9*a=a^10=e, so a^9 is the inverse of a."
+    },
+    {
+      "id": "em-group-090",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a has order 7, what is the order of a^3?",
+      "options": [
+        "7",
+        "3",
+        "1",
+        "2"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "The order is 7/gcd(7,3)=7 because 3 is coprime to 7."
+    },
+    {
+      "id": "em-group-091",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a group, if a and b commute, what is (a*b)^n?",
+      "options": [
+        "a^n*b^n",
+        "a^n*b",
+        "a*b^n",
+        "b^n*a^n only"
+      ],
+      "answer": [
+        "a^n*b^n"
+      ],
+      "explanation": "Commutativity permits regrouping the n copies of a*b into all a factors followed by all b factors."
+    },
+    {
+      "id": "em-group-092",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a nonabelian group, is (a*b)^n=a^n*b^n guaranteed?",
+      "options": [
+        "No",
+        "Yes, associativity guarantees it",
+        "Only for n=2",
+        "Only for finite groups"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Associativity changes grouping but not order; reordering mixed a and b factors requires commutativity."
+    },
+    {
+      "id": "em-group-093",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If every element in a group satisfies a^2=e, then the group is:",
+      "options": [
+        "Abelian",
+        "Cyclic necessarily",
+        "Of prime order",
+        "Infinite"
+      ],
+      "answer": [
+        "Abelian"
+      ],
+      "explanation": "For any a,b, (a*b)^-1=b^-1*a^-1=b*a, while (a*b)^2=e implies (a*b)^-1=a*b; thus ab=ba."
+    },
+    {
+      "id": "em-group-094",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A group table has each row and column containing every element exactly once. This reflects:",
+      "options": [
+        "Cancellation and existence of inverses",
+        "Commutativity only",
+        "Idempotence",
+        "Nonassociativity"
+      ],
+      "answer": [
+        "Cancellation and existence of inverses"
+      ],
+      "explanation": "Multiplication by a fixed element is a bijection in a group, so each row and column is a permutation of the elements."
+    },
+    {
+      "id": "em-group-095",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a finite group, left multiplication by a fixed element a is:",
+      "options": [
+        "A bijection on G",
+        "A constant map",
+        "Not defined for identity",
+        "A noninjective map"
+      ],
+      "answer": [
+        "A bijection on G"
+      ],
+      "explanation": "The inverse map is left multiplication by a inverse, so every element has a unique preimage."
+    },
+    {
+      "id": "em-group-096",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement is true for any group elements a,b?",
+      "options": [
+        "The equation a*x=b has a unique solution",
+        "a*x=b has no solution unless ab=ba",
+        "There are always two solutions",
+        "The solution is b*a"
+      ],
+      "answer": [
+        "The equation a*x=b has a unique solution"
+      ],
+      "explanation": "Left cancellation and inverses give x=a inverse*b, and this value satisfies the equation."
+    },
+    {
+      "id": "em-group-097",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a group has exactly one element, what is its operation?",
+      "options": [
+        "The unique element is the identity and its own inverse",
+        "It has no identity",
+        "The operation is undefined",
+        "It cannot be a group"
+      ],
+      "answer": [
+        "The unique element is the identity and its own inverse"
+      ],
+      "explanation": "The singleton operation table maps the only pair to the only element, satisfying all group axioms."
+    },
+    {
+      "id": "em-group-098",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a monoid, must every element have an inverse?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if commutative",
+        "Only if finite"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "A monoid requires an identity and associativity, but inverses are required only for groups."
+    },
+    {
+      "id": "em-group-099",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For strings under concatenation, what is the monoid identity?",
+      "options": [
+        "The empty string",
+        "The letter a",
+        "Any string",
+        "There is no identity"
+      ],
+      "answer": [
+        "The empty string"
+      ],
+      "explanation": "Concatenating the empty string before or after any string leaves that string unchanged."
+    },
+    {
+      "id": "em-group-100",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Strings under concatenation form a monoid but not a group because:",
+      "options": [
+        "Nonempty strings have no concatenation inverse",
+        "Concatenation is not associative",
+        "There is no identity",
+        "Strings are not closed"
+      ],
+      "answer": [
+        "Nonempty strings have no concatenation inverse"
+      ],
+      "explanation": "Concatenation is associative and has the empty-string identity, but no nonempty string can be undone by another string."
+    },
+    {
+      "id": "em-group-101",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Under matrix multiplication, which set is a monoid?",
+      "options": [
+        "All n by n matrices over a field",
+        "Only singular matrices",
+        "Only non-square matrices",
+        "All matrices under addition without zero"
+      ],
+      "answer": [
+        "All n by n matrices over a field"
+      ],
+      "explanation": "Square matrices are closed under multiplication, multiplication is associative, and the identity matrix is the identity element."
+    },
+    {
+      "id": "em-group-102",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Invertible n by n matrices over a field form:",
+      "options": [
+        "A group under multiplication",
+        "A group under addition",
+        "A monoid without identity",
+        "A nonassociative system"
+      ],
+      "answer": [
+        "A group under multiplication"
+      ],
+      "explanation": "Invertible matrices are closed under multiplication, contain the identity matrix, and every member has a matrix inverse."
+    }
+  ]
+}

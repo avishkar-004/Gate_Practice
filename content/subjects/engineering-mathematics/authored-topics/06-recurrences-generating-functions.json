@@ -1,0 +1,1943 @@
+{
+  "topicIndex": 6,
+  "questions": [
+    {
+      "id": "em-rec-001",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let a0=2 and a_n=3a_(n-1) for n>=1. What is a_n?",
+      "options": [
+        "2*3^n",
+        "3*2^n",
+        "2+3n",
+        "6^n"
+      ],
+      "answer": [
+        "2*3^n"
+      ],
+      "explanation": "Each step multiplies the previous term by 3. Starting from a0=2 gives a_n=2*3^n by repeated substitution."
+    },
+    {
+      "id": "em-rec-002",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A sequence satisfies a_n=a_(n-1)+4 with a_0=7. Find a_n.",
+      "options": [
+        "7+4n",
+        "4^n+7",
+        "11n",
+        "7n+4"
+      ],
+      "answer": [
+        "7+4n"
+      ],
+      "explanation": "The recurrence adds four at each of n steps, so a_n=a_0+4n=7+4n."
+    },
+    {
+      "id": "em-rec-003",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a_n=2a_(n-1)+1 and a_0=0, which closed form is correct?",
+      "options": [
+        "2^n-1",
+        "2^n+1",
+        "n*2^n",
+        "2n-1"
+      ],
+      "answer": [
+        "2^n-1"
+      ],
+      "explanation": "Set b_n=a_n+1. Then b_n=2b_(n-1), b_0=1, hence b_n=2^n and a_n=2^n-1."
+    },
+    {
+      "id": "em-rec-004",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=a_(n-1)+n for n>=1 and a_0=0. What is a_n?",
+      "options": [
+        "n(n+1)/2",
+        "n^2",
+        "n(n-1)/2",
+        "2^n-1"
+      ],
+      "answer": [
+        "n(n+1)/2"
+      ],
+      "explanation": "Unroll the recurrence to obtain a_n=1+2+...+n, which equals n(n+1)/2."
+    },
+    {
+      "id": "em-rec-005",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=a_(n-1)+2n-1 with a_0=0, find a_n.",
+      "options": [
+        "n^2",
+        "n(n+1)/2",
+        "2n^2",
+        "n^2+1"
+      ],
+      "answer": [
+        "n^2"
+      ],
+      "explanation": "Summing the first n odd integers gives a_n=sum_(k=1)^n(2k-1)=n^2."
+    },
+    {
+      "id": "em-rec-006",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sequence has a_0=1 and a_n=2a_(n-1)+3. What is a_n?",
+      "options": [
+        "4*2^n-3",
+        "2^n+3",
+        "3*2^n+1",
+        "4^n-3"
+      ],
+      "answer": [
+        "4*2^n-3"
+      ],
+      "explanation": "A constant particular solution p satisfies p=2p+3, so p=-3. The homogeneous solution is C*2^n; using a0=1 gives C=4."
+    },
+    {
+      "id": "em-rec-007",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=3a_(n-1)-2 with a_0=0. What is a_n?",
+      "options": [
+        "1-3^n",
+        "3^n-1",
+        "2*3^n-2",
+        "3n-2"
+      ],
+      "answer": [
+        "1-3^n"
+      ],
+      "explanation": "A constant particular solution is 1. Thus a_n=C*3^n+1; a0=0 gives C=-1, so a_n=1-3^n."
+    },
+    {
+      "id": "em-rec-008",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=5a_(n-1), a_0=3, what is a_4?",
+      "options": [
+        "1875",
+        "375",
+        "625",
+        "15"
+      ],
+      "answer": [
+        "1875"
+      ],
+      "explanation": "The closed form is a_n=3*5^n. Therefore a4=3*625=1875."
+    },
+    {
+      "id": "em-rec-009",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sequence satisfies a_n=a_(n-1)+a_(n-2), a_0=2, a_1=3. What is a_5?",
+      "options": [
+        "21",
+        "13",
+        "34",
+        "18"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "Compute successively: a2=5, a3=8, a4=13, and a5=21."
+    },
+    {
+      "id": "em-rec-010",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=4a_(n-1)-4a_(n-2), with a_0=1 and a_1=2, what is a_n?",
+      "options": [
+        "2^n",
+        "(n+1)2^n",
+        "n2^n",
+        "(n-1)2^n"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "The characteristic root 2 is repeated, so a_n=(A+Bn)2^n. From a0=1 we get A=1; a1=2 gives 2(A+B)=2, so B=0 and a_n=2^n."
+    },
+    {
+      "id": "em-rec-011",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve a_n=5a_(n-1)-6a_(n-2), a_0=2, a_1=5.",
+      "options": [
+        "2^n+3^n",
+        "2^n+2*3^n",
+        "3*2^n-3^n",
+        "2*2^n+3^n"
+      ],
+      "answer": [
+        "2^n+3^n"
+      ],
+      "explanation": "The characteristic roots are 2 and 3, giving a_n=A2^n+B3^n. The initial equations A+B=2 and 2A+3B=5 yield A=B=1."
+    },
+    {
+      "id": "em-rec-012",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=3a_(n-1)-2a_(n-2), a_0=1,a_1=2, find a_n.",
+      "options": [
+        "2^n",
+        "n2^(n-1)+1",
+        "2^n+n",
+        "2^n+1"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "The characteristic polynomial factors as (r-1)(r-2). Write a_n=A+B2^n; the initial conditions give A=0 and B=1."
+    },
+    {
+      "id": "em-rec-013",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The characteristic roots of a second-order homogeneous recurrence are 2 and -3. What is the general solution?",
+      "options": [
+        "A*2^n+B*(-3)^n",
+        "(A+Bn)2^n",
+        "A*5^n+B",
+        "A*(-6)^n+B"
+      ],
+      "answer": [
+        "A*2^n+B*(-3)^n"
+      ],
+      "explanation": "Distinct characteristic roots r1 and r2 produce independent solutions r1^n and r2^n. The general solution is their linear combination."
+    },
+    {
+      "id": "em-rec-014",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A second-order homogeneous recurrence has repeated characteristic root r=3. Its general solution has which form?",
+      "options": [
+        "(A+Bn)3^n",
+        "A3^n+B",
+        "A3^n+B(-3)^n",
+        "(A+B3n)^n"
+      ],
+      "answer": [
+        "(A+Bn)3^n"
+      ],
+      "explanation": "A repeated characteristic root r contributes the independent solutions r^n and n*r^n, giving (A+Bn)3^n."
+    },
+    {
+      "id": "em-rec-015",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=6a_(n-1)-9a_(n-2), a_0=1,a_1=3, determine the sequence.",
+      "options": [
+        "3^n",
+        "(n+1)3^n/3",
+        "n3^n",
+        "(2n+1)3^(n-1)"
+      ],
+      "answer": [
+        "3^n"
+      ],
+      "explanation": "The repeated root is 3, so a_n=(A+Bn)3^n. The initial values give A=1 and 3(A+B)=3, hence B=0 and a_n=3^n."
+    },
+    {
+      "id": "em-rec-016",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+3^n, a_0=0, which form does a particular solution require?",
+      "options": [
+        "C*3^n",
+        "C*n*3^n",
+        "C*2^n",
+        "C*n*2^n"
+      ],
+      "answer": [
+        "C*3^n"
+      ],
+      "explanation": "The forcing term has base 3, which is not a characteristic root of the homogeneous equation r-2=0. Therefore a particular solution of the form C*3^n is appropriate."
+    },
+    {
+      "id": "em-rec-017",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence has homogeneous characteristic root 2 and forcing term 2^n. What trial form is needed for a particular solution?",
+      "options": [
+        "C*n*2^n",
+        "C*2^n",
+        "C*n^2*2^n",
+        "C*n"
+      ],
+      "answer": [
+        "C*n*2^n"
+      ],
+      "explanation": "Because 2 is already a simple characteristic root, the usual C*2^n trial overlaps with the homogeneous solution. Multiply by n to obtain an independent trial form."
+    },
+    {
+      "id": "em-rec-018",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve a_n=2a_(n-1)+1 with a_0=1. What is the asymptotic growth rate?",
+      "options": [
+        "Theta(2^n)",
+        "Theta(n)",
+        "Theta(1)",
+        "Theta(n*2^n)"
+      ],
+      "answer": [
+        "Theta(2^n)"
+      ],
+      "explanation": "The exact solution is 2^(n+1)-1. Its dominant term is exponential in n with base 2, so the growth is Theta(2^n)."
+    },
+    {
+      "id": "em-rec-019",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For T(n)=T(n-1)+n with T(0)=0, what is the asymptotic order of T(n)?",
+      "options": [
+        "Theta(n^2)",
+        "Theta(n)",
+        "Theta(2^n)",
+        "Theta(n log n)"
+      ],
+      "answer": [
+        "Theta(n^2)"
+      ],
+      "explanation": "Unrolling gives T(n)=1+2+...+n=n(n+1)/2, which is Theta(n^2)."
+    },
+    {
+      "id": "em-rec-020",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let T(n)=2T(n/2)+n for powers of two, with T(1)=1. What is T(n)?",
+      "options": [
+        "n log2(n)+n",
+        "n^2",
+        "2n-1",
+        "n log2(n)"
+      ],
+      "answer": [
+        "n log2(n)+n"
+      ],
+      "explanation": "At each of log2(n) levels, the total nonrecursive work is n. The leaves contribute n, so T(n)=n log2(n)+n."
+    },
+    {
+      "id": "em-rec-021",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For T(n)=T(n/2)+1, T(1)=1 and n a power of two, what is T(n)?",
+      "options": [
+        "log2(n)+1",
+        "n",
+        "2n-1",
+        "n/2"
+      ],
+      "answer": [
+        "log2(n)+1"
+      ],
+      "explanation": "Repeated halving reaches 1 after log2(n) reductions. Including the base call gives T(n)=log2(n)+1."
+    },
+    {
+      "id": "em-rec-022",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve T(n)=T(n-1)+2n with T(0)=0.",
+      "options": [
+        "n(n+1)",
+        "n^2",
+        "2^n-1",
+        "n(n-1)"
+      ],
+      "answer": [
+        "n(n+1)"
+      ],
+      "explanation": "Unrolling sums 2+4+...+2n=2*n(n+1)/2=n(n+1)."
+    },
+    {
+      "id": "em-rec-023",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For T(n)=T(n-1)+1 and T(0)=5, what is T(n)?",
+      "options": [
+        "n+5",
+        "5n",
+        "2^n+4",
+        "n-5"
+      ],
+      "answer": [
+        "n+5"
+      ],
+      "explanation": "Each increment adds one, so after n steps T(n)=T(0)+n=n+5."
+    },
+    {
+      "id": "em-rec-024",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence is a_n=2a_(n-1)-a_(n-2) with a_0=0,a_1=1. Find a_n.",
+      "options": [
+        "n",
+        "2^n-1",
+        "n^2",
+        "(-1)^n"
+      ],
+      "answer": [
+        "n"
+      ],
+      "explanation": "The characteristic polynomial is (r-1)^2, so a_n=A+Bn. The initial conditions give A=0 and B=1."
+    },
+    {
+      "id": "em-rec-025",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a_n=4a_(n-1)-4a_(n-2), a_0=1,a_1=4, what is a_n?",
+      "options": [
+        "(n+1)2^n",
+        "2^(n+1)",
+        "n2^n",
+        "4^n"
+      ],
+      "answer": [
+        "(n+1)2^n"
+      ],
+      "explanation": "The repeated root is 2, so a_n=(A+Bn)2^n. From a0=1, A=1; from a1=4, 2(A+B)=4, so B=1."
+    },
+    {
+      "id": "em-rec-026",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which recurrence is satisfied by a_n=3^n+2^n?",
+      "options": [
+        "a_n=5a_(n-1)-6a_(n-2)",
+        "a_n=6a_(n-1)-5a_(n-2)",
+        "a_n=3a_(n-1)+2a_(n-2)",
+        "a_n=5a_(n-1)-a_(n-2)"
+      ],
+      "answer": [
+        "a_n=5a_(n-1)-6a_(n-2)"
+      ],
+      "explanation": "The characteristic roots are 3 and 2, so the characteristic polynomial is (r-3)(r-2)=r^2-5r+6. Its recurrence is a_n=5a_(n-1)-6a_(n-2)."
+    },
+    {
+      "id": "em-rec-027",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which characteristic polynomial corresponds to a_n=7a_(n-1)-12a_(n-2)?",
+      "options": [
+        "r^2-7r+12",
+        "r^2+7r-12",
+        "r^2-12r+7",
+        "r^2+12r+7"
+      ],
+      "answer": [
+        "r^2-7r+12"
+      ],
+      "explanation": "Substitute a_n=r^n into the homogeneous recurrence and divide by r^(n-2), obtaining r^2-7r+12=0."
+    },
+    {
+      "id": "em-rec-028",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The characteristic roots are 1 and 4, and a_0=2,a_1=5. What is the solution?",
+      "options": [
+        "1+4^n",
+        "2*4^n",
+        "2+3*4^n",
+        "3+4^n"
+      ],
+      "answer": [
+        "1+4^n"
+      ],
+      "explanation": "Write a_n=A+B4^n. The initial conditions give A+B=2 and A+4B=5; subtracting yields B=1 and A=1."
+    },
+    {
+      "id": "em-rec-029",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Given a_n=2a_(n-1)+3a_(n-2), a_0=1,a_1=2, which characteristic roots govern the solution?",
+      "options": [
+        "3 and -1",
+        "2 and 3",
+        "1 and -3",
+        "-3 and 1"
+      ],
+      "answer": [
+        "3 and -1"
+      ],
+      "explanation": "The characteristic equation is r^2-2r-3=0=(r-3)(r+1), so the roots are 3 and -1."
+    },
+    {
+      "id": "em-rec-030",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+3a_(n-2), a_0=1,a_1=2, what is a_n?",
+      "options": [
+        "(3*3^n+(-1)^n)/4",
+        "(3^n+(-1)^n)/2",
+        "3^n-(-1)^n",
+        "(3^n-(-1)^n)/2"
+      ],
+      "answer": [
+        "(3*3^n+(-1)^n)/4"
+      ],
+      "explanation": "The solution is A*3^n+B*(-1)^n. From A+B=1 and 3A-B=2, we obtain A=3/4 and B=1/4."
+    },
+    {
+      "id": "em-rec-031",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=a_(n-1)+2^n for n>=1 and a_0=0. Find a_n.",
+      "options": [
+        "2^(n+1)-2",
+        "2^n-1",
+        "n2^n",
+        "2^(n+1)-1"
+      ],
+      "answer": [
+        "2^(n+1)-2"
+      ],
+      "explanation": "Unrolling gives a_n=2+4+...+2^n. The geometric sum is 2^(n+1)-2."
+    },
+    {
+      "id": "em-rec-032",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=a_(n-1)+n^2 and a_0=0, what is a_n?",
+      "options": [
+        "n(n+1)(2n+1)/6",
+        "n^2(n+1)/2",
+        "n(n+1)/2",
+        "n^3"
+      ],
+      "answer": [
+        "n(n+1)(2n+1)/6"
+      ],
+      "explanation": "Unrolling yields a_n=sum_(k=1)^n k^2, whose standard closed form is n(n+1)(2n+1)/6."
+    },
+    {
+      "id": "em-rec-033",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=2a_(n-1)+n with a_0=0. Which value is a_3?",
+      "options": [
+        "11",
+        "9",
+        "13",
+        "15"
+      ],
+      "answer": [
+        "11"
+      ],
+      "explanation": "Compute a1=1, a2=2*1+2=4, and a3=2*4+3=11."
+    },
+    {
+      "id": "em-rec-034",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=3a_(n-1)+2 with a_0=1, find a_2.",
+      "options": [
+        "17",
+        "15",
+        "13",
+        "23"
+      ],
+      "answer": [
+        "17"
+      ],
+      "explanation": "The recurrence gives a1=3*1+2=5 and a2=3*5+2=17."
+    },
+    {
+      "id": "em-rec-035",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sequence is defined by a_0=0,a_1=1 and a_n=3a_(n-1)-2a_(n-2). What is a_4?",
+      "options": [
+        "15",
+        "8",
+        "16",
+        "12"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "The recurrence gives a2=3, a3=7, and a4=3*7-2*3=15."
+    },
+    {
+      "id": "em-rec-036",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A sequence satisfies a_0=1,a_1=3 and a_n=4a_(n-1)-4a_(n-2). What is a_3?",
+      "options": [
+        "20",
+        "24",
+        "16",
+        "12"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "Compute a2=4*3-4*1=8, then a3=4*8-4*3=20. The recurrence uses the two preceding terms at each step."
+    },
+    {
+      "id": "em-rec-037",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+a_(n-2), with a_0=0,a_1=1, what is a_4?",
+      "options": [
+        "12",
+        "8",
+        "10",
+        "16"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "The terms are a2=2, a3=5, and a4=2*5+2=12."
+    },
+    {
+      "id": "em-rec-038",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=a_(n-1)+a_(n-2) with a_0=1,a_1=1. What is a_6?",
+      "options": [
+        "13",
+        "8",
+        "21",
+        "12"
+      ],
+      "answer": [
+        "13"
+      ],
+      "explanation": "Successive terms are 1,1,2,3,5,8,13. Thus a6=13."
+    },
+    {
+      "id": "em-rec-039",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function of the sequence a_n=1 for all n>=0?",
+      "options": [
+        "1/(1-x)",
+        "1/(1+x)",
+        "x/(1-x)",
+        "1+x"
+      ],
+      "answer": [
+        "1/(1-x)"
+      ],
+      "explanation": "The generating function is sum_(n>=0)x^n, the geometric series 1/(1-x) for |x|<1."
+    },
+    {
+      "id": "em-rec-040",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for a_n=2^n, n>=0?",
+      "options": [
+        "1/(1-2x)",
+        "1/(1-x)^2",
+        "2/(1-x)",
+        "1/(1+2x)"
+      ],
+      "answer": [
+        "1/(1-2x)"
+      ],
+      "explanation": "The series sum_(n>=0)(2x)^n is geometric, so its generating function is 1/(1-2x)."
+    },
+    {
+      "id": "em-rec-041",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for a_n=n, n>=0?",
+      "options": [
+        "x/(1-x)^2",
+        "1/(1-x)^2",
+        "x/(1-x)",
+        "1/(1-x)"
+      ],
+      "answer": [
+        "x/(1-x)^2"
+      ],
+      "explanation": "Differentiating 1/(1-x)=sum x^n gives 1/(1-x)^2=sum n*x^(n-1). Multiplying by x yields sum n*x^n."
+    },
+    {
+      "id": "em-rec-042",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for a_n=n+1, n>=0?",
+      "options": [
+        "1/(1-x)^2",
+        "x/(1-x)^2",
+        "1/(1-x)",
+        "(1+x)/(1-x)"
+      ],
+      "answer": [
+        "1/(1-x)^2"
+      ],
+      "explanation": "The coefficient of x^n in (1-x)^(-2) is n+1, so this is the required generating function."
+    },
+    {
+      "id": "em-rec-043",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for a_n=1 when n is even and 0 when n is odd?",
+      "options": [
+        "1/(1-x^2)",
+        "1/(1-x)",
+        "1/(1+x)",
+        "1/(1-x^2)^2"
+      ],
+      "answer": [
+        "1/(1-x^2)"
+      ],
+      "explanation": "The nonzero terms occur at powers 0,2,4,..., so the series is 1+x^2+x^4+...=1/(1-x^2)."
+    },
+    {
+      "id": "em-rec-044",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function of the sequence 0,1,0,1,0,1,...?",
+      "options": [
+        "x/(1-x^2)",
+        "1/(1-x^2)",
+        "x/(1-x)",
+        "1/(1+x)"
+      ],
+      "answer": [
+        "x/(1-x^2)"
+      ],
+      "explanation": "The ones occur at odd indices, giving x+x^3+x^5+...=x/(1-x^2)."
+    },
+    {
+      "id": "em-rec-045",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A(x)=1/(1-x)^2, what is the coefficient of x^7 in A(x)?",
+      "options": [
+        "8",
+        "7",
+        "28",
+        "36"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "The coefficient of x^n in (1-x)^(-2) is n+1. At n=7 the coefficient is 8."
+    },
+    {
+      "id": "em-rec-046",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^5 in 1/(1-3x)?",
+      "options": [
+        "243",
+        "81",
+        "15",
+        "3^6"
+      ],
+      "answer": [
+        "243"
+      ],
+      "explanation": "Expand as sum_(n>=0)3^n x^n. The coefficient at x^5 is 3^5=243."
+    },
+    {
+      "id": "em-rec-047",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^4 in 1/(1-x)^3?",
+      "options": [
+        "15",
+        "10",
+        "20",
+        "35"
+      ],
+      "answer": [
+        "15"
+      ],
+      "explanation": "The coefficient of x^n in (1-x)^(-3) is C(n+2,2). At n=4 this is C(6,2)=15."
+    },
+    {
+      "id": "em-rec-048",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The generating function A(x) satisfies A(x)=1+xA(x). What is A(x)?",
+      "options": [
+        "1/(1-x)",
+        "1/(1+x)",
+        "x/(1-x)",
+        "1+x"
+      ],
+      "answer": [
+        "1/(1-x)"
+      ],
+      "explanation": "Rearrange A-xA=1 to get A(1-x)=1, hence A=1/(1-x)."
+    },
+    {
+      "id": "em-rec-049",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A(x)=1/(1-2x), which recurrence and initial condition does its coefficient sequence satisfy?",
+      "options": [
+        "a_n=2a_(n-1), a_0=1",
+        "a_n=a_(n-1)+2, a_0=1",
+        "a_n=2^n+1, a_0=0",
+        "a_n=2a_(n-1)+1, a_0=0"
+      ],
+      "answer": [
+        "a_n=2a_(n-1), a_0=1"
+      ],
+      "explanation": "Expanding gives A(x)=sum 2^n x^n. The coefficients start at a0=1 and satisfy a_n=2a_(n-1)."
+    },
+    {
+      "id": "em-rec-050",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=a_(n-1)+1 with a_0=0, what equation does A(x)=sum_(n>=0)a_n x^n satisfy?",
+      "options": [
+        "A(x)=xA(x)+x/(1-x)",
+        "A(x)=xA(x)+1/(1-x)",
+        "A(x)=x/(1-x)",
+        "(1-x)A(x)=1"
+      ],
+      "answer": [
+        "A(x)=xA(x)+x/(1-x)"
+      ],
+      "explanation": "For n>=1, a_n=a_(n-1)+1. Summing gives A-a0=xA+x/(1-x); since a0=0, A=xA+x/(1-x)."
+    },
+    {
+      "id": "em-rec-051",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The characteristic equation of a recurrence is r^2-5r+6=0. Which general solution follows?",
+      "options": [
+        "A*2^n+B*3^n",
+        "A*6^n+B",
+        "A*5^n+B",
+        " (A+Bn)2^n"
+      ],
+      "answer": [
+        "A*2^n+B*3^n"
+      ],
+      "explanation": "The characteristic roots are 2 and 3, distinct, so the homogeneous solution is A*2^n+B*3^n."
+    },
+    {
+      "id": "em-rec-052",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the characteristic polynomial for a_n=4a_(n-1)-3a_(n-2)?",
+      "options": [
+        "r^2-4r+3",
+        "r^2+4r-3",
+        "r^2-3r+4",
+        "r^2+3r-4"
+      ],
+      "answer": [
+        "r^2-4r+3"
+      ],
+      "explanation": "Substituting a_n=r^n and dividing by r^(n-2) gives r^2-4r+3=0."
+    },
+    {
+      "id": "em-rec-053",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence has characteristic polynomial (r-1)(r-4). Its general homogeneous solution is:",
+      "options": [
+        "A+B*4^n",
+        "A*1^n+B*n",
+        "A*4^n+B*4^n",
+        "A*4^n+B"
+      ],
+      "answer": [
+        "A+B*4^n"
+      ],
+      "explanation": "The roots 1 and 4 are distinct. Their powers yield A*1^n+B*4^n, equivalently A+B*4^n."
+    },
+    {
+      "id": "em-rec-054",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=5a_(n-1)-6a_(n-2), a_0=0,a_1=1, find a_n.",
+      "options": [
+        "3^n-2^n",
+        "2^n-3^n",
+        "3^n+2^n",
+        "n*3^n"
+      ],
+      "answer": [
+        "3^n-2^n"
+      ],
+      "explanation": "The roots are 2 and 3, so a_n=A2^n+B3^n. The initial values give A=-1,B=1, hence 3^n-2^n."
+    },
+    {
+      "id": "em-rec-055",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+3a_(n-2), a_0=1,a_1=2, find a_3.",
+      "options": [
+        "20",
+        "17",
+        "14",
+        "23"
+      ],
+      "answer": [
+        "20"
+      ],
+      "explanation": "Compute a2=2*2+3*1=7 and a3=2*7+3*2=20. Each term follows directly by substituting the previous two values."
+    },
+    {
+      "id": "em-rec-056",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=3a_(n-1)-2a_(n-2), a_0=2,a_1=3. Determine a_n.",
+      "options": [
+        "2^n+1",
+        "2^n",
+        "2^n+2",
+        "3^n-1"
+      ],
+      "answer": [
+        "2^n+1"
+      ],
+      "explanation": "The characteristic roots are 1 and 2, so a_n=A+B2^n. Initial values A+B=2 and A+2B=3 yield A=B=1."
+    },
+    {
+      "id": "em-rec-057",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=4a_(n-1)-4a_(n-2), a_0=2,a_1=4, what is a_n?",
+      "options": [
+        "2^(n+1)",
+        "(n+2)2^n",
+        "n2^n",
+        "4^n"
+      ],
+      "answer": [
+        "2^(n+1)"
+      ],
+      "explanation": "The root 2 is repeated. Write (A+Bn)2^n; a0=2 gives A=2 and a1=4 gives B=0, so a_n=2^(n+1)."
+    },
+    {
+      "id": "em-rec-058",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A homogeneous recurrence has repeated root -2 and order two. Which solution form is general?",
+      "options": [
+        "(A+Bn)(-2)^n",
+        "A*(-2)^n+B",
+        "A*(-2)^n+B*2^n",
+        "A*n^2*(-2)^n"
+      ],
+      "answer": [
+        "(A+Bn)(-2)^n"
+      ],
+      "explanation": "For a double characteristic root r=-2, the independent solutions are (-2)^n and n(-2)^n."
+    },
+    {
+      "id": "em-rec-059",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)-a_(n-2), a_0=3,a_1=5, find a_n.",
+      "options": [
+        "3+2n",
+        "3*2^n",
+        "5n",
+        "2n+1"
+      ],
+      "answer": [
+        "3+2n"
+      ],
+      "explanation": "The characteristic root is 1 with multiplicity two, giving a_n=A+Bn. The initial values determine A=3 and B=2."
+    },
+    {
+      "id": "em-rec-060",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve a_n=6a_(n-1)-9a_(n-2) with a_0=2 and a_1=3.",
+      "options": [
+        "(2-n)3^n",
+        "2*3^n",
+        " (n+2)3^n",
+        "n*3^n"
+      ],
+      "answer": [
+        "(2-n)3^n"
+      ],
+      "explanation": "The root 3 is repeated, so a_n=(A+Bn)3^n. Here A=2; 3(A+B)=3 implies B=-1."
+    },
+    {
+      "id": "em-rec-061",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+1 with a_0=0, what is the generating function A(x)?",
+      "options": [
+        "x/((1-x)(1-2x))",
+        "1/(1-2x)",
+        "x/(1-2x)",
+        "1/(1-x)^2"
+      ],
+      "answer": [
+        "x/((1-x)(1-2x))"
+      ],
+      "explanation": "From a_n=2a_(n-1)+1, A-a0=2xA+x/(1-x). Since a0=0, solve (1-2x)A=x/(1-x)."
+    },
+    {
+      "id": "em-rec-062",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A(x)=x/(1-2x), what sequence does it generate?",
+      "options": [
+        "0,1,2,4,8,...",
+        "1,2,4,8,...",
+        "0,2,4,6,...",
+        "1,1,2,3,..."
+      ],
+      "answer": [
+        "0,1,2,4,8,..."
+      ],
+      "explanation": "Expand x/(1-2x)=x+2x^2+4x^3+...; the constant coefficient is zero, followed by powers of two."
+    },
+    {
+      "id": "em-rec-063",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for the sequence 1,0,1,0,1,0,...?",
+      "options": [
+        "1/(1-x^2)",
+        "x/(1-x^2)",
+        "1/(1-x)",
+        "1/(1+x)"
+      ],
+      "answer": [
+        "1/(1-x^2)"
+      ],
+      "explanation": "The nonzero terms occur at even powers, so the series is 1+x^2+x^4+...=1/(1-x^2)."
+    },
+    {
+      "id": "em-rec-064",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for a_n=3^n+2^n?",
+      "options": [
+        "1/(1-3x)+1/(1-2x)",
+        "1/(1-5x)",
+        "1/(1-6x)",
+        "2/(1-3x)"
+      ],
+      "answer": [
+        "1/(1-3x)+1/(1-2x)"
+      ],
+      "explanation": "Linearity gives the sum of the geometric generating functions for 3^n and 2^n."
+    },
+    {
+      "id": "em-rec-065",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^4 in x/(1-x)^2?",
+      "options": [
+        "4",
+        "5",
+        "10",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Since x/(1-x)^2=sum_(n>=1)n*x^n, the coefficient at x^4 is 4."
+    },
+    {
+      "id": "em-rec-066",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For nonnegative integer n, what is the coefficient of x^n in 1/(1-x)^4?",
+      "options": [
+        "C(n+3,3)",
+        "C(n+2,2)",
+        "n+1",
+        "4^n"
+      ],
+      "answer": [
+        "C(n+3,3)"
+      ],
+      "explanation": "The generalized binomial expansion gives (1-x)^(-4)=sum C(n+3,3)x^n, so this coefficient is C(n+3,3)."
+    },
+    {
+      "id": "em-rec-067",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^6 in 1/(1-x^2)?",
+      "options": [
+        "1",
+        "0",
+        "6",
+        "2"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The series 1/(1-x^2)=1+x^2+x^4+x^6+... has coefficient 1 at every even power."
+    },
+    {
+      "id": "em-rec-068",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the coefficient of x^7 in x^2/(1-x)^3.",
+      "options": [
+        "21",
+        "15",
+        "28",
+        "10"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "The coefficient is that of x^5 in (1-x)^(-3), which is C(7,2)=21."
+    },
+    {
+      "id": "em-rec-069",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^4 in 1/((1-x)(1-2x))?",
+      "options": [
+        "31",
+        "15",
+        "16",
+        "32"
+      ],
+      "answer": [
+        "31"
+      ],
+      "explanation": "The coefficient is sum_(j=0)^4 2^j=1+2+4+8+16=31 by multiplying the two geometric series."
+    },
+    {
+      "id": "em-rec-070",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A(x)=1/(1-x)^2, what recurrence do its coefficients satisfy?",
+      "options": [
+        "a_n=a_(n-1)+1 with a_0=1",
+        "a_n=2a_(n-1)",
+        "a_n=a_(n-1)+n",
+        "a_n=n*a_(n-1)"
+      ],
+      "answer": [
+        "a_n=a_(n-1)+1 with a_0=1"
+      ],
+      "explanation": "The coefficients are a_n=n+1. They start at 1 and increase by one at each index."
+    },
+    {
+      "id": "em-rec-071",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A_n counts binary strings of length n with no consecutive 1s. Which recurrence and initial values are correct?",
+      "options": [
+        "A_n=A_(n-1)+A_(n-2), A_0=1,A_1=2",
+        "A_n=2A_(n-1), A_0=1,A_1=2",
+        "A_n=A_(n-1)+1, A_0=0,A_1=1",
+        "A_n=A_(n-1)-A_(n-2), A_0=1,A_1=2"
+      ],
+      "answer": [
+        "A_n=A_(n-1)+A_(n-2), A_0=1,A_1=2"
+      ],
+      "explanation": "Strings ending in 0 come from any valid length n-1 string; those ending in 1 must end in 01 and come from length n-2. This gives the stated Fibonacci recurrence."
+    },
+    {
+      "id": "em-rec-072",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let b_n count ways to climb n stairs using steps of 1 or 2, with b_0=b_1=1. Which recurrence holds for n>=2?",
+      "options": [
+        "b_n=b_(n-1)+b_(n-2)",
+        "b_n=2b_(n-1)",
+        "b_n=b_(n-1)+1",
+        "b_n=2b_(n-2)"
+      ],
+      "answer": [
+        "b_n=b_(n-1)+b_(n-2)"
+      ],
+      "explanation": "A path to stair n ends with either a 1-step from n-1 or a 2-step from n-2. The two disjoint cases give the recurrence."
+    },
+    {
+      "id": "em-rec-073",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A tiling of a 2 by n board uses 2 by 1 dominoes. If t_0=1,t_1=1, which recurrence counts tilings?",
+      "options": [
+        "t_n=t_(n-1)+t_(n-2)",
+        "t_n=2t_(n-1)",
+        "t_n=t_(n-1)+1",
+        "t_n=2t_(n-2)"
+      ],
+      "answer": [
+        "t_n=t_(n-1)+t_(n-2)"
+      ],
+      "explanation": "A tiling either has a vertical domino at the left, leaving a 2 by n-1 board, or two horizontal dominoes, leaving a 2 by n-2 board."
+    },
+    {
+      "id": "em-rec-074",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the recurrence a_n=a_(n-1)+a_(n-2), with a_0=0,a_1=1, what is the generating function?",
+      "options": [
+        "x/(1-x-x^2)",
+        "1/(1-x-x^2)",
+        "x/(1+x+x^2)",
+        "1/(1-x)^2"
+      ],
+      "answer": [
+        "x/(1-x-x^2)"
+      ],
+      "explanation": "Summing the recurrence gives A(x)-x=xA(x)+x^2A(x), so A(x)=x/(1-x-x^2)."
+    },
+    {
+      "id": "em-rec-075",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The sequence has generating function A(x)=1/(1-x-x^2). What are its first four coefficients starting at a_0?",
+      "options": [
+        "1,1,2,3",
+        "0,1,1,2",
+        "1,2,3,5",
+        "1,1,1,1"
+      ],
+      "answer": [
+        "1,1,2,3"
+      ],
+      "explanation": "Expand using the recurrence a_n=a_(n-1)+a_(n-2), with a0=1 and a1=1. The first terms are 1,1,2,3."
+    },
+    {
+      "id": "em-rec-076",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+1, a_0=0, what is the coefficient sequence of A(x)?",
+      "options": [
+        "0,1,3,7,15,...",
+        "1,2,4,8,16,...",
+        "0,1,2,3,4,...",
+        "1,3,7,15,..."
+      ],
+      "answer": [
+        "0,1,3,7,15,..."
+      ],
+      "explanation": "The recurrence yields a1=1,a2=3,a3=7,a4=15, and A(x)=x/((1-x)(1-2x))."
+    },
+    {
+      "id": "em-rec-077",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the generating function for the sequence a_n=n^2, n>=0?",
+      "options": [
+        "x(1+x)/(1-x)^3",
+        "x/(1-x)^2",
+        "1/(1-x)^3",
+        "x^2/(1-x)^3"
+      ],
+      "answer": [
+        "x(1+x)/(1-x)^3"
+      ],
+      "explanation": "The standard series is sum n^2*x^n=x(1+x)/(1-x)^3, obtained by differentiating the geometric series twice."
+    },
+    {
+      "id": "em-rec-078",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the generating function for a_n=1+2+...+n, with a_0=0?",
+      "options": [
+        "x/(1-x)^3",
+        "x/(1-x)^2",
+        "1/(1-x)^3",
+        "x^2/(1-x)^2"
+      ],
+      "answer": [
+        "x/(1-x)^3"
+      ],
+      "explanation": "Since a_n=n(n+1)/2, its ordinary generating function is x/(1-x)^3. This also follows by summing n*x^n and accounting for cumulative sums."
+    },
+    {
+      "id": "em-rec-079",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative integer solutions satisfy x1+x2+x3=n, as represented by a generating function?",
+      "options": [
+        "Coefficient of x^n in 1/(1-x)^3",
+        "Coefficient of x^n in 1/(1-x)^2",
+        "Coefficient of x^n in (1+x)^3",
+        "Coefficient of x^n in 1/(1-x^3)"
+      ],
+      "answer": [
+        "Coefficient of x^n in 1/(1-x)^3"
+      ],
+      "explanation": "Each variable contributes 1+x+x^2+...=1/(1-x). Multiplying for three independent variables gives 1/(1-x)^3; its x^n coefficient counts the solutions."
+    },
+    {
+      "id": "em-rec-080",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^8 in x^3/(1-x)^4?",
+      "options": [
+        "56",
+        "35",
+        "20",
+        "15"
+      ],
+      "answer": [
+        "56"
+      ],
+      "explanation": "The coefficient equals the coefficient of x^5 in (1-x)^(-4), which is C(8,3)=56."
+    },
+    {
+      "id": "em-rec-081",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the coefficient of x^3 y^2 in (x+y)^5.",
+      "options": [
+        "10",
+        "20",
+        "5",
+        "30"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "The binomial coefficient is C(5,2)=C(5,3)=10, selecting which factors contribute y (or x)."
+    },
+    {
+      "id": "em-rec-082",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence is a_n=2a_(n-1)+3 with a_0=1. Which generating function results?",
+      "options": [
+        "(1+2x)/((1-x)(1-2x))",
+        "1/(1-2x)",
+        "1/(1-x)^2",
+        "x/((1-x)(1-2x))"
+      ],
+      "answer": [
+        "(1+2x)/((1-x)(1-2x))"
+      ],
+      "explanation": "A-a0=2xA+3x/(1-x). With a0=1, solving gives A=(1+2x)/((1-x)(1-2x))."
+    },
+    {
+      "id": "em-rec-083",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve T(n)=3T(n/2)+n for n a power of two, T(1)=1. What asymptotic order follows?",
+      "options": [
+        "Theta(n^(log2 3))",
+        "Theta(n log n)",
+        "Theta(n^2)",
+        "Theta(3^n)"
+      ],
+      "answer": [
+        "Theta(n^(log2 3))"
+      ],
+      "explanation": "Master theorem applies with a=3,b=2 and f(n)=n. Since n^(log2 3) grows faster than n, T(n)=Theta(n^(log2 3))."
+    },
+    {
+      "id": "em-rec-084",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For T(n)=2T(n/2)+n^2, what is the asymptotic solution?",
+      "options": [
+        "Theta(n^2)",
+        "Theta(n log n)",
+        "Theta(n)",
+        "Theta(n^2 log n)"
+      ],
+      "answer": [
+        "Theta(n^2)"
+      ],
+      "explanation": "Here a=2,b=2, so n^(log_b a)=n. The additive term n^2 is polynomially larger and satisfies the regularity condition, giving Theta(n^2)."
+    },
+    {
+      "id": "em-rec-085",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Solve T(n)=4T(n/2)+n for powers of two, up to asymptotic order.",
+      "options": [
+        "Theta(n^2)",
+        "Theta(n log n)",
+        "Theta(n)",
+        "Theta(n^3)"
+      ],
+      "answer": [
+        "Theta(n^2)"
+      ],
+      "explanation": "The Master theorem has n^(log2 4)=n^2, which dominates f(n)=n. Thus T(n)=Theta(n^2)."
+    },
+    {
+      "id": "em-rec-086",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For T(n)=T(n-1)+n^2 with T(0)=0, what is the order of growth?",
+      "options": [
+        "Theta(n^3)",
+        "Theta(n^2)",
+        "Theta(2^n)",
+        "Theta(n log n)"
+      ],
+      "answer": [
+        "Theta(n^3)"
+      ],
+      "explanation": "Unrolling yields sum of squares 1^2+...+n^2=n(n+1)(2n+1)/6, whose dominant term is n^3/3."
+    },
+    {
+      "id": "em-rec-087",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A divide recurrence is T(n)=2T(n/2)+1 with T(1)=1. What is T(n) for n=2^k?",
+      "options": [
+        "2n-1",
+        "n log2 n",
+        "n",
+        "log2 n+1"
+      ],
+      "answer": [
+        "2n-1"
+      ],
+      "explanation": "At each level the recurrence creates two subproblems; equivalently the full binary recursion tree has n leaves and n-1 internal nodes. Each node costs 1, so T=2n-1."
+    },
+    {
+      "id": "em-rec-088",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For T(n)=T(n/2)+n and T(1)=1, n a power of two, what is T(n)?",
+      "options": [
+        "2n-1",
+        "n log2 n",
+        "n+log2 n",
+        "n^2"
+      ],
+      "answer": [
+        "2n-1"
+      ],
+      "explanation": "Unroll the work as n+n/2+n/4+...+1, a geometric sum equal to 2n-1."
+    },
+    {
+      "id": "em-rec-089",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the order of the sequence defined by a_n=3a_(n-1)-2a_(n-2)?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "Depends on initial conditions"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The recurrence refers to the two previous terms, so it is a second-order recurrence, independent of the chosen initial values."
+    },
+    {
+      "id": "em-rec-090",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which initial values are generally needed to determine a unique sequence for a second-order recurrence?",
+      "options": [
+        "Two consecutive initial terms",
+        "One initial term",
+        "Three initial terms",
+        "No initial terms"
+      ],
+      "answer": [
+        "Two consecutive initial terms"
+      ],
+      "explanation": "A second-order recurrence determines each later term from the two preceding terms, so two consecutive starting values determine the sequence."
+    },
+    {
+      "id": "em-rec-091",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If the characteristic roots are complex conjugates rho*e^(+/-i theta), what real-form solution is used?",
+      "options": [
+        "rho^n(A cos(n theta)+B sin(n theta))",
+        "A*rho^n+B*n^rho",
+        "A cos(theta)+B sin(theta)",
+        "(A+Bn)*rho^n"
+      ],
+      "answer": [
+        "rho^n(A cos(n theta)+B sin(n theta))"
+      ],
+      "explanation": "Conjugate roots rho e^(+/-i theta) combine into real solutions rho^n cos(n theta) and rho^n sin(n theta)."
+    },
+    {
+      "id": "em-rec-092",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For characteristic roots 2 and 1/2, which term dominates asymptotically unless its coefficient is zero?",
+      "options": [
+        "2^n",
+        "(1/2)^n",
+        "Both equally",
+        "A constant term"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "The magnitude of 2^n grows exponentially while (1/2)^n decays. A nonzero coefficient of 2^n therefore determines the asymptotic behavior."
+    },
+    {
+      "id": "em-rec-093",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A homogeneous recurrence has roots 1 (multiplicity 3). What is the general term?",
+      "options": [
+        "A+Bn+Cn^2",
+        "(A+Bn)1^n",
+        "A*3^n+B",
+        "A*n^3"
+      ],
+      "answer": [
+        "A+Bn+Cn^2"
+      ],
+      "explanation": "A root r with multiplicity m contributes r^n times a polynomial in n of degree m-1. For r=1,m=3 this is quadratic."
+    },
+    {
+      "id": "em-rec-094",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence has characteristic roots 2 with multiplicity 2 and -1 with multiplicity 1. What is its general solution?",
+      "options": [
+        "(A+Bn)2^n+C(-1)^n",
+        "A2^n+B(-1)^n",
+        "(A+Bn+C n^2)2^n",
+        "A2^n+B n(-1)^n"
+      ],
+      "answer": [
+        "(A+Bn)2^n+C(-1)^n"
+      ],
+      "explanation": "A double root 2 contributes (A+Bn)2^n; the distinct simple root -1 contributes C(-1)^n."
+    },
+    {
+      "id": "em-rec-095",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+2^n, why does a particular solution use n*2^n?",
+      "options": [
+        "The forcing base 2 is a characteristic root",
+        "The recurrence is second order",
+        "The forcing is polynomial",
+        "The root 2 is repeated"
+      ],
+      "answer": [
+        "The forcing base 2 is a characteristic root"
+      ],
+      "explanation": "The homogeneous recurrence has characteristic root 2. Multiplying the usual exponential trial by n avoids overlap with the homogeneous solution."
+    },
+    {
+      "id": "em-rec-096",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=a_(n-1)+n with a_0=0, what polynomial degree should be tried for a particular solution?",
+      "options": [
+        "Degree 2",
+        "Degree 1",
+        "Degree 0",
+        "Degree 3"
+      ],
+      "answer": [
+        "Degree 2"
+      ],
+      "explanation": "The homogeneous root is 1 and the forcing polynomial n has degree one. Resonance with root 1 raises the polynomial trial degree by one, so use a quadratic."
+    },
+    {
+      "id": "em-rec-097",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The recurrence a_n-a_(n-1)=1 has a_0=0. What is the ordinary generating function?",
+      "options": [
+        "x/(1-x)^2",
+        "1/(1-x)^2",
+        "x/(1-x)",
+        "1/(1-x)"
+      ],
+      "answer": [
+        "x/(1-x)^2"
+      ],
+      "explanation": "The sequence is a_n=n. Its generating function is sum n*x^n=x/(1-x)^2."
+    },
+    {
+      "id": "em-rec-098",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for the sequence 1,2,3,4,... with coefficient of x^0 equal to 1?",
+      "options": [
+        "1/(1-x)^2",
+        "x/(1-x)^2",
+        "1/(1-x)",
+        "(1+x)/(1-x)"
+      ],
+      "answer": [
+        "1/(1-x)^2"
+      ],
+      "explanation": "The coefficient sequence of (1-x)^(-2) is 1,2,3,..., so this is its ordinary generating function."
+    },
+    {
+      "id": "em-rec-099",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If A(x)=1/(1-x)^2 and B(x)=1/(1-x), what is the coefficient of x^n in A(x)B(x)?",
+      "options": [
+        "C(n+2,2)",
+        "n+1",
+        "2n+1",
+        "2^n"
+      ],
+      "answer": [
+        "C(n+2,2)"
+      ],
+      "explanation": "The product is (1-x)^(-3), whose x^n coefficient is C(n+2,2). Equivalently, convolve coefficients 1+2+...+(n+1)."
+    },
+    {
+      "id": "em-rec-100",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^n in x^k/(1-x) for n>=k?",
+      "options": [
+        "1",
+        "n-k+1",
+        "C(n,k)",
+        "k"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The expansion is x^k(1+x+x^2+...), so every coefficient at degree n>=k is one."
+    },
+    {
+      "id": "em-rec-101",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^n in x^k/(1-x)^2 for n>=k?",
+      "options": [
+        "n-k+1",
+        "1",
+        "C(n,k)",
+        "n+1"
+      ],
+      "answer": [
+        "n-k+1"
+      ],
+      "explanation": "The coefficient is that of x^(n-k) in (1-x)^(-2), which is (n-k)+1."
+    },
+    {
+      "id": "em-rec-102",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many nonnegative solutions to x+y+z=6 have x>=1, y>=2?",
+      "options": [
+        "10",
+        "15",
+        "21",
+        "28"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "Set u=x-1 and v=y-2. Then u+v+z=3; stars and bars gives C(5,2)=10."
+    },
+    {
+      "id": "em-rec-103",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A generating function is A(x)=(1+x)/(1-x)^2. What is its coefficient of x^n for n>=1?",
+      "options": [
+        "2n+1",
+        "n+1",
+        "2n",
+        "n"
+      ],
+      "answer": [
+        "2n+1"
+      ],
+      "explanation": "The coefficient is (n+1)+n: the first term from (1-x)^(-2) and the second from x(1-x)^(-2). Thus it is 2n+1."
+    },
+    {
+      "id": "em-rec-104",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the coefficient of x^5 in (1+x+x^2+...)^3?",
+      "options": [
+        "21",
+        "15",
+        "28",
+        "10"
+      ],
+      "answer": [
+        "21"
+      ],
+      "explanation": "The expression is (1-x)^(-3). Its x^5 coefficient is C(7,2)=21, counting nonnegative triples summing to five."
+    },
+    {
+      "id": "em-rec-105",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 9 identical objects be distributed into 4 distinct boxes?",
+      "options": [
+        "C(12,3)",
+        "C(9,4)",
+        "4^9",
+        "C(8,3)"
+      ],
+      "answer": [
+        "C(12,3)"
+      ],
+      "explanation": "The box counts are nonnegative integers summing to nine. Stars and bars gives C(9+4-1,3)=C(12,3)."
+    },
+    {
+      "id": "em-rec-106",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways to distribute 9 identical objects into 4 distinct boxes with each box nonempty?",
+      "options": [
+        "C(8,3)",
+        "C(12,3)",
+        "C(9,3)",
+        "4^9"
+      ],
+      "answer": [
+        "C(8,3)"
+      ],
+      "explanation": "Subtract one per box, leaving five objects for four nonnegative counts. The count is C(5+4-1,3)=C(8,3)."
+    },
+    {
+      "id": "em-rec-107",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence counts strings over {0,1} with no adjacent 1s, and uses a_n=a_(n-1)+a_(n-2). What is its characteristic equation?",
+      "options": [
+        "r^2-r-1=0",
+        "r^2+r-1=0",
+        "r^2-2r-1=0",
+        "r^2-1=0"
+      ],
+      "answer": [
+        "r^2-r-1=0"
+      ],
+      "explanation": "Substituting a_n=r^n into the recurrence yields r^n=r^(n-1)+r^(n-2), hence r^2-r-1=0."
+    },
+    {
+      "id": "em-rec-108",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the ordinary generating function for the number of ways to choose any number of objects from a single type, with unlimited repetition?",
+      "options": [
+        "1/(1-x)",
+        "1+x",
+        "1/(1-x)^2",
+        "x/(1-x)"
+      ],
+      "answer": [
+        "1/(1-x)"
+      ],
+      "explanation": "There is one way to choose k copies for each k>=0, so the generating function is 1+x+x^2+...=1/(1-x)."
+    },
+    {
+      "id": "em-rec-109",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many ways can 5 identical objects be chosen from 3 types if each type may be selected any number of times?",
+      "options": [
+        "C(7,2)",
+        "3^5",
+        "C(5,3)",
+        "C(8,3)"
+      ],
+      "answer": [
+        "C(7,2)"
+      ],
+      "explanation": "The counts for the three types are nonnegative and sum to five. Stars and bars gives C(5+3-1,2)=C(7,2)."
+    },
+    {
+      "id": "em-rec-110",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A recurrence is a_n=2a_(n-1)+a_(n-2), a_0=1,a_1=1. What is a_3?",
+      "options": [
+        "7",
+        "5",
+        "8",
+        "6"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Compute a2=2*1+1=3 and a3=2*3+1=7. Applying the recurrence successively gives the requested third-index term."
+    },
+    {
+      "id": "em-rec-111",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=3a_(n-1)-2a_(n-2), a_0=1,a_1=0, find a_3.",
+      "options": [
+        "-6",
+        "-4",
+        "-2",
+        "8"
+      ],
+      "answer": [
+        "-6"
+      ],
+      "explanation": "Compute a2=3*0-2*1=-2 and a3=3*(-2)-2*0=-6."
+    },
+    {
+      "id": "em-rec-112",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let a_n=2a_(n-1)-a_(n-2), a_0=1,a_1=4. Find a_5.",
+      "options": [
+        "16",
+        "13",
+        "19",
+        "25"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "The repeated root is 1, giving an arithmetic sequence with common difference 3. Thus a_n=1+3n and a5=16."
+    },
+    {
+      "id": "em-rec-113",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=5a_(n-1)-6a_(n-2), a_0=1,a_1=4, determine a_3.",
+      "options": [
+        "46",
+        "34",
+        "28",
+        "22"
+      ],
+      "answer": [
+        "46"
+      ],
+      "explanation": "Compute a2=5*4-6*1=14 and a3=5*14-6*4=46."
+    },
+    {
+      "id": "em-rec-114",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a_n=2a_(n-1)+1, a_0=2, what is a_4?",
+      "options": [
+        "47",
+        "31",
+        "63",
+        "32"
+      ],
+      "answer": [
+        "47"
+      ],
+      "explanation": "The closed form is a_n=3*2^n-1: shift b_n=a_n+1 to get b_n=2b_(n-1), b0=3. Hence a4=48-1=47."
+    }
+  ]
+}
