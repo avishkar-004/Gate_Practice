@@ -718,7 +718,7 @@
       "id": "db-er-046",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "What does min-max (0,1) mean for an entity?s participation?",
+      "prompt": "What does min-max (0,1) mean for an entity's participation?",
       "options": [
         "Optional participation in at most one relationship instance",
         "Exactly one participation",
@@ -862,7 +862,7 @@
       "id": "db-er-055",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "A weak entity?s discriminator is unique only within its owner. What is it called?",
+      "prompt": "A weak entity's discriminator is unique only within its owner. What is it called?",
       "options": [
         "Partial key",
         "Foreign key",
@@ -878,7 +878,7 @@
       "id": "db-er-056",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "A subtype table stores only the superclass key and subtype-specific attributes. What is the key?s role?",
+      "prompt": "A subtype table stores only the superclass key and subtype-specific attributes. What is the key's role?",
       "options": [
         "Primary key and foreign key to superclass",
         "Partial key only",
@@ -942,7 +942,7 @@
       "id": "db-er-060",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "A multivalued attribute has a property of its own, such as a phone number?s verification date. What design is suitable?",
+      "prompt": "A multivalued attribute has a property of its own, such as a phone number's verification date. What design is suitable?",
       "options": [
         "A related Phone entity with VerificationDate",
         "A fixed Phone1 and Phone2 column pair",
@@ -968,7 +968,7 @@
       "answer": [
         "(BuildingID, WingNo, RoomNo)"
       ],
-      "explanation": "All owner-key attributes are combined with the weak entity?s partial key."
+      "explanation": "All owner-key attributes are combined with the weak entity's partial key."
     },
     {
       "id": "db-er-062",
@@ -1104,13 +1104,13 @@
       "difficulty": "MODERATE",
       "prompt": "In a 1:N relationship, storing the 1-side key in the N-side relation can represent which fact compactly?",
       "options": [
-        "Each N-side entity?s single related 1-side entity",
+        "Each N-side entity's single related 1-side entity",
         "All N-side entities as an array on the 1-side",
         "The full history of all changes automatically",
         "A many-to-many mapping"
       ],
       "answer": [
-        "Each N-side entity?s single related 1-side entity"
+        "Each N-side entity's single related 1-side entity"
       ],
       "explanation": "Each tuple on the many side references at most one tuple on the one side via a foreign key."
     },
@@ -1118,7 +1118,7 @@
       "id": "db-er-071",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "Why is an entity?s name often not a safe primary key?",
+      "prompt": "Why is an entity's name often not a safe primary key?",
       "options": [
         "Names may not be unique or stable",
         "Names cannot be stored in relations",
@@ -1364,7 +1364,7 @@
       "answer": [
         "Store B key in A"
       ],
-      "explanation": "Every A participates, so storing B?s key on A avoids NULL for the total side; uniqueness enforces the 1:1 maximum."
+      "explanation": "Every A participates, so storing B's key on A avoids NULL for the total side; uniqueness enforces the 1:1 maximum."
     },
     {
       "id": "db-er-087",
@@ -1511,7 +1511,7 @@
       "id": "db-er-096",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "A weak entity?s identifying owner relationship has an attribute LeaseStart. Where can the attribute be stored for a 1:N owner-to-weak relationship?",
+      "prompt": "A weak entity's identifying owner relationship has an attribute LeaseStart. Where can the attribute be stored for a 1:N owner-to-weak relationship?",
       "options": [
         "In the weak entity relation",
         "Only in the owner relation if many weak entities have different dates",

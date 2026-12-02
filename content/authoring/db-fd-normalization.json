@@ -6,7 +6,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B,B?C}, what is A+?",
+      "prompt": "For F={A->B,B->C}, what is A+?",
       "options": [
         "ABC",
         "AB",
@@ -16,22 +16,22 @@
       "answer": [
         "ABC"
       ],
-      "explanation": "Starting with A, apply A?B and then B?C, yielding A,B,C."
+      "explanation": "Starting with A, apply A->B and then B->C, yielding A,B,C."
     },
     {
       "id": "db-fd-002",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B,B?C}, which dependency follows?",
+      "prompt": "For F={A->B,B->C}, which dependency follows?",
       "options": [
-        "A?C",
-        "C?A",
-        "B?A",
-        "C?B"
+        "A->C",
+        "C->A",
+        "B->A",
+        "C->B"
       ],
       "answer": [
-        "A?C"
+        "A->C"
       ],
       "explanation": "Transitivity applies because A determines B and B determines C."
     },
@@ -40,7 +40,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C) has F={A?B,B?C}. Is A a candidate key?",
+      "prompt": "R(A,B,C) has F={A->B,B->C}. Is A a candidate key?",
       "options": [
         "Yes",
         "No, it misses C",
@@ -57,7 +57,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B,B?A}, candidate keys of R(A,B,C)?",
+      "prompt": "For F={A->B,B->A}, candidate keys of R(A,B,C)?",
       "options": [
         "AC and BC",
         "A and B",
@@ -108,15 +108,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For binary decomposition R?R1,R2, a sufficient lossless-join condition under F is:",
+      "prompt": "For binary decomposition R->R1,R2, a sufficient lossless-join condition under F is:",
       "options": [
-        "(R1?R2)?R1 or (R1?R2)?R2",
-        "R1?R2=?",
+        "(R1 intersect R2) -> R1 or (R1 intersect R2) -> R2",
+        "R1 intersect R2 is empty",
         "R1 and R2 have equal size",
         "Every attribute is a key"
       ],
       "answer": [
-        "(R1?R2)?R1 or (R1?R2)?R2"
+        "(R1 intersect R2) -> R1 or (R1 intersect R2) -> R2"
       ],
       "explanation": "The common attributes must functionally determine all of at least one component for a binary decomposition."
     },
@@ -142,7 +142,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), key AB, FD A?C. Which highest among 1NF/2NF is violated?",
+      "prompt": "R(A,B,C), key AB, FD A->C. Which highest among 1NF/2NF is violated?",
       "options": [
         "2NF",
         "1NF",
@@ -159,7 +159,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A relation is in 3NF when for every nontrivial X?A:",
+      "prompt": "A relation is in 3NF when for every nontrivial X->A:",
       "options": [
         "X is a superkey or A is prime",
         "X is a key always",
@@ -176,7 +176,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "BCNF requires for every nontrivial FD X?Y that:",
+      "prompt": "BCNF requires for every nontrivial FD X->Y that:",
       "options": [
         "X is a superkey",
         "Y is prime",
@@ -244,15 +244,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?BC}, an equivalent split form is:",
+      "prompt": "For F={A->BC}, an equivalent split form is:",
       "options": [
-        "A?B and A?C",
-        "AB?C only",
-        "B?A and C?A",
-        "A?BC plus B?C"
+        "A->B and A->C",
+        "AB->C only",
+        "B->A and C->A",
+        "A->BC plus B->C"
       ],
       "answer": [
-        "A?B and A?C"
+        "A->B and A->C"
       ],
       "explanation": "The decomposition rule splits a multiattribute RHS while preserving equivalence."
     },
@@ -263,13 +263,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which rule is Armstrong augmentation?",
       "options": [
-        "If X?Y then XZ?YZ",
-        "If X?Y then Y?X",
-        "If X?Y and Y?Z then X?Z",
-        "If X?Y then X?X"
+        "If X->Y then XZ->YZ",
+        "If X->Y then Y->X",
+        "If X->Y and Y->Z then X->Z",
+        "If X->Y then X->X"
       ],
       "answer": [
-        "If X?Y then XZ?YZ"
+        "If X->Y then XZ->YZ"
       ],
       "explanation": "Augmentation adds the same attribute set to both sides of a valid dependency."
     },
@@ -278,7 +278,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If X?Y and Y?Z, which Armstrong rule yields X?Z?",
+      "prompt": "If X->Y and Y->Z, which Armstrong rule yields X->Z?",
       "options": [
         "Transitivity",
         "Reflexivity",
@@ -297,22 +297,22 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which FD is always valid by reflexivity?",
       "options": [
-        "AB?A",
-        "A?B",
-        "A?C",
-        "??A"
+        "AB->A",
+        "A->B",
+        "A->C",
+        "->>A"
       ],
       "answer": [
-        "AB?A"
+        "AB->A"
       ],
-      "explanation": "Every attribute set determines each of its subsets, so AB?A holds for all relations."
+      "explanation": "Every attribute set determines each of its subsets, so AB->A holds for all relations."
     },
     {
       "id": "db-fd-019",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "F={A?B, B?C, C?D}. What is A+?",
+      "prompt": "F={A->B, B->C, C->D}. What is A+?",
       "options": [
         "ABCD",
         "ABC",
@@ -322,14 +322,14 @@
       "answer": [
         "ABCD"
       ],
-      "explanation": "Apply the chain A?B, B?C, and C?D to obtain every attribute."
+      "explanation": "Apply the chain A->B, B->C, and C->D to obtain every attribute."
     },
     {
       "id": "db-fd-020",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C,D), F={A?B,C?D}. Is AC a candidate key?",
+      "prompt": "R(A,B,C,D), F={A->B,C->D}. Is AC a candidate key?",
       "options": [
         "Yes",
         "No, it misses B",
@@ -346,15 +346,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B}. Candidate key is AC. Is R in 2NF?",
+      "prompt": "R(A,B,C), F={A->B}. Candidate key is AC. Is R in 2NF?",
       "options": [
         "Yes",
-        "No, A?B is partial dependency of nonprime B",
+        "No, A->B is partial dependency of nonprime B",
         "No, C is prime",
         "Cannot tell"
       ],
       "answer": [
-        "No, A?B is partial dependency of nonprime B"
+        "No, A->B is partial dependency of nonprime B"
       ],
       "explanation": "A is a proper subset of candidate key AC and determines nonprime B, violating 2NF."
     },
@@ -380,7 +380,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B,C), F={A?B,B?C}, which decomposition is lossless?",
+      "prompt": "For R(A,B,C), F={A->B,B->C}, which decomposition is lossless?",
       "options": [
         "R1(A,B), R2(B,C)",
         "R1(A,C), R2(B,C)",
@@ -390,7 +390,7 @@
       "answer": [
         "R1(A,B), R2(B,C)"
       ],
-      "explanation": "The intersection is B, and B?C makes B a key of R2, satisfying the lossless binary decomposition test."
+      "explanation": "The intersection is B, and B->C makes B a key of R2, satisfying the lossless binary decomposition test."
     },
     {
       "id": "db-fd-024",
@@ -465,7 +465,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={AB?C,C?B}. Candidate keys?",
+      "prompt": "R(A,B,C), F={AB->C,C->B}. Candidate keys?",
       "options": [
         "AB and AC",
         "AB only",
@@ -475,14 +475,14 @@
       "answer": [
         "AB and AC"
       ],
-      "explanation": "AB determines C; AC uses C?B to obtain B, so both are keys. Neither A nor C alone covers all attributes."
+      "explanation": "AB determines C; AC uses C->B to obtain B, so both are keys. Neither A nor C alone covers all attributes."
     },
     {
       "id": "db-fd-029",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For the previous relation, is C?B a BCNF violation?",
+      "prompt": "For the previous relation, is C->B a BCNF violation?",
       "options": [
         "Yes, C is not a superkey",
         "No, B is prime",
@@ -499,7 +499,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B,C), F={AB?C,A?B}, candidate key is:",
+      "prompt": "For R(A,B,C), F={AB->C,A->B}, candidate key is:",
       "options": [
         "A",
         "AB",
@@ -509,7 +509,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "A?B gives B, then AB?C; hence A determines all attributes and is minimal."
+      "explanation": "A->B gives B, then AB->C; hence A determines all attributes and is minimal."
     },
     {
       "id": "db-fd-031",
@@ -533,15 +533,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How determine whether attribute A is extraneous in X?Y?",
+      "prompt": "How determine whether attribute A is extraneous in X->Y?",
       "options": [
-        "Check whether (X?{A})+ under F still contains Y",
+        "Check whether (X minus {A})+ under F still contains Y",
         "Check whether A+ contains X",
         "Check whether Y is prime",
         "Compare row counts"
       ],
       "answer": [
-        "Check whether (X?{A})+ under F still contains Y"
+        "Check whether (X minus {A})+ under F still contains Y"
       ],
       "explanation": "If the reduced determinant closure still includes the RHS, A is unnecessary in that determinant."
     },
@@ -550,34 +550,34 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B, B?C, A?C}, which dependency is redundant?",
+      "prompt": "For F={A->B, B->C, A->C}, which dependency is redundant?",
       "options": [
-        "A?C",
-        "A?B",
-        "B?C",
+        "A->C",
+        "A->B",
+        "B->C",
         "None"
       ],
       "answer": [
-        "A?C"
+        "A->C"
       ],
-      "explanation": "A?C follows transitively from A?B and B?C, so it can be removed without changing closure."
+      "explanation": "A->C follows transitively from A->B and B->C, so it can be removed without changing closure."
     },
     {
       "id": "db-fd-034",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B,B?A}. Is decomposition R1(A,B), R2(B,C) lossless?",
+      "prompt": "R(A,B,C), F={A->B,B->A}. Is decomposition R1(A,B), R2(B,C) lossless?",
       "options": [
-        "Yes, common B determines R1 because B?A",
+        "Yes, common B determines R1 because B->A",
         "No, common B determines neither",
-        "Only if C?B",
+        "Only if C->B",
         "Only if A is a key"
       ],
       "answer": [
-        "Yes, common B determines R1 because B?A"
+        "Yes, common B determines R1 because B->A"
       ],
-      "explanation": "The intersection is B; B?A means B determines AB, one decomposed relation, satisfying the lossless criterion."
+      "explanation": "The intersection is B; B->A means B determines AB, one decomposed relation, satisfying the lossless criterion."
     },
     {
       "id": "db-fd-035",
@@ -601,17 +601,17 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B,B?C}. Decompose on B?C into BC and AB. Is it lossless?",
+      "prompt": "R(A,B,C), F={A->B,B->C}. Decompose on B->C into BC and AB. Is it lossless?",
       "options": [
         "Yes, common B determines BC",
         "No, common B determines neither relation",
-        "Only if C?B",
+        "Only if C->B",
         "No, because schemas overlap"
       ],
       "answer": [
         "Yes, common B determines BC"
       ],
-      "explanation": "The common attribute is B and B?BC, so the intersection determines all attributes of the BC component."
+      "explanation": "The common attribute is B and B->BC, so the intersection determines all attributes of the BC component."
     },
     {
       "id": "db-fd-037",
@@ -652,7 +652,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B,B?C}; determine whether B?C violates 3NF if candidate key A.",
+      "prompt": "R(A,B,C), F={A->B,B->C}; determine whether B->C violates 3NF if candidate key A.",
       "options": [
         "Yes, B not superkey and C nonprime",
         "No, C prime",
@@ -686,24 +686,24 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?BC, C?D}, after splitting RHS, which set is equivalent?",
+      "prompt": "For F={A->BC, C->D}, after splitting RHS, which set is equivalent?",
       "options": [
-        "A?B, A?C, C?D",
-        "A?BC only",
-        "A?C, D?C",
-        "A?B, C?A"
+        "A->B, A->C, C->D",
+        "A->BC only",
+        "A->C, D->C",
+        "A->B, C->A"
       ],
       "answer": [
-        "A?B, A?C, C?D"
+        "A->B, A->C, C->D"
       ],
-      "explanation": "Splitting A?BC yields A?B and A?C; the independent dependency C?D remains."
+      "explanation": "Splitting A->BC yields A->B and A->C; the independent dependency C->D remains."
     },
     {
       "id": "db-fd-042",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If X?Y and X?Z, which rule derives X?YZ?",
+      "prompt": "If X->Y and X->Z, which rule derives X->YZ?",
       "options": [
         "Union",
         "Transitivity",
@@ -720,17 +720,17 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B, B?C}. Is decomposition AB and AC dependency preserving?",
+      "prompt": "R(A,B,C), F={A->B, B->C}. Is decomposition AB and AC dependency preserving?",
       "options": [
-        "No, B?C is not enforceable within either projection directly",
+        "No, B->C is not enforceable within either projection directly",
         "Yes, both FDs local",
         "Yes, because A is key",
         "No, and it is lossy necessarily"
       ],
       "answer": [
-        "No, B?C is not enforceable within either projection directly"
+        "No, B->C is not enforceable within either projection directly"
       ],
-      "explanation": "The projected schemas AB and AC do not contain B and C together, so the dependency B?C cannot be checked locally."
+      "explanation": "The projected schemas AB and AC do not contain B and C together, so the dependency B->C cannot be checked locally."
     },
     {
       "id": "db-fd-044",
@@ -739,13 +739,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which dependency is trivial?",
       "options": [
-        "AB?A",
-        "A?B",
-        "??A",
-        "B?AB"
+        "AB->A",
+        "A->B",
+        "->>A",
+        "B->AB"
       ],
       "answer": [
-        "AB?A"
+        "AB->A"
       ],
       "explanation": "An FD is trivial when its RHS is a subset of its LHS; A is contained in AB."
     },
@@ -754,15 +754,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If F implies X?Y, what does that mean?",
+      "prompt": "If F implies X->Y, what does that mean?",
       "options": [
-        "Every relation instance satisfying F also satisfies X?Y",
+        "Every relation instance satisfying F also satisfies X->Y",
         "One sample table happens to satisfy it",
         "X and Y are candidate keys",
         "X equals Y"
       ],
       "answer": [
-        "Every relation instance satisfying F also satisfies X?Y"
+        "Every relation instance satisfying F also satisfies X->Y"
       ],
       "explanation": "Logical implication is schema-level: the dependency holds in all legal instances satisfying F."
     },
@@ -771,7 +771,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C,D), F={A?B,C?D}. What is (AC)+?",
+      "prompt": "R(A,B,C,D), F={A->B,C->D}. What is (AC)+?",
       "options": [
         "ABCD",
         "ABC",
@@ -781,7 +781,7 @@
       "answer": [
         "ABCD"
       ],
-      "explanation": "From AC, derive B using A?B and D using C?D, covering the schema."
+      "explanation": "From AC, derive B using A->B and D using C->D, covering the schema."
     },
     {
       "id": "db-fd-047",
@@ -822,15 +822,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Suppose key A, FDs A?B and B?C. Why is C transitively dependent on A?",
+      "prompt": "Suppose key A, FDs A->B and B->C. Why is C transitively dependent on A?",
       "options": [
-        "A?B and B?C with B not a superkey",
-        "C?B",
+        "A->B and B->C with B not a superkey",
+        "C->B",
         "A and C are keys",
         "B is prime always"
       ],
       "answer": [
-        "A?B and B?C with B not a superkey"
+        "A->B and B->C with B not a superkey"
       ],
       "explanation": "The dependency chain passes through non-key B; A determines C transitively rather than directly through a key determinant."
     },
@@ -856,7 +856,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B,C), F={A?B,B?A,A?C}, candidate keys include:",
+      "prompt": "For R(A,B,C), F={A->B,B->A,A->C}, candidate keys include:",
       "options": [
         "A and B",
         "A only",
@@ -873,32 +873,32 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B,BC?D}, is C extraneous in BC?D?",
+      "prompt": "For F={A->B,BC->D}, is C extraneous in BC->D?",
       "options": [
         "No; (B)+ does not derive D",
-        "Yes; B?D",
-        "Yes; C?D",
+        "Yes; B->D",
+        "Yes; C->D",
         "Cannot tell"
       ],
       "answer": [
         "No; (B)+ does not derive D"
       ],
-      "explanation": "Removing C leaves B?D, which is not implied by the stated dependencies, so C is necessary."
+      "explanation": "Removing C leaves B->D, which is not implied by the stated dependencies, so C is necessary."
     },
     {
       "id": "db-fd-053",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={AB?C,A?C}, is B extraneous on the left of AB?C?",
+      "prompt": "For F={AB->C,A->C}, is B extraneous on the left of AB->C?",
       "options": [
-        "Yes, A?C already holds",
+        "Yes, A->C already holds",
         "No, AB is a key",
         "Only if C is prime",
         "No"
       ],
       "answer": [
-        "Yes, A?C already holds"
+        "Yes, A->C already holds"
       ],
       "explanation": "Because A alone determines C, B can be removed from the determinant without changing the dependency."
     },
@@ -907,7 +907,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the closure of ? under F={??A,A?B}?",
+      "prompt": "What is the closure of ? under F={->>A,A->B}?",
       "options": [
         "AB",
         "A only",
@@ -924,7 +924,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B}. Which attributes must occur in every candidate key?",
+      "prompt": "R(A,B,C), F={A->B}. Which attributes must occur in every candidate key?",
       "options": [
         "A and C",
         "A only",
@@ -958,7 +958,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C,D), F={A?B,B?A,C?D}. How many candidate keys?",
+      "prompt": "R(A,B,C,D), F={A->B,B->A,C->D}. How many candidate keys?",
       "options": [
         "Two: AC and BC",
         "One: AC",
@@ -975,49 +975,49 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For the previous FDs, is A?B a BCNF violation?",
+      "prompt": "For the previous FDs, is A->B a BCNF violation?",
       "options": [
-        "No, A is not a superkey? Actually A+={A,B}, so yes it violates",
-        "No, B is prime",
-        "Yes, A is a superkey",
-        "No, FD is trivial"
+        "Yes, because A is not a superkey",
+        "No, because B is prime",
+        "No, because A is a superkey",
+        "No, because the FD is trivial"
       ],
       "answer": [
-        "No, A is not a superkey? Actually A+={A,B}, so yes it violates"
+        "Yes, because A is not a superkey"
       ],
-      "explanation": "A+ does not contain C or D, so A is not a superkey. A?B is nontrivial and therefore violates BCNF."
+      "explanation": "A+={A,B}, not the whole schema, so A is not a superkey. A->B is nontrivial and therefore violates BCNF."
     },
     {
       "id": "db-fd-059",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={AB?C,C?B}. Is the relation in 3NF?",
+      "prompt": "R(A,B,C), F={AB->C,C->B}. Is the relation in 3NF?",
       "options": [
         "Yes",
-        "No, C?B has nonprime RHS",
+        "No, C->B has nonprime RHS",
         "No, AB is not key",
         "Cannot tell"
       ],
       "answer": [
         "Yes"
       ],
-      "explanation": "Candidate keys are AB and AC, making B prime; C?B has a prime RHS, so it satisfies 3NF despite violating BCNF."
+      "explanation": "Candidate keys are AB and AC, making B prime; C->B has a prime RHS, so it satisfies 3NF despite violating BCNF."
     },
     {
       "id": "db-fd-060",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B,C), F={AB?C,C?B}, which is a BCNF violation?",
+      "prompt": "For R(A,B,C), F={AB->C,C->B}, which is a BCNF violation?",
       "options": [
-        "C?B",
-        "AB?C",
+        "C->B",
+        "AB->C",
         "Both",
         "Neither"
       ],
       "answer": [
-        "C?B"
+        "C->B"
       ],
       "explanation": "C+={B,C}, not all attributes; C is not a superkey, so the nontrivial dependency violates BCNF."
     },
@@ -1026,24 +1026,24 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Given F={A?BC, B?C}, a minimal cover includes:",
+      "prompt": "Given F={A->BC, B->C}, a minimal cover includes:",
       "options": [
-        "A?B, B?C",
-        "A?BC, B?C",
-        "A?C, B?C",
-        "A?B, A?C"
+        "A->B, B->C",
+        "A->BC, B->C",
+        "A->C, B->C",
+        "A->B, A->C"
       ],
       "answer": [
-        "A?B, B?C"
+        "A->B, B->C"
       ],
-      "explanation": "Split A?BC. Then A?C is implied by A?B and B?C and can be removed, leaving the two dependencies."
+      "explanation": "Split A->BC. Then A->C is implied by A->B and B->C and can be removed, leaving the two dependencies."
     },
     {
       "id": "db-fd-062",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the closure of AB for F={A?C,C?D,B?E}?",
+      "prompt": "What is the closure of AB for F={A->C,C->D,B->E}?",
       "options": [
         "ABCDE",
         "ABCD",
@@ -1060,7 +1060,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which set is a candidate key for R(A,B,C,D,E), F={A?C,C?D,B?E}?",
+      "prompt": "Which set is a candidate key for R(A,B,C,D,E), F={A->C,C->D,B->E}?",
       "options": [
         "AB",
         "A",
@@ -1094,7 +1094,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A nontrivial FD X?Y has X a superkey. Does it violate 3NF?",
+      "prompt": "A nontrivial FD X->Y has X a superkey. Does it violate 3NF?",
       "options": [
         "No",
         "Yes if Y is prime",
@@ -1111,7 +1111,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B,B?C}. Decomposition into AB and BC is:",
+      "prompt": "R(A,B,C), F={A->B,B->C}. Decomposition into AB and BC is:",
       "options": [
         "Lossless and dependency preserving",
         "Lossy and preserving",
@@ -1121,24 +1121,24 @@
       "answer": [
         "Lossless and dependency preserving"
       ],
-      "explanation": "The common B determines BC, giving losslessness; A?B is in AB and B?C is in BC, so both dependencies are local."
+      "explanation": "The common B determines BC, giving losslessness; A->B is in AB and B->C is in BC, so both dependencies are local."
     },
     {
       "id": "db-fd-067",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B,B?C}. Decomposition AC and BC preserves which original FD directly?",
+      "prompt": "R(A,B,C), F={A->B,B->C}. Decomposition AC and BC preserves which original FD directly?",
       "options": [
-        "B?C only",
-        "A?B only",
+        "B->C only",
+        "A->B only",
         "Both",
         "Neither"
       ],
       "answer": [
-        "B?C only"
+        "B->C only"
       ],
-      "explanation": "BC contains B?C. The determinant and dependent attribute for A?B are separated, so it is not directly projected onto either component."
+      "explanation": "BC contains B->C. The determinant and dependent attribute for A->B are separated, so it is not directly projected onto either component."
     },
     {
       "id": "db-fd-068",
@@ -1162,7 +1162,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A BCNF decomposition algorithm repeatedly decomposes on violating FD X?Y. What property is guaranteed?",
+      "prompt": "A BCNF decomposition algorithm repeatedly decomposes on violating FD X->Y. What property is guaranteed?",
       "options": [
         "Lossless join",
         "Dependency preservation always",
@@ -1181,13 +1181,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which is a partial dependency when candidate key is AB?",
       "options": [
-        "A?C where C is nonprime",
-        "AB?C",
-        "C?A",
-        "A?B"
+        "A->C where C is nonprime",
+        "AB->C",
+        "C->A",
+        "A->B"
       ],
       "answer": [
-        "A?C where C is nonprime"
+        "A->C where C is nonprime"
       ],
       "explanation": "A is a proper subset of key AB, and C is nonprime; this is exactly a partial dependency causing 2NF violation."
     },
@@ -1247,7 +1247,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A relation has key K and FD K?A. Is the FD trivial if A?K?",
+      "prompt": "A relation has key K and FD K->A. Is the FD trivial if A->K?",
       "options": [
         "No",
         "Yes",
@@ -1281,7 +1281,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In 4NF, for every nontrivial MVD X?Y, X must be:",
+      "prompt": "In 4NF, for every nontrivial MVD X->Y, X must be:",
       "options": [
         "A superkey",
         "A prime attribute",
@@ -1298,7 +1298,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which decomposition addresses independent multivalued attributes Student??Hobby and Student??Language?",
+      "prompt": "Which decomposition addresses independent multivalued attributes Student->>Hobby and Student->>Language?",
       "options": [
         "Student-Hobby and Student-Language",
         "Student-Hobby-Language only",
@@ -1315,34 +1315,34 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B, B?C}, is A?BC implied?",
+      "prompt": "For F={A->B, B->C}, is A->BC implied?",
       "options": [
         "Yes",
         "No",
-        "Only if C?A",
+        "Only if C->A",
         "Only if B is key"
       ],
       "answer": [
         "Yes"
       ],
-      "explanation": "A?B and transitivity give A?C; union combines A?B and A?C into A?BC."
+      "explanation": "A->B and transitivity give A->C; union combines A->B and A->C into A->BC."
     },
     {
       "id": "db-fd-079",
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For F={A?B, B?C}, is AC?B implied?",
+      "prompt": "For F={A->B, B->C}, is AC->B implied?",
       "options": [
         "Yes",
         "No",
-        "Only if C?A",
+        "Only if C->A",
         "Only if B is key"
       ],
       "answer": [
         "Yes"
       ],
-      "explanation": "By augmentation of A?B with C, AC?BC, which implies AC?B by decomposition."
+      "explanation": "By augmentation of A->B with C, AC->BC, which implies AC->B by decomposition."
     },
     {
       "id": "db-fd-080",
@@ -1351,13 +1351,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which dependency is implied by reflexivity alone?",
       "options": [
-        "ABC?BC",
-        "A?B",
-        "??A",
-        "B?AC"
+        "ABC->BC",
+        "A->B",
+        "->>A",
+        "B->AC"
       ],
       "answer": [
-        "ABC?BC"
+        "ABC->BC"
       ],
       "explanation": "BC is a subset of ABC, so the dependency follows directly from reflexivity."
     },
@@ -1366,7 +1366,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A minimal cover has redundant FD X?A. What can be said?",
+      "prompt": "A minimal cover has redundant FD X->A. What can be said?",
       "options": [
         "Removing it does not change F+",
         "Removing it changes every key",
@@ -1417,7 +1417,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B,B?C}. Decompose into AB and AC. Common attributes are:",
+      "prompt": "R(A,B,C), F={A->B,B->C}. Decompose into AB and AC. Common attributes are:",
       "options": [
         "A",
         "B",
@@ -1427,7 +1427,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "The intersection of schemas AB and AC is A. Since A?B, A determines AB, satisfying the binary lossless condition."
+      "explanation": "The intersection of schemas AB and AC is A. Since A->B, A determines AB, satisfying the binary lossless condition."
     },
     {
       "id": "db-fd-085",
@@ -1438,7 +1438,7 @@
       "options": [
         "Yes, A determines AB",
         "No, A determines neither",
-        "Only if C?A",
+        "Only if C->A",
         "No, intersection empty"
       ],
       "answer": [
@@ -1468,7 +1468,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In 3NF, a dependency X?A is acceptable with non-superkey X when:",
+      "prompt": "In 3NF, a dependency X->A is acceptable with non-superkey X when:",
       "options": [
         "A is prime",
         "A is nonprime",
@@ -1502,7 +1502,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B, B?C}. What is B+?",
+      "prompt": "R(A,B,C), F={A->B, B->C}. What is B+?",
       "options": [
         "BC",
         "ABC",
@@ -1512,7 +1512,7 @@
       "answer": [
         "BC"
       ],
-      "explanation": "Starting from B, apply B?C; no dependency derives A."
+      "explanation": "Starting from B, apply B->C; no dependency derives A."
     },
     {
       "id": "db-fd-090",
@@ -1555,13 +1555,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which FD violates BCNF in R(A,B,C) where keys are AC and BC?",
       "options": [
-        "A?B",
-        "AC?B",
-        "BC?A",
-        "AB?C"
+        "A->B",
+        "AC->B",
+        "BC->A",
+        "AB->C"
       ],
       "answer": [
-        "A?B"
+        "A->B"
       ],
       "explanation": "A+={A,B}, not the whole schema, so A is not a superkey; the nontrivial FD violates BCNF."
     },
@@ -1570,7 +1570,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For that relation with keys AC and BC, does A?B violate 3NF?",
+      "prompt": "For that relation with keys AC and BC, does A->B violate 3NF?",
       "options": [
         "No, because B is prime",
         "Yes, because A not key",
@@ -1621,7 +1621,7 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If F has A?B and A?C, does A?BC follow?",
+      "prompt": "If F has A->B and A->C, does A->BC follow?",
       "options": [
         "Yes, by union",
         "No",
@@ -1672,15 +1672,15 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If A?B and B?A, what can be said about closures A+ and B+?",
+      "prompt": "If A->B and B->A, what can be said about closures A+ and B+?",
       "options": [
-        "They contain each other?s attributes and are equal if no other FDs distinguish them",
+        "They contain each other's attributes and are equal if no other FDs distinguish them",
         "They are disjoint",
         "A+ must be all attributes",
         "B+ must be empty"
       ],
       "answer": [
-        "They contain each other?s attributes and are equal if no other FDs distinguish them"
+        "They contain each other's attributes and are equal if no other FDs distinguish them"
       ],
       "explanation": "The stated dependencies place A and B in both closures; additional dependencies can add further attributes, but the two closures remain mutually containing and equal."
     },
@@ -1689,17 +1689,17 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C), F={A?B, B?C}. Which FD is implied by augmentation from A?B using C?",
+      "prompt": "R(A,B,C), F={A->B, B->C}. Which FD is implied by augmentation from A->B using C?",
       "options": [
-        "AC?BC",
-        "C?A",
-        "B?AC",
-        "A?C only"
+        "AC->BC",
+        "C->A",
+        "B->AC",
+        "A->C only"
       ],
       "answer": [
-        "AC?BC"
+        "AC->BC"
       ],
-      "explanation": "Augmentation adds the same attribute set to both sides: A?B yields AC?BC. Transitivity separately gives A?C."
+      "explanation": "Augmentation adds the same attribute set to both sides: A->B yields AC->BC. Transitivity separately gives A->C."
     }
   ]
 }

@@ -6,7 +6,7 @@
       "topicIndex": 8,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which ACID property requires a transaction?s effects to be all-or-nothing?",
+      "prompt": "Which ACID property requires a transaction's effects to be all-or-nothing?",
       "options": [
         "Atomicity",
         "Consistency",
@@ -67,7 +67,7 @@
       "answer": [
         "Isolation"
       ],
-      "explanation": "Isolation controls how concurrent executions observe one another?s intermediate state."
+      "explanation": "Isolation controls how concurrent executions observe one another's intermediate state."
     },
     {
       "id": "db-tx-005",
@@ -76,15 +76,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "Schedule S: r1(X), w1(X), r2(X), w2(X). Conflict edge?",
       "options": [
-        "T1?T2",
-        "T2?T1",
+        "T1->T2",
+        "T2->T1",
         "No edge",
         "Both directions"
       ],
       "answer": [
-        "T1?T2"
+        "T1->T2"
       ],
-      "explanation": "T1?s write precedes T2?s read and write on X, giving the precedence edge T1?T2."
+      "explanation": "T1's write precedes T2's read and write on X, giving the precedence edge T1->T2."
     },
     {
       "id": "db-tx-006",
@@ -93,15 +93,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "Schedule: r1(X), r2(X), w1(X), w2(X). Conflict graph edges?",
       "options": [
-        "T1?T2 and T2?T1",
-        "Only T1?T2",
-        "Only T2?T1",
+        "T1->T2 and T2->T1",
+        "Only T1->T2",
+        "Only T2->T1",
         "No edges"
       ],
       "answer": [
-        "T1?T2 and T2?T1"
+        "T1->T2 and T2->T1"
       ],
-      "explanation": "r1(X) precedes w2(X), giving T1?T2; r2(X) precedes w1(X), giving T2?T1, so there is a cycle."
+      "explanation": "r1(X) precedes w2(X), giving T1->T2; r2(X) precedes w1(X), giving T2->T1, so there is a cycle."
     },
     {
       "id": "db-tx-007",
@@ -227,7 +227,7 @@
       "topicIndex": 8,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A schedule has edges T1?T2 and T2?T3 only. A serial order is:",
+      "prompt": "A schedule has edges T1->T2 and T2->T3 only. A serial order is:",
       "options": [
         "T1,T2,T3",
         "T3,T2,T1",
@@ -244,7 +244,7 @@
       "topicIndex": 8,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Graph edges T1?T3 and T2?T3, with no edge between T1 and T2. Valid serial orders include:",
+      "prompt": "Graph edges T1->T3 and T2->T3, with no edge between T1 and T2. Valid serial orders include:",
       "options": [
         "T1,T2,T3 and T2,T1,T3",
         "Only T1,T2,T3",
@@ -509,7 +509,7 @@
       "answer": [
         "S with S compatible; S with X incompatible"
       ],
-      "explanation": "Readers can share an item, but a writer?s exclusive lock excludes all other locks."
+      "explanation": "Readers can share an item, but a writer's exclusive lock excludes all other locks."
     },
     {
       "id": "db-tx-031",
@@ -679,14 +679,14 @@
       "answer": [
         "X=5"
       ],
-      "explanation": "Undo uses the before image to restore the value that existed before the transaction?s update."
+      "explanation": "Undo uses the before image to restore the value that existed before the transaction's update."
     },
     {
       "id": "db-tx-041",
       "topicIndex": 8,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A committed transaction?s page write was not flushed before crash. What action may be needed?",
+      "prompt": "A committed transaction's page write was not flushed before crash. What action may be needed?",
       "options": [
         "Redo the update",
         "Undo it",
@@ -720,7 +720,7 @@
       "topicIndex": 8,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A schedule has T2 read T1?s uncommitted write, then T2 commits before T1. It is:",
+      "prompt": "A schedule has T2 read T1's uncommitted write, then T2 commits before T1. It is:",
       "options": [
         "Unrecoverable",
         "Recoverable",
@@ -739,15 +739,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "A cascadeless schedule allows reads only from:",
       "options": [
-        "Committed transactions? writes",
-        "Any transaction",
-        "Aborted transactions",
-        "The current transaction only"
+        "Uncommitted transactions",
+        "Committed transactions",
+        "Read-only transactions",
+        "Aborted transactions"
       ],
       "answer": [
-        "Committed transactions? writes"
+        "Committed transactions"
       ],
-      "explanation": "Cascadeless schedules prohibit reading uncommitted values, preventing cascading aborts."
+      "explanation": "Cascadeless schedules require a transaction to read a value only after the transaction that wrote it has committed, preventing cascading aborts."
     },
     {
       "id": "db-tx-045",
@@ -773,13 +773,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which implication is correct for schedule classes?",
       "options": [
-        "Strict ? cascadeless ? recoverable",
-        "Recoverable ? strict always",
-        "Cascadeless ? strict always",
-        "No implication"
+        "Strict implies cascadeless, which implies recoverable",
+        "Recoverable implies strict always",
+        "Cascadeless implies strict always",
+        "There is no implication"
       ],
       "answer": [
-        "Strict ? cascadeless ? recoverable"
+        "Strict implies cascadeless, which implies recoverable"
       ],
       "explanation": "Strict schedules disallow access to uncommitted writes; this implies cascadelessness, which implies recoverability."
     },
@@ -883,7 +883,7 @@
       "answer": [
         "Unrecoverable"
       ],
-      "explanation": "T2 reads T1?s uncommitted write and commits before T1 aborts, so T2 has committed based on an aborted value."
+      "explanation": "T2 reads T1's uncommitted write and commits before T1 aborts, so T2 has committed based on an aborted value."
     },
     {
       "id": "db-tx-053",
@@ -943,15 +943,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "Schedule: w1(X), r2(X), w2(Y), r1(Y). Precedence graph?",
       "options": [
-        "T1?T2 and T2?T1",
-        "Only T1?T2",
-        "Only T2?T1",
+        "T1->T2 and T2->T1",
+        "Only T1->T2",
+        "Only T2->T1",
         "No edges"
       ],
       "answer": [
-        "T1?T2 and T2?T1"
+        "T1->T2 and T2->T1"
       ],
-      "explanation": "w1(X) before r2(X) gives T1?T2; w2(Y) before r1(Y) gives T2?T1, forming a cycle."
+      "explanation": "w1(X) before r2(X) gives T1->T2; w2(Y) before r1(Y) gives T2->T1, forming a cycle."
     },
     {
       "id": "db-tx-057",
@@ -960,22 +960,22 @@
       "difficulty": "CHALLENGING",
       "prompt": "Schedule: r1(X), w2(X), r2(Y), w3(Y). Edges?",
       "options": [
-        "T1?T2 and T2?T3",
-        "T2?T1 and T3?T2",
-        "T1?T3 only",
+        "T1->T2 and T2->T3",
+        "T2->T1 and T3->T2",
+        "T1->T3 only",
         "Cycle"
       ],
       "answer": [
-        "T1?T2 and T2?T3"
+        "T1->T2 and T2->T3"
       ],
-      "explanation": "The read-write conflict on X gives T1?T2; the read-write conflict on Y gives T2?T3."
+      "explanation": "The read-write conflict on X gives T1->T2; the read-write conflict on Y gives T2->T3."
     },
     {
       "id": "db-tx-058",
       "topicIndex": 8,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A transaction graph has edges T1?T2, T2?T3, T1?T3. A valid serial order is:",
+      "prompt": "A transaction graph has edges T1->T2, T2->T3, T1->T3. A valid serial order is:",
       "options": [
         "T1,T2,T3",
         "T3,T2,T1",
@@ -1070,7 +1070,7 @@
       "answer": [
         "T2 overwrites X written by uncommitted T1"
       ],
-      "explanation": "A dirty write overwrites another transaction?s uncommitted value, complicating rollback and recovery."
+      "explanation": "A dirty write overwrites another transaction's uncommitted value, complicating rollback and recovery."
     },
     {
       "id": "db-tx-064",
@@ -1427,7 +1427,7 @@
       "answer": [
         "It is obsolete because a newer write already occurred"
       ],
-      "explanation": "Thomas write rule discards an outdated write whose timestamp is older than the item?s current write timestamp."
+      "explanation": "Thomas write rule discards an outdated write whose timestamp is older than the item's current write timestamp."
     },
     {
       "id": "db-tx-085",
@@ -1614,7 +1614,7 @@
       "answer": [
         "Redo from log"
       ],
-      "explanation": "The log?s after image or redo information reconstructs committed changes not yet reflected on disk."
+      "explanation": "The log's after image or redo information reconstructs committed changes not yet reflected on disk."
     },
     {
       "id": "db-tx-096",
@@ -1665,7 +1665,7 @@
       "answer": [
         "Read-from dependency from writer to reader"
       ],
-      "explanation": "The reader?s value originates from the committed write, which matters for recoverability ordering."
+      "explanation": "The reader's value originates from the committed write, which matters for recoverability ordering."
     },
     {
       "id": "db-tx-099",
@@ -1699,7 +1699,7 @@
       "answer": [
         "Yes; serializability does not enforce safe commit order"
       ],
-      "explanation": "A schedule?s read/write ordering can match a serial schedule while commits occur in an unsafe order after dirty reads."
+      "explanation": "A schedule's read/write ordering can match a serial schedule while commits occur in an unsafe order after dirty reads."
     }
   ]
 }

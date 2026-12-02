@@ -1,0 +1,889 @@
+{
+  "topicIndex": 2,
+  "questions": [
+    {
+      "id": "em-poset-001",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For divisibility on {1,2,3,6}, which is the least element?",
+      "options": [
+        "1",
+        "6",
+        "2",
+        "There is none"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The least element must divide every element in the set; 1 divides 2, 3, and 6."
+    },
+    {
+      "id": "em-poset-002",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the poset (P({a,b}), subset), what is the greatest element?",
+      "options": [
+        "{a,b}",
+        "{}",
+        "{a}",
+        "{b}"
+      ],
+      "answer": [
+        "{a,b}"
+      ],
+      "explanation": "Under subset inclusion, the greatest element contains every other subset, namely the full set."
+    },
+    {
+      "id": "em-poset-003",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In (P({a,b,c}), subset), how many elements are in a maximal chain?",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "2"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A maximal chain can add one element at a time: empty, singleton, 2-element set, full set, for four elements."
+    },
+    {
+      "id": "em-poset-004",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A chain in a poset is a subset whose elements are:",
+      "options": [
+        "Pairwise comparable",
+        "Pairwise incomparable",
+        "All maximal",
+        "All minimal"
+      ],
+      "answer": [
+        "Pairwise comparable"
+      ],
+      "explanation": "Every pair in a chain can be ordered by the partial order; an antichain instead has incomparable distinct elements."
+    },
+    {
+      "id": "em-poset-005",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An antichain in a poset is a subset whose distinct elements are:",
+      "options": [
+        "Pairwise incomparable",
+        "Pairwise comparable",
+        "All least elements",
+        "A chain"
+      ],
+      "answer": [
+        "Pairwise incomparable"
+      ],
+      "explanation": "An antichain contains no two distinct comparable elements."
+    },
+    {
+      "id": "em-poset-006",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a poset, a least element is necessarily:",
+      "options": [
+        "A minimal element",
+        "A maximal element only",
+        "Unique maximal element",
+        "Incomparable to all elements"
+      ],
+      "answer": [
+        "A minimal element"
+      ],
+      "explanation": "A least element is below every element, so no distinct element can lie strictly below it."
+    },
+    {
+      "id": "em-poset-007",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a poset have two distinct least elements?",
+      "options": [
+        "No",
+        "Yes, if finite",
+        "Yes, always",
+        "Only if it is not a lattice"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "If two elements are both below every element, each is below the other; antisymmetry forces them equal."
+    },
+    {
+      "id": "em-poset-008",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A minimal element differs from a least element because a minimal element:",
+      "options": [
+        "Need not be comparable with every other element",
+        "Is below every element",
+        "Is unique",
+        "Must be maximal too"
+      ],
+      "answer": [
+        "Need not be comparable with every other element"
+      ],
+      "explanation": "Minimal means no strictly smaller element exists beneath it; other elements can remain incomparable."
+    },
+    {
+      "id": "em-poset-009",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a finite poset have multiple minimal elements?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if it has no maximal elements",
+        "Only if it is a chain"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "A finite poset may have several incomparable minimal elements, as in a set of mutually incomparable points."
+    },
+    {
+      "id": "em-poset-010",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the divisibility poset of positive divisors of 12, the join of 4 and 6 is:",
+      "options": [
+        "12",
+        "2",
+        "24",
+        "1"
+      ],
+      "answer": [
+        "12"
+      ],
+      "explanation": "The join is the least common upper bound under divisibility, which is lcm(4,6)=12 within the divisor set."
+    },
+    {
+      "id": "em-poset-011",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the divisibility poset of positive divisors of 12, the meet of 4 and 6 is:",
+      "options": [
+        "2",
+        "12",
+        "1",
+        "6"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The meet is the greatest common lower bound under divisibility, which is gcd(4,6)=2."
+    },
+    {
+      "id": "em-poset-012",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the subset lattice P({a,b}), meet corresponds to:",
+      "options": [
+        "Intersection",
+        "Union",
+        "Set difference",
+        "Symmetric difference"
+      ],
+      "answer": [
+        "Intersection"
+      ],
+      "explanation": "Under subset order, the greatest set contained in both operands is their intersection."
+    },
+    {
+      "id": "em-poset-013",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the subset lattice P({a,b}), join corresponds to:",
+      "options": [
+        "Union",
+        "Intersection",
+        "Complement",
+        "Difference"
+      ],
+      "answer": [
+        "Union"
+      ],
+      "explanation": "The least set containing both operands is their union, which is their least upper bound."
+    },
+    {
+      "id": "em-poset-014",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A lattice is a poset in which every pair has:",
+      "options": [
+        "A unique meet and join",
+        "A unique least element only",
+        "A unique maximal element",
+        "A complement"
+      ],
+      "answer": [
+        "A unique meet and join"
+      ],
+      "explanation": "The defining property is that every pair of elements has both a greatest lower bound and a least upper bound."
+    },
+    {
+      "id": "em-poset-015",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a lattice, if a<=b, what are a meet b and a join b?",
+      "options": [
+        "a and b, respectively",
+        "b and a, respectively",
+        "Both equal a",
+        "Both equal b"
+      ],
+      "answer": [
+        "a and b, respectively"
+      ],
+      "explanation": "When comparable, the lower element is the greatest lower bound and the upper is the least upper bound."
+    },
+    {
+      "id": "em-poset-016",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which identity is the absorption law in a lattice?",
+      "options": [
+        "a meet (a join b)=a",
+        "a join b=a meet b",
+        "a meet a=b",
+        "a join bottom=top"
+      ],
+      "answer": [
+        "a meet (a join b)=a"
+      ],
+      "explanation": "Since a is below a join b, their meet is a. The dual absorption identity also holds."
+    },
+    {
+      "id": "em-poset-017",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In any lattice, which idempotent laws hold?",
+      "options": [
+        "a meet a=a and a join a=a",
+        "a meet a=top",
+        "a join a=bottom",
+        "a meet a is undefined"
+      ],
+      "answer": [
+        "a meet a=a and a join a=a"
+      ],
+      "explanation": "The meet and join of an element with itself both return that element."
+    },
+    {
+      "id": "em-poset-018",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which law is always valid in a lattice?",
+      "options": [
+        "a meet b=b meet a",
+        "a meet b=a join b",
+        "a meet bottom=top",
+        "a join top=bottom"
+      ],
+      "answer": [
+        "a meet b=b meet a"
+      ],
+      "explanation": "Meet is commutative: the greatest lower bound does not depend on operand order."
+    },
+    {
+      "id": "em-poset-019",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A distributive lattice satisfies:",
+      "options": [
+        "Meet distributes over join and join over meet",
+        "Every element has a complement",
+        "It has exactly one chain",
+        "It must be a Boolean algebra"
+      ],
+      "answer": [
+        "Meet distributes over join and join over meet"
+      ],
+      "explanation": "Distributivity is the defining additional law; complementedness is not required for every distributive lattice."
+    },
+    {
+      "id": "em-poset-020",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A complemented lattice requires that for each a there exists b with:",
+      "options": [
+        "a meet b=bottom and a join b=top",
+        "a meet b=a and a join b=b",
+        "a=b",
+        "a<=b"
+      ],
+      "answer": [
+        "a meet b=bottom and a join b=top"
+      ],
+      "explanation": "A complement is simultaneously disjoint from a under meet and jointly covers the greatest element under join."
+    },
+    {
+      "id": "em-poset-021",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Every Boolean algebra is:",
+      "options": [
+        "A complemented distributive lattice",
+        "A chain",
+        "A group under join",
+        "A total order"
+      ],
+      "answer": [
+        "A complemented distributive lattice"
+      ],
+      "explanation": "A Boolean algebra is a bounded distributive lattice in which each element has a complement."
+    },
+    {
+      "id": "em-poset-022",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Is every complemented lattice distributive?",
+      "options": [
+        "No",
+        "Yes",
+        "Only finite ones",
+        "Only chains"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Complementedness alone does not imply distributivity; the lattice of subspaces of a vector space is a standard counterexample."
+    },
+    {
+      "id": "em-poset-023",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In P({a,b}), what is the complement of {a}?",
+      "options": [
+        "{b}",
+        "{a}",
+        "{}",
+        "{a,b}"
+      ],
+      "answer": [
+        "{b}"
+      ],
+      "explanation": "The complement relative to {a,b} contains exactly those elements not in {a}."
+    },
+    {
+      "id": "em-poset-024",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a Boolean lattice, can an element have more than one complement?",
+      "options": [
+        "No, complement is unique",
+        "Yes, always",
+        "Only the bottom has one",
+        "Only if the lattice is finite"
+      ],
+      "answer": [
+        "No, complement is unique"
+      ],
+      "explanation": "Distributivity ensures complements are unique: if b and c both complement a, lattice laws imply b=c."
+    },
+    {
+      "id": "em-poset-025",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A Hasse diagram omits which edges?",
+      "options": [
+        "Edges implied by transitivity",
+        "Cover relations",
+        "Minimal elements",
+        "Maximal elements"
+      ],
+      "answer": [
+        "Edges implied by transitivity"
+      ],
+      "explanation": "A Hasse diagram displays only cover relations; transitive edges and self-loops are omitted."
+    },
+    {
+      "id": "em-poset-026",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a Hasse diagram, an edge from x upward to y indicates:",
+      "options": [
+        "x<y with no element strictly between them",
+        "x and y are incomparable",
+        "y<x",
+        "x=y"
+      ],
+      "answer": [
+        "x<y with no element strictly between them"
+      ],
+      "explanation": "Hasse edges represent cover relations, oriented upward from the smaller element to the larger."
+    },
+    {
+      "id": "em-poset-027",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The divisibility poset on {1,2,3,6} has how many minimal elements?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "Every listed element is divisible by 1, and no positive divisor in the set lies strictly below 1."
+    },
+    {
+      "id": "em-poset-028",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The divisibility poset on {2,3,6} has how many minimal elements?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Neither 2 nor 3 is divisible by the other, so both are minimal; 6 is above each."
+    },
+    {
+      "id": "em-poset-029",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the poset {1,2,3,6} ordered by divisibility, the maximal element is:",
+      "options": [
+        "6",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Every listed number divides 6, and no larger element in the set lies above it."
+    },
+    {
+      "id": "em-poset-030",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A total order is a partial order in which:",
+      "options": [
+        "Every pair of elements is comparable",
+        "No pair is comparable",
+        "Every element has a complement",
+        "There are no maximal elements"
+      ],
+      "answer": [
+        "Every pair of elements is comparable"
+      ],
+      "explanation": "A total or linear order strengthens a partial order by requiring comparability for every pair."
+    },
+    {
+      "id": "em-poset-031",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a finite poset, a maximal chain has what property?",
+      "options": [
+        "It cannot be extended by adding another comparable element",
+        "It has maximum possible cardinality among all chains",
+        "It contains every element",
+        "It is unique"
+      ],
+      "answer": [
+        "It cannot be extended by adding another comparable element"
+      ],
+      "explanation": "Maximal means inclusion-maximal, not necessarily longest; a maximal chain cannot accept another poset element."
+    },
+    {
+      "id": "em-poset-032",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Can a maximal chain fail to be a maximum-cardinality chain?",
+      "options": [
+        "Yes",
+        "No, by definition",
+        "Only in infinite posets",
+        "Only in lattices"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "A maximal chain cannot be extended by inclusion, while a maximum chain has greatest size; these concepts can differ."
+    },
+    {
+      "id": "em-poset-033",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A poset has a unique minimal element. Must it be the least element?",
+      "options": [
+        "No, not necessarily",
+        "Yes, for every poset",
+        "Only if it is finite",
+        "Only if it is a lattice"
+      ],
+      "answer": [
+        "No, not necessarily"
+      ],
+      "explanation": "A unique minimal element need not be below all others when some elements are incomparable to it."
+    },
+    {
+      "id": "em-poset-034",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a subset lattice, the bottom and top are:",
+      "options": [
+        "Empty set and the full ground set",
+        "Full set and empty set",
+        "Intersection and union",
+        "Singletons"
+      ],
+      "answer": [
+        "Empty set and the full ground set"
+      ],
+      "explanation": "The empty set is a subset of every set, while the whole ground set contains every subset."
+    },
+    {
+      "id": "em-poset-035",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which property characterizes a distributive lattice?",
+      "options": [
+        "a meet (b join c)=(a meet b) join (a meet c)",
+        "a meet b=a join b",
+        "Each pair has two complements",
+        "Every two elements are comparable"
+      ],
+      "answer": [
+        "a meet (b join c)=(a meet b) join (a meet c)"
+      ],
+      "explanation": "This is one distributive law; the dual law also follows in a lattice."
+    },
+    {
+      "id": "em-poset-036",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a lattice, the join of a and bottom is:",
+      "options": [
+        "a",
+        "bottom",
+        "top",
+        "Undefined"
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Bottom is the least element, so the least upper bound of a and bottom is a itself."
+    },
+    {
+      "id": "em-poset-037",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a lattice, the meet of a and top is:",
+      "options": [
+        "a",
+        "top",
+        "bottom",
+        "Undefined"
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Top is above every element, so the greatest lower bound of a and top is a."
+    },
+    {
+      "id": "em-poset-038",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a join b=top, what does that say about a and b?",
+      "options": [
+        "Their least upper bound is the greatest lattice element",
+        "They are complements necessarily",
+        "They are equal",
+        "Their meet is bottom necessarily"
+      ],
+      "answer": [
+        "Their least upper bound is the greatest lattice element"
+      ],
+      "explanation": "A join equal to top states that no smaller common upper bound exists; it alone does not force the meet to be bottom."
+    },
+    {
+      "id": "em-poset-039",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If a meet b=bottom, are a and b necessarily complements?",
+      "options": [
+        "No; their join must also be top",
+        "Yes in every lattice",
+        "Only in a chain",
+        "Only if a=b"
+      ],
+      "answer": [
+        "No; their join must also be top"
+      ],
+      "explanation": "Complement requires both meet=bottom and join=top. The meet condition alone is insufficient."
+    },
+    {
+      "id": "em-poset-040",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the divisors of 30 under divisibility, join(6,10) is:",
+      "options": [
+        "30",
+        "2",
+        "60",
+        "1"
+      ],
+      "answer": [
+        "30"
+      ],
+      "explanation": "The least common upper bound under divisibility is lcm(6,10)=30, which is in the divisor set."
+    },
+    {
+      "id": "em-poset-041",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For the divisors of 30 under divisibility, meet(6,10) is:",
+      "options": [
+        "2",
+        "30",
+        "5",
+        "1"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The greatest common lower bound is gcd(6,10)=2."
+    },
+    {
+      "id": "em-poset-042",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a poset, an upper bound of subset S is an element u such that:",
+      "options": [
+        "s<=u for every s in S",
+        "u<=s for every s in S",
+        "u belongs to S",
+        "u is maximal"
+      ],
+      "answer": [
+        "s<=u for every s in S"
+      ],
+      "explanation": "An upper bound lies above all members of S; a least upper bound is the smallest such bound."
+    },
+    {
+      "id": "em-poset-043",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The supremum of a subset, when it exists, is its:",
+      "options": [
+        "Least upper bound",
+        "Greatest lower bound",
+        "Largest member necessarily",
+        "Unique maximal element necessarily"
+      ],
+      "answer": [
+        "Least upper bound"
+      ],
+      "explanation": "Supremum is another name for the least upper bound, which need not itself belong to the subset."
+    },
+    {
+      "id": "em-poset-044",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The infimum of a subset, when it exists, is its:",
+      "options": [
+        "Greatest lower bound",
+        "Least upper bound",
+        "Smallest member necessarily",
+        "Unique minimal element necessarily"
+      ],
+      "answer": [
+        "Greatest lower bound"
+      ],
+      "explanation": "Infimum is the greatest element that lies below every member of the subset."
+    },
+    {
+      "id": "em-poset-045",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In a total order, every nonempty finite subset has:",
+      "options": [
+        "A least and a greatest element",
+        "No minimal element",
+        "Several incomparable maxima",
+        "A complement"
+      ],
+      "answer": [
+        "A least and a greatest element"
+      ],
+      "explanation": "A finite nonempty subset of a total order has a smallest and largest member because all elements are comparable."
+    },
+    {
+      "id": "em-poset-046",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The product order on pairs is defined by (a,b)<=(c,d) when:",
+      "options": [
+        "a<=c and b<=d",
+        "a<=c or b<=d",
+        "a=c and b=d",
+        "a+b<=c+d"
+      ],
+      "answer": [
+        "a<=c and b<=d"
+      ],
+      "explanation": "The product partial order compares both coordinates componentwise; failing either coordinate condition makes the pairs incomparable."
+    },
+    {
+      "id": "em-poset-047",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the product order on {0,1}^2, are (1,0) and (0,1) comparable?",
+      "options": [
+        "No",
+        "Yes, first is smaller",
+        "Yes, second is smaller",
+        "They are equal"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Each pair is larger in one coordinate and smaller in the other, so neither componentwise inequality holds."
+    },
+    {
+      "id": "em-poset-048",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A lattice is complete if:",
+      "options": [
+        "Every subset has a supremum and infimum",
+        "Every pair has a complement",
+        "It is finite only",
+        "It is a total order"
+      ],
+      "answer": [
+        "Every subset has a supremum and infimum"
+      ],
+      "explanation": "Completeness extends the pairwise meet/join condition to arbitrary subsets, including the empty subset."
+    },
+    {
+      "id": "em-poset-049",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Every finite lattice is complete because:",
+      "options": [
+        "Every subset is finite and its join and meet exist by finite iteration",
+        "It is distributive",
+        "It is a chain",
+        "Every element has a complement"
+      ],
+      "answer": [
+        "Every subset is finite and its join and meet exist by finite iteration"
+      ],
+      "explanation": "A finite lattice has finitely many subsets, and repeated binary joins/meets produce their least upper and greatest lower bounds."
+    },
+    {
+      "id": "em-poset-050",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which relation on a set is a partial order?",
+      "options": [
+        "Subset inclusion",
+        "Not equal",
+        "Overlaps",
+        "Shares an element"
+      ],
+      "answer": [
+        "Subset inclusion"
+      ],
+      "explanation": "Subset inclusion is reflexive, antisymmetric, and transitive, satisfying the three partial-order axioms."
+    },
+    {
+      "id": "em-poset-051",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On positive integers, divides is a partial order because it is:",
+      "options": [
+        "Reflexive, antisymmetric and transitive",
+        "Symmetric, reflexive and total",
+        "Irreflexive and symmetric",
+        "Transitive only"
+      ],
+      "answer": [
+        "Reflexive, antisymmetric and transitive"
+      ],
+      "explanation": "Every positive integer divides itself; mutual divisibility forces equality; and divisibility composes transitively."
+    },
+    {
+      "id": "em-poset-052",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "On integers, the relation a<=b is a:",
+      "options": [
+        "Total order",
+        "Equivalence relation",
+        "Strict partial order",
+        "Antichain"
+      ],
+      "answer": [
+        "Total order"
+      ],
+      "explanation": "The usual order is reflexive, antisymmetric, transitive, and any two integers are comparable."
+    }
+  ]
+}

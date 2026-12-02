@@ -237,7 +237,7 @@
       "answer": [
         "31"
       ],
-      "explanation": "Usable bytes are 2048?32=2016, and floor(2016/64)=31 records fit."
+      "explanation": "Usable bytes are 2048-32=2016, and floor(2016/64)=31 records fit."
     },
     {
       "id": "db-file-015",
@@ -305,7 +305,7 @@
       "answer": [
         "40"
       ],
-      "explanation": "Available space is 8192?192=8000 bytes, fitting exactly 40 records of 200 bytes."
+      "explanation": "Available space is 8192-192=8000 bytes, fitting exactly 40 records of 200 bytes."
     },
     {
       "id": "db-file-019",
@@ -322,7 +322,7 @@
       "answer": [
         "9,600"
       ],
-      "explanation": "Multiply blocks by records per block: 240?40=9600."
+      "explanation": "Multiply blocks by records per block: 240*40=9600."
     },
     {
       "id": "db-file-020",
@@ -448,7 +448,7 @@
       "topicIndex": 6,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A file?s blocking factor increases while record count is fixed. What happens to data block count?",
+      "prompt": "A file's blocking factor increases while record count is fixed. What happens to data block count?",
       "options": [
         "It does not increase and usually decreases",
         "It increases",
@@ -645,7 +645,7 @@
       "answer": [
         "They can mark a slot deleted without shifting later records"
       ],
-      "explanation": "A heap file has no sorted order to preserve, so deletion can mark a record?s slot free with limited movement."
+      "explanation": "A heap file has no sorted order to preserve, so deletion can mark a record's slot free with limited movement."
     },
     {
       "id": "db-file-039",
@@ -747,7 +747,7 @@
       "answer": [
         "31"
       ],
-      "explanation": "Usable bytes are 8064; floor(8064/252)=32 exactly? 252?32=8064, so 32 records fit."
+      "explanation": "Usable page space is 8064 bytes; floor(8064/252)=32, since 252*32=8064."
     },
     {
       "id": "db-file-045",
@@ -832,7 +832,7 @@
       "answer": [
         "Bf"
       ],
-      "explanation": "Each of B pages contains f tuples, so the scan processes B?f tuples."
+      "explanation": "Each of B pages contains f tuples, so the scan processes B*f tuples."
     },
     {
       "id": "db-file-050",
@@ -900,7 +900,7 @@
       "answer": [
         "31"
       ],
-      "explanation": "Usable page space is 4032 bytes; floor(4032/126)=32 records? 126?32=4032, so 32 fit."
+      "explanation": "Usable page space is 4032 bytes; floor(4032/126)=32, since 126*32=4032."
     },
     {
       "id": "db-file-054",
@@ -917,7 +917,7 @@
       "answer": [
         "2,000 ms"
       ],
-      "explanation": "Reading 250 pages at 8 ms each takes 250?8=2000 ms under the stated simplified model."
+      "explanation": "Reading 250 pages at 8 ms each takes 250*8=2000 ms under the stated simplified model."
     },
     {
       "id": "db-file-055",
@@ -1155,7 +1155,7 @@
       "answer": [
         "It requires reading multiple pages to retrieve"
       ],
-      "explanation": "The record?s pieces occupy more than one page, so retrieval may need to fetch each involved page."
+      "explanation": "The record's pieces occupy more than one page, so retrieval may need to fetch each involved page."
     },
     {
       "id": "db-file-069",
@@ -1546,7 +1546,7 @@
       "answer": [
         "1,024"
       ],
-      "explanation": "At 75% utilization, 25% remains free: 0.25?4096=1024 bytes."
+      "explanation": "At 75% utilization, 25% remains free: 0.25*4096=1024 bytes."
     },
     {
       "id": "db-file-092",
@@ -1648,7 +1648,7 @@
       "answer": [
         "31"
       ],
-      "explanation": "Usable bytes are 4032; 31?129=3999 while 32?129=4128, so 31 fit."
+      "explanation": "Usable bytes are 4032; 31*129=3999 while 32*129=4128, so 31 fit."
     },
     {
       "id": "db-file-098",

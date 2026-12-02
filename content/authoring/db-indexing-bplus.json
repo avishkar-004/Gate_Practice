@@ -33,14 +33,14 @@
       "answer": [
         "2,500"
       ],
-      "explanation": "Two fanout steps from root to leaf level yield 50?50=2500 leaves."
+      "explanation": "Two fanout steps from root to leaf level yield 50*50=2500 leaves."
     },
     {
       "id": "db-index-003",
       "topicIndex": 7,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An internal B+ tree node can hold at most 99 separator keys. Its maximum child pointers?",
+      "prompt": "An internal B+ tree node can hold at most 99 separator keys. What is its maximum number of child pointers?",
       "options": [
         "100",
         "99",
@@ -50,7 +50,7 @@
       "answer": [
         "100"
       ],
-      "explanation": "An internal node with n separator keys has n+1 child pointers, so 100 keys? Given 99 keys, maximum pointers are 100."
+      "explanation": "An internal node with n separator keys has n+1 child pointers, so 99 keys permit at most 100 pointers."
     },
     {
       "id": "db-index-004",
@@ -113,7 +113,7 @@
         "O(h)",
         "O(n)",
         "O(log n) scans of leaves always",
-        "O(n?)"
+        "O(n^2)"
       ],
       "answer": [
         "O(h)"
@@ -125,7 +125,7 @@
       "topicIndex": 7,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If B+ tree fanout is 100 and it stores about 1,000,000 leaf entries, approximate tree levels?",
+      "prompt": "A B+ tree has fanout 100 and 1,000,000 leaf pages. What is the minimum number of levels, counting root and leaves?",
       "options": [
         "4 levels",
         "2 levels",
@@ -135,7 +135,7 @@
       "answer": [
         "4 levels"
       ],
-      "explanation": "A root and intermediate nodes can reach about 100^3 leaves; around four levels including leaves suffice for one million entries."
+      "explanation": "A full root-to-leaf path with three edges can reach 100^3=1,000,000 leaf pages. Counting the root level and leaf level gives four levels."
     },
     {
       "id": "db-index-009",
@@ -926,15 +926,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "A range search finds first leaf in a tree with height h and then scans L leaves. Approximate node reads absent caching?",
       "options": [
-        "h+L?1",
+        "h+L-1",
         "hL",
         "L only always",
         "2^h"
       ],
       "answer": [
-        "h+L?1"
+        "h+L-1"
       ],
-      "explanation": "The initial descent reads h nodes including the first leaf; following L?1 sibling leaves adds L?1 reads."
+      "explanation": "The initial descent reads h nodes including the first leaf; following L-1 sibling leaves adds L->1 reads."
     },
     {
       "id": "db-index-056",
@@ -951,7 +951,7 @@
       "answer": [
         "Deleting the first key from a leaf may update parent separator"
       ],
-      "explanation": "When a separator represents a child?s smallest key, deleting that key can require updating the parent even without underflow."
+      "explanation": "When a separator represents a child's smallest key, deleting that key can require updating the parent even without underflow."
     },
     {
       "id": "db-index-057",
@@ -1002,7 +1002,7 @@
       "answer": [
         "Primary index uses ordering key; secondary index is on a nonordering field"
       ],
-      "explanation": "A primary index is associated with the file?s ordering field, while a secondary index provides an alternate access path."
+      "explanation": "A primary index is associated with the file's ordering field, while a secondary index provides an alternate access path."
     },
     {
       "id": "db-index-060",
@@ -1604,7 +1604,7 @@
       "topicIndex": 7,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A B+ tree?s leaf capacity rises while number of records is fixed. Likely tree effect?",
+      "prompt": "A B+ tree's leaf capacity rises while number of records is fixed. Likely tree effect?",
       "options": [
         "Fewer leaf pages and potentially lower height",
         "More levels necessarily",

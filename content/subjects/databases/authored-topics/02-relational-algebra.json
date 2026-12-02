@@ -5,7 +5,7 @@
       "id": "db-ra-001",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,2),(1,3),(2,4)}. What is |?A(R)|?",
+      "prompt": "R(A,B)={(1,2),(1,3),(2,4)}. What is |PROJECT_A(R)|?",
       "options": [
         "2",
         "3",
@@ -22,7 +22,7 @@
       "id": "db-ra-002",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2,3}, S(A)={2,3,4}. What is |R?S|?",
+      "prompt": "R(A)={1,2,3}, S(A)={2,3,4}. What is |R MINUS S|?",
       "options": [
         "1",
         "2",
@@ -39,7 +39,7 @@
       "id": "db-ra-003",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 4 tuples and S(B,C) has 5. Maximum possible |R?S|?",
+      "prompt": "R(A,B) has 4 tuples and S(B,C) has 5. What is the maximum possible cardinality of their natural join?",
       "options": [
         "20",
         "9",
@@ -49,14 +49,14 @@
       "answer": [
         "20"
       ],
-      "explanation": "Each pair can join at most once, so the join cannot exceed the Cartesian product bound 4?5.",
+      "explanation": "Each tuple pair can contribute at most one joined tuple, so the Cartesian-product upper bound is 4*5=20. Join predicates can only reduce this bound.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-004",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2}, S(B)={x,y,z}. What is |R?S|?",
+      "prompt": "R(A) has 2 tuples and S(B) has 3 tuples. What is |R CROSS S|?",
       "options": [
         "6",
         "5",
@@ -66,7 +66,7 @@
       "answer": [
         "6"
       ],
-      "explanation": "Every tuple of R pairs with every tuple of S, producing 2?3=6 tuples.",
+      "explanation": "Every tuple of R pairs with every tuple of S, producing 23=6 tuples.",
       "topicIndex": 2
     },
     {
@@ -90,7 +90,7 @@
       "id": "db-ra-006",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which operator is equivalent to ?A=1(R)?",
+      "prompt": "Which operator is equivalent to SELECT_A=1(R)?",
       "options": [
         "Select rows whose A is 1",
         "Keep only column A",
@@ -107,7 +107,7 @@
       "id": "db-ra-007",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,2),(1,3),(2,2)}. What is ?B(R)?",
+      "prompt": "R(A,B)={(1,2),(1,3),(2,2)}. What is PROJECT_B(R)?",
       "options": [
         "{2,3}",
         "{1,2,3}",
@@ -128,7 +128,7 @@
       "options": [
         "Intersection",
         "Union",
-        "Difference R?S",
+        "Difference R INTERSECT S",
         "Cartesian product"
       ],
       "answer": [
@@ -141,7 +141,7 @@
       "id": "db-ra-009",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A) has 3 tuples and S(A) has 4. What is the maximum |R?S|?",
+      "prompt": "R(A) has 3 tuples and S(A) has 4. What is the maximum |R UNION S|?",
       "options": [
         "7",
         "4",
@@ -156,17 +156,18 @@
     },
     {
       "id": "db-ra-010",
-      "type": "MCQ",
+      "type": "MSQ",
       "difficulty": "CHALLENGING",
       "prompt": "Which equivalence is valid for selections?",
       "options": [
-        "?p(?q(R))=?q(?p(R))",
-        "?p(R?S)=?p(R)?S",
-        "?p(R)=?p(R)",
-        "?p(R?S)=?p(R)?S"
+        "SELECT_p(SELECT_q(R)) = SELECT_q(SELECT_p(R))",
+        "SELECT_p(R UNION S) = SELECT_p(R) UNION S",
+        "SELECT_p(R) = PROJECT_p(R)",
+        "SELECT_p(R MINUS S) = SELECT_p(R) MINUS S"
       ],
       "answer": [
-        "?p(?q(R))=?q(?p(R))"
+        "SELECT_p(SELECT_q(R)) = SELECT_q(SELECT_p(R))",
+        "SELECT_p(R MINUS S) = SELECT_p(R) MINUS S"
       ],
       "explanation": "Conjunctive selections commute because filtering by both predicates produces the same subset regardless of order.",
       "topicIndex": 2
@@ -175,7 +176,7 @@
       "id": "db-ra-011",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,2),(2,2),(3,1)}. What is ?B=2(R)?",
+      "prompt": "R(A,B)={(1,2),(2,2),(3,1)}. What is SELECT_B=2(R)?",
       "options": [
         "{(1,2),(2,2)}",
         "{(2,2),(3,1)}",
@@ -192,15 +193,15 @@
       "id": "db-ra-012",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For relations R and S, which expression equals R?? S?",
+      "prompt": "For relations R and S, which expression defines a theta join with predicate ??",
       "options": [
-        "??(R?S)",
-        "??(R?S)",
-        "R?S",
-        "R?S"
+        "SELECT_theta(PRODUCT(R,S))",
+        "NATURAL_JOIN(R,S)",
+        "PRODUCT(R,S)",
+        "INTERSECTION(R,S)"
       ],
       "answer": [
-        "??(R?S)"
+        "SELECT_theta(PRODUCT(R,S))"
       ],
       "explanation": "A theta join is defined as a selection over Cartesian product using the join predicate.",
       "topicIndex": 2
@@ -209,7 +210,7 @@
       "id": "db-ra-013",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 5 tuples. What is an upper bound on |?A(R)|?",
+      "prompt": "R(A,B) has 5 tuples. What is an upper bound on |PROJECT_A(R)|?",
       "options": [
         "5",
         "10",
@@ -226,11 +227,11 @@
       "id": "db-ra-014",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R and S are disjoint union-compatible relations, what is |R?S| in terms of sizes?",
+      "prompt": "If R and S are disjoint union-compatible relations, what is |R UNION S| in terms of sizes?",
       "options": [
         "|R|+|S|",
-        "|R|?|S|",
-        "|R||S|",
+        "|R| TIMES |S|",
+        "|R| MINUS |S|",
         "min(|R|,|S|)"
       ],
       "answer": [
@@ -243,7 +244,7 @@
       "id": "db-ra-015",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A relation R has 8 tuples. What is the largest possible |R?R|?",
+      "prompt": "A relation R has 8 tuples. What is the largest possible |R PRODUCT R|?",
       "options": [
         "64",
         "16",
@@ -253,7 +254,7 @@
       "answer": [
         "64"
       ],
-      "explanation": "The Cartesian product has one tuple for each ordered pair of input tuples, so 8?8=64.",
+      "explanation": "The Cartesian product has one tuple for each ordered pair of input tuples, so 88=64.",
       "topicIndex": 2
     },
     {
@@ -270,7 +271,7 @@
       "answer": [
         "Difference"
       ],
-      "explanation": "R?S and S?R can differ. Union and intersection are commutative; self-product is unchanged by swapping its identical operands.",
+      "explanation": "R INTERSECT S and S INTERSECT R can differ. Union and intersection are commutative; self-product is unchanged by swapping its identical operands.",
       "topicIndex": 2
     },
     {
@@ -294,12 +295,12 @@
       "id": "db-ra-018",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,2),(2,3)}. What is ?A<B(R)?",
+      "prompt": "R(A,B)={(1,2),(2,3)}. What is SELECT_A<B(R)?",
       "options": [
         "{(1,2),(2,3)}",
         "{(1,2)}",
         "{(2,3)}",
-        "?"
+        ""
       ],
       "answer": [
         "{(1,2),(2,3)}"
@@ -311,7 +312,7 @@
       "id": "db-ra-019",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R has no tuples, what is R?S for any S?",
+      "prompt": "If R is empty, what is R CROSS S for any relation S?",
       "options": [
         "Empty",
         "Equal to S",
@@ -379,29 +380,29 @@
       "id": "db-ra-023",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2,3}, S(A)={2}. What is R?S?",
+      "prompt": "R(A,B)={(1,2),(2,3)} and S(B)={2}. What is R divided by S?",
       "options": [
-        "Not defined for these schemas as ordinary division needs divisor attrs subset of dividend",
-        "{1,3}",
+        "{1}",
         "{2}",
-        "{1,2,3}"
+        "{1,2}",
+        "{}"
       ],
       "answer": [
-        "Not defined for these schemas as ordinary division needs divisor attrs subset of dividend"
+        "{1}"
       ],
-      "explanation": "Division R?S requires the divisor attributes to be a subset of the dividend attributes, with compatible domains; here the schemas have equal attributes but this phrasing actually permits division with zero remaining attributes.",
+      "explanation": "Division returns A values paired with every B value in S. Only A=1 is paired with B=2.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-024",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,x),(1,y),(2,x)}; S(B)={x,y}. What is R?S?",
+      "prompt": "R(A,B)={(1,x),(1,y),(2,x)}; S(B)={x,y}. What is R divided by S?",
       "options": [
         "{1}",
         "{2}",
         "{1,2}",
-        "?"
+        "{}"
       ],
       "answer": [
         "{1}"
@@ -413,12 +414,12 @@
       "id": "db-ra-025",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,x),(1,y),(2,x)}; S(B)={x}. What is R?S?",
+      "prompt": "R(A,B)={(1,x),(1,y),(2,x)}; S(B)={x}. What is R divided by S?",
       "options": [
         "{1,2}",
         "{1}",
         "{2}",
-        "?"
+        "{}"
       ],
       "answer": [
         "{1,2}"
@@ -432,13 +433,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which law pushes a selection through union?",
       "options": [
-        "?p(R?S)=?p(R)??p(S)",
-        "?p(R?S)=?p(R)??p(S)",
-        "?p(R?S)=R??p(S)",
+        "SELECT_p(R UNION S) = SELECT_p(R) UNION SELECT_p(S)",
+        "SELECT_p(R UNION S) = SELECT_p(R) CROSS SELECT_p(S)",
+        "SELECT_p(R UNION S) = R UNION SELECT_p(S)",
         "No such law"
       ],
       "answer": [
-        "?p(R?S)=?p(R)??p(S)"
+        "SELECT_p(R UNION S) = SELECT_p(R) UNION SELECT_p(S)"
       ],
       "explanation": "A tuple in the union satisfies p exactly when it is from an input and satisfies p, so selection distributes over union.",
       "topicIndex": 2
@@ -447,7 +448,7 @@
       "id": "db-ra-027",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R has 10 tuples, S has 12. Lower bound on |R?S|?",
+      "prompt": "R has 10 tuples and S has 12 tuples. What is |R CROSS S|?",
       "options": [
         "120",
         "22",
@@ -457,14 +458,14 @@
       "answer": [
         "120"
       ],
-      "explanation": "Cartesian product cardinality is exactly the product of input cardinalities, 10?12=120.",
+      "explanation": "Cartesian-product cardinality is exactly the product of the input cardinalities: 10*12=120.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-028",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 6 tuples. What is the maximum |?p(R)|?",
+      "prompt": "R(A,B) has 6 tuples. What is the maximum |SELECT_p(R)|?",
       "options": [
         "6",
         "12",
@@ -481,15 +482,15 @@
       "id": "db-ra-029",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expression is equivalent to R?A=B S when R(A,B), S(B,C) use distinct attribute names?",
+      "prompt": "Which expression represents the equijoin of R and S on R.B=S.B?",
       "options": [
-        "?R.B=S.B(R?S)",
-        "?A(R?S)",
-        "R?S",
-        "R?S"
+        "SELECT[R.B=S.B](PRODUCT(R,S))",
+        "PROJECT_A(PRODUCT(R,S))",
+        "PRODUCT(R,S)",
+        "DIVIDE(R,S)"
       ],
       "answer": [
-        "?R.B=S.B(R?S)"
+        "SELECT[R.B=S.B](PRODUCT(R,S))"
       ],
       "explanation": "An equijoin can be represented by Cartesian product followed by equality selection. Qualified names distinguish the two B attributes.",
       "topicIndex": 2
@@ -498,7 +499,7 @@
       "id": "db-ra-030",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2}, S(A)={2,3}. What is |R?S|?",
+      "prompt": "R(A)={1,2} and S(A)={2,3}. What is |R INTERSECT S|?",
       "options": [
         "1",
         "2",
@@ -508,14 +509,14 @@
       "answer": [
         "1"
       ],
-      "explanation": "Only tuple 2 occurs in both sets.",
+      "explanation": "Intersection keeps only values present in both sets. The only common value is 2.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-031",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the result schema of R(A,B)?S(A,B)?",
+      "prompt": "What is the schema of R(A,B) MINUS S(A,B)?",
       "options": [
         "A,B",
         "A only",
@@ -532,7 +533,7 @@
       "id": "db-ra-032",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C). What is degree of ?A,C(R)?",
+      "prompt": "R(A,B,C). What is degree of PROJECT_AC(R)?",
       "options": [
         "2",
         "3",
@@ -549,15 +550,15 @@
       "id": "db-ra-033",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R?S, what is R?S?",
+      "prompt": "If R is a subset of S, what is R minus S?",
       "options": [
-        "?",
+        "EMPTY",
         "R",
         "S",
-        "R?S"
+        "R UNION S"
       ],
       "answer": [
-        "?"
+        "EMPTY"
       ],
       "explanation": "Every tuple of R is present in S, so none remain after removing S from R.",
       "topicIndex": 2
@@ -583,7 +584,7 @@
       "id": "db-ra-035",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,2),(1,3),(2,2)}. Count tuples after ?A,B(R)?",
+      "prompt": "R(A,B)={(1,2),(1,3),(2,2)}. Count tuples after PROJECT_AB(R)?",
       "options": [
         "3",
         "2",
@@ -602,13 +603,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which statement about projection is correct under classical relational algebra?",
       "options": [
-        "It is idempotent: ?A(?A(R))=?A(R)",
-        "It always increases tuple count",
-        "It sorts rows",
-        "It enforces a key"
+        "PROJECT_A(PROJECT_A(R)) = PROJECT_A(R)",
+        "Projection always increases tuple count",
+        "Projection sorts rows",
+        "Projection enforces a key"
       ],
       "answer": [
-        "It is idempotent: ?A(?A(R))=?A(R)"
+        "PROJECT_A(PROJECT_A(R)) = PROJECT_A(R)"
       ],
       "explanation": "Projecting the same attribute set twice has no further effect; the first projection already removed other attributes and duplicates.",
       "topicIndex": 2
@@ -617,7 +618,7 @@
       "id": "db-ra-037",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R and S have 2 and 3 tuples, respectively, maximum size of R??S?",
+      "prompt": "If R and S have 2 and 3 tuples, respectively, maximum size of THETA_JOIN(R,S)?",
       "options": [
         "6",
         "5",
@@ -627,24 +628,24 @@
       "answer": [
         "6"
       ],
-      "explanation": "A theta join is a selection over the six-row Cartesian product, so its maximum occurs when all pairs satisfy ?.",
+      "explanation": "A theta join is a selection over the six-row Cartesian product, so its maximum occurs when all pairs satisfy .",
       "topicIndex": 2
     },
     {
       "id": "db-ra-038",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2,3}, S(A)={2,3,4}. What is |S?R|?",
+      "prompt": "S(A)={2,3,4} and R(A)={1,2,3}. What is S MINUS R?",
       "options": [
-        "1",
-        "2",
-        "3",
-        "4"
+        "{1}",
+        "{2}",
+        "{3}",
+        "{4}"
       ],
       "answer": [
-        "1"
+        "{4}"
       ],
-      "explanation": "Only tuple 4 belongs to S and not R.",
+      "explanation": "Set difference is directional. The only value in S that is absent from R is 4.",
       "topicIndex": 2
     },
     {
@@ -670,13 +671,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which law is valid for difference and selection?",
       "options": [
-        "?p(R?S)=?p(R)??p(S)",
-        "?p(R?S)=?p(R)?S",
-        "?p(R?S)=R??p(S)",
+        "SELECT_p(R MINUS S) = SELECT_p(R) MINUS SELECT_p(S)",
+        "SELECT_p(R MINUS S) = SELECT_p(R) PRODUCT S",
+        "SELECT_p(R MINUS S) = R MINUS SELECT_p(S)",
         "No equivalence"
       ],
       "answer": [
-        "?p(R?S)=?p(R)??p(S)"
+        "SELECT_p(R MINUS S) = SELECT_p(R) MINUS SELECT_p(S)"
       ],
       "explanation": "Filtering after removing S is equivalent to filtering each relation and then taking the difference, for a predicate defined on their common schema.",
       "topicIndex": 2
@@ -695,7 +696,7 @@
       "answer": [
         "12"
       ],
-      "explanation": "Every joined tuple corresponds to a tuple pair, so the product bound is 3?4=12.",
+      "explanation": "Every joined tuple corresponds to a tuple pair, so the product bound is 34=12.",
       "topicIndex": 2
     },
     {
@@ -704,22 +705,22 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which set of operators is sufficient to express relational algebra queries?",
       "options": [
-        "?, ?, ?, ?, ?, rename",
-        "Only ? and ?",
+        "Selection, projection, union, difference, product, and rename",
+        "Only selection and projection",
         "Only join and division",
         "Only union and product"
       ],
       "answer": [
-        "?, ?, ?, ?, ?, rename"
+        "Selection, projection, union, difference, product, and rename"
       ],
-      "explanation": "The classical basic algebra uses selection, projection, union, difference, Cartesian product, and rename; joins can be derived from these.",
+      "explanation": "These six operators form a classical relational-algebra basis. Join and division can be derived from them.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-043",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R(A)={1,2} and S(B)={a,b}, how many tuples in R?S?",
+      "prompt": "R(A) has 2 tuples and S(B) has 2 tuples. How many tuples are in R CROSS S?",
       "options": [
         "4",
         "2",
@@ -729,14 +730,14 @@
       "answer": [
         "4"
       ],
-      "explanation": "Each of two R tuples combines with each of two S tuples, yielding four pairs.",
+      "explanation": "With no common attributes, every R tuple pairs with every S tuple, giving 2*2=4.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-044",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) contains (1,2),(1,3). What is ?A(R) under set semantics?",
+      "prompt": "R(A,B) contains (1,2),(1,3). What is PROJECT_A(R) under set semantics?",
       "options": [
         "{1}",
         "{1,1}",
@@ -770,24 +771,24 @@
       "id": "db-ra-046",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,2),(2,1)}. What is ?A=B(R)?",
+      "prompt": "R(A,B)={(1,2),(2,1)}. What is SELECT_A=B(R)?",
       "options": [
-        "?",
+        "{}",
         "R",
         "{(1,2)}",
         "{(2,1)}"
       ],
       "answer": [
-        "?"
+        "{}"
       ],
-      "explanation": "Neither tuple has equal A and B components, so no tuple satisfies the predicate.",
+      "explanation": "Neither tuple has equal A and B components, so the selection result is empty.",
       "topicIndex": 2
     },
     {
       "id": "db-ra-047",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A) has 2 tuples and S(B) has 0 tuples. What is |R?S|?",
+      "prompt": "If S contains no tuples, what is the cardinality of R CROSS S?",
       "options": [
         "0",
         "2",
@@ -797,7 +798,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The product cardinality is 2?0=0.",
+      "explanation": "The Cartesian-product cardinality is the product of the input cardinalities: 2*0=0. An empty relation contributes no tuple pairs.",
       "topicIndex": 2
     },
     {
@@ -806,13 +807,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which expression returns tuples in R or S but not both?",
       "options": [
-        "(R?S)?(S?R)",
-        "R?S",
-        "R?S",
-        "R?S"
+        "(R MINUS S) UNION (S MINUS R)",
+        "R INTERSECT S",
+        "R UNION S",
+        "R MINUS S"
       ],
       "answer": [
-        "(R?S)?(S?R)"
+        "(R MINUS S) UNION (S MINUS R)"
       ],
       "explanation": "The symmetric difference includes tuples appearing in exactly one operand, formed by both directional differences and their union.",
       "topicIndex": 2
@@ -821,11 +822,11 @@
       "id": "db-ra-049",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B,C), ?A,B(R) can have at most how many tuples if R has n tuples?",
+      "prompt": "For R(A,B,C), PROJECT_AB(R) can have at most how many tuples if R has n tuples?",
       "options": [
         "n",
         "2n",
-        "n?",
+        "n^2",
         "Unbounded"
       ],
       "answer": [
@@ -856,7 +857,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A relation R has 12 tuples. Under set semantics, maximum number of tuples in ?X(R)?",
+      "prompt": "A relation R has 12 tuples. Under set semantics, maximum number of tuples in PROJECT_X(R)?",
       "options": [
         "12",
         "24",
@@ -873,12 +874,12 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2,4}, S(A)={2,3,4}. Find R?S.",
+      "prompt": "R(A)={1,2,4}, S(A)={2,3,4}. Find R INTERSECT S.?",
       "options": [
         "{2,4}",
         "{1,3}",
         "{1,2,3,4}",
-        "?"
+        ""
       ],
       "answer": [
         "{2,4}"
@@ -890,7 +891,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={(1),(2)}, S(B)={(x),(y),(z)}. Degree and cardinality of R?S?",
+      "prompt": "R(A)={(1),(2)}, S(B)={(x),(y),(z)}. Degree and cardinality of R JOIN S?",
       "options": [
         "Degree 2, cardinality 6",
         "Degree 3, cardinality 5",
@@ -900,7 +901,7 @@
       "answer": [
         "Degree 2, cardinality 6"
       ],
-      "explanation": "The schemas contribute one attribute each, while tuple counts multiply to 2?3=6."
+      "explanation": "The schemas contribute one attribute each, while tuple counts multiply to 23=6."
     },
     {
       "id": "db-ra-054",
@@ -912,7 +913,7 @@
         "0",
         "|R|",
         "1",
-        "|R|?"
+        "|R|/2"
       ],
       "answer": [
         "0"
@@ -924,7 +925,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={ (1,2),(1,3),(2,4)}. How many tuples are in ?A,B(R)?",
+      "prompt": "R(A,B)={ (1,2),(1,3),(2,4)}. How many tuples are in PROJECT_AB(R)?",
       "options": [
         "3",
         "2",
@@ -941,24 +942,24 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expression is equivalent to ?A(?A,B(R))?",
+      "prompt": "Which expression states projection idempotence?",
       "options": [
-        "?A(R)",
-        "?A(R)",
-        "R",
-        "?B(R)"
+        "PROJECT_A(PROJECT_A(R)) = PROJECT_A(R)",
+        "PROJECT_A(R) always increases tuple count",
+        "PROJECT_A(R) sorts rows",
+        "PROJECT_A(R) enforces a key"
       ],
       "answer": [
-        "?A(R)"
+        "PROJECT_A(PROJECT_A(R)) = PROJECT_A(R)"
       ],
-      "explanation": "Projection is transitive: retaining A,B and then A yields the same distinct A values as projecting A directly."
+      "explanation": "Projecting onto A twice has the same effect as projecting onto A once; the first projection already removed other attributes and duplicates."
     },
     {
       "id": "db-ra-057",
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 4 tuples, S(B,C) has 5. What is the maximum cardinality of R?S?",
+      "prompt": "R(A,B) has 4 tuples and S(B,C) has 5. What is the maximum cardinality of R NATURAL_JOIN S?",
       "options": [
         "20",
         "9",
@@ -968,7 +969,7 @@
       "answer": [
         "20"
       ],
-      "explanation": "Every output tuple corresponds to a matching input pair; the Cartesian product has 4?5=20 pairs."
+      "explanation": "Every joined tuple corresponds to a pair of input tuples, so |R NATURAL_JOIN S| is at most 4*5=20."
     },
     {
       "id": "db-ra-058",
@@ -977,13 +978,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which rewrite is valid if predicate p uses only attributes of R?",
       "options": [
-        "?p(R?S)=?p(R)?S",
-        "?p(R?S)=R??p(S)",
-        "?p(R?S)=R?S",
-        "?p(R?S)=R?S"
+        "SELECT_p(R JOIN S) = SELECT_p(R) JOIN S",
+        "SELECT_p(R JOIN S) = R JOIN SELECT_p(S)",
+        "SELECT_p(R JOIN S) = R MINUS S",
+        "SELECT_p(R JOIN S) = R UNION S"
       ],
       "answer": [
-        "?p(R?S)=?p(R)?S"
+        "SELECT_p(R JOIN S) = SELECT_p(R) JOIN S"
       ],
       "explanation": "A selection predicate involving only R attributes can be applied before joining, reducing R without changing which joined tuples qualify."
     },
@@ -994,13 +995,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "For any relations R and S, which cardinality identity holds?",
       "options": [
-        "|R?S|=|R||S|",
-        "|R?S|=|R|+|S| always",
-        "|R?S|=|R|?|S| always",
-        "|R?S|=|R||S| always"
+        "|R PRODUCT S|=|R| TIMES |S|",
+        "|R PRODUCT S|=|R|+|S|",
+        "|R PRODUCT S|=|R| MINUS |S|",
+        "|R PRODUCT S|=min(|R|,|S|)"
       ],
       "answer": [
-        "|R?S|=|R||S|"
+        "|R PRODUCT S|=|R| TIMES |S|"
       ],
       "explanation": "Cartesian product pairs every tuple in one relation with every tuple in the other, so its cardinality is exactly the product."
     },
@@ -1043,7 +1044,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) contains 4 tuples. What is the minimum possible cardinality of ?A(R)?",
+      "prompt": "R(A,B) contains 4 tuples. What is the minimum possible cardinality of PROJECT_A(R)?",
       "options": [
         "1",
         "0",
@@ -1060,12 +1061,12 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={ (1,x),(1,y),(2,x)}; S(B)={x,y}. Find R?S.",
+      "prompt": "R(A,B)={ (1,x),(1,y),(2,x)}; S(B)={x,y}. Find R DIVIDE S.?",
       "options": [
         "{1}",
         "{2}",
         "{1,2}",
-        "?"
+        ""
       ],
       "answer": [
         "{1}"
@@ -1077,34 +1078,34 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,x),(2,x)}; S(B)={} (empty). What is R?S?",
+      "prompt": "R(A,B)={(1,x),(2,x)} and S(B) is empty. What is R DIVIDE S?",
       "options": [
         "{1,2}",
-        "?",
+        "{}",
         "{x}",
         "Undefined"
       ],
       "answer": [
         "{1,2}"
       ],
-      "explanation": "The universal condition over an empty divisor is vacuously true for each A value appearing in R, so both qualify."
+      "explanation": "Division requires each returned A value to match every B value in S. Since S is empty, the condition is vacuously true for each A value appearing in R."
     },
     {
       "id": "db-ra-065",
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expression yields R tuples whose A value does not occur in S.B?",
+      "prompt": "R(A)={1,2,3} and S(B)={2,4}. Which expression returns A values of R absent from S.B ?",
       "options": [
-        "R??A?B(S) after compatible renaming",
-        "R?S",
-        "R?S",
-        "R?S"
+        "PROJECT_A(R) MINUS RENAME_A_FROM_B(PROJECT_B(S))",
+        "R NATURAL_JOIN S",
+        "R INTERSECT S",
+        "R CROSS S"
       ],
       "answer": [
-        "R??A?B(S) after compatible renaming"
+        "PROJECT_A(R) MINUS RENAME_A_FROM_B(PROJECT_B(S))"
       ],
-      "explanation": "Rename S.B to A, project that unary relation, then subtract those values from R?s unary projection; to retain full R tuples, use an anti-join or difference against a matched projection."
+      "explanation": "Project R.A and S.B, rename the latter to A so their schemas align, and subtract. The remaining A values are 1 and 3."
     },
     {
       "id": "db-ra-066",
@@ -1116,7 +1117,7 @@
         "{(1,2,8)}",
         "{(1,2,8),(2,3,9)}",
         "{(1,2,8),(2,4,9)}",
-        "?"
+        ""
       ],
       "answer": [
         "{(1,2,8)}"
@@ -1128,7 +1129,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A selection ?p and projection ?X can be swapped when?",
+      "prompt": "A selection p and projection X can be swapped when?",
       "options": [
         "The attributes referenced by p are retained in the projection",
         "Always",
@@ -1145,7 +1146,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does R?S mean when there are no common attribute names and no explicit predicate?",
+      "prompt": "What does a natural join of R and S reduce to when they have no common attribute names?",
       "options": [
         "Cartesian product",
         "Empty relation",
@@ -1162,12 +1163,12 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2}, S(A)={2,3}. Find R?S, symmetric difference.",
+      "prompt": "R(A)={1,2} and S(A)={2,3}. What is their symmetric difference?",
       "options": [
         "{1,3}",
         "{2}",
         "{1,2,3}",
-        "?"
+        "{}"
       ],
       "answer": [
         "{1,3}"
@@ -1181,13 +1182,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which law is valid for projection and union when schemas are compatible?",
       "options": [
-        "?X(R?S)=?X(R)??X(S)",
-        "?X(R?S)=?X(R)??X(S)",
-        "?X(R?S)=R?S",
+        "PROJECT_X(R UNION S) = PROJECT_X(R) UNION PROJECT_X(S)",
+        "PROJECT_X(R UNION S) = PROJECT_X(R) CROSS PROJECT_X(S)",
+        "PROJECT_X(R UNION S) = R UNION S",
         "No identity"
       ],
       "answer": [
-        "?X(R?S)=?X(R)??X(S)"
+        "PROJECT_X(R UNION S) = PROJECT_X(R) UNION PROJECT_X(S)"
       ],
       "explanation": "Projection distributes over union; both sides contain the distinct X-values appearing in either input."
     },
@@ -1196,12 +1197,12 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R and S are union-compatible and R?S, then R?S equals:",
+      "prompt": "If R and S are union-compatible and R is a subset of S, what is R union S?",
       "options": [
         "S",
         "R",
-        "?",
-        "R?S"
+        "EMPTY",
+        "R PRODUCT S"
       ],
       "answer": [
         "S"
@@ -1217,7 +1218,7 @@
       "options": [
         "Empty",
         "Cartesian product",
-        "R?S",
+        "R JOIN S",
         "R"
       ],
       "answer": [
@@ -1230,15 +1231,15 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which algebra expression returns all pairs (r,s) where r.id=s.id?",
+      "prompt": "Which expression returns pairs (r,s) satisfying r.id=s.id?",
       "options": [
-        "?R.id=S.id(R?S)",
-        "R?S",
-        "R?S",
-        "?id(R)"
+        "SELECT[r.id=s.id](PRODUCT(R,S))",
+        "R UNION S",
+        "R MINUS S",
+        "PROJECT_id(R)"
       ],
       "answer": [
-        "?R.id=S.id(R?S)"
+        "SELECT[r.id=s.id](PRODUCT(R,S))"
       ],
       "explanation": "Cartesian product forms candidate pairs, and equality selection retains exactly those sharing the id."
     },
@@ -1247,7 +1248,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 3 tuples, S(B,C) has 0. What is R?S?",
+      "prompt": "What is the natural join of a relation with an empty relation?",
       "options": [
         "Empty",
         "R",
@@ -1264,7 +1265,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If |R|=5, what is the largest possible |R?S|?",
+      "prompt": "If |R|=5, what is the largest possible |R MINUS S|?",
       "options": [
         "5",
         "10",
@@ -1283,13 +1284,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which operator is idempotent?",
       "options": [
-        "R?R=R",
-        "R?R=R",
-        "R?R=R",
-        "R?R=?"
+        "R UNION R = R",
+        "R PRODUCT R = R",
+        "R MINUS R = R",
+        "R UNION R = EMPTY"
       ],
       "answer": [
-        "R?R=R"
+        "R UNION R = R"
       ],
       "explanation": "Set union with itself contains exactly the original tuples."
     },
@@ -1315,7 +1316,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has rows (1,2),(1,3),(2,3). Count tuples after ?B,A(R)?",
+      "prompt": "R(A,B) has rows (1,2),(1,3),(2,3). Count tuples after PROJECT_BA(R)?",
       "options": [
         "3",
         "2",
@@ -1342,14 +1343,14 @@
       "answer": [
         "Intersection"
       ],
-      "explanation": "Set intersection is associative, so (R?S)?T equals R?(S?T)."
+      "explanation": "Set intersection is associative, so (R INTERSECT S)T equals R(S INTERSECT T)."
     },
     {
       "id": "db-ra-080",
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2,3}. What is ?A>1(R)?",
+      "prompt": "R(A)={1,2,3}. What is SELECT_A>1(R)?",
       "options": [
         "{2,3}",
         "{1}",
@@ -1383,7 +1384,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 7 tuples. If ?A(R) has 2 tuples, what follows?",
+      "prompt": "R(A,B) has 7 tuples. If PROJECT_A(R) has 2 tuples, what follows?",
       "options": [
         "Each of the 2 A-values occurs in R and all R tuples use one of them",
         "R has 2 tuples",
@@ -1393,36 +1394,36 @@
       "answer": [
         "Each of the 2 A-values occurs in R and all R tuples use one of them"
       ],
-      "explanation": "The projection?s two distinct values account for every tuple?s A component, but reveal nothing about B uniqueness."
+      "explanation": "The projection's two distinct values account for every tuple's A component, but reveal nothing about B uniqueness."
     },
     {
       "id": "db-ra-083",
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which is the result of R???",
+      "prompt": "What is the natural join of R with an empty relation S?",
       "options": [
-        "?",
+        "EMPTY",
         "R",
         "One tuple",
         "Undefined"
       ],
       "answer": [
-        "?"
+        "EMPTY"
       ],
-      "explanation": "No tuple can belong to the empty relation, so the intersection is empty."
+      "explanation": "A natural join can output only matching tuple pairs. Since S has no tuples, there are no pairs and the result is empty."
     },
     {
       "id": "db-ra-084",
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which set identity describes R?(S?T)?",
+      "prompt": "Which set identity describes R MINUS (S UNION T)?",
       "options": [
-        "(R?S)?T",
-        "(R?T)?S",
+        "(R MINUS S) MINUS T",
+        "(R MINUS T) MINUS S",
         "Both listed identities",
-        "R?S?T is undefined"
+        "R MINUS S MINUS T is undefined"
       ],
       "answer": [
         "Both listed identities"
@@ -1434,15 +1435,15 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A predicate references attribute C. Can ?p(R) be computed if R has schema (A,B)?",
+      "prompt": "A predicate references attribute C. Can SELECT_p(R) be computed if R has schema (A,B)?",
       "options": [
-        "No, C is not in R?s schema",
+        "No, C is not in R's schema",
         "Yes, C is treated as NULL",
         "Yes, if R is nonempty",
         "Only after union"
       ],
       "answer": [
-        "No, C is not in R?s schema"
+        "No, C is not in R's schema"
       ],
       "explanation": "A selection predicate must be well-typed over attributes available in the input schema."
     },
@@ -1453,13 +1454,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which relation contains tuples common to R and S and no others?",
       "options": [
-        "R?S",
-        "R?S",
-        "R?S",
-        "R?S"
+        "R INTERSECT S",
+        "R UNION S",
+        "R MINUS S",
+        "R PRODUCT S"
       ],
       "answer": [
-        "R?S"
+        "R INTERSECT S"
       ],
       "explanation": "Intersection is precisely the set of tuples present in both inputs."
     },
@@ -1468,7 +1469,7 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A) has 4 tuples and S(A) has 4. What is the minimum possible |R?S|?",
+      "prompt": "R(A) has 4 tuples and S(A) has 4. What is the minimum possible |R UNION S|?",
       "options": [
         "4",
         "0",
@@ -1487,13 +1488,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which rewrite is valid for Cartesian product?",
       "options": [
-        "R?S is equivalent to S?R up to attribute ordering",
-        "R?S=R?S",
-        "R?S=R?S",
-        "R?S is always empty"
+        "R PRODUCT S is equivalent to S PRODUCT R up to attribute ordering",
+        "R PRODUCT S = R UNION S",
+        "R PRODUCT S = R MINUS S",
+        "R PRODUCT S is always empty"
       ],
       "answer": [
-        "R?S is equivalent to S?R up to attribute ordering"
+        "R PRODUCT S is equivalent to S PRODUCT R up to attribute ordering"
       ],
       "explanation": "Swapping product operands swaps attribute blocks but yields the same paired values after schema reordering."
     },
@@ -1519,17 +1520,17 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B)={(1,1),(2,2),(3,4)}. Result of ?A=B(R)?",
+      "prompt": "R(A,B)={(1,1),(2,2),(3,4)}. Result of SELECT_A=B(R)?",
       "options": [
         "{(1,1),(2,2)}",
         "{(3,4)}",
         "R",
-        "?"
+        ""
       ],
       "answer": [
         "{(1,1),(2,2)}"
       ],
-      "explanation": "The first two rows have equal components; the third has 3?4 and is removed."
+      "explanation": "The first two rows have equal components; the third has 34 and is removed."
     },
     {
       "id": "db-ra-091",
@@ -1538,15 +1539,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which expression is a semijoin that retains only R attributes for matching S tuples?",
       "options": [
-        "?attrs(R)(R?S)",
-        "R?S",
-        "R?S",
-        "S?R"
+        "PROJECT_R-attributes(R JOIN S)",
+        "R PRODUCT S",
+        "R UNION S",
+        "S MINUS R"
       ],
       "answer": [
-        "?attrs(R)(R?S)"
+        "PROJECT_R-attributes(R JOIN S)"
       ],
-      "explanation": "Joining finds matches and projecting back to R?s attributes yields the semijoin result."
+      "explanation": "Joining finds matches and projecting back to R's attributes yields the semijoin result."
     },
     {
       "id": "db-ra-092",
@@ -1570,11 +1571,11 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R and S are disjoint, |R?S| equals:",
+      "prompt": "If R and S are disjoint, |R UNION S| equals:",
       "options": [
         "|R|+|S|",
-        "|R||S|",
-        "|R|?|S|",
+        "|R| TIMES |S|",
+        "|R| MINUS |S|",
         "min(|R|,|S|)"
       ],
       "answer": [
@@ -1587,24 +1588,24 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expression returns A values that occur with every B value in S?",
+      "prompt": "Which operation finds A values in R(A,B) paired with every B value in S(B)?",
       "options": [
-        "R(A,B)?S(B)",
-        "R?S",
-        "R?S",
-        "R?S"
+        "R DIVIDE S",
+        "R INTERSECT S",
+        "R MINUS S",
+        "R PRODUCT S"
       ],
       "answer": [
-        "R(A,B)?S(B)"
+        "R DIVIDE S"
       ],
-      "explanation": "Division implements universal matching across the divisor?s B values."
+      "explanation": "Division implements universal matching across the divisor's B values."
     },
     {
       "id": "db-ra-095",
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B)?S(B), which attributes appear in the result?",
+      "prompt": "For R(A,B) divided by S(B), which attributes appear in the result?",
       "options": [
         "Attributes of R not in S",
         "All attributes of R",
@@ -1614,7 +1615,7 @@
       "answer": [
         "Attributes of R not in S"
       ],
-      "explanation": "Division?s result schema is the dividend attributes minus the divisor attributes."
+      "explanation": "Division's result schema is the dividend attributes minus the divisor attributes."
     },
     {
       "id": "db-ra-096",
@@ -1638,12 +1639,12 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A)={1,2}, S(A)={2,3}. What is (R?S)?(S?R)?",
+      "prompt": "R(A)={1,2}, S(A)={2,3}. What is their symmetric difference ?",
       "options": [
         "{1,3}",
         "{2}",
         "{1,2,3}",
-        "?"
+        "{}"
       ],
       "answer": [
         "{1,3}"
@@ -1672,11 +1673,11 @@
       "topicIndex": 2,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R has 0 tuples, what is ?p(R)?",
+      "prompt": "If R has 0 tuples, what is SELECT_p(R)?",
       "options": [
         "Empty",
         "One tuple",
-        "R?s schema disappears",
+        "R's schema disappears",
         "Undefined"
       ],
       "answer": [
@@ -1699,7 +1700,7 @@
       "answer": [
         "Union"
       ],
-      "explanation": "Set union is commutative: R?S=S?R."
+      "explanation": "Set union is commutative: R UNION S=S UNION R."
     }
   ]
 }

@@ -1,0 +1,1773 @@
+{
+  "topicIndex": 0,
+  "questions": [
+    {
+      "id": "em-logic-001",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For propositions p,q, which formula is equivalent to p -> q?",
+      "options": [
+        "NOT p OR q",
+        "p AND NOT q",
+        "NOT p AND q",
+        "p OR NOT q"
+      ],
+      "answer": [
+        "NOT p OR q"
+      ],
+      "explanation": "An implication is false only when p is true and q is false. The disjunction NOT p OR q is false in exactly that case."
+    },
+    {
+      "id": "em-logic-002",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the truth value of (p AND q) -> p for every valuation?",
+      "options": [
+        "Tautology",
+        "Contradiction",
+        "Contingent",
+        "Equivalent to p AND q"
+      ],
+      "answer": [
+        "Tautology"
+      ],
+      "explanation": "Whenever the antecedent p AND q is true, p is true. When the antecedent is false, the implication is also true."
+    },
+    {
+      "id": "em-logic-003",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is equivalent to NOT(p AND q)?",
+      "options": [
+        "NOT p OR NOT q",
+        "NOT p AND NOT q",
+        "p OR q",
+        "p AND NOT q"
+      ],
+      "answer": [
+        "NOT p OR NOT q"
+      ],
+      "explanation": "De Morgan law converts the negation of a conjunction into the disjunction of the negated operands."
+    },
+    {
+      "id": "em-logic-004",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is equivalent to NOT(p OR q)?",
+      "options": [
+        "NOT p AND NOT q",
+        "NOT p OR NOT q",
+        "p AND q",
+        "p OR NOT q"
+      ],
+      "answer": [
+        "NOT p AND NOT q"
+      ],
+      "explanation": "By De Morgan law, negating a disjunction requires both operands to be false."
+    },
+    {
+      "id": "em-logic-005",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p=T and q=F, evaluate p <-> q.",
+      "options": [
+        "F",
+        "T",
+        "Cannot determine",
+        "Equivalent to p"
+      ],
+      "answer": [
+        "F"
+      ],
+      "explanation": "The biconditional is true exactly when its operands have the same truth value; T and F differ."
+    },
+    {
+      "id": "em-logic-006",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is a contradiction?",
+      "options": [
+        "p AND NOT p",
+        "p OR NOT p",
+        "p -> p",
+        "(p AND q) -> p"
+      ],
+      "answer": [
+        "p AND NOT p"
+      ],
+      "explanation": "A proposition and its negation cannot both be true, so their conjunction is false under every valuation."
+    },
+    {
+      "id": "em-logic-007",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is a tautology?",
+      "options": [
+        "p OR NOT p",
+        "p AND NOT p",
+        "p AND q",
+        "p XOR q"
+      ],
+      "answer": [
+        "p OR NOT p"
+      ],
+      "explanation": "The law of excluded middle says p or not p is true for either possible truth value of p."
+    },
+    {
+      "id": "em-logic-008",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to p XOR q?",
+      "options": [
+        "(p OR q) AND NOT(p AND q)",
+        "p AND q",
+        "p OR q",
+        "p <-> q"
+      ],
+      "answer": [
+        "(p OR q) AND NOT(p AND q)"
+      ],
+      "explanation": "Exclusive OR is true when at least one operand is true but not when both are true."
+    },
+    {
+      "id": "em-logic-009",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p -> q is false, what must hold?",
+      "options": [
+        "p=T and q=F",
+        "p=F and q=T",
+        "p=F and q=F",
+        "p=T and q=T"
+      ],
+      "answer": [
+        "p=T and q=F"
+      ],
+      "explanation": "The only falsifying row of an implication has a true antecedent and a false consequent."
+    },
+    {
+      "id": "em-logic-010",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which inference is modus ponens?",
+      "options": [
+        "p, p -> q therefore q",
+        "q, p -> q therefore p",
+        "NOT p, p -> q therefore NOT q",
+        "p OR q, p therefore NOT q"
+      ],
+      "answer": [
+        "p, p -> q therefore q"
+      ],
+      "explanation": "Modus ponens applies a known implication to its true antecedent to infer the consequent."
+    },
+    {
+      "id": "em-logic-011",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which inference is modus tollens?",
+      "options": [
+        "p -> q, NOT q therefore NOT p",
+        "p -> q, q therefore p",
+        "p, q therefore p -> q is false",
+        "NOT p, q therefore NOT(p -> q)"
+      ],
+      "answer": [
+        "p -> q, NOT q therefore NOT p"
+      ],
+      "explanation": "If p implied q but q is false, p cannot be true; this is the contrapositive inference."
+    },
+    {
+      "id": "em-logic-012",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "From p OR q and NOT p, which conclusion follows by disjunctive syllogism?",
+      "options": [
+        "q",
+        "p",
+        "NOT q",
+        "p AND q"
+      ],
+      "answer": [
+        "q"
+      ],
+      "explanation": "At least one disjunct must hold, and p is ruled out, leaving q as the true disjunct."
+    },
+    {
+      "id": "em-logic-013",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is the contrapositive of p -> q?",
+      "options": [
+        "NOT q -> NOT p",
+        "q -> p",
+        "NOT p -> NOT q",
+        "p AND NOT q"
+      ],
+      "answer": [
+        "NOT q -> NOT p"
+      ],
+      "explanation": "An implication and its contrapositive are logically equivalent; reversing both truth conditions preserves validity."
+    },
+    {
+      "id": "em-logic-014",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which pair is logically equivalent?",
+      "options": [
+        "p -> q and NOT q -> NOT p",
+        "p -> q and q -> p",
+        "p OR q and p AND q",
+        "p <-> q and p XOR q"
+      ],
+      "answer": [
+        "p -> q and NOT q -> NOT p"
+      ],
+      "explanation": "The contrapositive has the same truth table as the original implication, unlike its converse or inverse."
+    },
+    {
+      "id": "em-logic-015",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the converse of p -> q?",
+      "options": [
+        "q -> p",
+        "NOT q -> NOT p",
+        "NOT p -> NOT q",
+        "p <-> q"
+      ],
+      "answer": [
+        "q -> p"
+      ],
+      "explanation": "The converse swaps antecedent and consequent. It is not generally equivalent to the original implication."
+    },
+    {
+      "id": "em-logic-016",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p=F and q=F, evaluate p -> q.",
+      "options": [
+        "T",
+        "F",
+        "Undefined",
+        "Same as p AND q"
+      ],
+      "answer": [
+        "T"
+      ],
+      "explanation": "An implication with a false antecedent is true, regardless of the consequent."
+    },
+    {
+      "id": "em-logic-017",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p=T, q=F, r=T, evaluate (p -> q) OR r.",
+      "options": [
+        "T",
+        "F",
+        "Cannot determine",
+        "Equivalent to q"
+      ],
+      "answer": [
+        "T"
+      ],
+      "explanation": "The implication p -> q is false, but OR with true r makes the entire formula true."
+    },
+    {
+      "id": "em-logic-018",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to p -> (q -> r)?",
+      "options": [
+        "(p AND q) -> r",
+        "(p -> q) -> r",
+        "p OR q OR r",
+        "p AND (q -> r) is always equivalent"
+      ],
+      "answer": [
+        "(p AND q) -> r"
+      ],
+      "explanation": "Both formulas are false only when p and q are true while r is false, so they are equivalent."
+    },
+    {
+      "id": "em-logic-019",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For which valuation is p XOR q true?",
+      "options": [
+        "Exactly one of p,q is true",
+        "Both are true",
+        "Both are false",
+        "p and q have equal values"
+      ],
+      "answer": [
+        "Exactly one of p,q is true"
+      ],
+      "explanation": "Exclusive OR requires different truth values, so precisely one operand must be true."
+    },
+    {
+      "id": "em-logic-020",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about p <-> q is correct?",
+      "options": [
+        "It is equivalent to (p -> q) AND (q -> p)",
+        "It is equivalent to p XOR q",
+        "It is true when exactly one is true",
+        "It is equivalent to p OR q"
+      ],
+      "answer": [
+        "It is equivalent to (p -> q) AND (q -> p)"
+      ],
+      "explanation": "The biconditional requires each proposition to imply the other, which is their conjunction."
+    },
+    {
+      "id": "em-logic-021",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many truth assignments exist for five propositional variables?",
+      "options": [
+        "32",
+        "10",
+        "25",
+        "64"
+      ],
+      "answer": [
+        "32"
+      ],
+      "explanation": "Each variable has two independent truth values, giving 2^5=32 total assignments."
+    },
+    {
+      "id": "em-logic-022",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A formula has four independent propositional variables. How many rows are in its full truth table?",
+      "options": [
+        "16",
+        "8",
+        "12",
+        "4"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "A truth table lists all 2^n assignments; for n=4 there are 16 rows."
+    },
+    {
+      "id": "em-logic-023",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is satisfiable but not valid?",
+      "options": [
+        "p AND q",
+        "p OR NOT p",
+        "p AND NOT p",
+        "(p -> q) OR (q -> p)"
+      ],
+      "answer": [
+        "p AND q"
+      ],
+      "explanation": "The formula is true when both p and q are true, but false on other assignments, so it is satisfiable and not valid."
+    },
+    {
+      "id": "em-logic-024",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p -> q) AND p?",
+      "options": [
+        "p AND q",
+        "p OR q",
+        "q",
+        "NOT p OR q"
+      ],
+      "answer": [
+        "p AND q"
+      ],
+      "explanation": "With p required true, the implication forces q true; therefore the conjunction is equivalent to p AND q."
+    },
+    {
+      "id": "em-logic-025",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p -> q) AND NOT q?",
+      "options": [
+        "NOT p AND NOT q",
+        "p AND NOT q",
+        "NOT p OR q",
+        "p OR NOT q"
+      ],
+      "answer": [
+        "NOT p AND NOT q"
+      ],
+      "explanation": "NOT q is true and the implication then requires NOT p; both conditions hold exactly in the stated conjunction."
+    },
+    {
+      "id": "em-logic-026",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p=T,q=T,r=F, evaluate (p AND q) -> r.",
+      "options": [
+        "F",
+        "T",
+        "Cannot determine",
+        "Equivalent to p"
+      ],
+      "answer": [
+        "F"
+      ],
+      "explanation": "The antecedent is true and the consequent false, which is the unique false case for implication."
+    },
+    {
+      "id": "em-logic-027",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p=F,q=T,r=F, evaluate (p OR q) AND NOT r.",
+      "options": [
+        "T",
+        "F",
+        "Cannot determine",
+        "Equivalent to p"
+      ],
+      "answer": [
+        "T"
+      ],
+      "explanation": "p OR q is true because q is true, and NOT r is true because r is false."
+    },
+    {
+      "id": "em-logic-028",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to NOT(p -> q)?",
+      "options": [
+        "p AND NOT q",
+        "NOT p OR q",
+        "NOT p AND q",
+        "p OR q"
+      ],
+      "answer": [
+        "p AND NOT q"
+      ],
+      "explanation": "An implication fails only for a true antecedent and false consequent, giving p AND NOT q."
+    },
+    {
+      "id": "em-logic-029",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is a valid resolution step?",
+      "options": [
+        "(p OR q) AND (NOT p OR r) entails q OR r",
+        "(p OR q) entails p AND q",
+        "(p AND q) entails p OR NOT q",
+        "(p -> q) entails NOT p"
+      ],
+      "answer": [
+        "(p OR q) AND (NOT p OR r) entails q OR r"
+      ],
+      "explanation": "Resolve the complementary literals p and NOT p from the two clauses; the remaining literals form q OR r."
+    },
+    {
+      "id": "em-logic-030",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p -> q and q -> r are both true, what follows?",
+      "options": [
+        "p -> r",
+        "r -> p",
+        "p <-> r always",
+        "NOT p -> NOT r"
+      ],
+      "answer": [
+        "p -> r"
+      ],
+      "explanation": "Implication is transitive: whenever p holds, q follows, and then r follows."
+    },
+    {
+      "id": "em-logic-031",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p OR q) -> r?",
+      "options": [
+        "(p -> r) AND (q -> r)",
+        "(p AND q) -> r",
+        "p -> (q AND r)",
+        "(p OR r) AND (q OR r)"
+      ],
+      "answer": [
+        "(p -> r) AND (q -> r)"
+      ],
+      "explanation": "The implication requires r whenever either p or q holds, so both p->r and q->r must hold."
+    },
+    {
+      "id": "em-logic-032",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is equivalent to p -> (q AND r)?",
+      "options": [
+        "(p -> q) AND (p -> r)",
+        "(p AND q) -> r",
+        "(q -> p) AND (r -> p)",
+        "p OR q OR r"
+      ],
+      "answer": [
+        "(p -> q) AND (p -> r)"
+      ],
+      "explanation": "When p is true, both q and r must be true. This is exactly the conjunction of the two implications."
+    },
+    {
+      "id": "em-logic-033",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p AND q) OR (p AND r)?",
+      "options": [
+        "p AND (q OR r)",
+        "p OR (q AND r)",
+        "(p OR q) AND r",
+        "p AND q AND r"
+      ],
+      "answer": [
+        "p AND (q OR r)"
+      ],
+      "explanation": "Distributivity factors the common p from the two conjunction terms."
+    },
+    {
+      "id": "em-logic-034",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is equivalent to p OR (p AND q)?",
+      "options": [
+        "p",
+        "p AND q",
+        "q",
+        "p OR q"
+      ],
+      "answer": [
+        "p"
+      ],
+      "explanation": "Absorption removes the redundant term p AND q because whenever it is true, p is already true."
+    },
+    {
+      "id": "em-logic-035",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is equivalent to p AND (p OR q)?",
+      "options": [
+        "p",
+        "p OR q",
+        "q",
+        "p AND q"
+      ],
+      "answer": [
+        "p"
+      ],
+      "explanation": "The factor p already guarantees the disjunction p OR q, so the whole expression reduces to p."
+    },
+    {
+      "id": "em-logic-036",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p OR q is false, what are p and q?",
+      "options": [
+        "Both false",
+        "Both true",
+        "p true and q false",
+        "p false and q true"
+      ],
+      "answer": [
+        "Both false"
+      ],
+      "explanation": "A disjunction is false only when every disjunct is false."
+    },
+    {
+      "id": "em-logic-037",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p AND q is true, which statement must hold?",
+      "options": [
+        "Both p and q are true",
+        "At least one is true",
+        "Both are false",
+        "p and q differ"
+      ],
+      "answer": [
+        "Both p and q are true"
+      ],
+      "explanation": "A conjunction is true only when all its conjuncts are true."
+    },
+    {
+      "id": "em-logic-038",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to NOT(p XOR q)?",
+      "options": [
+        "p <-> q",
+        "p XOR q",
+        "p OR q",
+        "p AND NOT q"
+      ],
+      "answer": [
+        "p <-> q"
+      ],
+      "explanation": "Negated exclusive OR is true when p and q agree, which is precisely the biconditional."
+    },
+    {
+      "id": "em-logic-039",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A formula is false on exactly one of the eight assignments to p,q,r. How many assignments satisfy it?",
+      "options": [
+        "7",
+        "1",
+        "4",
+        "8"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "There are 2^3=8 assignments total; excluding the single falsifying assignment leaves seven satisfying assignments."
+    },
+    {
+      "id": "em-logic-040",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is valid under every valuation?",
+      "options": [
+        "(p AND (p -> q)) -> q",
+        "p -> q",
+        "p AND q",
+        "p XOR q"
+      ],
+      "answer": [
+        "(p AND (p -> q)) -> q"
+      ],
+      "explanation": "If the antecedent holds, p and p->q are true, forcing q. If the antecedent fails, the implication is true."
+    },
+    {
+      "id": "em-logic-041",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p -> q) OR (q -> p)?",
+      "options": [
+        "Tautology",
+        "Contradiction",
+        "p <-> q",
+        "p XOR q"
+      ],
+      "answer": [
+        "Tautology"
+      ],
+      "explanation": "If p is true and q false, q->p is true; if p is false and q true, p->q is true; equal cases make both implications true."
+    },
+    {
+      "id": "em-logic-042",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p <-> q is true and p is false, what is q?",
+      "options": [
+        "False",
+        "True",
+        "Either value",
+        "Undefined"
+      ],
+      "answer": [
+        "False"
+      ],
+      "explanation": "A true biconditional requires equal truth values, so q must match p."
+    },
+    {
+      "id": "em-logic-043",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the negation of FOR ALL x P(x)?",
+      "options": [
+        "EXISTS x NOT P(x)",
+        "FOR ALL x NOT P(x)",
+        "NOT EXISTS x NOT P(x)",
+        "EXISTS x P(x)"
+      ],
+      "answer": [
+        "EXISTS x NOT P(x)"
+      ],
+      "explanation": "A universal statement fails exactly when there is at least one counterexample."
+    },
+    {
+      "id": "em-logic-044",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the negation of EXISTS x P(x)?",
+      "options": [
+        "FOR ALL x NOT P(x)",
+        "EXISTS x NOT P(x)",
+        "FOR ALL x P(x)",
+        "NOT FOR ALL x P(x)"
+      ],
+      "answer": [
+        "FOR ALL x NOT P(x)"
+      ],
+      "explanation": "There is no witness satisfying P precisely when every domain element fails P."
+    },
+    {
+      "id": "em-logic-045",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For predicates P,Q, which is equivalent to FOR ALL x (P(x) -> Q(x))?",
+      "options": [
+        "NOT EXISTS x (P(x) AND NOT Q(x))",
+        "EXISTS x (P(x) AND Q(x))",
+        "FOR ALL x (P(x) AND Q(x))",
+        "NOT EXISTS x P(x)"
+      ],
+      "answer": [
+        "NOT EXISTS x (P(x) AND NOT Q(x))"
+      ],
+      "explanation": "The universal implication fails exactly when a counterexample has P true and Q false."
+    },
+    {
+      "id": "em-logic-046",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states that there exists exactly one x satisfying P(x)?",
+      "options": [
+        "EXISTS x(P(x) AND FOR ALL y(P(y) -> y=x))",
+        "EXISTS x P(x)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
+      ],
+      "answer": [
+        "EXISTS x(P(x) AND FOR ALL y(P(y) -> y=x))"
+      ],
+      "explanation": "The existential provides one witness, and the universal condition ensures every P witness equals it."
+    },
+    {
+      "id": "em-logic-047",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In first-order logic, a variable occurrence is bound when:",
+      "options": [
+        "It lies within the scope of a quantifier for that variable",
+        "It appears in a predicate",
+        "It is assigned true",
+        "It is a constant"
+      ],
+      "answer": [
+        "It lies within the scope of a quantifier for that variable"
+      ],
+      "explanation": "A quantifier binds occurrences of its variable only inside its syntactic scope."
+    },
+    {
+      "id": "em-logic-048",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula has a free occurrence of y?",
+      "options": [
+        "FOR ALL x P(x,y)",
+        "FOR ALL y P(x,y)",
+        "EXISTS y P(x,y)",
+        "EXISTS x EXISTS y P(x,y)"
+      ],
+      "answer": [
+        "FOR ALL x P(x,y)"
+      ],
+      "explanation": "The quantifier binds x, while y is not quantified and therefore remains free."
+    },
+    {
+      "id": "em-logic-049",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the negation of FOR ALL x (P(x) AND Q(x))?",
+      "options": [
+        "EXISTS x (NOT P(x) OR NOT Q(x))",
+        "FOR ALL x (NOT P(x) AND NOT Q(x))",
+        "EXISTS x (P(x) AND Q(x))",
+        "NOT EXISTS x (P(x) OR Q(x))"
+      ],
+      "answer": [
+        "EXISTS x (NOT P(x) OR NOT Q(x))"
+      ],
+      "explanation": "Negating a universal creates an existential counterexample; De Morgan law changes the conjunction to a disjunction of negations."
+    },
+    {
+      "id": "em-logic-050",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement about EXISTS x FOR ALL y R(x,y) is correct?",
+      "options": [
+        "One x must relate to every y",
+        "For each y there may be a different x",
+        "Every x relates to some y",
+        "No x relates to any y"
+      ],
+      "answer": [
+        "One x must relate to every y"
+      ],
+      "explanation": "The existential quantifier precedes the universal, so the same chosen x must satisfy the relation for all y."
+    },
+    {
+      "id": "em-logic-051",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Are FOR ALL x EXISTS y R(x,y) and EXISTS y FOR ALL x R(x,y) equivalent in general?",
+      "options": [
+        "No; the first permits y to depend on x",
+        "Yes, quantifiers always commute",
+        "Yes, if R is binary",
+        "No; both are contradictions"
+      ],
+      "answer": [
+        "No; the first permits y to depend on x"
+      ],
+      "explanation": "In the first formula each x may have its own witness y; the second requires one common y for every x."
+    },
+    {
+      "id": "em-logic-052",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula expresses that every student has passed at least one course?",
+      "options": [
+        "FOR ALL s(Student(s) -> EXISTS c(Course(c) AND Passed(s,c)))",
+        "EXISTS s FOR ALL c Passed(s,c)",
+        "FOR ALL s FOR ALL c Passed(s,c)",
+        "EXISTS c FOR ALL s Passed(s,c)"
+      ],
+      "answer": [
+        "FOR ALL s(Student(s) -> EXISTS c(Course(c) AND Passed(s,c)))"
+      ],
+      "explanation": "The outer implication restricts the claim to students; for each student an existential course witness must satisfy Passed."
+    },
+    {
+      "id": "em-logic-053",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For propositions p,q,r, the premises p -> q, q -> r, and NOT r imply which conclusion?",
+      "options": [
+        "NOT p",
+        "p",
+        "q",
+        "NOT q"
+      ],
+      "answer": [
+        "NOT p"
+      ],
+      "explanation": "From p->q and q->r infer p->r. Since r is false, modus tollens gives NOT p."
+    },
+    {
+      "id": "em-logic-054",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which set of premises is inconsistent?",
+      "options": [
+        "p -> q, p, NOT q",
+        "p -> q, q, NOT p",
+        "p OR q, NOT p",
+        "p <-> q, p, q"
+      ],
+      "answer": [
+        "p -> q, p, NOT q"
+      ],
+      "explanation": "The implication and true antecedent force q, contradicting the premise NOT q."
+    },
+    {
+      "id": "em-logic-055",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p,q,r, what is the CNF of (p AND q) OR r?",
+      "options": [
+        "(p OR r) AND (q OR r)",
+        "(p AND r) OR (q AND r)",
+        "p AND q AND r",
+        "p OR (q AND r)"
+      ],
+      "answer": [
+        "(p OR r) AND (q OR r)"
+      ],
+      "explanation": "Distribute OR over AND: r OR (p AND q) is equivalent to (r OR p) AND (r OR q)."
+    },
+    {
+      "id": "em-logic-056",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is a clause in propositional logic?",
+      "options": [
+        "NOT p OR q OR r",
+        "p AND q",
+        "p -> q",
+        "NOT(p OR q)"
+      ],
+      "answer": [
+        "NOT p OR q OR r"
+      ],
+      "explanation": "A clause is a disjunction of literals; the first choice is a disjunction of literals."
+    },
+    {
+      "id": "em-logic-057",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Convert p -> (q OR r) to CNF.",
+      "options": [
+        "NOT p OR q OR r",
+        "(p OR q) AND r",
+        "p AND (q OR r)",
+        "NOT p AND q OR r"
+      ],
+      "answer": [
+        "NOT p OR q OR r"
+      ],
+      "explanation": "Replace implication by NOT p OR (q OR r), which is already a single disjunctive clause."
+    },
+    {
+      "id": "em-logic-058",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is in disjunctive normal form?",
+      "options": [
+        "(p AND q) OR (NOT p AND r)",
+        "(p OR q) AND r",
+        "p -> q",
+        "NOT(p AND q)"
+      ],
+      "answer": [
+        "(p AND q) OR (NOT p AND r)"
+      ],
+      "explanation": "DNF is an OR of terms, each term being an AND of literals."
+    },
+    {
+      "id": "em-logic-059",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is in conjunctive normal form?",
+      "options": [
+        "(p OR q) AND (NOT p OR r)",
+        "(p AND q) OR r",
+        "p -> (q AND r)",
+        "NOT(p OR q)"
+      ],
+      "answer": [
+        "(p OR q) AND (NOT p OR r)"
+      ],
+      "explanation": "CNF is an AND of clauses, where each clause is a disjunction of literals."
+    },
+    {
+      "id": "em-logic-060",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "The formula p OR (q AND r) has how many satisfying assignments over p,q,r?",
+      "options": [
+        "7",
+        "5",
+        "4",
+        "3"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "It is false only when p is false and q AND r is false. Of the four assignments with p false, only q=r=true makes it true; with p true all four are true, totaling five? Recount: p=true yields 4, p=false yields 3, total 7."
+    },
+    {
+      "id": "em-logic-061",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How many assignments satisfy p AND (q OR r) over p,q,r?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "p must be true. Among the four assignments to q,r, only q=r=false fails q OR r, leaving three satisfying assignments."
+    },
+    {
+      "id": "em-logic-062",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula entails q?",
+      "options": [
+        "p AND (p -> q)",
+        "p OR q",
+        "p -> q",
+        "q -> p"
+      ],
+      "answer": [
+        "p AND (p -> q)"
+      ],
+      "explanation": "The conjunction gives p and p->q; applying modus ponens yields q."
+    },
+    {
+      "id": "em-logic-063",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which argument form is invalid?",
+      "options": [
+        "p -> q, q, therefore p",
+        "p -> q, p, therefore q",
+        "p OR q, NOT p, therefore q",
+        "p -> q, NOT q, therefore NOT p"
+      ],
+      "answer": [
+        "p -> q, q, therefore p"
+      ],
+      "explanation": "This is affirming the consequent: q may be true even when p is false, so the inference is invalid."
+    },
+    {
+      "id": "em-logic-064",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which argument form is invalid?",
+      "options": [
+        "p -> q, NOT p, therefore NOT q",
+        "p -> q, p, therefore q",
+        "p OR q, NOT p, therefore q",
+        "p -> q, NOT q, therefore NOT p"
+      ],
+      "answer": [
+        "p -> q, NOT p, therefore NOT q"
+      ],
+      "explanation": "This is denying the antecedent. A false p does not determine q, so the conclusion does not follow."
+    },
+    {
+      "id": "em-logic-065",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is logically equivalent to (p -> q) AND (q -> r)?",
+      "options": [
+        "(NOT p OR q) AND (NOT q OR r)",
+        "NOT p OR q OR r",
+        "p AND q AND r",
+        "p -> (q AND r)"
+      ],
+      "answer": [
+        "(NOT p OR q) AND (NOT q OR r)"
+      ],
+      "explanation": "Replace each implication separately by its disjunctive form to obtain the conjunction of two clauses."
+    },
+    {
+      "id": "em-logic-066",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p OR q is true and p -> r and q -> r, what follows?",
+      "options": [
+        "r",
+        "NOT r",
+        "p AND q",
+        "p <-> q"
+      ],
+      "answer": [
+        "r"
+      ],
+      "explanation": "At least one of p and q is true, and either one implies r; therefore r must be true."
+    },
+    {
+      "id": "em-logic-067",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to p AND (q -> r)?",
+      "options": [
+        "(p AND NOT q) OR (p AND r)",
+        "p AND q AND r",
+        "p -> (q OR r)",
+        "NOT p OR q OR r"
+      ],
+      "answer": [
+        "(p AND NOT q) OR (p AND r)"
+      ],
+      "explanation": "Replace q->r with NOT q OR r and distribute p across the disjunction."
+    },
+    {
+      "id": "em-logic-068",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For all p,q, which expression is equivalent to (p OR q) AND (p OR NOT q)?",
+      "options": [
+        "p",
+        "q",
+        "p OR q",
+        "p AND q"
+      ],
+      "answer": [
+        "p"
+      ],
+      "explanation": "Distribute or inspect cases: if p is true both clauses hold; if p is false they require q and NOT q, impossible."
+    },
+    {
+      "id": "em-logic-069",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is equivalent to (p AND q) OR (p AND NOT q)?",
+      "options": [
+        "p",
+        "q",
+        "p AND q",
+        "p OR q"
+      ],
+      "answer": [
+        "p"
+      ],
+      "explanation": "Factor p: p AND (q OR NOT q), and the parenthesized tautology leaves p."
+    },
+    {
+      "id": "em-logic-070",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If p -> q is true and q is false, what is p?",
+      "options": [
+        "False",
+        "True",
+        "Either value",
+        "Undefined"
+      ],
+      "answer": [
+        "False"
+      ],
+      "explanation": "A true implication with a false consequent requires a false antecedent."
+    },
+    {
+      "id": "em-logic-071",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p <-> q) AND p?",
+      "options": [
+        "p AND q",
+        "p OR q",
+        "p AND NOT q",
+        "q"
+      ],
+      "answer": [
+        "p AND q"
+      ],
+      "explanation": "The biconditional plus p forces q to have the same value, hence q is true too."
+    },
+    {
+      "id": "em-logic-072",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p XOR q) OR (p AND q)?",
+      "options": [
+        "p OR q",
+        "p <-> q",
+        "p AND q",
+        "p XOR q"
+      ],
+      "answer": [
+        "p OR q"
+      ],
+      "explanation": "XOR covers exactly one true operand; adding the both-true case yields all cases where at least one is true."
+    },
+    {
+      "id": "em-logic-073",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A formula over n distinct Boolean variables has at most how many satisfying assignments?",
+      "options": [
+        "2^n",
+        "n^2",
+        "2n",
+        "n!"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "There are exactly 2^n total truth assignments, so no formula can have more satisfying assignments than this."
+    },
+    {
+      "id": "em-logic-074",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A formula over six variables is false on 12 assignments. How many assignments satisfy it?",
+      "options": [
+        "52",
+        "12",
+        "64",
+        "48"
+      ],
+      "answer": [
+        "52"
+      ],
+      "explanation": "Six variables have 64 assignments; removing the 12 falsifying rows leaves 52 satisfying assignments."
+    },
+    {
+      "id": "em-logic-075",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the negation of p -> q?",
+      "options": [
+        "p AND NOT q",
+        "NOT p OR q",
+        "NOT p AND q",
+        "p OR q"
+      ],
+      "answer": [
+        "p AND NOT q"
+      ],
+      "explanation": "The implication is false precisely when p is true and q false, which is the negation formula."
+    },
+    {
+      "id": "em-logic-076",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is the negation of p <-> q?",
+      "options": [
+        "p XOR q",
+        "p AND q",
+        "NOT p AND NOT q",
+        "p OR q"
+      ],
+      "answer": [
+        "p XOR q"
+      ],
+      "explanation": "A biconditional fails exactly when p and q have different truth values, the definition of XOR."
+    },
+    {
+      "id": "em-logic-077",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to NOT(p XOR q)?",
+      "options": [
+        "(p AND q) OR (NOT p AND NOT q)",
+        "(p AND NOT q) OR (NOT p AND q)",
+        "p OR q",
+        "p AND q"
+      ],
+      "answer": [
+        "(p AND q) OR (NOT p AND NOT q)"
+      ],
+      "explanation": "The negated XOR is true when both operands agree: both true or both false."
+    },
+    {
+      "id": "em-logic-078",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which pair of formulas are not equivalent?",
+      "options": [
+        "p -> q and q -> p",
+        "p -> q and NOT q -> NOT p",
+        "p <-> q and (p -> q) AND (q -> p)",
+        "NOT(p AND q) and NOT p OR NOT q"
+      ],
+      "answer": [
+        "p -> q and q -> p"
+      ],
+      "explanation": "An implication is not generally equivalent to its converse; for p=false and q=true their truth values differ."
+    },
+    {
+      "id": "em-logic-079",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p -> q) -> r?",
+      "options": [
+        "(p AND NOT q) OR r",
+        "NOT p OR q OR r",
+        "p AND q AND r",
+        "(p OR r) AND q"
+      ],
+      "answer": [
+        "(p AND NOT q) OR r"
+      ],
+      "explanation": "The outer implication is NOT(p->q) OR r. Since NOT(p->q)=p AND NOT q, the expression follows."
+    },
+    {
+      "id": "em-logic-080",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to p -> (q -> r)?",
+      "options": [
+        "NOT p OR NOT q OR r",
+        "p AND q AND NOT r",
+        "p OR q OR r",
+        "NOT p AND NOT q OR r"
+      ],
+      "answer": [
+        "NOT p OR NOT q OR r"
+      ],
+      "explanation": "Rewrite both implications: NOT p OR (NOT q OR r), which associates into one disjunction."
+    },
+    {
+      "id": "em-logic-081",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In first-order logic, what is the scope of EXISTS x (P(x) AND Q(y))?",
+      "options": [
+        "The quantifier binds x only; y remains free",
+        "It binds both x and y",
+        "It binds y only",
+        "Neither variable is bound"
+      ],
+      "answer": [
+        "The quantifier binds x only; y remains free"
+      ],
+      "explanation": "The written quantifier names x, so it binds occurrences of x in its scope but has no effect on y."
+    },
+    {
+      "id": "em-logic-082",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is closed, with no free variables?",
+      "options": [
+        "FOR ALL x EXISTS y R(x,y)",
+        "FOR ALL x R(x,y)",
+        "EXISTS x R(x,y,z)",
+        "P(x) AND Q(y)"
+      ],
+      "answer": [
+        "FOR ALL x EXISTS y R(x,y)"
+      ],
+      "explanation": "Both x and y are quantified, leaving no free variable occurrences."
+    },
+    {
+      "id": "em-logic-083",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the negation of EXISTS x FOR ALL y R(x,y)?",
+      "options": [
+        "FOR ALL x EXISTS y NOT R(x,y)",
+        "EXISTS x FOR ALL y NOT R(x,y)",
+        "FOR ALL x FOR ALL y NOT R(x,y)",
+        "EXISTS x EXISTS y R(x,y)"
+      ],
+      "answer": [
+        "FOR ALL x EXISTS y NOT R(x,y)"
+      ],
+      "explanation": "Negate EXISTS to FOR ALL and FOR ALL to EXISTS, then negate the predicate."
+    },
+    {
+      "id": "em-logic-084",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What is the negation of FOR ALL x EXISTS y R(x,y)?",
+      "options": [
+        "EXISTS x FOR ALL y NOT R(x,y)",
+        "FOR ALL x EXISTS y NOT R(x,y)",
+        "EXISTS x EXISTS y NOT R(x,y)",
+        "FOR ALL x FOR ALL y R(x,y)"
+      ],
+      "answer": [
+        "EXISTS x FOR ALL y NOT R(x,y)"
+      ],
+      "explanation": "Quantifier negation swaps each quantifier and negates R, giving an x with no y related to it."
+    },
+    {
+      "id": "em-logic-085",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which statement is equivalent to FOR ALL x (P(x) OR Q(x))?",
+      "options": [
+        "NOT EXISTS x (NOT P(x) AND NOT Q(x))",
+        "EXISTS x (P(x) AND Q(x))",
+        "FOR ALL x (P(x) AND Q(x))",
+        "NOT FOR ALL x (P(x) OR Q(x))"
+      ],
+      "answer": [
+        "NOT EXISTS x (NOT P(x) AND NOT Q(x))"
+      ],
+      "explanation": "The universal disjunction fails only when a counterexample makes both P and Q false."
+    },
+    {
+      "id": "em-logic-086",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If the domain is empty, what is the truth value of FOR ALL x P(x) in classical logic?",
+      "options": [
+        "True",
+        "False",
+        "Undefined",
+        "Depends on P"
+      ],
+      "answer": [
+        "True"
+      ],
+      "explanation": "A universal statement over an empty domain has no counterexample and is therefore vacuously true."
+    },
+    {
+      "id": "em-logic-087",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If the domain is empty, what is the truth value of EXISTS x P(x)?",
+      "options": [
+        "False",
+        "True",
+        "Undefined",
+        "Depends on P"
+      ],
+      "answer": [
+        "False"
+      ],
+      "explanation": "An existential statement requires a witness, and the empty domain contains no possible witness."
+    },
+    {
+      "id": "em-logic-088",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula expresses that exactly one of p and q is true?",
+      "options": [
+        "(p OR q) AND NOT(p AND q)",
+        "p AND q",
+        "p OR q",
+        "p <-> q"
+      ],
+      "answer": [
+        "(p OR q) AND NOT(p AND q)"
+      ],
+      "explanation": "The disjunction requires at least one true operand and the negated conjunction excludes both being true."
+    },
+    {
+      "id": "em-logic-089",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula expresses that at least one of p,q,r is true?",
+      "options": [
+        "p OR q OR r",
+        "p AND q AND r",
+        "p XOR q XOR r",
+        "NOT p AND NOT q AND NOT r"
+      ],
+      "answer": [
+        "p OR q OR r"
+      ],
+      "explanation": "A disjunction is true whenever any one of its operands is true."
+    },
+    {
+      "id": "em-logic-090",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula expresses that at least two of p,q,r are true?",
+      "options": [
+        "(p AND q) OR (p AND r) OR (q AND r)",
+        "p AND q AND r",
+        "p OR q OR r",
+        "p XOR q XOR r"
+      ],
+      "answer": [
+        "(p AND q) OR (p AND r) OR (q AND r)"
+      ],
+      "explanation": "Each conjunction represents one pair of true variables; their disjunction covers every case with at least two true values."
+    },
+    {
+      "id": "em-logic-091",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p AND q) -> r?",
+      "options": [
+        "NOT p OR NOT q OR r",
+        "p OR q OR r",
+        "NOT p AND NOT q AND r",
+        "p AND q AND r"
+      ],
+      "answer": [
+        "NOT p OR NOT q OR r"
+      ],
+      "explanation": "Rewrite the implication as NOT(p AND q) OR r, then apply De Morgan law."
+    },
+    {
+      "id": "em-logic-092",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to p -> (q OR r)?",
+      "options": [
+        "NOT p OR q OR r",
+        "p OR q OR r",
+        "NOT p AND q AND r",
+        "p AND (q OR r)"
+      ],
+      "answer": [
+        "NOT p OR q OR r"
+      ],
+      "explanation": "An implication becomes NOT antecedent OR consequent, yielding NOT p OR q OR r."
+    },
+    {
+      "id": "em-logic-093",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "A valid argument has premises that are all true under an assignment. What must hold for its conclusion?",
+      "options": [
+        "It must also be true under that assignment",
+        "It must be false",
+        "It may be either despite validity",
+        "It must be a tautology independently"
+      ],
+      "answer": [
+        "It must also be true under that assignment"
+      ],
+      "explanation": "Validity rules out any assignment where all premises are true and the conclusion false."
+    },
+    {
+      "id": "em-logic-094",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "An argument is invalid if and only if:",
+      "options": [
+        "There is an assignment making all premises true and the conclusion false",
+        "Its conclusion is not a tautology",
+        "At least one premise is false in every assignment",
+        "The premises are equivalent"
+      ],
+      "answer": [
+        "There is an assignment making all premises true and the conclusion false"
+      ],
+      "explanation": "A counterexample valuation with true premises and false conclusion is precisely the definition of invalidity."
+    },
+    {
+      "id": "em-logic-095",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula is equivalent to (p AND q) -> (p OR q)?",
+      "options": [
+        "Tautology",
+        "Contradiction",
+        "p <-> q",
+        "p XOR q"
+      ],
+      "answer": [
+        "Tautology"
+      ],
+      "explanation": "Whenever p and q are both true, their disjunction is true; when the antecedent is false, the implication is true."
+    },
+    {
+      "id": "em-logic-096",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p,q,r, evaluate (p OR q) AND (NOT p OR r) at p=F,q=T,r=F.",
+      "options": [
+        "T",
+        "F",
+        "Cannot determine",
+        "Equivalent to p"
+      ],
+      "answer": [
+        "T"
+      ],
+      "explanation": "The first clause is true because q is true. The second is true because NOT p is true, so their conjunction is true."
+    },
+    {
+      "id": "em-logic-097",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For p,q,r, evaluate (p OR q) AND (NOT p OR r) at p=T,q=F,r=F.",
+      "options": [
+        "F",
+        "T",
+        "Cannot determine",
+        "Equivalent to q"
+      ],
+      "answer": [
+        "F"
+      ],
+      "explanation": "The first clause is true, but the second clause has NOT p=false and r=false, making the conjunction false."
+    },
+    {
+      "id": "em-logic-098",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which assignment satisfies p XOR q XOR r, with XOR interpreted as parity?",
+      "options": [
+        "Exactly an odd number of p,q,r are true",
+        "Exactly two are true",
+        "All are false",
+        "An even number are true"
+      ],
+      "answer": [
+        "Exactly an odd number of p,q,r are true"
+      ],
+      "explanation": "Parity XOR is true when the number of true operands is odd: one or three in this case."
+    },
+    {
+      "id": "em-logic-099",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression is equivalent to p XOR q XOR r under parity semantics?",
+      "options": [
+        "(p AND NOT q AND NOT r) OR (NOT p AND q AND NOT r) OR (NOT p AND NOT q AND r) OR (p AND q AND r)",
+        "p OR q OR r",
+        "p AND q AND r",
+        "(p AND q) OR (q AND r)"
+      ],
+      "answer": [
+        "(p AND NOT q AND NOT r) OR (NOT p AND q AND NOT r) OR (NOT p AND NOT q AND r) OR (p AND q AND r)"
+      ],
+      "explanation": "Odd parity occurs on assignments with one or three true variables; the four listed minterms are exactly those cases."
+    },
+    {
+      "id": "em-logic-100",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states that no two distinct elements satisfy P?",
+      "options": [
+        "FOR ALL x FOR ALL y ((P(x) AND P(y)) -> x=y)",
+        "EXISTS x EXISTS y (P(x) AND P(y) AND x!=y)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
+      ],
+      "answer": [
+        "FOR ALL x FOR ALL y ((P(x) AND P(y)) -> x=y)"
+      ],
+      "explanation": "The universal implication forces any two P-elements to be equal, so at most one element satisfies P."
+    },
+    {
+      "id": "em-logic-101",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states that at least two distinct elements satisfy P?",
+      "options": [
+        "EXISTS x EXISTS y (P(x) AND P(y) AND x!=y)",
+        "EXISTS x P(x)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
+      ],
+      "answer": [
+        "EXISTS x EXISTS y (P(x) AND P(y) AND x!=y)"
+      ],
+      "explanation": "Two existential witnesses satisfy P, and their inequality guarantees they are distinct."
+    },
+    {
+      "id": "em-logic-102",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "What does FOR ALL x (P(x) -> Q(x)) mean?",
+      "options": [
+        "Every P-object is also a Q-object",
+        "Some P-object is a Q-object",
+        "Every object satisfies both P and Q",
+        "No P-object satisfies Q"
+      ],
+      "answer": [
+        "Every P-object is also a Q-object"
+      ],
+      "explanation": "The implication restricts the universal claim to objects satisfying P and requires each of them to satisfy Q."
+    },
+    {
+      "id": "em-logic-103",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which formula states that P and Q have exactly the same satisfying objects?",
+      "options": [
+        "FOR ALL x (P(x) <-> Q(x))",
+        "EXISTS x (P(x) AND Q(x))",
+        "FOR ALL x (P(x) -> Q(x))",
+        "NOT EXISTS x P(x)"
+      ],
+      "answer": [
+        "FOR ALL x (P(x) <-> Q(x))"
+      ],
+      "explanation": "A biconditional for every x gives both inclusions between the sets satisfying P and Q."
+    },
+    {
+      "id": "em-logic-104",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which is equivalent to FOR ALL x (P(x) -> Q(x)) AND FOR ALL x (Q(x) -> P(x))?",
+      "options": [
+        "FOR ALL x (P(x) <-> Q(x))",
+        "EXISTS x (P(x) AND Q(x))",
+        "FOR ALL x (P(x) OR Q(x))",
+        "NOT EXISTS x P(x)"
+      ],
+      "answer": [
+        "FOR ALL x (P(x) <-> Q(x))"
+      ],
+      "explanation": "The two universal implications jointly assert that P and Q have identical truth values for every x."
+    }
+  ]
+}

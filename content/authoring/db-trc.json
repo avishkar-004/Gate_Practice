@@ -23,7 +23,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?s?S (s.B=t.A) express?",
+      "prompt": "What does EXISTS s IN S such that s.B=t.A express?",
       "options": [
         "There exists an S tuple matching t.A",
         "Every S tuple matches t.A",
@@ -40,7 +40,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?s?S P(s) mean when S is empty?",
+      "prompt": "What is the truth value of FOR ALL s IN S, P(s), when S is empty?",
       "options": [
         "True",
         "False",
@@ -59,13 +59,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "A query returns employees whose salary exceeds every salary in Dept. Which quantifier pattern applies?",
       "options": [
-        "?d?Dept: e.salary>d.salary",
-        "?d?Dept: e.salary>d.salary",
-        "??d: e.salary<d.salary is unrelated",
-        "No quantifier needed"
+        "∀ d ∈ Dept: e.salary > d.salary",
+        "∃ d ∈ Dept: e.salary > d.salary",
+        "∀ d ∈ Dept: e.salary < d.salary",
+        "No quantifier is needed"
       ],
       "answer": [
-        "?d?Dept: e.salary>d.salary"
+        "∀ d ∈ Dept: e.salary > d.salary"
       ],
       "explanation": "To exceed every department salary, the comparison must hold for each tuple in Dept."
     },
@@ -74,15 +74,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How express ?has no matching enrollment? in safe TRC?",
+      "prompt": "How can tuple calculus express that student s has no matching enrollment?",
       "options": [
-        "??e?Enroll (e.sid=s.sid)",
-        "?e?Enroll (e.sid=s.sid)",
-        "?e?Enroll (e.sid=s.sid)",
-        "s?Enroll"
+        "¬∃ e ∈ Enroll: e.sid=s.sid",
+        "∃ e ∈ Enroll: e.sid=s.sid",
+        "∀ e ∈ Enroll: e.sid=s.sid",
+        "s is an enrollment tuple"
       ],
       "answer": [
-        "??e?Enroll (e.sid=s.sid)"
+        "¬∃ e ∈ Enroll: e.sid=s.sid"
       ],
       "explanation": "Negating existence of a matching enrollment captures absence of any such tuple."
     },
@@ -112,8 +112,8 @@
       "options": [
         "{t | t.A=t.A}",
         "{t | R(t)}",
-        "{t | R(t)?t.A=5}",
-        "{t | R(t)??s(S(s)?s.B=t.A)}"
+        "{t | R(t) AND t.A=5}",
+        "{t | R(t) AND EXISTS s(S(s) AND s.B=t.A)}"
       ],
       "answer": [
         "{t | t.A=t.A}"
@@ -142,7 +142,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Formula ?e(Enroll(e)?e.sid=s.sid) is true for a student s when?",
+      "prompt": "The formula EXISTS e (Enroll(e) AND e.sid=s.sid) is true for student s when?",
       "options": [
         "At least one enrollment has that sid",
         "Every enrollment has that sid",
@@ -159,15 +159,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "To express ?all courses taken by x are offered by department D,? which structure is appropriate?",
+      "prompt": "How can tuple calculus express that every course taken by x is offered by department D?",
       "options": [
-        "?c(Takes(x,c)?OfferedBy(c,D))",
-        "?c(Takes(x,c)?OfferedBy(c,D))",
-        "?c(Takes(x,c)?OfferedBy(c,D))",
-        "??c OfferedBy(c,D)"
+        "∀ c (Takes(x,c) → OfferedBy(c,D))",
+        "∃ c (Takes(x,c) AND OfferedBy(c,D))",
+        "∀ c (Takes(x,c) AND OfferedBy(c,D))",
+        "¬∃ c OfferedBy(c,D)"
       ],
       "answer": [
-        "?c(Takes(x,c)?OfferedBy(c,D))"
+        "∀ c (Takes(x,c) → OfferedBy(c,D))"
       ],
       "explanation": "The implication restricts the universal claim to courses actually taken by x."
     },
@@ -178,13 +178,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which logical equivalence is valid?",
       "options": [
-        "??x P(x) ? ?x ?P(x)",
-        "?x P(x) ? ?x P(x)",
-        "?x P(x) ? ?x ?P(x)",
-        "??x P(x) ? ?x ?P(x)"
+        "NOT EXISTS x P(x) iff FOR ALL x NOT P(x)",
+        "EXISTS x P(x) iff FOR ALL x P(x)",
+        "FOR ALL x P(x) iff EXISTS x NOT P(x)",
+        "NOT FOR ALL x P(x) iff FOR ALL x NOT P(x)"
       ],
       "answer": [
-        "??x P(x) ? ?x ?P(x)"
+        "NOT EXISTS x P(x) iff FOR ALL x NOT P(x)"
       ],
       "explanation": "There is no x satisfying P exactly when every x fails P, by quantifier negation."
     },
@@ -193,7 +193,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "The active domain contains values {1,2}. For safe formula x?R, where R contains only (1), possible x results?",
+      "prompt": "The active domain contains values {1,2}. For safe formula x->R, where R contains only (1), possible x results?",
       "options": [
         "Only 1",
         "1 and 2",
@@ -212,13 +212,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which construct expresses that a student has at least two distinct courses?",
       "options": [
-        "?c1?c2(Takes(s,c1)?Takes(s,c2)?c1?c2)",
-        "?c Takes(s,c)",
-        "?c Takes(s,c)",
-        "??c Takes(s,c)"
+        "∃ c1,c2 (Takes(s,c1) ∧ Takes(s,c2) ∧ c1≠c2)",
+        "∃ c Takes(s,c)",
+        "∀ c Takes(s,c)",
+        "¬∃ c Takes(s,c)"
       ],
       "answer": [
-        "?c1?c2(Takes(s,c1)?Takes(s,c2)?c1?c2)"
+        "∃ c1,c2 (Takes(s,c1) ∧ Takes(s,c2) ∧ c1≠c2)"
       ],
       "explanation": "Two existential witnesses plus inequality ensure at least two different courses, not merely two witnesses to the same course."
     },
@@ -227,15 +227,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How express ?every student has some advisor??",
+      "prompt": "How can tuple calculus express that every student has some advisor?",
       "options": [
-        "?s(Student(s)??a(Advisor(a)?Assigned(s,a)))",
-        "?s?a Assigned(s,a)",
-        "?s?a Assigned(s,a)",
-        "??a Advisor(a)"
+        "∀ s (Student(s) → ∃ a (Advisor(a) ∧ Assigned(s,a)))",
+        "∃ s ∀ a Assigned(s,a)",
+        "∀ s ∀ a Assigned(s,a)",
+        "¬∃ a Advisor(a)"
       ],
       "answer": [
-        "?s(Student(s)??a(Advisor(a)?Assigned(s,a)))"
+        "∀ s (Student(s) → ∃ a (Advisor(a) ∧ Assigned(s,a)))"
       ],
       "explanation": "The implication restricts the universal quantifier to students, and the inner existential supplies an advisor for each."
     },
@@ -244,7 +244,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)??S(x)) mean?",
+      "prompt": "What does EXISTS x (R(x) AND NOT S(x)) mean?",
       "options": [
         "Some R tuple is not in S",
         "Every R tuple is in S",
@@ -254,22 +254,22 @@
       "answer": [
         "Some R tuple is not in S"
       ],
-      "explanation": "A witness belongs to R and fails membership in S, corresponding to nonempty R?S."
+      "explanation": "A witness belongs to R and fails membership in S, corresponding to nonempty R->S."
     },
     {
       "id": "db-trc-016",
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is equivalent to ?every R tuple is in S??",
+      "prompt": "Which formula expresses that every tuple in R is also in S?",
       "options": [
-        "??x(R(x)??S(x))",
-        "?x(R(x)?S(x))",
-        "?x(R(x)?S(x))",
-        "??x R(x)"
+        "∀ x (R(x) → S(x))",
+        "∃ x (R(x) AND S(x))",
+        "∀ x (R(x) AND S(x))",
+        "¬∃ x R(x)"
       ],
       "answer": [
-        "??x(R(x)??S(x))"
+        "∀ x (R(x) → S(x))"
       ],
       "explanation": "Containment fails precisely when there exists a tuple in R but not S; negating that counterexample gives the universal inclusion."
     },
@@ -280,13 +280,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How represent a join of R and S in tuple calculus?",
       "options": [
-        "?r?R?s?S with required join predicate",
-        "?r?R?s?S",
-        "R(t)?S(t)",
-        "?R(t)"
+        "{t | R(t) AND EXISTS s(S(s) AND match(t,s))}",
+        "{t | R(t) OR EXISTS s S(s)}",
+        "{t | FOR ALL s S(s)}",
+        "{t | NOT R(t)}"
       ],
       "answer": [
-        "?r?R?s?S with required join predicate"
+        "{t | R(t) AND EXISTS s(S(s) AND match(t,s))}"
       ],
       "explanation": "A joined result has witnesses from both input relations whose values satisfy the join condition."
     },
@@ -314,13 +314,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula expresses no tuple in R has A=7?",
       "options": [
-        "??r(R(r)?r.A=7)",
-        "?r(R(r)?r.A=7)",
-        "?r(r.A=7)",
+        "NOT EXISTS r (R(r) AND r.A=7)",
+        "EXISTS r (R(r) AND r.A=7)",
+        "FOR ALL r (r.A=7)",
         "R(7)"
       ],
       "answer": [
-        "??r(R(r)?r.A=7)"
+        "NOT EXISTS r (R(r) AND r.A=7)"
       ],
       "explanation": "The negated existential states that there is no R witness with A equal to 7."
     },
@@ -331,13 +331,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "For empty relation R, which is true?",
       "options": [
-        "??r R(r)",
-        "?r R(r)",
-        "?r(R(r)?P(r)) is false",
+        "NOT EXISTS r R(r)",
+        "EXISTS r R(r)",
+        "FOR ALL r (R(r) AND P(r))",
         "R has a witness"
       ],
       "answer": [
-        "??r R(r)"
+        "NOT EXISTS r R(r)"
       ],
       "explanation": "No tuple can witness membership in an empty relation, so the existential is false and its negation true."
     },
@@ -348,13 +348,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which query returns tuples in R having a matching tuple in S?",
       "options": [
-        "{r | R(r)??s(S(s)?match(r,s))}",
-        "{r | R(r)??s S(s)}",
-        "{r | ?s S(s)}",
-        "{r | ?R(r)}"
+        "{r | R(r) AND EXISTS s(S(s) AND match(r,s))}",
+        "{r | R(r) OR EXISTS s S(s)}",
+        "{r | FOR ALL s S(s)}",
+        "{r | NOT R(r)}"
       ],
       "answer": [
-        "{r | R(r)??s(S(s)?match(r,s))}"
+        "{r | R(r) AND EXISTS s(S(s) AND match(r,s))}"
       ],
       "explanation": "The formula requires an R tuple and an existential S witness satisfying the match predicate."
     },
@@ -363,7 +363,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In a formula ?x(P(x)?Q(x)), why use implication?",
+      "prompt": "In FOR ALL x (P(x) IMPLIES Q(x)), why use implication?",
       "options": [
         "To restrict the claim to x satisfying P",
         "To require both P and Q for every domain value",
@@ -380,15 +380,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the negation of ?x(P(x)?Q(x))?",
+      "prompt": "What formula is equivalent to NOT EXISTS x (P(x) AND Q(x))?",
       "options": [
-        "?x(P(x)??Q(x))",
-        "?x(P(x)??Q(x))",
-        "?x(Q(x)?P(x))",
-        "??x P(x)"
+        "∀ x (NOT P(x) ∨ NOT Q(x))",
+        "∃ x (NOT P(x) AND NOT Q(x))",
+        "∀ x (P(x) AND Q(x))",
+        "∃ x (P(x) AND Q(x))"
       ],
       "answer": [
-        "?x(P(x)??Q(x))"
+        "∀ x (NOT P(x) ∨ NOT Q(x))"
       ],
       "explanation": "A universal implication fails exactly when a counterexample has P true and Q false."
     },
@@ -407,22 +407,22 @@
       "answer": [
         "Yes; safe relational calculus and relational algebra have equivalent expressive power"
       ],
-      "explanation": "Codd?s theorem states equivalence between relational algebra and safe relational calculus for relational queries."
+      "explanation": "Codd's theorem states equivalence between relational algebra and safe relational calculus for relational queries."
     },
     {
       "id": "db-trc-025",
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which formula expresses ?there exists a course with no enrollment??",
+      "prompt": "Which formula states that there exists a course with no enrollment?",
       "options": [
-        "?c(Course(c)???e(Enroll(e)?e.cid=c.cid))",
-        "?c(Course(c)??e Enroll(e))",
-        "??c Course(c)",
-        "?e Enroll(e)"
+        "∃ c (Course(c) AND NOT EXISTS e(Enroll(e) AND e.cid=c.cid))",
+        "∀ c (Course(c) AND EXISTS e Enroll(e))",
+        "¬∃ c Course(c)",
+        "EXISTS e Enroll(e)"
       ],
       "answer": [
-        "?c(Course(c)???e(Enroll(e)?e.cid=c.cid))"
+        "∃ c (Course(c) AND NOT EXISTS e(Enroll(e) AND e.cid=c.cid))"
       ],
       "explanation": "The outer witness is a course; the inner negated existential excludes any enrollment matching that course."
     },
@@ -448,15 +448,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)?S(x)) express?",
+      "prompt": "What does FOR ALL x (R(x) IMPLIES S(x)) express?",
       "options": [
-        "R?S",
-        "S?R",
-        "R?S=?",
-        "R?S"
+        "∀ x (R(x) → S(x))",
+        "EXISTS x (R(x) AND S(x))",
+        "FOR ALL x (R(x) AND S(x))",
+        "NOT EXISTS x S(x)"
       ],
       "answer": [
-        "R?S"
+        "∀ x (R(x) → S(x))"
       ],
       "explanation": "Every tuple in R also satisfies S, which is exactly set inclusion."
     },
@@ -467,13 +467,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express exactly one matching tuple?",
       "options": [
-        "?x(P(x)??y(P(y)?y=x))",
-        "?x P(x)",
-        "?x P(x)",
-        "??x P(x)"
+        "∃ x (P(x) AND FOR ALL y(P(y) → y=x))",
+        "EXISTS x P(x)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
       ],
       "answer": [
-        "?x(P(x)??y(P(y)?y=x))"
+        "∃ x (P(x) AND FOR ALL y(P(y) → y=x))"
       ],
       "explanation": "The existential provides a witness, and the universal clause rules out any distinct second witness."
     },
@@ -484,13 +484,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "A relation Student(sid) has values {1,2}. Which safe query returns students with sid<2?",
       "options": [
-        "{s | Student(s)?s.sid<2}",
+        "{s | Student(s) AND s.sid<2}",
         "{s | s.sid<2}",
-        "{s | ?x x.sid<2}",
-        "{s | ?Student(s)}"
+        "{s | FOR ALL x x.sid<2}",
+        "{s | NOT Student(s)}"
       ],
       "answer": [
-        "{s | Student(s)?s.sid<2}"
+        "{s | Student(s) AND s.sid<2}"
       ],
       "explanation": "The Student atom binds s to database tuples, making the comparison safe and restricting output to sid 1."
     },
@@ -499,7 +499,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(P(x)?Q(x)) assert?",
+      "prompt": "What does EXISTS x (P(x) AND Q(x)) assert?",
       "options": [
         "At least one object satisfies both P and Q",
         "All P objects satisfy Q",
@@ -516,17 +516,17 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which is equivalent to ??x P(x)?",
+      "prompt": "Which formula is equivalent to NOT FOR ALL x P(x)?",
       "options": [
-        "?x?P(x)",
-        "?x?P(x)",
-        "??x?P(x)",
-        "?xP(x)"
+        "EXISTS x NOT P(x)",
+        "NOT EXISTS x P(x)",
+        "FOR ALL x NOT P(x)",
+        "EXISTS x P(x)"
       ],
       "answer": [
-        "?x?P(x)"
+        "EXISTS x NOT P(x)"
       ],
-      "explanation": "A universal claim is false exactly when there exists a counterexample."
+      "explanation": "Negating a universal statement produces an existential counterexample: there exists an x for which P(x) is false."
     },
     {
       "id": "db-trc-032",
@@ -535,13 +535,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "A TRC output tuple t is required to be an existing Student tuple. Which formula includes that restriction?",
       "options": [
-        "Student(t)?condition(t)",
+        "Student(t) AND condition(t)",
         "condition(t) only",
-        "?Student(t)?condition(t)",
-        "?s Student(s)"
+        "NOT Student(t) AND condition(t)",
+        "FOR ALL s Student(s)"
       ],
       "answer": [
-        "Student(t)?condition(t)"
+        "Student(t) AND condition(t)"
       ],
       "explanation": "The relation predicate anchors t to a student tuple and supports safe finite output."
     },
@@ -552,13 +552,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express a student who took every course in Required?",
       "options": [
-        "?c(Required(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid))",
-        "?c Required(c)",
-        "?c Enroll(c)",
-        "??e Enroll(e)"
+        "∀ c (Required(c) → EXISTS e(Enroll(e) AND e.sid=s.sid AND e.cid=c.cid))",
+        "EXISTS c Required(c)",
+        "FOR ALL c Enroll(c)",
+        "NOT EXISTS e Enroll(e)"
       ],
       "answer": [
-        "?c(Required(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid))"
+        "∀ c (Required(c) → EXISTS e(Enroll(e) AND e.sid=s.sid AND e.cid=c.cid))"
       ],
       "explanation": "For each required course, an enrollment witness must exist linking it to the student."
     },
@@ -567,12 +567,12 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In ?x(P(x)?Q(x)), if no object satisfies P, the formula is:",
+      "prompt": "In FOR ALL x (P(x) IMPLIES Q(x)), if no object satisfies P, what is the truth value?",
       "options": [
         "True",
         "False",
-        "Undefined",
-        "Equivalent to ?x Q(x)"
+        "Unknown",
+        "Equivalent to there exists x satisfying Q"
       ],
       "answer": [
         "True"
@@ -584,7 +584,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which condition makes {t | R(t)??S(t)} safe?",
+      "prompt": "Which condition makes {t | R(t) AND NOT S(t)} safe?",
       "options": [
         "t is bounded by positive atom R(t)",
         "S is empty",
@@ -603,13 +603,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express that a person has at least one friend and no self-friendship?",
       "options": [
-        "?y Friend(x,y)??Friend(x,x)",
-        "?y Friend(x,y)",
-        "??y Friend(x,y)",
+        "EXISTS y Friend(x,y) AND NOT Friend(x,x)",
+        "FOR ALL y Friend(x,y)",
+        "NOT EXISTS y Friend(x,y)",
         "Friend(x,x)"
       ],
       "answer": [
-        "?y Friend(x,y)??Friend(x,x)"
+        "EXISTS y Friend(x,y) AND NOT Friend(x,x)"
       ],
       "explanation": "The first conjunct requires a friend witness; the second excludes the tuple relating x to itself."
     },
@@ -618,15 +618,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which query condition uses universal quantification correctly for a ?top salary? employee?",
+      "prompt": "Which query condition uses universal quantification correctly for a top-salary employee?",
       "options": [
-        "??e2(Employee(e2)?e2.salary>e.salary)",
-        "?e2(e.salary>e2.salary)",
-        "?e2 e.salary>e2.salary without binding Employee",
-        "?Employee(e)"
+        "NOT EXISTS e2(Employee(e2) AND e2.salary>e.salary)",
+        "EXISTS e2(e.salary>e2.salary)",
+        "FOR ALL e2 e.salary>e2.salary",
+        "NOT Employee(e)"
       ],
       "answer": [
-        "??e2(Employee(e2)?e2.salary>e.salary)"
+        "NOT EXISTS e2(Employee(e2) AND e2.salary>e.salary)"
       ],
       "explanation": "No employee has a salary greater than e. This expresses maximal salary while preserving ties among top earners."
     },
@@ -635,15 +635,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "To express ?all rows of R satisfy P,? use:",
+      "prompt": "How can tuple calculus express that all rows of R satisfy P?",
       "options": [
-        "?r(R(r)?P(r))",
-        "?r(R(r)?P(r))",
-        "?r(R(r)?P(r))",
-        "??r P(r)"
+        "∀ r (R(r) → P(r))",
+        "EXISTS r(R(r) AND P(r))",
+        "FOR ALL r(R(r) AND P(r))",
+        "NOT EXISTS r P(r)"
       ],
       "answer": [
-        "?r(R(r)?P(r))"
+        "∀ r (R(r) → P(r))"
       ],
       "explanation": "The implication scopes the property to rows in R. The formula also holds vacuously when R is empty."
     },
@@ -652,15 +652,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)?S(x)) represent?",
+      "prompt": "What does EXISTS x (R(x) AND S(x)) represent?",
       "options": [
-        "R?S is nonempty",
-        "R?S",
-        "R?S is empty",
-        "R?S is empty"
+        "The intersection R INTERSECT S is nonempty",
+        "R is a subset of S",
+        "R MINUS S is empty",
+        "R and S are disjoint"
       ],
       "answer": [
-        "R?S is nonempty"
+        "The intersection R INTERSECT S is nonempty"
       ],
       "explanation": "A tuple satisfying both membership predicates is a witness in the intersection."
     },
@@ -688,13 +688,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which pair is a quantifier-negation law?",
       "options": [
-        "??xP ? ?x?P",
-        "??xP ? ?x?P",
-        "??xP ? ?x?P",
-        "??xP ? ?xP"
+        "NOT EXISTS x P(x) iff FOR ALL x NOT P(x)",
+        "NOT EXISTS x P(x) iff EXISTS x NOT P(x)",
+        "NOT FOR ALL x P(x) iff FOR ALL x NOT P(x)",
+        "EXISTS x P(x) iff FOR ALL x NOT P(x)"
       ],
       "answer": [
-        "??xP ? ?x?P"
+        "NOT EXISTS x P(x) iff FOR ALL x NOT P(x)"
       ],
       "explanation": "Negating existence changes the quantifier to universal and negates the predicate."
     },
@@ -705,13 +705,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express a customer who ordered at least one item from every category?",
       "options": [
-        "?c(Category(c)??o(Order(o)?match(o,c)))",
-        "?c?o match(o,c)",
-        "?c?o Category(o)",
-        "??c Category(c)"
+        "∀ c(Category(c) → EXISTS o(Order(o) AND match(o,c)))",
+        "EXISTS c FOR ALL o match(o,c)",
+        "FOR ALL c EXISTS o Category(o)",
+        "NOT EXISTS c Category(c)"
       ],
       "answer": [
-        "?c(Category(c)??o(Order(o)?match(o,c)))"
+        "∀ c(Category(c) → EXISTS o(Order(o) AND match(o,c)))"
       ],
       "explanation": "For each category, the formula demands an order witness associated with that category; this is the calculus form of division."
     },
@@ -722,13 +722,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula is safe for tuples r from R satisfying no matching S?",
       "options": [
-        "R(r)???s(S(s)?match(r,s))",
-        "?S(r)",
+        "R(r) AND NOT EXISTS s(S(s) AND match(r,s))",
+        "NOT S(r)",
         "r=r",
-        "?s ?S(s)"
+        "FOR ALL s NOT S(s)"
       ],
       "answer": [
-        "R(r)???s(S(s)?match(r,s))"
+        "R(r) AND NOT EXISTS s(S(s) AND match(r,s))"
       ],
       "explanation": "The positive R atom bounds the output variable, and the negated existential tests absence of a match."
     },
@@ -737,7 +737,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If P is false for every domain object, what is ?xP(x)?",
+      "prompt": "If P is false for every domain object, what is EXISTS x P(x)?",
       "options": [
         "False",
         "True",
@@ -756,13 +756,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "A student s must have no failing grade. Which formula applies?",
       "options": [
-        "??g(Grade(g)?g.sid=s.sid?g.value<pass)",
-        "?g Grade(g)",
-        "?g Grade(g)?g.value<pass",
-        "?Student(s)"
+        "NOT EXISTS g(Grade(g) AND g.sid=s.sid AND g.value<pass)",
+        "EXISTS g Grade(g)",
+        "FOR ALL g(Grade(g) AND g.value<pass)",
+        "NOT Student(s)"
       ],
       "answer": [
-        "??g(Grade(g)?g.sid=s.sid?g.value<pass)"
+        "NOT EXISTS g(Grade(g) AND g.sid=s.sid AND g.value<pass)"
       ],
       "explanation": "Absence of any matching grade below the threshold states that s has no failing grade."
     },
@@ -771,7 +771,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(P(x)?Q(x)) require?",
+      "prompt": "What does FOR ALL x (P(x) AND Q(x)) require?",
       "options": [
         "Every domain object satisfies both P and Q",
         "Every P object satisfies Q",
@@ -788,17 +788,17 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A query uses ?x(R(x)?S(x)) with x returned. Why may it be unsafe?",
+      "prompt": "A query returns t when R(t) OR t.A=5. Why may this query be unsafe?",
       "options": [
-        "Disjunction may not bind x to a finite output range in every branch",
-        "It is always safe",
-        "Existential variables cannot appear in disjunction",
-        "It forces empty output"
+        "The nonrelational comparison branch may admit values outside the active domain",
+        "It is safe because every branch contains a positive relation atom",
+        "It forces the result to be empty",
+        "Disjunction is not allowed in tuple calculus"
       ],
       "answer": [
-        "Disjunction may not bind x to a finite output range in every branch"
+        "The nonrelational comparison branch may admit values outside the active domain"
       ],
-      "explanation": "For output variables, every satisfying branch must constrain values to the active domain; an unbounded branch can create unsafe results."
+      "explanation": "The branch t.A=5 does not bind t to a tuple in a finite relation. A safe query needs every possible output branch to range-restrict its free tuple variables."
     },
     {
       "id": "db-trc-048",
@@ -807,13 +807,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula says there are at least three distinct tuples satisfying P?",
       "options": [
-        "?x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)",
-        "?xP(x)",
-        "?xP(x)",
-        "??xP(x)"
+        "EXISTS x,y,z(P(x) AND P(y) AND P(z) AND x!=y AND x!=z AND y!=z)",
+        "EXISTS x P(x)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
       ],
       "answer": [
-        "?x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)"
+        "EXISTS x,y,z(P(x) AND P(y) AND P(z) AND x!=y AND x!=z AND y!=z)"
       ],
       "explanation": "Three witnesses are required, and pairwise inequality ensures they are distinct."
     },
@@ -822,15 +822,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How express R?S using calculus?",
+      "prompt": "How express R->S using calculus?",
       "options": [
-        "{t | R(t)??S(t)}",
-        "{t | R(t)?S(t)}",
-        "{t | R(t)?S(t)}",
-        "{t | ?s R(s)}"
+        "{t | R(t) AND NOT S(t)}",
+        "{t | R(t) OR S(t)}",
+        "{t | R(t) AND S(t)}",
+        "{t | FOR ALL s R(s)}"
       ],
       "answer": [
-        "{t | R(t)??S(t)}"
+        "{t | R(t) AND NOT S(t)}"
       ],
       "explanation": "Set difference consists of tuples in R for which the membership predicate for S is false."
     },
@@ -839,11 +839,11 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does {t | R(t)??s(S(s)?s.B=t.A)} compute?",
+      "prompt": "What does {t | R(t) AND EXISTS s(S(s) AND s.B=t.A)} compute?",
       "options": [
         "R tuples with a matching S tuple",
         "All tuples of S",
-        "R?S",
+        "R->S",
         "A projection only"
       ],
       "answer": [
@@ -858,13 +858,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula states a tuple t is in R and has no matching tuple in S?",
       "options": [
-        "R(t)???s(S(s)?match(t,s))",
-        "R(t)??s S(s)",
-        "?R(t)",
-        "?s R(t)"
+        "R(t) AND NOT EXISTS s(S(s) AND match(t,s))",
+        "R(t) AND EXISTS s(S(s) AND match(t,s))",
+        "R(t) OR NOT EXISTS s S(s)",
+        "NOT R(t) AND EXISTS s S(s)"
       ],
       "answer": [
-        "R(t)???s(S(s)?match(t,s))"
+        "R(t) AND NOT EXISTS s(S(s) AND match(t,s))"
       ],
       "explanation": "The positive atom bounds t to R; the negated existential excludes any S tuple satisfying the match."
     },
@@ -875,13 +875,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How state every manager supervises at least one employee?",
       "options": [
-        "?m(Manager(m)??e(Employee(e)?Supervises(m,e)))",
-        "?m?e Supervises(m,e)",
-        "?m?e Supervises(m,e)",
-        "??e Employee(e)"
+        "∀ m(Manager(m) → EXISTS e(Employee(e) AND Supervises(m,e)))",
+        "EXISTS m FOR ALL e Supervises(m,e)",
+        "FOR ALL m FOR ALL e Supervises(m,e)",
+        "NOT EXISTS e Employee(e)"
       ],
       "answer": [
-        "?m(Manager(m)??e(Employee(e)?Supervises(m,e)))"
+        "∀ m(Manager(m) → EXISTS e(Employee(e) AND Supervises(m,e)))"
       ],
       "explanation": "The implication restricts the universal claim to manager tuples, and the existential provides a supervised employee."
     },
@@ -892,22 +892,22 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula states some employee earns more than every employee in dept d?",
       "options": [
-        "?e(Employee(e)?e.dept=d??f(Employee(f)?e.salary>f.salary))",
-        "?e?f e.salary>f.salary",
-        "?e?f e.salary>f.salary",
-        "??e Employee(e)"
+        "EXISTS e(Employee(e) AND e.dept=d AND FOR ALL f(Employee(f) AND f.dept=d IMPLIES e.salary>f.salary))",
+        "EXISTS e,f(e.salary>f.salary)",
+        "FOR ALL e EXISTS f(e.salary>f.salary)",
+        "NOT EXISTS e Employee(e)"
       ],
       "answer": [
-        "?e(Employee(e)?e.dept=d??f(Employee(f)?e.salary>f.salary))"
+        "EXISTS e(Employee(e) AND e.dept=d AND FOR ALL f(Employee(f) AND f.dept=d IMPLIES e.salary>f.salary))"
       ],
-      "explanation": "The existential selects an employee in department d; the universal implication compares that employee to every employee."
+      "explanation": "Choose an employee e in department d and require that for every employee f in the same department, e.salary exceeds f.salary. This correctly restricts the universal comparison to department d."
     },
     {
       "id": "db-trc-054",
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)??y S(y)) assert?",
+      "prompt": "What does FOR ALL x (R(x) IMPLIES EXISTS y S(y)) assert?",
       "options": [
         "Every R object has at least one S witness",
         "Every S object is R",
@@ -924,7 +924,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?y?x(P(x)?Q(x,y)) require?",
+      "prompt": "What does EXISTS y FOR ALL x (P(x) IMPLIES Q(x,y)) require?",
       "options": [
         "One y works for every P object",
         "Each P object may have its own y",
@@ -943,13 +943,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula says every course has at least one enrolled student?",
       "options": [
-        "?c(Course(c)??s(Student(s)?Enroll(s,c)))",
-        "?c?s Enroll(s,c)",
-        "?c?s Enroll(s,c)",
-        "??s Student(s)"
+        "∀ c(Course(c) → EXISTS s(Student(s) AND Enroll(s,c)))",
+        "EXISTS c FOR ALL s Enroll(s,c)",
+        "FOR ALL c FOR ALL s Enroll(s,c)",
+        "NOT EXISTS s Student(s)"
       ],
       "answer": [
-        "?c(Course(c)??s(Student(s)?Enroll(s,c)))"
+        "∀ c(Course(c) → EXISTS s(Student(s) AND Enroll(s,c)))"
       ],
       "explanation": "Each course tuple must have an enrollment witness linked to a student."
     },
@@ -958,7 +958,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x?y(P(x)?Q(y)) mean?",
+      "prompt": "What does EXISTS x FOR ALL y (P(x) IMPLIES Q(y)) mean?",
       "options": [
         "There exists x such that if P(x), Q holds for every y",
         "Every P x has some Q y",
@@ -975,15 +975,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How express ?there is no pair of distinct employees with the same email??",
+      "prompt": "How can tuple calculus express that no two distinct employees have the same email?",
       "options": [
-        "??e1?e2(Employee(e1)?Employee(e2)?e1?e2?e1.email=e2.email)",
-        "?e1?e2 sameEmail",
-        "?e email= email",
-        "?Employee(e)"
+        "NOT EXISTS e1,e2(Employee(e1) AND Employee(e2) AND e1!=e2 AND e1.email=e2.email)",
+        "EXISTS e1,e2 sameEmail(e1,e2)",
+        "FOR ALL e email(e)=email(e)",
+        "NOT EXISTS e Employee(e)"
       ],
       "answer": [
-        "??e1?e2(Employee(e1)?Employee(e2)?e1?e2?e1.email=e2.email)"
+        "NOT EXISTS e1,e2(Employee(e1) AND Employee(e2) AND e1!=e2 AND e1.email=e2.email)"
       ],
       "explanation": "Negating existence of two distinct employees sharing email expresses uniqueness of email values."
     },
@@ -994,13 +994,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which calculus expression represents projection onto A from R(A,B)?",
       "options": [
-        "{t.A | ?r(R(r)?t.A=r.A)}",
-        "{t | R(t)?t.B}",
-        "{t | ?r R(r)}",
-        "{r | ?R(r)}"
+        "{a | EXISTS r(R(r) AND a=r.A)}",
+        "{t | R(t) AND t.B}",
+        "{t | FOR ALL r R(r)}",
+        "{r | NOT R(r)}"
       ],
       "answer": [
-        "{t.A | ?r(R(r)?t.A=r.A)}"
+        "{a | EXISTS r(R(r) AND a=r.A)}"
       ],
       "explanation": "The existential tuple r witnesses membership in R, and the output keeps only its A value."
     },
@@ -1026,7 +1026,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Does {t | ?R(t)} generally define a safe query over an infinite domain?",
+      "prompt": "Does {t | NOT R(t)} generally define a safe query over an infinite domain?",
       "options": [
         "No, it may include infinitely many tuples",
         "Yes, it is finite",
@@ -1045,13 +1045,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express employees who work on every project?",
       "options": [
-        "?p(Project(p)??w(Works(w)?w.eid=e.eid?w.pid=p.pid))",
-        "?p Project(p)",
-        "?p Works(p)",
-        "??w Works(w)"
+        "∀ p(Project(p) → EXISTS w(Works(w) AND w.eid=e.eid AND w.pid=p.pid))",
+        "EXISTS p Project(p)",
+        "FOR ALL p Works(p)",
+        "NOT EXISTS w Works(w)"
       ],
       "answer": [
-        "?p(Project(p)??w(Works(w)?w.eid=e.eid?w.pid=p.pid))"
+        "∀ p(Project(p) → EXISTS w(Works(w) AND w.eid=e.eid AND w.pid=p.pid))"
       ],
       "explanation": "For each project, the formula requires a matching Works tuple for employee e, expressing universal participation."
     },
@@ -1060,7 +1060,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is a counterexample to ?x(P(x)?Q(x))?",
+      "prompt": "What is a counterexample to FOR ALL x (P(x) IMPLIES Q(x))?",
       "options": [
         "An x with P true and Q false",
         "An x with P false",
@@ -1079,13 +1079,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "If a query asks for people who have both a degree and a certification, use:",
       "options": [
-        "Person(p)??d Degree(d,p)??c Cert(c,p)",
-        "Person(p)?Degree(p)",
-        "?Degree(p)",
-        "?d Degree(d,p)"
+        "Person(p) AND EXISTS d Degree(d,p) AND EXISTS c Certification(c,p)",
+        "Person(p) OR Degree(p)",
+        "NOT Degree(p)",
+        "FOR ALL d Degree(d,p)"
       ],
       "answer": [
-        "Person(p)??d Degree(d,p)??c Cert(c,p)"
+        "Person(p) AND EXISTS d Degree(d,p) AND EXISTS c Certification(c,p)"
       ],
       "explanation": "Two existential witnesses independently establish that the person has at least one degree and at least one certification."
     },
@@ -1096,13 +1096,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express people with a degree but no certification?",
       "options": [
-        "Person(p)??d Degree(d,p)???c Cert(c,p)",
-        "Person(p)??d Degree(d,p)??c Cert(c,p)",
-        "?c Cert(c,p)",
-        "?Person(p)"
+        "Person(p) AND EXISTS d Degree(d,p) AND NOT EXISTS c Certification(c,p)",
+        "Person(p) AND EXISTS d Degree(d,p) AND EXISTS c Certification(c,p)",
+        "FOR ALL c Certification(c,p)",
+        "NOT Person(p)"
       ],
       "answer": [
-        "Person(p)??d Degree(d,p)???c Cert(c,p)"
+        "Person(p) AND EXISTS d Degree(d,p) AND NOT EXISTS c Certification(c,p)"
       ],
       "explanation": "The formula requires a degree witness and negates existence of any certification witness."
     },
@@ -1113,13 +1113,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula describes an employee who works on at least one project but not all projects?",
       "options": [
-        "?p(Project(p)?Works(e,p))??q(Project(q)??Works(e,q))",
-        "?p(Project(p)?Works(e,p))",
-        "??p Works(e,p)",
-        "?p Works(e,p) only"
+        "EXISTS p(Project(p) AND Works(e,p)) AND EXISTS q(Project(q) AND NOT Works(e,q))",
+        "FOR ALL p(Project(p) IMPLIES Works(e,p))",
+        "NOT EXISTS p Works(e,p)",
+        "EXISTS p Works(e,p)"
       ],
       "answer": [
-        "?p(Project(p)?Works(e,p))??q(Project(q)??Works(e,q))"
+        "EXISTS p(Project(p) AND Works(e,p)) AND EXISTS q(Project(q) AND NOT Works(e,q))"
       ],
       "explanation": "The first existential guarantees at least one worked-on project; the second supplies a project not worked on."
     },
@@ -1128,7 +1128,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Why is ?x(P(x)?Q(x)) not equivalent to ?x(P(x)?Q(x))?",
+      "prompt": "Why are FOR ALL x (P(x) OR Q(x)) and FOR ALL x (P(x) IMPLIES Q(x)) not equivalent?",
       "options": [
         "The first requires P or Q for every x; the second only constrains P objects",
         "They are equivalent always",
@@ -1162,7 +1162,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the meaning of ?x(R(x)??y(S(y)?x=y))?",
+      "prompt": "What is the meaning of EXISTS x (R(x) AND FOR ALL y (S(y) IMPLIES x=y))?",
       "options": [
         "An R tuple is the only tuple in S",
         "R is empty",
@@ -1181,13 +1181,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express R is a subset of S using tuple calculus?",
       "options": [
-        "?t(R(t)?S(t))",
-        "?t(R(t)?S(t))",
-        "?t(R(t)?S(t))",
-        "??t S(t)"
+        "∀ t(R(t) → S(t))",
+        "EXISTS t(R(t) AND S(t))",
+        "FOR ALL t(R(t) AND S(t))",
+        "NOT EXISTS t S(t)"
       ],
       "answer": [
-        "?t(R(t)?S(t))"
+        "∀ t(R(t) → S(t))"
       ],
       "explanation": "Every tuple belonging to R must also satisfy membership in S."
     },
@@ -1198,13 +1198,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express R and S are disjoint?",
       "options": [
-        "??t(R(t)?S(t))",
-        "?t(R(t)?S(t))",
-        "?t(R(t)?S(t))",
-        "R(t)?S(t)"
+        "NOT EXISTS t(R(t) AND S(t))",
+        "FOR ALL t(R(t) IMPLIES S(t))",
+        "EXISTS t(R(t) AND S(t))",
+        "R(t) OR S(t)"
       ],
       "answer": [
-        "??t(R(t)?S(t))"
+        "NOT EXISTS t(R(t) AND S(t))"
       ],
       "explanation": "Disjointness means there is no tuple that belongs to both relations."
     },
@@ -1215,13 +1215,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula says there are at most two tuples satisfying P?",
       "options": [
-        "??x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)",
-        "?x?y P(x)?P(y)",
-        "?x P(x)",
-        "??x P(x)"
+        "NOT EXISTS x,y,z(P(x) AND P(y) AND P(z) AND x!=y AND x!=z AND y!=z)",
+        "EXISTS x,y P(x) AND P(y)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
       ],
       "answer": [
-        "??x?y?z(P(x)?P(y)?P(z)?x?y?x?z?y?z)"
+        "NOT EXISTS x,y,z(P(x) AND P(y) AND P(z) AND x!=y AND x!=z AND y!=z)"
       ],
       "explanation": "At most two means no three pairwise distinct witnesses satisfy P."
     },
@@ -1230,17 +1230,17 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the negation of ?x(P(x)?Q(x))?",
+      "prompt": "Which formula is equivalent to FOR ALL x (P(x) AND Q(x))?",
       "options": [
-        "?x(?P(x)??Q(x))",
-        "?x(?P(x)??Q(x))",
-        "?x(P(x)?Q(x))",
-        "??xP(x)"
+        "NOT EXISTS x (NOT P(x) OR NOT Q(x))",
+        "EXISTS x (NOT P(x) AND NOT Q(x))",
+        "FOR ALL x (NOT P(x) AND NOT Q(x))",
+        "EXISTS x (P(x) OR Q(x))"
       ],
       "answer": [
-        "?x(?P(x)??Q(x))"
+        "NOT EXISTS x (NOT P(x) OR NOT Q(x))"
       ],
-      "explanation": "Negate the existential into a universal and negate the conjunction using De Morgan?s law."
+      "explanation": "By De Morgan's law for quantifiers, a universal conjunction is false only if some object violates at least one conjunct. Negating that counterexample gives NOT EXISTS x (NOT P(x) OR NOT Q(x))."
     },
     {
       "id": "db-trc-074",
@@ -1264,7 +1264,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A bound variable?s scope ends at:",
+      "prompt": "A bound variable's scope ends at:",
       "options": [
         "The formula governed by its quantifier",
         "The entire database",
@@ -1281,7 +1281,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)?P(x)) become if R is empty?",
+      "prompt": "What is the truth value of FOR ALL x (R(x) IMPLIES P(x)) when R is empty?",
       "options": [
         "False",
         "True",
@@ -1298,7 +1298,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)?P(x)) become if R is empty?",
+      "prompt": "If R is empty, what is the truth value of NOT EXISTS x R(x)?",
       "options": [
         "True",
         "False",
@@ -1308,7 +1308,7 @@
       "answer": [
         "True"
       ],
-      "explanation": "With no R tuples, no counterexample to the implication exists; the statement is vacuously true."
+      "explanation": "An empty relation contains no tuple that could witness the existential statement. Therefore EXISTS x R(x) is false and its negation is true."
     },
     {
       "id": "db-trc-078",
@@ -1317,13 +1317,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express an order exists for a customer but no order is shipped?",
       "options": [
-        "?o(Order(o)?o.cid=c.cid)???s(Shipment(s)?s.cid=c.cid)",
-        "?o Order(o)",
-        "??o Order(o)",
-        "?s Shipment(s)"
+        "EXISTS o(Order(o) AND o.cid=c.cid) AND NOT EXISTS s(Shipment(s) AND s.cid=c.cid)",
+        "FOR ALL o Order(o)",
+        "NOT EXISTS o Order(o)",
+        "EXISTS s Shipment(s)"
       ],
       "answer": [
-        "?o(Order(o)?o.cid=c.cid)???s(Shipment(s)?s.cid=c.cid)"
+        "EXISTS o(Order(o) AND o.cid=c.cid) AND NOT EXISTS s(Shipment(s) AND s.cid=c.cid)"
       ],
       "explanation": "The first conjunct requires an order; the second excludes any shipment associated with the customer."
     },
@@ -1334,13 +1334,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula means there is a student who enrolled in every course?",
       "options": [
-        "?s(Student(s)??c(Course(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid)))",
-        "?s?c Enroll(s,c)",
-        "?c?s Enroll(s,c)",
-        "??s Student(s)"
+        "∃ s(Student(s) AND FOR ALL c(Course(c) IMPLIES EXISTS e(Enroll(e) AND e.sid=s.sid AND e.cid=c.cid)))",
+        "FOR ALL s EXISTS c Enroll(s,c)",
+        "EXISTS c FOR ALL s Enroll(s,c)",
+        "NOT EXISTS s Student(s)"
       ],
       "answer": [
-        "?s(Student(s)??c(Course(c)??e(Enroll(e)?e.sid=s.sid?e.cid=c.cid)))"
+        "∃ s(Student(s) AND FOR ALL c(Course(c) IMPLIES EXISTS e(Enroll(e) AND e.sid=s.sid AND e.cid=c.cid)))"
       ],
       "explanation": "The existential chooses a student; for each course, an enrollment witness must link that student to it."
     },
@@ -1349,7 +1349,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the result of ?x(P(x)?Q(x)) if Q is true for every x?",
+      "prompt": "What is the result of FOR ALL x (P(x) IMPLIES Q(x)) if Q is true for every x?",
       "options": [
         "True",
         "False",
@@ -1366,7 +1366,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(P(x)?Q(x)) assert?",
+      "prompt": "What does EXISTS x (P(x) OR Q(x)) assert?",
       "options": [
         "Some object satisfies P or Q, possibly both",
         "Some object satisfies both",
@@ -1385,13 +1385,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula states every R tuple has a distinct S match?",
       "options": [
-        "?r(R(r)??s(S(s)?match(r,s)?s?r))",
-        "?r?s match(r,s)",
-        "?r R(r)",
-        "??s S(s)"
+        "∀ r(R(r) IMPLIES EXISTS s(S(s) AND match(r,s) AND s!=r))",
+        "EXISTS r,s match(r,s)",
+        "FOR ALL r R(r)",
+        "NOT EXISTS s S(s)"
       ],
       "answer": [
-        "?r(R(r)??s(S(s)?match(r,s)?s?r))"
+        "∀ r(R(r) IMPLIES EXISTS s(S(s) AND match(r,s) AND s!=r))"
       ],
       "explanation": "For each R tuple, an S witness must satisfy the match predicate and be unequal to r."
     },
@@ -1400,7 +1400,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What distinguishes ?x?y P(x,y) from ?y?x P(x,y)?",
+      "prompt": "What distinguishes EXISTS x EXISTS y P(x,y) from EXISTS y EXISTS x P(x,y)?",
       "options": [
         "Nothing; existential quantifiers commute",
         "They are always different",
@@ -1417,7 +1417,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Can ?x?y P(x,y) generally be reordered to ?y?x P(x,y)?",
+      "prompt": "Can FOR ALL x EXISTS y P(x,y) generally be reordered to EXISTS y FOR ALL x P(x,y)?",
       "options": [
         "No; witnesses may depend on x",
         "Yes, quantifiers commute",
@@ -1436,13 +1436,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which query uses universal quantification to express a minimum salary employee?",
       "options": [
-        "??e2(Employee(e2)?e2.salary<e.salary)",
-        "?e2 e.salary<e2.salary",
-        "?e2 e.salary<e2.salary",
-        "?Employee(e)"
+        "NOT EXISTS e2(Employee(e2) AND e2.salary<e.salary)",
+        "EXISTS e2(e.salary<e2.salary)",
+        "FOR ALL e2(e.salary<e2.salary)",
+        "NOT Employee(e)"
       ],
       "answer": [
-        "??e2(Employee(e2)?e2.salary<e.salary)"
+        "NOT EXISTS e2(Employee(e2) AND e2.salary<e.salary)"
       ],
       "explanation": "No employee has a lower salary than e. This returns all tied minimum-salary employees."
     },
@@ -1470,13 +1470,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express an item that appears in every order?",
       "options": [
-        "?o(Order(o)??l(Line(l)?l.oid=o.oid?l.item=i.item))",
-        "?o Order(o)",
-        "?o Line(o)",
-        "??l Line(l)"
+        "∀ o(Order(o) IMPLIES EXISTS l(Line(l) AND l.oid=o.oid AND l.item=i.item))",
+        "EXISTS o Order(o)",
+        "FOR ALL o Line(o)",
+        "NOT EXISTS l Line(l)"
       ],
       "answer": [
-        "?o(Order(o)??l(Line(l)?l.oid=o.oid?l.item=i.item))"
+        "∀ o(Order(o) IMPLIES EXISTS l(Line(l) AND l.oid=o.oid AND l.item=i.item))"
       ],
       "explanation": "For each order, a line witness must contain the item, expressing occurrence across all orders."
     },
@@ -1485,7 +1485,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If there are no orders, does ?item appears in every order? hold in classical logic?",
+      "prompt": "If there are no orders, does the claim that an item appears in every order hold in classical logic?",
       "options": [
         "Yes, vacuously",
         "No",
@@ -1504,13 +1504,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "What additional condition expresses at least one order as well as presence in every order?",
       "options": [
-        "?o Order(o) ? universal presence condition",
-        "Only universal condition",
-        "??o Order(o)",
-        "No condition can"
+        "EXISTS o Order(o) AND FOR ALL o(Order(o) IMPLIES ItemAppears(o,i))",
+        "FOR ALL o(Order(o) IMPLIES ItemAppears(o,i))",
+        "NOT EXISTS o Order(o)",
+        "EXISTS o ItemAppears(o,i)"
       ],
       "answer": [
-        "?o Order(o) ? universal presence condition"
+        "EXISTS o Order(o) AND FOR ALL o(Order(o) IMPLIES ItemAppears(o,i))"
       ],
       "explanation": "The universal condition alone is vacuously true for an empty Orders relation; the existential conjunct requires nonemptiness."
     },
@@ -1521,26 +1521,26 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula returns people who know everyone in relation Person?",
       "options": [
-        "?q(Person(q)?Knows(p,q))",
-        "?q Knows(p,q)",
-        "?q Knows(q,p)",
-        "??q Person(q)"
+        "Person(p) AND FOR ALL q(Person(q) IMPLIES Knows(p,q))",
+        "EXISTS q Knows(p,q)",
+        "FOR ALL q Knows(q,p)",
+        "NOT EXISTS q Person(q)"
       ],
       "answer": [
-        "?q(Person(q)?Knows(p,q))"
+        "Person(p) AND FOR ALL q(Person(q) IMPLIES Knows(p,q))"
       ],
-      "explanation": "The implication ranges the universal condition over Person tuples, requiring p to know each one."
+      "explanation": "The Person(p) atom range-restricts the returned variable. The universal implication then requires p to know every tuple q in Person."
     },
     {
       "id": "db-trc-091",
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ?x(R(x)??y(S(y)?x.A=y.B)) compute?",
+      "prompt": "What does {t | R(t) AND EXISTS s(S(s) AND t.A=s.B)} compute?",
       "options": [
         "R tuples with at least one S value matching A to B",
         "All tuples of R and S",
-        "R?S",
+        "R->S",
         "Only S tuples"
       ],
       "answer": [
@@ -1553,7 +1553,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A safe query has a negated atom ?S(t). What must also constrain t?",
+      "prompt": "A safe query has a negated atom NOT S(t). What must also constrain t?",
       "options": [
         "A positive relational atom such as R(t)",
         "Nothing",
@@ -1572,13 +1572,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which formula says exactly the R tuples are S tuples?",
       "options": [
-        "?t(R(t)?S(t))",
-        "?t(R(t)?S(t))",
-        "?t(R(t)?S(t))",
-        "??t R(t)"
+        "∀ t(R(t) IFF S(t))",
+        "EXISTS t(R(t) AND S(t))",
+        "FOR ALL t(R(t) IMPLIES S(t))",
+        "NOT EXISTS t R(t)"
       ],
       "answer": [
-        "?t(R(t)?S(t))"
+        "∀ t(R(t) IFF S(t))"
       ],
       "explanation": "Biconditional requires both inclusions: every R tuple is S and every S tuple is R."
     },
@@ -1589,13 +1589,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "How express a person has exactly one spouse tuple?",
       "options": [
-        "?s(Spouse(p,s)??t(Spouse(p,t)?t=s))",
-        "?s Spouse(p,s)",
-        "?s Spouse(p,s)",
-        "??s Spouse(p,s)"
+        "EXISTS s(Spouse(p,s) AND FOR ALL t(Spouse(p,t) IMPLIES t=s))",
+        "EXISTS s Spouse(p,s)",
+        "FOR ALL s Spouse(p,s)",
+        "NOT EXISTS s Spouse(p,s)"
       ],
       "answer": [
-        "?s(Spouse(p,s)??t(Spouse(p,t)?t=s))"
+        "EXISTS s(Spouse(p,s) AND FOR ALL t(Spouse(p,t) IMPLIES t=s))"
       ],
       "explanation": "The existential provides one spouse and the universal implication rules out any distinct second spouse."
     },
@@ -1606,13 +1606,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "Which query expresses at least one but not exactly one matching row?",
       "options": [
-        "?xP(x)??y?z(P(y)?P(z)?y?z)",
-        "?xP(x)",
-        "?xP(x)",
-        "??xP(x)"
+        "EXISTS x P(x) AND EXISTS y,z(P(y) AND P(z) AND y!=z)",
+        "EXISTS x P(x)",
+        "FOR ALL x P(x)",
+        "NOT EXISTS x P(x)"
       ],
       "answer": [
-        "?xP(x)??y?z(P(y)?P(z)?y?z)"
+        "EXISTS x P(x) AND EXISTS y,z(P(y) AND P(z) AND y!=z)"
       ],
       "explanation": "The first conjunct ensures at least one; the second ensures at least two distinct witnesses, so the count is not exactly one."
     },
@@ -1638,24 +1638,24 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which formula means there is a path of length two from a to c using Path edges?",
+      "prompt": "Which formula represents a path of length two from a to c using Path tuples?",
       "options": [
-        "?b(Path(a,b)?Path(b,c))",
+        "EXISTS b(Path(a,b) AND Path(b,c))",
         "Path(a,c)",
-        "?b Path(a,b)",
-        "??b Path(a,b)"
+        "FOR ALL b Path(a,b)",
+        "NOT EXISTS b Path(a,b)"
       ],
       "answer": [
-        "?b(Path(a,b)?Path(b,c))"
+        "EXISTS b(Path(a,b) AND Path(b,c))"
       ],
-      "explanation": "The existential intermediate node b witnesses the two consecutive edges a?b and b?c."
+      "explanation": "The existential intermediate node b witnesses the consecutive edges from a to b and from b to c."
     },
     {
       "id": "db-trc-098",
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In {t | R(t)???s S(s)}, what binds the output variable t?",
+      "prompt": "In {t | R(t) AND NOT EXISTS s S(s)}, what binds output variable t?",
       "options": [
         "Positive R(t) atom",
         "Negation only",
@@ -1672,15 +1672,15 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which formula states every R tuple has some different R tuple?",
+      "prompt": "How can tuple calculus state that every tuple in R has a different tuple in R?",
       "options": [
-        "?x(R(x)??y(R(y)?y?x))",
-        "?x R(x)",
-        "?x R(x)",
-        "??x R(x)"
+        "∀ x(R(x) IMPLIES EXISTS y(R(y) AND y!=x))",
+        "EXISTS x R(x)",
+        "FOR ALL x R(x)",
+        "NOT EXISTS x R(x)"
       ],
       "answer": [
-        "?x(R(x)??y(R(y)?y?x))"
+        "∀ x(R(x) IMPLIES EXISTS y(R(y) AND y!=x))"
       ],
       "explanation": "Each tuple x in R must have an R witness y distinct from x; the formula is false for a singleton R."
     },
@@ -1689,7 +1689,7 @@
       "topicIndex": 3,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What does ??x(R(x)?P(x)) mean?",
+      "prompt": "What does NOT EXISTS x (R(x) AND P(x)) mean?",
       "options": [
         "No R tuple satisfies P",
         "Every R tuple satisfies P",

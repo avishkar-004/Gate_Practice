@@ -95,7 +95,7 @@
       "answer": [
         "Uniqueness and NOT NULL"
       ],
-      "explanation": "A primary key constraint requires each row?s key value to be unique and every key component to be non-NULL."
+      "explanation": "A primary key constraint requires each row's key value to be unique and every key component to be non-NULL."
     },
     {
       "id": "db-rel-007",
@@ -812,15 +812,15 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C) has FDs A?B and B?C. Which statement is guaranteed?",
+      "prompt": "R(A,B,C) has FDs A->B and B->C. Which statement is guaranteed?",
       "options": [
         "A is a key",
-        "A?C holds",
-        "C?A holds",
+        "A->C holds",
+        "C->A holds",
         "B is a key"
       ],
       "answer": [
-        "A?C holds"
+        "A->C holds"
       ],
       "explanation": "Apply transitivity: A determines B and B determines C, hence A determines C. This does not imply that A determines every attribute."
     },
@@ -846,12 +846,12 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "In R(A,B,C), FDs are A?B and B?A. Which attributes are necessarily in the same candidate key choice?",
+      "prompt": "In R(A,B,C), FDs are A->B and B->A. Which attributes are necessarily in the same candidate key choice?",
       "options": [
         "A and B are interchangeable for determining each other",
         "C is determined by A",
-        "A?C",
-        "B?C"
+        "A->C",
+        "B->C"
       ],
       "answer": [
         "A and B are interchangeable for determining each other"
@@ -982,7 +982,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Let R(A,B) and S(B,C). Under set relational algebra, what is the degree of R?S on the common B attribute?",
+      "prompt": "Let R(A,B) and S(B,C). What is the degree of their natural join?",
       "options": [
         "3",
         "2",
@@ -999,7 +999,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For relations R(A) and S(B), what is the degree of R?S?",
+      "prompt": "For relations R(A) and S(B), what is the degree of their Cartesian product?",
       "options": [
         "2",
         "1",
@@ -1016,7 +1016,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which condition is required for R?S in classical relational algebra?",
+      "prompt": "Which condition is required for R UNION S in classical relational algebra?",
       "options": [
         "R and S are union-compatible",
         "R and S have equal tuple counts",
@@ -1033,7 +1033,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R(A,B) has 4 tuples and S(B,C) has 7 tuples, what is an upper bound on |R?S|?",
+      "prompt": "If R(A,B) has 4 tuples and S(B,C) has 7 tuples, what is an upper bound on the cardinality of their natural join?",
       "options": [
         "28",
         "11",
@@ -1043,7 +1043,7 @@
       "answer": [
         "28"
       ],
-      "explanation": "Each pair of tuples can contribute at most one joined tuple, so the Cartesian product bound is 4?7=28. Join predicates can only reduce this bound."
+      "explanation": "Each tuple pair can contribute at most one joined tuple, so the Cartesian-product bound is 4*7=28. Join predicates can only reduce this bound."
     },
     {
       "id": "db-rel-065",
@@ -1052,15 +1052,15 @@
       "difficulty": "CHALLENGING",
       "prompt": "A domain constraint on attribute Age permits integers from 0 through 130. Which value violates it?",
       "options": [
-        "?1",
+        "-1",
         "0",
         "35",
         "130"
       ],
       "answer": [
-        "?1"
+        "-1"
       ],
-      "explanation": "The stated domain is inclusive and nonnegative. ?1 falls outside it, while both endpoints are allowed."
+      "explanation": "The stated domain is inclusive and nonnegative. -1 falls outside it, while both endpoints are allowed."
     },
     {
       "id": "db-rel-066",
@@ -1086,13 +1086,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "For R(A,B,C), if A is a key, which dependency is implied by key semantics?",
       "options": [
-        "A?BC",
-        "B?A",
-        "C?A",
-        "AB?C only"
+        "A->BC",
+        "B->A",
+        "C->A",
+        "AB->C only"
       ],
       "answer": [
-        "A?BC"
+        "A->BC"
       ],
       "explanation": "A key functionally determines every attribute of its relation. No reverse determination follows without additional constraints."
     },
@@ -1152,15 +1152,15 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For R(A,B,C), suppose A?B and A?C. Which statement follows?",
+      "prompt": "For R(A,B,C), suppose A->B and A->C. Which statement follows?",
       "options": [
-        "A?BC",
-        "BC?A",
-        "B?C",
-        "C?B"
+        "A->BC",
+        "BC->A",
+        "B->C",
+        "C->B"
       ],
       "answer": [
-        "A?BC"
+        "A->BC"
       ],
       "explanation": "By the union rule, dependencies with the same determinant combine: A determines both B and C."
     },
@@ -1169,7 +1169,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A relation has a key constraint on K and a foreign key F?T.K. Which is necessarily true?",
+      "prompt": "A relation has a key constraint on K and a foreign key F->T.K. Which is necessarily true?",
       "options": [
         "K values in T are unique",
         "F values are unique",
@@ -1213,24 +1213,24 @@
       "answer": [
         "Update"
       ],
-      "explanation": "An update changes stored tuple values while retaining the relation?s attributes. Schema alteration changes the structure."
+      "explanation": "An update changes stored tuple values while retaining the relation's attributes. Schema alteration changes the structure."
     },
     {
       "id": "db-rel-075",
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B) has 5 tuples; S(B,C) has 3 tuples. What is the maximum possible number of tuples in R?S?",
+      "prompt": "R(A,B) has 5 tuples and S(B,C) has 3 tuples. What is the maximum possible cardinality of their natural join?",
       "options": [
-        "0 because schemas differ",
-        "At most 3",
-        "At most 8",
-        "Exactly 5"
+        "15",
+        "8",
+        "5",
+        "3"
       ],
       "answer": [
-        "0 because schemas differ"
+        "15"
       ],
-      "explanation": "Intersection requires union-compatible relations. These schemas have different arities and are not union-compatible, so the operation is undefined (represented here by no valid tuple count)."
+      "explanation": "The natural join cannot exceed the number of input tuple pairs. The Cartesian-product bound is 5*3=15, reached when every pair matches."
     },
     {
       "id": "db-rel-076",
@@ -1305,7 +1305,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "R(A,B,C) satisfies A?B and B?C. If two rows agree on A, what must be equal?",
+      "prompt": "R(A,B,C) satisfies A->B and B->C. If two rows agree on A, what must be equal?",
       "options": [
         "B and C",
         "Only B",
@@ -1315,7 +1315,7 @@
       "answer": [
         "B and C"
       ],
-      "explanation": "Equal A values force equal B values by A?B, and those equal B values force equal C values by B?C."
+      "explanation": "Equal A values force equal B values by A->B, and those equal B values force equal C values by B->C."
     },
     {
       "id": "db-rel-081",
@@ -1392,13 +1392,13 @@
       "difficulty": "CHALLENGING",
       "prompt": "R(A,B,C) has key AB. Which statement is guaranteed?",
       "options": [
-        "AB?C",
-        "A?C",
-        "B?C",
-        "C?AB"
+        "AB->C",
+        "A->C",
+        "B->C",
+        "C->AB"
       ],
       "answer": [
-        "AB?C"
+        "AB->C"
       ],
       "explanation": "The key determines every attribute, including C. Since it is composite, neither component alone is guaranteed to determine C."
     },
@@ -1441,7 +1441,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If R(A,B) and S(A,B) are union-compatible, what can be said about R?S?",
+      "prompt": "If R(A,B) and S(A,B) are union-compatible, what can be said about R UNION S?",
       "options": [
         "It contains tuples appearing in either relation, without duplicates",
         "It contains only tuples common to both",
@@ -1475,7 +1475,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A relation?s candidate keys are {A} and {B,C}. How many prime attributes does it have?",
+      "prompt": "A relation's candidate keys are {A} and {B,C}. How many prime attributes does it have?",
       "options": [
         "3",
         "1",
@@ -1509,7 +1509,7 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A table?s primary key is a composite pair (A,B). Which is a valid reason two rows may share A?",
+      "prompt": "A table's primary key is a composite pair (A,B). Which is a valid reason two rows may share A?",
       "options": [
         "Their B values differ",
         "Their C values differ but B matches",
@@ -1543,17 +1543,17 @@
       "topicIndex": 1,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "If X?Y and X?Z, and W is any attribute set, which dependency follows by augmentation?",
+      "prompt": "If X->Y and X->Z, and W is any attribute set, which dependency follows by augmentation?",
       "options": [
-        "XW?YW",
-        "Y?XW",
-        "W?YZ",
-        "XZ?W"
+        "XW->YW",
+        "Y->XW",
+        "W->YZ",
+        "XZ->W"
       ],
       "answer": [
-        "XW?YW"
+        "XW->YW"
       ],
-      "explanation": "Augmentation allows adding the same attributes to both sides of an FD. From X?Y, infer XW?YW."
+      "explanation": "Augmentation allows adding the same attributes to both sides of an FD. From X->Y, infer XW->YW."
     },
     {
       "id": "db-rel-095",
@@ -1655,7 +1655,7 @@
       "answer": [
         "At most 6"
       ],
-      "explanation": "Projection removes duplicate projected tuples under set relational algebra, so its cardinality cannot exceed the input relation?s cardinality."
+      "explanation": "Projection removes duplicate projected tuples under set relational algebra, so its cardinality cannot exceed the input relation's cardinality."
     }
   ]
 }
