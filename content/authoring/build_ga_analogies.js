@@ -1,0 +1,34 @@
+﻿const fs=require('node:fs'),path=require('node:path');
+const base=path.join(__dirname,'..','subjects','general-aptitude','authored-topics');
+const letters=['A','B','C','D'];
+const analog=[];
+const groups=[
+['tool and function',[['thermometer','temperature','barometer','air pressure'],['compass','direction','clock','time'],['microscope','small objects','telescope','distant objects'],['stethoscope','heartbeat','seismograph','ground vibrations'],['sieve','particle size','filter','fluid impurities'],['odometer','distance','speedometer','speed'],['anemometer','wind speed','hygrometer','humidity'],['altimeter','altitude','ammeter','current'],['caliper','thickness','protractor','angle'],['weighing scale','mass','measuring cup','volume']]],
+['part and whole',[['petal','flower','page','book'],['wheel','bicycle','key','keyboard'],['chapter','novel','scene','play'],['branch','tree','tributary','river'],['pixel','image','brick','wall'],['engine','aircraft','motor','appliance'],['finger','hand','toe','foot'],['spoke','wheel','stitch','fabric'],['leaf','plant','feather','wing'],['room','house','compartment','ship']]],
+['worker and product',[['author','novel','composer','symphony'],['sculptor','statue','architect','building'],['weaver','cloth','potter','pottery'],['beekeeper','honey','miner','ore'],['carpenter','furniture','blacksmith','tools'],['tailor','garment','mason','masonry'],['editor','manuscript','proofreader','corrected text'],['farmer','crop','fisher','catch'],['brewer','beer','baker','bread'],['engraver','inscription','calligrapher','calligraphy']]],
+['cause and effect',[['friction','heat','oxidation','rust'],['drought','water shortage','overgrazing','soil erosion'],['infection','fever','dehydration','thirst'],['demand increase','price rise','supply increase','surplus'],['careless driving','collision','overwatering','root damage'],['freezing water','expansion','heating gas','expansion'],['noise','distraction','glare','poor visibility'],['exercise','fatigue','sleep loss','drowsiness'],['sunlight','photosynthesis','heat','evaporation'],['pressure drop','boiling','voltage rise','current increase']]],
+['degree or intensity',[['drizzle','rain','breeze','wind'],['warm','hot','cool','cold'],['whisper','speak','glance','stare'],['annoyed','angry','concerned','alarmed'],['hill','mountain','stream','river'],['spark','flame','murmur','shout'],['scratch','gash','dent','deformation'],['like','love','dislike','detest'],['mist','fog','puddle','lake'],['suggestion','instruction','possibility','certainty']]],
+['object and location',[['ship','harbour','aircraft','hangar'],['books','library','artefacts','museum'],['patients','hospital','prisoners','prison'],['grain','silo','wine','cellar'],['cars','garage','horses','stable'],['planes','airport','trains','station'],['court case','courtroom','lecture','hall'],['money','treasury','specimens','laboratory'],['boats','marina','buses','depot'],['files','archive','food','pantry']]],
+['synonym analogy',[['rapid','swift','quick','speedy'],['opaque','nontransparent','translucent','semitransparent'],['mitigate','alleviate','lessen','reduce'],['candid','frank','honest','truthful'],['lucid','clear','intelligible','understandable'],['abstain','refrain','desist','stop'],['dormant','inactive','asleep','sleeping'],['commence','begin','initiate','start'],['fragile','brittle','delicate','breakable'],['cautious','wary','prudent','circumspect']]],
+['number relation',[['3','12','5','30'],['4','20','7','56'],['6','42','8','72'],['5','35','9','99'],['2','6','8','72'],['7','56','4','20'],['3','27','6','216'],['4','64','5','125'],['8','72','11','110'],['9','90','12','132']]],
+['letter relation',[['ACE','BDF','MOQ','NPR'],['BDF','CEG','RTV','SUW'],['ZWT','YVS','MLK','LKJ'],['ADG','BEH','CFI','DGJ'],['CFI','DGJ','MPR','NQS'],['AZ','BY','CX','DW'],['CAT','DBU','DOG','EPH'],['MNO','NOP','XYZ','YZA'],['ABC','BCD','JKL','KLM'],['ACEG','BDFH','FHJL','GIKM']]],
+['analogy numerical operations',[['7','49','9','81'],['4','20','6','42'],['5','30','8','72'],['3','12','7','56'],['6','36','11','121'],['8','72','10','110'],['9','90','4','20'],['2','6','5','30'],['11','132','7','56'],['12','144','8','64']]],
+['category and member',[['oak','tree','salmon','fish'],['granite','rock','copper','metal'],['violin','string instrument','flute','wind instrument'],['square','quadrilateral','sphere','solid'],['sparrow','bird','trout','fish'],['rose','flower','moss','plant'],['argon','element','water','compound'],['poem','literature','sonata','music composition'],['triangle','polygon','cylinder','solid'],['whale','mammal','shark','fish']]]
+];
+let id=0;
+for(let g=0;g<groups.length;g++) for(let j=0;j<10;j++){
+ const [kind,row]=[groups[g][0],groups[g][1][j]]; let [a,b,c,d]=row; if(g===7){a=String(j+2);b=String((j+2)*(j+3));c=String(j+7);d=String((j+7)*(j+8));} if(g===9){a=String(j+2);b=String((j+2)**2);c=String(j+7);d=String((j+7)**2);}
+ let distract=[`${d} and ${c}`,`${c} and ${d}`,`${b} and ${a}`]; let prompt, opts, ans, expl;
+ if(g===7||g===9){prompt=`Numerical analogy (${kind}), case ${String.fromCharCode(65+j)}: ${a} maps to ${b}; apply the same relation to ${c}.`;ans=d;opts=[ans,String(Number(c)+Number(a)),String(Number(c)*2),String(Number(c)+Number(b))]; if(new Set(opts).size<4)opts=[ans,`${Number(ans)+1}`,`${Number(ans)+2}`,`${Number(ans)+3}`]; expl=`The first pair establishes the relation: ${a} maps to ${b}. Applying that same rule to ${c} gives ${ans}; the remaining options do not follow the relation.`;
+ } else if(g===8){prompt=`Letter analogy ${String.fromCharCode(65+j)}: ${a} changes to ${b} by a fixed alphabet shift. Apply that same position-wise shift to ${c}.`;ans=d;opts=[ans,`${c.slice(1)}${c[0]}`,c.split('').reverse().join(''),`${c.slice(0,-1)}${String.fromCharCode(c.charCodeAt(c.length-1)+1)}`]; expl=`Compare corresponding letters in ${a} and ${b}; the same position-wise shifts applied to ${c} produce ${d}. This preserves the relationship across the two letter groups.`;
+ } else {prompt=`Complete ${kind} analogy, set ${String.fromCharCode(65+j)}: ${a} is to ${b} as ${c} is to ____.`;ans=d;opts=[ans,...distract];expl=`${a} relates to ${b} by ${kind}; ${c} has the same relationship to ${d}. The remaining choices do not preserve that relation.`;}
+ // Ensure four distinct options.
+ const unique=[...new Set(opts.filter(v=>v!==ans))]; while(unique.length<3)unique.push(`alternative ${String.fromCharCode(65+unique.length)}`); opts=[ans,...unique.slice(0,3)];
+ const shuffled=[...opts]; const answerIndex=shuffled.indexOf(ans); analog.push({id:`ga-analogy-${String(++id).padStart(3,'0')}`,topicIndex:12,type:'MCQ',difficulty:id%4===0?'CHALLENGING':'MODERATE',prompt,options:shuffled,answer:[ans],explanation:expl});
+}
+fs.writeFileSync(path.join(__dirname,'ga-analogies.json'),JSON.stringify({topicIndex:12,questions:analog},null,2)+'\n');
+
+
+
+
+
