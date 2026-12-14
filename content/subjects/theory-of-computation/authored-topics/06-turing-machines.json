@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 6,
+  "questions": [
+    {
+      "id": "toc-tm-001",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A deterministic Turing machine has tape alphabet Γ and state set Q. What does a configuration specify?",
+      "options": [
+        "The current state, tape contents, and head position",
+        "Only the input string and accepting state",
+        "The transition table and language",
+        "The number of steps remaining"
+      ],
+      "answer": [
+        "The current state, tape contents, and head position"
+      ],
+      "explanation": "A configuration records all information needed to determine the next move: machine state, complete tape labeling (usually finitely many nonblank cells), and head location."
+    },
+    {
+      "id": "toc-tm-002",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a standard single-tape TM configuration, which pair of strings can encode tape around the head?",
+      "options": [
+        "The tape prefix left of the head and the suffix beginning at the head cell",
+        "The input and output strings",
+        "The states visited and symbols read",
+        "The accepting and rejecting histories"
+      ],
+      "answer": [
+        "The tape prefix left of the head and the suffix beginning at the head cell"
+      ],
+      "explanation": "A common notation separates the finite tape portion left of the head from the portion at and right of it, often marking the state at the head boundary."
+    },
+    {
+      "id": "toc-tm-003",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM transition writes a symbol and moves left when its head scans the leftmost represented cell. What is the usual interpretation?",
+      "options": [
+        "The tape extends with a blank cell to the left, and the head moves there",
+        "The machine must reject",
+        "The head remains stationary in every TM model",
+        "The input is shifted right"
+      ],
+      "answer": [
+        "The tape extends with a blank cell to the left, and the head moves there"
+      ],
+      "explanation": "The standard tape is unbounded in both directions or has a left-end convention specified by the model. A finite representation can be extended with a blank when the head crosses its represented boundary."
+    },
+    {
+      "id": "toc-tm-004",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a deterministic TM, what follows if its transition function is defined at the current state-symbol pair?",
+      "options": [
+        "Exactly one next move is prescribed",
+        "The machine must halt",
+        "Two successor configurations are possible",
+        "The scanned symbol is unchanged"
+      ],
+      "answer": [
+        "Exactly one next move is prescribed"
+      ],
+      "explanation": "Determinism means at most one transition is available for a state and scanned symbol. A defined transition gives a unique successor configuration, but does not imply eventual halting."
+    },
+    {
+      "id": "toc-tm-005",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM enters an accepting state after finitely many steps on input w. Which statement is necessarily true?",
+      "options": [
+        "It accepts w",
+        "It decides its language",
+        "It halts on every input",
+        "Its language is finite"
+      ],
+      "answer": [
+        "It accepts w"
+      ],
+      "explanation": "Acceptance is a finite computation ending in an accepting state. This single accepting run says nothing about termination on other inputs."
+    },
+    {
+      "id": "toc-tm-006",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM rejects an input by entering a designated rejecting state. How does this differ from looping?",
+      "options": [
+        "Rejection halts; looping has no finite halting configuration",
+        "Both are acceptance",
+        "A loop is a rejecting state",
+        "Rejection requires an infinite tape"
+      ],
+      "answer": [
+        "Rejection halts; looping has no finite halting configuration"
+      ],
+      "explanation": "A rejecting computation terminates in a rejecting state. A looping computation continues forever, so it does not provide a finite reject outcome."
+    },
+    {
+      "id": "toc-tm-007",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A recognizer for L accepts every member and may loop on nonmembers. What is guaranteed for w∉L?",
+      "options": [
+        "It is never accepted; it may reject or loop",
+        "It always rejects within polynomial time",
+        "It always loops",
+        "It accepts after infinitely many steps"
+      ],
+      "answer": [
+        "It is never accepted; it may reject or loop"
+      ],
+      "explanation": "Recognition requires acceptance exactly for members. On a nonmember the machine must not accept, but either halting rejection or nontermination is permitted."
+    },
+    {
+      "id": "toc-tm-008",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which property distinguishes a decider from a recognizer?",
+      "options": [
+        "A decider halts on every input",
+        "A decider has a larger tape alphabet",
+        "A decider accepts only finite languages",
+        "A decider is nondeterministic"
+      ],
+      "answer": [
+        "A decider halts on every input"
+      ],
+      "explanation": "Both machine types classify members by acceptance. A decider additionally terminates on every input, rejecting nonmembers rather than possibly looping."
+    },
+    {
+      "id": "toc-tm-009",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine recognizes L and also halts on every input. What can be concluded?",
+      "options": [
+        "It decides L",
+        "L must be regular",
+        "L must be finite",
+        "The machine cannot reject"
+      ],
+      "answer": [
+        "It decides L"
+      ],
+      "explanation": "The halting guarantee converts recognition into decision: members are accepted and nonmembers halt without accepting, hence are rejected."
+    },
+    {
+      "id": "toc-tm-010",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM has a transition that writes the same symbol it reads and moves right. What is the effect on that tape cell?",
+      "options": [
+        "Its symbol is unchanged",
+        "It becomes blank",
+        "The input is erased",
+        "The machine halts"
+      ],
+      "answer": [
+        "Its symbol is unchanged"
+      ],
+      "explanation": "Writing the scanned symbol preserves that cell. The head moves one position right; no halting follows unless the destination configuration dictates it."
+    },
+    {
+      "id": "toc-tm-011",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a one-tape TM simulate a fixed finite number of work tapes?",
+      "options": [
+        "It can encode the tapes and head markers in tracks or delimiters on one tape",
+        "It cannot simulate them",
+        "It stores only the final answer",
+        "It changes the input alphabet"
+      ],
+      "answer": [
+        "It can encode the tapes and head markers in tracks or delimiters on one tape"
+      ],
+      "explanation": "A single tape can encode several virtual tapes, their head positions, and contents. Sweeps update the representation, possibly with extra time but preserving computability."
+    },
+    {
+      "id": "toc-tm-012",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a TM computation on w takes t steps, how many transitions occur before its configuration at time t?",
+      "options": [
+        "t",
+        "t+1",
+        "2t",
+        "It depends on the tape alphabet"
+      ],
+      "answer": [
+        "t"
+      ],
+      "explanation": "The initial configuration is time zero. Each transition advances time by one, so the configuration after t steps is reached through exactly t transitions."
+    },
+    {
+      "id": "toc-tm-013",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a nondeterministic TM, what is the acceptance condition for an input?",
+      "options": [
+        "At least one computation branch accepts",
+        "Every branch must accept",
+        "The shortest branch rejects",
+        "All branches must halt"
+      ],
+      "answer": [
+        "At least one computation branch accepts"
+      ],
+      "explanation": "Nondeterministic acceptance is existential over branches. A single finite accepting branch suffices; other branches may reject or run indefinitely."
+    },
+    {
+      "id": "toc-tm-014",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nondeterministic TM has no accepting branch on w, but one branch loops. Does it accept w?",
+      "options": [
+        "No",
+        "Yes, because a branch loops",
+        "Only if another branch rejects",
+        "It is undefined for all inputs"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "Acceptance requires an accepting branch. A looping branch contributes no accepting computation, and without any accepting branch the input is not accepted."
+    },
+    {
+      "id": "toc-tm-015",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM starts on input 101 with the head at the first symbol. After two right moves, which cell is scanned?",
+      "options": [
+        "The third input symbol",
+        "The second input symbol",
+        "The blank after the input",
+        "The first input symbol"
+      ],
+      "answer": [
+        "The third input symbol"
+      ],
+      "explanation": "The initial head position is cell one. Two moves to the right place the head on cell three, which contains 1 in the input 101."
+    },
+    {
+      "id": "toc-tm-016",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine enters an accepting state but its transition table also defines outgoing moves from that state. What determines whether it halts?",
+      "options": [
+        "The formal model’s halting-state convention",
+        "The input length alone",
+        "The number of tape symbols",
+        "It necessarily continues forever"
+      ],
+      "answer": [
+        "The formal model’s halting-state convention"
+      ],
+      "explanation": "Many definitions make accepting and rejecting states halting; other equivalent conventions specify transitions separately. One must follow the stated model, not infer halting merely from a label if states are not designated halting."
+    },
+    {
+      "id": "toc-tm-017",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which change preserves the language recognized by a TM if made consistently?",
+      "options": [
+        "Renaming its states bijectively",
+        "Changing one transition direction arbitrarily",
+        "Removing the blank symbol",
+        "Making every nonmember accept"
+      ],
+      "answer": [
+        "Renaming its states bijectively"
+      ],
+      "explanation": "State names carry no computational meaning. A bijective renaming with all transition references updated preserves every computation and therefore the recognized language."
+    },
+    {
+      "id": "toc-tm-018",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM writes 0 over a scanned 1, moves left, and enters q. Which information changes immediately?",
+      "options": [
+        "The scanned cell, head position, and current state",
+        "Only the input string",
+        "Only the number of states",
+        "The tape alphabet itself"
+      ],
+      "answer": [
+        "The scanned cell, head position, and current state"
+      ],
+      "explanation": "A transition updates the tape symbol under the head, the head location according to its movement, and the control state. The tape alphabet and input are fixed."
+    },
+    {
+      "id": "toc-tm-019",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a configuration that has no legal next transition called in a model without implicit halting states?",
+      "options": [
+        "A halting configuration",
+        "A pumping configuration",
+        "A regular configuration",
+        "A reduction"
+      ],
+      "answer": [
+        "A halting configuration"
+      ],
+      "explanation": "If the transition relation supplies no successor, the computation halts. Whether that halt accepts or rejects depends on the state and the machine’s convention."
+    },
+    {
+      "id": "toc-tm-020",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a deterministic TM accepts w after 7 moves. Could it have another computation on the same input that rejects?",
+      "options": [
+        "No; its computation is unique",
+        "Yes, deterministic machines branch",
+        "Only if the tape is two-way infinite",
+        "Only when w is empty"
+      ],
+      "answer": [
+        "No; its computation is unique"
+      ],
+      "explanation": "For a fixed input and deterministic transition function, each configuration has at most one successor. Thus there is a unique computation, although it may halt or run forever."
+    },
+    {
+      "id": "toc-tm-021",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A recognizer accepts exactly the strings in L. Is its complement necessarily recognized by simply swapping accept and reject states?",
+      "options": [
+        "No; nonmembers may cause the original machine to loop",
+        "Yes, for every recognizer",
+        "Yes, if L is infinite",
+        "No; TMs cannot reject"
+      ],
+      "answer": [
+        "No; nonmembers may cause the original machine to loop"
+      ],
+      "explanation": "Swapping outcomes only handles computations that halt. A recognizer may loop on nonmembers, so the swapped machine would also loop there rather than accept the complement."
+    },
+    {
+      "id": "toc-tm-022",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If both L and its complement are recognizable, what follows?",
+      "options": [
+        "L is decidable",
+        "L is finite",
+        "L is regular",
+        "L is not context-free"
+      ],
+      "answer": [
+        "L is decidable"
+      ],
+      "explanation": "Run the two recognizers in dovetailing fashion. For every input exactly one of L or its complement contains it, so one recognizer eventually accepts and the procedure decides membership."
+    },
+    {
+      "id": "toc-tm-023",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does dovetailing two recognizers avoid waiting forever on the wrong one?",
+      "options": [
+        "It alternates finite simulation steps of both machines",
+        "It chooses the faster machine in advance",
+        "It forces both machines to halt",
+        "It removes nonmembers"
+      ],
+      "answer": [
+        "It alternates finite simulation steps of both machines"
+      ],
+      "explanation": "Dovetailing gives each computation increasing simulation time. Whichever recognizer corresponds to the input eventually reaches acceptance, even if the other loops."
+    },
+    {
+      "id": "toc-tm-024",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM’s tape alphabet contains a blank symbol not allowed in the input alphabet. Why is this useful?",
+      "options": [
+        "It distinguishes unused tape cells from input symbols",
+        "It guarantees termination",
+        "It marks every accepting state",
+        "It makes the language finite"
+      ],
+      "answer": [
+        "It distinguishes unused tape cells from input symbols"
+      ],
+      "explanation": "The blank represents initially empty tape locations and cells erased or never written. Separating it from input symbols makes tape initialization and extension well-defined."
+    },
+    {
+      "id": "toc-tm-025",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about the language of a TM that halts on every input is correct?",
+      "options": [
+        "It is decidable by that machine",
+        "It must be regular",
+        "It must have a finite complement",
+        "It cannot contain ε"
+      ],
+      "answer": [
+        "It is decidable by that machine"
+      ],
+      "explanation": "A total halting TM can accept members and reject nonmembers, deciding its language. Decidability does not imply regularity, finiteness, or any restriction on ε."
+    },
+    {
+      "id": "toc-tm-026",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A one-tape TM simulates a two-tape TM by storing paired symbols in each virtual cell. What extra information must be encoded?",
+      "options": [
+        "The head position on each virtual tape",
+        "The number of accepting states only",
+        "The input length in unary only",
+        "The transition table as tape data"
+      ],
+      "answer": [
+        "The head position on each virtual tape"
+      ],
+      "explanation": "To reproduce a multi-tape step, the simulator must locate each virtual head and update the symbols and positions. Track encodings or markers provide these locations."
+    },
+    {
+      "id": "toc-tm-027",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM accepts ε after reaching an accepting state in zero moves. Is this possible?",
+      "options": [
+        "Yes, if the initial configuration is accepting",
+        "No, at least one move is required",
+        "Only for nondeterministic machines",
+        "Only if the tape alphabet is unary"
+      ],
+      "answer": [
+        "Yes, if the initial configuration is accepting"
+      ],
+      "explanation": "The initial configuration is the time-zero configuration. A machine whose start state is accepting accepts immediately, so no transition is necessary."
+    },
+    {
+      "id": "toc-tm-028",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does it mean for a TM to recognize a language?",
+      "options": [
+        "It accepts precisely the members; on nonmembers it may reject or loop",
+        "It halts and accepts every input",
+        "It accepts only finite strings",
+        "It has one transition per state"
+      ],
+      "answer": [
+        "It accepts precisely the members; on nonmembers it may reject or loop"
+      ],
+      "explanation": "Recognition specifies the accept set. Nonmembers must never be accepted, but the computation can either halt rejecting or fail to halt."
+    },
+    {
+      "id": "toc-tm-029",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM is a decider for L. Which behavior on a nonmember is allowed?",
+      "options": [
+        "It halts and rejects",
+        "It loops forever",
+        "It accepts on one branch",
+        "It erases the input and continues forever"
+      ],
+      "answer": [
+        "It halts and rejects"
+      ],
+      "explanation": "A decider halts on all inputs. Since a nonmember is not accepted, its terminating outcome is rejection."
+    },
+    {
+      "id": "toc-tm-030",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does adding a stationary head move to a TM model not change computability?",
+      "options": [
+        "A stationary move can be simulated by a short sequence of ordinary moves with control states",
+        "It increases the tape alphabet to infinity",
+        "It enables infinite computation in one step",
+        "No simulation exists"
+      ],
+      "answer": [
+        "A stationary move can be simulated by a short sequence of ordinary moves with control states"
+      ],
+      "explanation": "A finite control can remember the intended write and return direction while moving away and back. This constant-size simulation preserves which inputs halt and accept."
+    },
+    {
+      "id": "toc-tm-031",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM transition is written δ(q,a)=(r,b,L). What is the symbol under the head immediately after this move?",
+      "options": [
+        "The cell to the left of the cell just written",
+        "The newly written b",
+        "The original a",
+        "A blank regardless of tape contents"
+      ],
+      "answer": [
+        "The cell to the left of the cell just written"
+      ],
+      "explanation": "The transition writes b in the current cell and then moves left. The head therefore scans the neighboring cell, whose symbol may be any tape symbol."
+    },
+    {
+      "id": "toc-tm-032",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A computation has configurations C0,C1,…,Ck and then halts. How many transitions does this computation contain?",
+      "options": [
+        "k",
+        "k+1",
+        "2k",
+        "k−1"
+      ],
+      "answer": [
+        "k"
+      ],
+      "explanation": "There is one transition between each adjacent pair. The indices from 0 through k provide k transitions in total."
+    },
+    {
+      "id": "toc-tm-033",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a nondeterministic TM has two accepting branches and one rejecting branch, what is its acceptance result?",
+      "options": [
+        "Accept",
+        "Reject",
+        "Undefined",
+        "Accept only if all branches halt"
+      ],
+      "answer": [
+        "Accept"
+      ],
+      "explanation": "Nondeterministic acceptance is existential: any accepting branch suffices, regardless of the outcomes of other branches."
+    },
+    {
+      "id": "toc-tm-034",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which feature of a TM configuration makes its future computation determined for a deterministic machine?",
+      "options": [
+        "The complete state, tape, and head position",
+        "The state alone",
+        "The input length alone",
+        "The set of accepting inputs"
+      ],
+      "answer": [
+        "The complete state, tape, and head position"
+      ],
+      "explanation": "The transition depends on the current state and scanned symbol, while the tape and head location determine that symbol and the location to update. The full configuration therefore determines the successor."
+    },
+    {
+      "id": "toc-tm-035",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM repeatedly moves right while leaving every scanned symbol unchanged. What is true if no stopping condition is reached?",
+      "options": [
+        "It runs forever",
+        "It has accepted",
+        "It has rejected",
+        "It has decided the empty language"
+      ],
+      "answer": [
+        "It runs forever"
+      ],
+      "explanation": "Each step produces another configuration and no halting condition occurs. On a one-way-infinite tape it continues through successive cells indefinitely."
+    },
+    {
+      "id": "toc-tm-036",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a TM recognize a language without deciding it?",
+      "options": [
+        "Yes; it may loop on some nonmembers",
+        "No; recognition requires total halting",
+        "Only if the language is regular",
+        "Only if the alphabet is infinite"
+      ],
+      "answer": [
+        "Yes; it may loop on some nonmembers"
+      ],
+      "explanation": "Recognition permits nontermination for nonmembers. A decider is the stricter model that halts for every input."
+    },
+    {
+      "id": "toc-tm-037",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine accepts every string in Σ*. What is its recognized language?",
+      "options": [
+        "Σ*",
+        "∅",
+        "Only ε",
+        "A finite subset of Σ*"
+      ],
+      "answer": [
+        "Σ*"
+      ],
+      "explanation": "The recognized language consists exactly of accepted inputs. If every input over Σ is accepted, that set is the full universe Σ*."
+    },
+    {
+      "id": "toc-tm-038",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine rejects every input and halts. What language does it decide?",
+      "options": [
+        "∅",
+        "Σ*",
+        "{ε}",
+        "The set of strings on which it loops"
+      ],
+      "answer": [
+        "∅"
+      ],
+      "explanation": "No string is accepted, so its language is empty. Halting rejection on every input makes it a decider for ∅."
+    },
+    {
+      "id": "toc-tm-039",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a TM’s input typically considered initially written on the tape followed by blanks?",
+      "options": [
+        "It gives a finite input representation with an unbounded work area",
+        "It restricts the machine to regular languages",
+        "It guarantees an accepting computation",
+        "It removes the need for a head"
+      ],
+      "answer": [
+        "It gives a finite input representation with an unbounded work area"
+      ],
+      "explanation": "The finite input occupies an initial segment; the blank suffix provides unused cells that can be read or written as computation proceeds."
+    },
+    {
+      "id": "toc-tm-040",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose two configurations of a deterministic TM are identical. What follows about their future computations?",
+      "options": [
+        "Their future configuration sequences are identical",
+        "They must both accept immediately",
+        "They must have different next moves",
+        "One must reject and one accept"
+      ],
+      "answer": [
+        "Their future configuration sequences are identical"
+      ],
+      "explanation": "The transition rule depends only on the current configuration. Identical configurations therefore have identical successors and, by induction, identical future behavior."
+    },
+    {
+      "id": "toc-tm-041",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a deterministic TM revisits an identical configuration during a run, what follows?",
+      "options": [
+        "It will repeat the intervening behavior forever and not halt",
+        "It accepts immediately",
+        "It must erase the tape",
+        "It decides its language"
+      ],
+      "answer": [
+        "It will repeat the intervening behavior forever and not halt"
+      ],
+      "explanation": "From the repeated configuration, determinism reproduces the same successor sequence. The segment between repetitions recurs indefinitely, so the computation cannot newly halt."
+    },
+    {
+      "id": "toc-tm-042",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM’s head marker is omitted from an alleged configuration description. Why is the description insufficient?",
+      "options": [
+        "The scanned symbol and next update location cannot be determined",
+        "The state becomes unknown",
+        "The input alphabet changes",
+        "Acceptance becomes automatic"
+      ],
+      "answer": [
+        "The scanned symbol and next update location cannot be determined"
+      ],
+      "explanation": "Even with state and tape contents known, the head location identifies which symbol the transition reads and where it writes. Omitting it loses information needed to determine a step."
+    },
+    {
+      "id": "toc-tm-043",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A multi-tape TM accepts in t steps. What is the central purpose of the standard one-tape simulation?",
+      "options": [
+        "To show both models recognize the same class of languages",
+        "To guarantee the same running time",
+        "To make every language regular",
+        "To eliminate all blank cells"
+      ],
+      "answer": [
+        "To show both models recognize the same class of languages"
+      ],
+      "explanation": "The simulation establishes computational equivalence of the models. The one-tape machine may use more steps; exact time preservation is not required."
+    },
+    {
+      "id": "toc-tm-044",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a TM does not halt on input w, is w necessarily outside its recognized language?",
+      "options": [
+        "Not necessarily; a different nondeterministic branch may accept",
+        "Yes, in every model",
+        "No, it must be accepted",
+        "Only if w is empty"
+      ],
+      "answer": [
+        "Not necessarily; a different nondeterministic branch may accept"
+      ],
+      "explanation": "For nondeterministic recognition, one branch may loop while another accepts. For deterministic machines there is only one run, but the question’s general claim fails for nondeterminism."
+    },
+    {
+      "id": "toc-tm-045",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When a deterministic TM is described as accepting by entering q_accept, what assumption is normally made?",
+      "options": [
+        "q_accept is a halting state",
+        "q_accept has a transition for every symbol",
+        "q_accept is the start state",
+        "q_accept is not part of Q"
+      ],
+      "answer": [
+        "q_accept is a halting state"
+      ],
+      "explanation": "Standard descriptions treat designated accepting and rejecting states as terminal. This convention makes acceptance a finite halting event."
+    },
+    {
+      "id": "toc-tm-046",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a TM erase a tape cell?",
+      "options": [
+        "Yes, by writing the blank symbol there",
+        "No, tape symbols are immutable",
+        "Only the input cells can be erased by moving left",
+        "Only nondeterministic TMs can erase"
+      ],
+      "answer": [
+        "Yes, by writing the blank symbol there"
+      ],
+      "explanation": "The blank is part of the tape alphabet and can be written by a transition. Writing blank erases the prior symbol at that cell."
+    },
+    {
+      "id": "toc-tm-047",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the role of the transition function in an ordinary deterministic TM?",
+      "options": [
+        "It maps a state and scanned symbol to a new state, written symbol, and head move",
+        "It maps each input string directly to its answer",
+        "It lists all accepted strings",
+        "It decides whether the machine halts"
+      ],
+      "answer": [
+        "It maps a state and scanned symbol to a new state, written symbol, and head move"
+      ],
+      "explanation": "A local transition updates control, tape, and head position by one step. Global acceptance is determined by the resulting computation, not by a direct table lookup on the whole input."
+    },
+    {
+      "id": "toc-tm-048",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine’s computation on an input is finite and ends in a nonaccepting halting state. What is the outcome?",
+      "options": [
+        "Reject",
+        "Accept",
+        "Loop",
+        "Undecidable"
+      ],
+      "answer": [
+        "Reject"
+      ],
+      "explanation": "A finite computation ending outside the accepting states is a rejecting computation under the usual accept/reject convention."
+    },
+    {
+      "id": "toc-tm-049",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a machine that loops on a nonmember still be a valid recognizer?",
+      "options": [
+        "Recognition constrains acceptance, not termination on nonmembers",
+        "A loop is equivalent to rejection in every operational sense",
+        "It accepts the nonmember eventually",
+        "All languages are recognizable"
+      ],
+      "answer": [
+        "Recognition constrains acceptance, not termination on nonmembers"
+      ],
+      "explanation": "A recognizer must accept every member and must not accept any nonmember. It need not produce a finite response on a nonmember."
+    },
+    {
+      "id": "toc-tm-050",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM begins with the head at the leftmost input cell and reads ε. What symbol is scanned initially?",
+      "options": [
+        "Blank",
+        "A special ε tape symbol",
+        "The first symbol of the alphabet",
+        "The accepting marker"
+      ],
+      "answer": [
+        "Blank"
+      ],
+      "explanation": "The empty input occupies no input cells, so the initial scanned tape cell is blank under the standard input convention. ε is a string, not a tape symbol."
+    },
+    {
+      "id": "toc-tm-051",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement is true about the set of tape cells visited in a finite TM computation?",
+      "options": [
+        "It is finite",
+        "It is always exactly the input length",
+        "It is infinite if the tape is unbounded",
+        "It contains only nonblank cells"
+      ],
+      "answer": [
+        "It is finite"
+      ],
+      "explanation": "A computation of t steps can visit only finitely many cells, at most the starting cell plus the cells reached in those moves. An unbounded tape does not imply infinitely many visited cells in finite time."
+    },
+    {
+      "id": "toc-tm-052",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a transition that moves right without changing state or symbol accomplish?",
+      "options": [
+        "Advances the head one cell while preserving control and tape contents",
+        "Halts the machine",
+        "Moves the tape left",
+        "Accepts the current input"
+      ],
+      "answer": [
+        "Advances the head one cell while preserving control and tape contents"
+      ],
+      "explanation": "The transition’s only effective change is the head position. It does not imply halting or acceptance."
+    },
+    {
+      "id": "toc-tm-053",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM enters q_accept after scanning a blank beyond the input. What can be concluded about the input?",
+      "options": [
+        "It is accepted, regardless of how much tape was scanned",
+        "It must be empty",
+        "It is rejected because the cell was blank",
+        "The machine did not read the input"
+      ],
+      "answer": [
+        "It is accepted, regardless of how much tape was scanned"
+      ],
+      "explanation": "Acceptance is defined by the machine reaching its accepting condition. Reading a blank cell is an ordinary computation event and does not negate prior input processing."
+    },
+    {
+      "id": "toc-tm-054",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the transition relation sometimes partial?",
+      "options": [
+        "An undefined state-symbol pair can represent halting",
+        "Every machine must have infinitely many rules",
+        "It forces nondeterminism",
+        "It prevents machines from accepting"
+      ],
+      "answer": [
+        "An undefined state-symbol pair can represent halting"
+      ],
+      "explanation": "A partial transition function leaves some configurations without a successor. Under the model’s convention, such a configuration halts, with outcome determined by its state."
+    },
+    {
+      "id": "toc-tm-055",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A deterministic TM has a total transition function on all nonhalting states and symbols. Does this imply it halts on every input?",
+      "options": [
+        "No; it may continue forever",
+        "Yes, every total function terminates",
+        "Yes, if the tape is unbounded",
+        "No; it cannot accept"
+      ],
+      "answer": [
+        "No; it may continue forever"
+      ],
+      "explanation": "A total transition rule ensures a next move whenever the machine is in a nonhalting state. It does not ensure that a halting state is ever reached."
+    },
+    {
+      "id": "toc-tm-056",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the meaning of an accepting computation branch in a nondeterministic TM?",
+      "options": [
+        "A finite sequence of legal choices ending in an accepting state",
+        "Any infinite branch",
+        "A branch that visits every state",
+        "A branch whose first move accepts"
+      ],
+      "answer": [
+        "A finite sequence of legal choices ending in an accepting state"
+      ],
+      "explanation": "Nondeterministic acceptance is witnessed by one finite legal path from the initial configuration to an accepting configuration."
+    },
+    {
+      "id": "toc-tm-057",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nondeterministic machine has finitely branching computation and accepts iff some branch accepts. What if all branches reject or loop?",
+      "options": [
+        "The input is not accepted",
+        "The input is accepted because a loop exists",
+        "It depends on branch order",
+        "The input is necessarily undecidable"
+      ],
+      "answer": [
+        "The input is not accepted"
+      ],
+      "explanation": "No accepting branch exists in that case. Rejection of the input does not require all branches to halt unless the machine is a decider."
+    },
+    {
+      "id": "toc-tm-058",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a TM mark a tape symbol while retaining its original value?",
+      "options": [
+        "Use a distinct marked version in the tape alphabet",
+        "Use a new state for each tape cell",
+        "Move the head twice",
+        "Write the blank symbol"
+      ],
+      "answer": [
+        "Use a distinct marked version in the tape alphabet"
+      ],
+      "explanation": "A finite tape alphabet can contain marked variants such as 0 and 0-marked. This allows a later scan to recognize a symbol while preserving its underlying value."
+    },
+    {
+      "id": "toc-tm-059",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM has a left-end marker that transitions are forbidden to cross. What does this model choice affect?",
+      "options": [
+        "The tape convention, but not the usual computability power",
+        "It makes all languages regular",
+        "It permits only finite computations",
+        "It eliminates the need for states"
+      ],
+      "answer": [
+        "The tape convention, but not the usual computability power"
+      ],
+      "explanation": "A left-bounded tape with a protected end marker is a common equivalent TM convention. It changes representation details, not the class of computable languages."
+    },
+    {
+      "id": "toc-tm-060",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a TM transition inspect only one tape symbol at a time?",
+      "options": [
+        "Its local rule is based on the symbol under the head; longer patterns can be found by sequential scans",
+        "It cannot store information in its state",
+        "The tape alphabet has one symbol",
+        "It is restricted to finite languages"
+      ],
+      "answer": [
+        "Its local rule is based on the symbol under the head; longer patterns can be found by sequential scans"
+      ],
+      "explanation": "A TM’s primitive step is local. Finite-control states and repeated movement let it examine and process arbitrarily long finite patterns over multiple steps."
+    },
+    {
+      "id": "toc-tm-061",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a deterministic TM halts on every input, can its running time still be unbounded across all inputs?",
+      "options": [
+        "Yes; each input halts, but there need not be one uniform constant bound",
+        "No; halting implies a fixed number of steps",
+        "Only for nondeterministic machines",
+        "No; the input domain is finite"
+      ],
+      "answer": [
+        "Yes; each input halts, but there need not be one uniform constant bound"
+      ],
+      "explanation": "Totality means every individual input has finite runtime. Runtime can grow with input length without a global constant bound."
+    },
+    {
+      "id": "toc-tm-062",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A configuration sequence repeats for a deterministic TM. Why can its computation not later enter a new accepting state?",
+      "options": [
+        "The repeated segment forces the same future sequence indefinitely",
+        "The tape alphabet is exhausted",
+        "The machine has no accepting state",
+        "A repeated configuration erases the input"
+      ],
+      "answer": [
+        "The repeated segment forces the same future sequence indefinitely"
+      ],
+      "explanation": "Determinism makes the future from an identical configuration unique. Repeating the earlier segment prevents progress to a new configuration or halt."
+    },
+    {
+      "id": "toc-tm-063",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which item is not part of a standard instantaneous description of a TM?",
+      "options": [
+        "A predicted final answer",
+        "The current control state",
+        "The tape contents",
+        "The head location"
+      ],
+      "answer": [
+        "A predicted final answer"
+      ],
+      "explanation": "An instantaneous description captures the current machine situation only. It includes state, tape, and head position, but not a prediction of the eventual outcome."
+    },
+    {
+      "id": "toc-tm-064",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A transition reads 0, writes 1, and moves left. Is the original input string thereby changed?",
+      "options": [
+        "The tape content at that cell changes; the input as an external string remains the original input",
+        "No tape content changes",
+        "The input string is replaced globally",
+        "The machine must reject"
+      ],
+      "answer": [
+        "The tape content at that cell changes; the input as an external string remains the original input"
+      ],
+      "explanation": "The machine may overwrite its working tape, including cells that initially held input. The external input used to define the computation remains the same string."
+    },
+    {
+      "id": "toc-tm-065",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM accepts L and another TM accepts its complement. How can one decide an input without knowing which machine will finish first?",
+      "options": [
+        "Simulate both alternately until one accepts",
+        "Run the first to completion before starting the second",
+        "Reject immediately",
+        "Use the longer input’s machine"
+      ],
+      "answer": [
+        "Simulate both alternately until one accepts"
+      ],
+      "explanation": "Alternating bounded numbers of steps ensures neither simulation starves. Exactly one language contains the input, so its recognizer eventually accepts."
+    },
+    {
+      "id": "toc-tm-066",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A finite-control state can remember which of two tape symbols was seen earlier. Why is this possible?",
+      "options": [
+        "The state set can encode finitely many remembered cases",
+        "The machine has infinite control",
+        "The tape becomes read-only",
+        "Each input has its own state"
+      ],
+      "answer": [
+        "The state set can encode finitely many remembered cases"
+      ],
+      "explanation": "A finite number of possibilities can be represented by distinct states. This is the TM’s finite memory, while the tape stores unbounded work data."
+    },
+    {
+      "id": "toc-tm-067",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a TM moves left from the first cell on a one-way tape, what must be specified?",
+      "options": [
+        "The model’s boundary behavior",
+        "That it accepts",
+        "That it has no transition",
+        "That the tape alphabet changes"
+      ],
+      "answer": [
+        "The model’s boundary behavior"
+      ],
+      "explanation": "One-way tape models commonly forbid crossing the end marker or define a special behavior there. The transition’s effect depends on this formal convention."
+    },
+    {
+      "id": "toc-tm-068",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which assertion about equivalent TM models is correct?",
+      "options": [
+        "Different standard tape conventions can simulate one another and recognize the same languages",
+        "A two-tape TM recognizes strictly more languages than a one-tape TM",
+        "A stationary move makes undecidable languages decidable",
+        "A finite tape is equivalent to an unbounded tape"
+      ],
+      "answer": [
+        "Different standard tape conventions can simulate one another and recognize the same languages"
+      ],
+      "explanation": "Standard variants such as one versus multiple tapes or stationary versus directional moves can be simulated with finite encodings. They may differ in efficiency but not computability power."
+    },
+    {
+      "id": "toc-tm-069",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM has an infinite computation on w but visits only finitely many configurations. What must happen?",
+      "options": [
+        "Some configuration repeats",
+        "It must accept",
+        "It must reject",
+        "The tape alphabet is infinite"
+      ],
+      "answer": [
+        "Some configuration repeats"
+      ],
+      "explanation": "By the pigeonhole principle, an infinite sequence drawn from a finite set of configurations repeats. In a deterministic machine that repetition then yields a loop."
+    },
+    {
+      "id": "toc-tm-070",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the set of all configurations generally infinite even for a fixed TM?",
+      "options": [
+        "Tape contents can vary over arbitrarily many cells",
+        "The machine has infinitely many states",
+        "The input alphabet is always infinite",
+        "Every step creates a new state"
+      ],
+      "answer": [
+        "Tape contents can vary over arbitrarily many cells"
+      ],
+      "explanation": "The state set and tape alphabet are finite, but configurations can contain arbitrarily long finite tape regions and varied contents, producing infinitely many possibilities."
+    },
+    {
+      "id": "toc-tm-071",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM reads a symbol and moves right but does not write explicitly in an informal description. What is the usual implied write?",
+      "options": [
+        "The same symbol",
+        "Blank",
+        "The next input symbol",
+        "An arbitrary symbol"
+      ],
+      "answer": [
+        "The same symbol"
+      ],
+      "explanation": "Informal algorithms often omit a write when the symbol should remain unchanged. The corresponding formal transition writes back the scanned symbol."
+    },
+    {
+      "id": "toc-tm-072",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which computation outcome is not possible for a deterministic TM on a fixed input?",
+      "options": [
+        "Two distinct next configurations from the same configuration",
+        "Halting acceptance",
+        "Halting rejection",
+        "Infinite looping"
+      ],
+      "answer": [
+        "Two distinct next configurations from the same configuration"
+      ],
+      "explanation": "A deterministic transition rule gives at most one successor. The computation can accept, reject, or continue forever, but it cannot branch into two next configurations."
+    },
+    {
+      "id": "toc-tm-073",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM is guaranteed to halt on members of L but may loop on nonmembers. What class does this characterize?",
+      "options": [
+        "Turing-recognizable languages",
+        "Decidable languages only",
+        "Regular languages",
+        "Finite languages"
+      ],
+      "answer": [
+        "Turing-recognizable languages"
+      ],
+      "explanation": "This is the defining semidecision behavior: members eventually receive acceptance, while nonmembers need not receive a terminating answer."
+    },
+    {
+      "id": "toc-tm-074",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine accepts L and always halts on inputs in L, but may loop otherwise. Is L necessarily decidable?",
+      "options": [
+        "No; it is only guaranteed recognizable",
+        "Yes; members halt",
+        "Yes, because every nonmember rejects",
+        "Only if L is finite"
+      ],
+      "answer": [
+        "No; it is only guaranteed recognizable"
+      ],
+      "explanation": "Decidability requires halting on nonmembers as well. The stated machine may run forever on some nonmembers, which does not decide membership."
+    },
+    {
+      "id": "toc-tm-075",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the significance of a finite description for a Turing machine?",
+      "options": [
+        "Its states, alphabet, and transition rules can be encoded as a finite string",
+        "It can use only finite tape",
+        "It must halt in finite time",
+        "It accepts a finite language"
+      ],
+      "answer": [
+        "Its states, alphabet, and transition rules can be encoded as a finite string"
+      ],
+      "explanation": "A TM has finitely many states and transitions over a finite alphabet, so its full specification has a finite encoding. This enables machines to be treated as data."
+    },
+    {
+      "id": "toc-tm-076",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A universal TM receives an encoding of M and input w. What is its central task?",
+      "options": [
+        "Simulate M on w",
+        "Decide whether M halts on every input",
+        "Convert every language to a regular language",
+        "Find the shortest accepting run for all machines"
+      ],
+      "answer": [
+        "Simulate M on w"
+      ],
+      "explanation": "A universal machine interprets the encoded transition rules and carries out the corresponding computation on the supplied input. It need not decide whether that computation halts."
+    },
+    {
+      "id": "toc-tm-077",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If the simulated machine M loops on w, what does a faithful universal simulation do?",
+      "options": [
+        "It also continues forever simulating M",
+        "It must reject after one step",
+        "It determines the loop is infinite and halts",
+        "It accepts the encoding"
+      ],
+      "answer": [
+        "It also continues forever simulating M"
+      ],
+      "explanation": "A universal TM reproduces M’s computation step by step. Without a separate decision procedure for halting, it cannot stop just because the simulated run is infinite."
+    },
+    {
+      "id": "toc-tm-078",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can encodings of TMs be supplied as inputs to other TMs?",
+      "options": [
+        "Each TM has a finite description over a finite encoding alphabet",
+        "A TM is itself an infinite tape",
+        "Every machine has one state",
+        "Only deterministic machines can be encoded"
+      ],
+      "answer": [
+        "Each TM has a finite description over a finite encoding alphabet"
+      ],
+      "explanation": "Finite transition tables and state names can be serialized as strings. A machine can then parse and process such descriptions as ordinary input data."
+    },
+    {
+      "id": "toc-tm-079",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a “move” count in the standard TM running time?",
+      "options": [
+        "One application of the transition rule",
+        "One symbol in the input",
+        "One visited state",
+        "One complete tape sweep"
+      ],
+      "answer": [
+        "One application of the transition rule"
+      ],
+      "explanation": "A single computational step applies one transition, updating control, tape, and head position. A tape sweep may involve many such steps."
+    },
+    {
+      "id": "toc-tm-080",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM writes a symbol on a previously blank cell. Does the represented finite nonblank region necessarily stay the same size?",
+      "options": [
+        "No; the represented used portion may expand",
+        "Yes, the tape is fixed to input length",
+        "No; the machine halts",
+        "Yes, blank cells cannot be written"
+      ],
+      "answer": [
+        "No; the represented used portion may expand"
+      ],
+      "explanation": "The machine can write on cells beyond the original input, extending the finite portion needed to describe the configuration. The actual tape remains unbounded."
+    },
+    {
+      "id": "toc-tm-081",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which pair of facts is sufficient to show a language L is decidable?",
+      "options": [
+        "L and its complement are both recognizable",
+        "L is infinite and recognizable",
+        "L has a TM that accepts members",
+        "Every string in L has even length"
+      ],
+      "answer": [
+        "L and its complement are both recognizable"
+      ],
+      "explanation": "Dovetail their recognizers on any input. The recognizer for the correct side eventually accepts, yielding a halting yes/no procedure."
+    },
+    {
+      "id": "toc-tm-082",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM description uses a finite alphabet but the tape is unbounded. What is unbounded?",
+      "options": [
+        "The number of tape cells available",
+        "The number of distinct tape symbols",
+        "The number of states in its finite control",
+        "The size of one transition"
+      ],
+      "answer": [
+        "The number of tape cells available"
+      ],
+      "explanation": "The tape has unbounded spatial capacity, while its alphabet and the machine’s state set remain finite."
+    },
+    {
+      "id": "toc-tm-083",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A deterministic TM’s transition is undefined in a nonhalting state on the scanned symbol. Under the partial-function convention, what happens?",
+      "options": [
+        "The computation halts there",
+        "It chooses a symbol nondeterministically",
+        "It moves right by default",
+        "It accepts automatically"
+      ],
+      "answer": [
+        "The computation halts there"
+      ],
+      "explanation": "A partial transition function provides no successor for that state-symbol pair. This is treated as a halting configuration, not an implicit move or acceptance."
+    },
+    {
+      "id": "toc-tm-084",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM can simulate a finite automaton by storing its current DFA state in finite control. What does this show?",
+      "options": [
+        "Every regular language is decidable",
+        "Every TM language is regular",
+        "A DFA needs an unbounded tape",
+        "Finite automata can decide the halting problem"
+      ],
+      "answer": [
+        "Every regular language is decidable"
+      ],
+      "explanation": "The TM can update the encoded DFA state while scanning the input and halt with the DFA’s outcome. This gives a decider for each regular language."
+    },
+    {
+      "id": "toc-tm-085",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a TM’s head move only one cell per primitive transition in the standard model?",
+      "options": [
+        "Longer movements can be implemented as multiple local steps",
+        "The tape has only one cell",
+        "It prevents writing symbols",
+        "It ensures polynomial runtime"
+      ],
+      "answer": [
+        "Longer movements can be implemented as multiple local steps"
+      ],
+      "explanation": "Unit head movement is a convenient primitive. A finite displacement can be realized by a sequence of unit moves using intermediate states."
+    },
+    {
+      "id": "toc-tm-086",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose an accepting state is reached after reading the entire input. Must the head be at the first blank?",
+      "options": [
+        "No; acceptance depends on state, not a prescribed head location",
+        "Yes, by definition",
+        "Only when the input is nonempty",
+        "The machine cannot move past input"
+      ],
+      "answer": [
+        "No; acceptance depends on state, not a prescribed head location"
+      ],
+      "explanation": "A TM may accept from any tape position unless a particular construction imposes a location condition. The accepting state determines acceptance."
+    },
+    {
+      "id": "toc-tm-087",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine accepts input w if at least one branch accepts. What is the status if one branch accepts and infinitely many others loop?",
+      "options": [
+        "Accepted",
+        "Rejected",
+        "Undecided by definition",
+        "Accepted only if all loops stop"
+      ],
+      "answer": [
+        "Accepted"
+      ],
+      "explanation": "The existential acceptance criterion needs only one finite accepting branch. Other branches’ nontermination does not invalidate that witness."
+    },
+    {
+      "id": "toc-tm-088",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can an infinite computation use only finitely many different configurations?",
+      "options": [
+        "Yes; it then repeats a configuration",
+        "No; each step changes the state",
+        "Only on an empty input",
+        "Only for a nondeterministic TM"
+      ],
+      "answer": [
+        "Yes; it then repeats a configuration"
+      ],
+      "explanation": "A machine can revisit a configuration. If only finitely many distinct configurations occur over an infinite run, some configuration occurs infinitely often."
+    },
+    {
+      "id": "toc-tm-089",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does it mean for a TM to halt?",
+      "options": [
+        "Its computation reaches a configuration with no further step under the model",
+        "It has scanned every tape cell",
+        "It has erased all symbols",
+        "It has repeated a configuration once"
+      ],
+      "answer": [
+        "Its computation reaches a configuration with no further step under the model"
+      ],
+      "explanation": "Halting is termination of the transition sequence, commonly by entering a designated terminal state or encountering an undefined transition."
+    },
+    {
+      "id": "toc-tm-090",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A machine that accepts all strings over Σ is a decider for which language?",
+      "options": [
+        "Σ*",
+        "∅",
+        "{ε}",
+        "Σ"
+      ],
+      "answer": [
+        "Σ*"
+      ],
+      "explanation": "The language of a machine is the set of strings it accepts. Accepting every possible input means its language is Σ*."
+    },
+    {
+      "id": "toc-tm-091",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A recognizer for L accepts every member but may loop on nonmembers. Which procedure recognizes the complement by direct simulation?",
+      "options": [
+        "There is no general direct swap procedure for a recognizer",
+        "Swap accept and reject states and leave loops unchanged",
+        "Run the recognizer twice",
+        "Reverse the input string"
+      ],
+      "answer": [
+        "There is no general direct swap procedure for a recognizer"
+      ],
+      "explanation": "A loop on an original nonmember remains a loop after swapping terminal labels, so it does not accept the complement. Complementation is guaranteed for deciders, not arbitrary recognizers."
+    },
+    {
+      "id": "toc-tm-092",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What makes a transition step “local” in a TM?",
+      "options": [
+        "It changes only the control state, scanned cell, and head position",
+        "It rewrites the entire tape in one step",
+        "It reads the whole input simultaneously",
+        "It creates a new tape"
+      ],
+      "answer": [
+        "It changes only the control state, scanned cell, and head position"
+      ],
+      "explanation": "The transition uses the current state and scanned symbol and performs a bounded local update. More extensive changes require repeated steps."
+    },
+    {
+      "id": "toc-tm-093",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If two TMs recognize the same language but have different runtimes, what is equal?",
+      "options": [
+        "Their set of accepted inputs",
+        "Their transition tables",
+        "Their number of states",
+        "Their configuration sequences"
+      ],
+      "answer": [
+        "Their set of accepted inputs"
+      ],
+      "explanation": "Language equivalence means exactly the same strings are accepted. The machines can have entirely different encodings and computation costs."
+    },
+    {
+      "id": "toc-tm-094",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A deterministic machine loops on w. Can another run of the same deterministic machine on w take a different path?",
+      "options": [
+        "No; the run is unique",
+        "Yes, by choosing another transition",
+        "Only if the input has repeated symbols",
+        "Only after a blank is read"
+      ],
+      "answer": [
+        "No; the run is unique"
+      ],
+      "explanation": "The initial configuration is fixed by w, and each deterministic step has at most one successor. Hence there is only one computation path."
+    },
+    {
+      "id": "toc-tm-095",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can tape markers help a TM perform a multi-pass algorithm?",
+      "options": [
+        "They preserve finite annotations that later scans can detect",
+        "They add infinitely many states",
+        "They force the input to be regular",
+        "They make the tape read-only"
+      ],
+      "answer": [
+        "They preserve finite annotations that later scans can detect"
+      ],
+      "explanation": "Marked variants of symbols encode progress or selected positions on the tape. Subsequent sweeps can locate and interpret these annotations."
+    },
+    {
+      "id": "toc-tm-096",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM has finitely many states but can process arbitrarily long inputs. Where can it store input-dependent unbounded information?",
+      "options": [
+        "On its tape",
+        "In a new state for every input",
+        "In the transition function during execution",
+        "Only in the head direction"
+      ],
+      "answer": [
+        "On its tape"
+      ],
+      "explanation": "The finite control cannot grow with the input, but the unbounded tape can hold arbitrarily long finite work data."
+    },
+    {
+      "id": "toc-tm-097",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the relationship between a TM’s finite transition table and an individual computation?",
+      "options": [
+        "The table is fixed; the computation is a sequence of configurations generated from input",
+        "The table changes after every step",
+        "The computation is stored in the input alphabet",
+        "Each input creates a new transition table"
+      ],
+      "answer": [
+        "The table is fixed; the computation is a sequence of configurations generated from input"
+      ],
+      "explanation": "A machine description remains constant during execution. Its transition rules generate a run whose configurations depend on the particular input."
+    },
+    {
+      "id": "toc-tm-098",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A TM’s finite transition table can be encoded as a string. Which undecidability tool does this enable?",
+      "options": [
+        "Self-reference and a universal simulation",
+        "The CFL pumping lemma",
+        "DFA minimization",
+        "The regular expression theorem"
+      ],
+      "answer": [
+        "Self-reference and a universal simulation"
+      ],
+      "explanation": "Encoding machines as data permits a universal TM to simulate them and allows diagonal constructions to feed a machine its own description."
+    },
+    {
+      "id": "toc-tm-099",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a TM halts on every input but its language is not regular, what remains true?",
+      "options": [
+        "Its language is decidable and recognizable",
+        "Its language is not recognizable",
+        "Its complement is undecidable",
+        "It cannot be represented by a TM"
+      ],
+      "answer": [
+        "Its language is decidable and recognizable"
+      ],
+      "explanation": "Decidability imposes no regularity requirement. Every decidable language is recognizable, even when no finite automaton recognizes it."
+    },
+    {
+      "id": "toc-tm-100",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A tape cell is rewritten with its existing symbol and the head moves left. Which part of the configuration necessarily changes?",
+      "options": [
+        "Head position",
+        "Tape contents",
+        "State, in every model",
+        "Input string"
+      ],
+      "answer": [
+        "Head position"
+      ],
+      "explanation": "The write preserves the tape cell, while the movement changes the head location. The next state depends on the transition and may or may not differ."
+    }
+  ]
+}

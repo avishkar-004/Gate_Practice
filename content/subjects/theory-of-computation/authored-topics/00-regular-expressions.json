@@ -1,0 +1,1926 @@
+{
+  "topicIndex": 0,
+  "questions": [
+    {
+      "id": "toc-regex-001",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over Σ={0,1}, which language is described by (0+1)*01?",
+      "options": [
+        "All strings ending in 01",
+        "All strings containing exactly one 01",
+        "All strings beginning in 01",
+        "Only the string 01"
+      ],
+      "answer": [
+        "All strings ending in 01"
+      ],
+      "explanation": "The starred prefix can be any binary string, while the final two symbols are fixed as 0 then 1. Thus the expression describes exactly the strings whose suffix is 01."
+    },
+    {
+      "id": "toc-regex-002",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes all binary strings containing exactly one occurrence of 1?",
+      "options": [
+        "0*10*",
+        "(0+1)*1(0+1)*",
+        "0*1*",
+        "1(0+1)*"
+      ],
+      "answer": [
+        "0*10*"
+      ],
+      "explanation": "The single unstarred 1 is the only 1 in the generated string; both surrounding factors contain only zeroes. The other expressions permit additional 1s or omit strings."
+    },
+    {
+      "id": "toc-regex-003",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What language does (01+10)* denote?",
+      "options": [
+        "Concatenations of zero or more blocks, each equal to 01 or 10",
+        "All even-length binary strings",
+        "Strings with equal numbers of 0s and 1s in any order",
+        "Alternating strings that must begin with 0"
+      ],
+      "answer": [
+        "Concatenations of zero or more blocks, each equal to 01 or 10"
+      ],
+      "explanation": "Each repetition contributes exactly one block, either 01 or 10. For example, 0110 is allowed, while 0011 is not; the empty string is allowed by the Kleene star."
+    },
+    {
+      "id": "toc-regex-004",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings that begin and end with 0 and have length at least two?",
+      "options": [
+        "0(0+1)*0",
+        "0(0+1)*",
+        "(0+1)*0",
+        "00(0+1)*"
+      ],
+      "answer": [
+        "0(0+1)*0"
+      ],
+      "explanation": "The first and last zeroes are explicit, and the middle factor may be empty or any binary string. The shortest generated string is 00, so the length condition also holds."
+    },
+    {
+      "id": "toc-regex-005",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {0,1} containing exactly one 0 and at least one 1?",
+      "options": [
+        "11*01* + 1*01+1*",
+        "1*01*",
+        "(0+1)*0(0+1)*",
+        "10*1"
+      ],
+      "answer": [
+        "11*01* + 1*01+1*"
+      ],
+      "explanation": "The first alternative requires at least one 1 before the unique 0; the second requires at least one 1 after it. Their union excludes the lone string 0 while allowing every other string with exactly one zero."
+    },
+    {
+      "id": "toc-regex-006",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let R=(0+1)*0(0+1)*. Which statement about L(R) is correct?",
+      "options": [
+        "It is the set of all binary strings containing at least one 0",
+        "It is the set of strings ending in 0",
+        "It is the set of nonempty strings beginning in 0",
+        "It is the set of strings containing exactly one 0"
+      ],
+      "answer": [
+        "It is the set of all binary strings containing at least one 0"
+      ],
+      "explanation": "The arbitrary prefix and suffix may be empty or any binary strings, while the middle 0 is mandatory. Other zeroes may occur in either arbitrary part."
+    },
+    {
+      "id": "toc-regex-007",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For Σ={0,1}, what is L(0*+1*)?",
+      "options": [
+        "All-zero strings and all-one strings, including ε",
+        "All binary strings",
+        "Strings with at most one 1",
+        "Strings that contain both symbols"
+      ],
+      "answer": [
+        "All-zero strings and all-one strings, including ε"
+      ],
+      "explanation": "The plus operator here is union: choose either zero or more 0s, or zero or more 1s. Both branches include ε, but neither produces a mixed string."
+    },
+    {
+      "id": "toc-regex-008",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string belongs to L((00+11)*) but not to L((00+11)+)?",
+      "options": [
+        "ε",
+        "0011",
+        "0000",
+        "11"
+      ],
+      "answer": [
+        "ε"
+      ],
+      "explanation": "The Kleene star permits zero blocks and therefore includes ε. The plus closure requires at least one block, so ε is excluded while the other listed strings are generated."
+    },
+    {
+      "id": "toc-regex-009",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement characterizes L((0+10)*)?",
+      "options": [
+        "Every 1 is immediately followed by 0",
+        "Every 1 is immediately preceded by 0",
+        "The string must end in 1",
+        "No two 0s can be adjacent"
+      ],
+      "answer": [
+        "Every 1 is immediately followed by 0"
+      ],
+      "explanation": "Each token is either 0 or 10. A 1 can occur only at the start of a 10 token and is always followed by its 0; adjacent zeroes are allowed."
+    },
+    {
+      "id": "toc-regex-010",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings containing the substring 00?",
+      "options": [
+        "(0+1)*00(0+1)*",
+        "0*(1+0)*",
+        "(00+11)*",
+        "0(0+1)*"
+      ],
+      "answer": [
+        "(0+1)*00(0+1)*"
+      ],
+      "explanation": "The fixed middle substring forces two consecutive zeroes, and arbitrary binary prefixes and suffixes allow them anywhere."
+    },
+    {
+      "id": "toc-regex-011",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings with exactly two occurrences of 1?",
+      "options": [
+        "0*10*10*",
+        "0*1*0*",
+        "(0+1)*11(0+1)*",
+        "1(0+1)*1"
+      ],
+      "answer": [
+        "0*10*10*"
+      ],
+      "explanation": "The two unstarred 1s are mandatory and all other factors contain only zeroes, so no additional 1 can occur."
+    },
+    {
+      "id": "toc-regex-012",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings ending in either 00 or 11?",
+      "options": [
+        "(0+1)*(00+11)",
+        "(00+11)(0+1)*",
+        "(0+1)*00(0+1)*11",
+        "(00+11)*"
+      ],
+      "answer": [
+        "(0+1)*(00+11)"
+      ],
+      "explanation": "The arbitrary prefix is followed by one of the two fixed suffixes. The second choice only begins with a pair, while the third requires both substrings."
+    },
+    {
+      "id": "toc-regex-013",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes all binary strings with no adjacent 1s?",
+      "options": [
+        "(0+10)*(ε+1)",
+        "(0+11)*(ε+1)",
+        "(10+01)*",
+        "0*(10*)*1"
+      ],
+      "answer": [
+        "(0+10)*(ε+1)"
+      ],
+      "explanation": "Within each repeated block, a 1 is paired with a following 0; the optional final 1 can therefore occur only at the end. This generates exactly strings avoiding 11."
+    },
+    {
+      "id": "toc-regex-014",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What language is described by 1(0+1)*1 + 0?",
+      "options": [
+        "Strings equal to 0, together with strings of length at least two that begin and end in 1",
+        "All strings beginning in 1 or equal to 0",
+        "Strings with exactly two 1s, together with 0",
+        "Strings ending in 1, together with 0"
+      ],
+      "answer": [
+        "Strings equal to 0, together with strings of length at least two that begin and end in 1"
+      ],
+      "explanation": "The first union branch fixes a 1 at each end with any binary middle, including empty. The second branch contributes only the one-character string 0."
+    },
+    {
+      "id": "toc-regex-015",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many binary strings of length 7 are generated by (0+1)*?",
+      "options": [
+        "64",
+        "7",
+        "128",
+        "256"
+      ],
+      "answer": [
+        "128"
+      ],
+      "explanation": "Each of the seven positions can independently contain 0 or 1. Hence the number of strings is 2^7=128; the empty string is irrelevant because the length is fixed."
+    },
+    {
+      "id": "toc-regex-016",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many strings of length 8 are in L(1*0*)?",
+      "options": [
+        "8",
+        "9",
+        "16",
+        "17"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "A generated string consists of k ones followed by 8−k zeroes. The split point k can be any integer from 0 through 8, giving nine strings."
+    },
+    {
+      "id": "toc-regex-017",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For n≥1, how many length-n strings contain exactly one 1?",
+      "options": [
+        "n",
+        "2n",
+        "n−1",
+        "2^(n−1)"
+      ],
+      "answer": [
+        "n"
+      ],
+      "explanation": "Choose the unique position of the 1 from the n positions; every other position must be 0. There are n choices, matching the language 0*10*."
+    },
+    {
+      "id": "toc-regex-018",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many length-10 strings belong to (01)*?",
+      "options": [
+        "1",
+        "5",
+        "10",
+        "0"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The only generated length-10 string is the repetition of the block 01 five times. The block length fixes every symbol, so there is exactly one such string."
+    },
+    {
+      "id": "toc-regex-019",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many strings of length 6 are in (00+11)*?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "A length-6 string consists of three independently chosen blocks, each 00 or 11. Thus there are 2^3=8 generated strings."
+    },
+    {
+      "id": "toc-regex-020",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The expression (0+10)* generates strings of length n. For n≥1, how many does it generate?",
+      "options": [
+        "F(n+1), where F(1)=F(2)=1",
+        "2^n",
+        "n+1",
+        "2^(n−1)"
+      ],
+      "answer": [
+        "F(n+1), where F(1)=F(2)=1"
+      ],
+      "explanation": "A string is a unique concatenation of tokens of lengths one (0) and two (10). The number of tilings of length n obeys a Fibonacci recurrence, with counts 1, 2, 3, 5, … ."
+    },
+    {
+      "id": "toc-regex-021",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For n≥0, how many length-n strings are generated by (0+1)(0+1)…(0+1), with exactly n factors?",
+      "options": [
+        "2^n",
+        "n^2",
+        "2n",
+        "n!"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "Every factor independently contributes one of the two symbols. The choices are position-wise independent, giving 2^n strings."
+    },
+    {
+      "id": "toc-regex-022",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is the number of strings of length 4 in (01+10)*?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "2"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "A length-4 string has exactly two blocks. Each block has two choices, so 2^2=4 strings are generated."
+    },
+    {
+      "id": "toc-regex-023",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many strings of length 5 are in 0*10*?",
+      "options": [
+        "5",
+        "6",
+        "10",
+        "32"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The unique 1 can occupy any one of the five positions. All other symbols are zero, so the count is five."
+    },
+    {
+      "id": "toc-regex-024",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let L=(0+11)*. Which recurrence gives the number a_n of strings in L of length n, with a_0=1 and a_1=1?",
+      "options": [
+        "a_n=a_(n−1)+a_(n−2) for n≥2",
+        "a_n=2a_(n−1)",
+        "a_n=a_(n−1)+1",
+        "a_n=2^n"
+      ],
+      "answer": [
+        "a_n=a_(n−1)+a_(n−2) for n≥2"
+      ],
+      "explanation": "A generated string either begins with token 0, leaving length n−1, or begins with token 11, leaving length n−2. These disjoint cases yield the recurrence."
+    },
+    {
+      "id": "toc-regex-025",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is the only length-4 string generated by (10)*?",
+      "options": [
+        "1010",
+        "0101",
+        "1100",
+        "1001"
+      ],
+      "answer": [
+        "1010"
+      ],
+      "explanation": "Every token is exactly 10. Two repetitions give 1010; the other choices do not decompose into copies of 10."
+    },
+    {
+      "id": "toc-regex-026",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many strings of length 6 are generated by (0+11)*?",
+      "options": [
+        "13",
+        "8",
+        "21",
+        "32"
+      ],
+      "answer": [
+        "13"
+      ],
+      "explanation": "The counts satisfy a_n=a_(n−1)+a_(n−2), with a_0=a_1=1. Thus a_2=2, a_3=3, a_4=5, a_5=8, and a_6=13."
+    },
+    {
+      "id": "toc-regex-027",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For k≥0, how many strings of length 2k are in (00+11)*?",
+      "options": [
+        "2^k",
+        "k^2",
+        "2k",
+        "2^(2k)"
+      ],
+      "answer": [
+        "2^k"
+      ],
+      "explanation": "The length forces exactly k two-symbol blocks. Each block independently chooses 00 or 11, yielding 2^k strings."
+    },
+    {
+      "id": "toc-regex-028",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression generates exactly the binary strings of length 3?",
+      "options": [
+        "(0+1)(0+1)(0+1)",
+        "(0+1)*",
+        "(0+1)(0+1)",
+        "0*1*"
+      ],
+      "answer": [
+        "(0+1)(0+1)(0+1)"
+      ],
+      "explanation": "Three concatenated choices each produce one symbol, so every string has length three. The star allows arbitrary lengths, while the other choices do not generate all length-three strings."
+    },
+    {
+      "id": "toc-regex-029",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over any alphabet, which identity is valid for every regular expression R?",
+      "options": [
+        "R+∅=R",
+        "R+ε=R",
+        "R∅=R",
+        "R*=R"
+      ],
+      "answer": [
+        "R+∅=R"
+      ],
+      "explanation": "Union with the empty language adds no strings. By contrast, union with ε may add ε, concatenation with ∅ yields ∅, and star generally adds strings."
+    },
+    {
+      "id": "toc-regex-030",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to (R*)* for every language L(R)?",
+      "options": [
+        "R*",
+        "R+",
+        "R*R",
+        "ε"
+      ],
+      "answer": [
+        "R*"
+      ],
+      "explanation": "The inner star already contains every finite concatenation of strings from R, including ε. Taking star again does not add any new strings."
+    },
+    {
+      "id": "toc-regex-031",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is denoted by 0*1*?",
+      "options": [
+        "All zeroes followed by all ones, with either block possibly empty",
+        "All strings with at most one 1",
+        "All strings ending in 1",
+        "All binary strings"
+      ],
+      "answer": [
+        "All zeroes followed by all ones, with either block possibly empty"
+      ],
+      "explanation": "The expression first emits zero or more zeroes and then zero or more ones. It cannot emit a 0 after a 1, and it includes ε."
+    },
+    {
+      "id": "toc-regex-032",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings with at least one occurrence of 1?",
+      "options": [
+        "(0+1)*1(0+1)*",
+        "0*",
+        "(0+1)*",
+        "1*0*"
+      ],
+      "answer": [
+        "(0+1)*1(0+1)*"
+      ],
+      "explanation": "A mandatory 1 appears between arbitrary binary prefix and suffix. The other expressions either permit no 1 or include strings with no 1."
+    },
+    {
+      "id": "toc-regex-033",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings that start with 1?",
+      "options": [
+        "1(0+1)*",
+        "(0+1)*1",
+        "0*1*",
+        "1*0*"
+      ],
+      "answer": [
+        "1(0+1)*"
+      ],
+      "explanation": "The first symbol is fixed to 1 and the remainder is arbitrary. The second expression instead fixes the final symbol."
+    },
+    {
+      "id": "toc-regex-034",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to (0+1)* over {0,1}?",
+      "options": [
+        "0*(10*)*",
+        "0*1*",
+        "(01)*",
+        "0+1"
+      ],
+      "answer": [
+        "0*(10*)*"
+      ],
+      "explanation": "Any binary string can be written as an initial run of zeroes followed by zero or more repetitions of a 1 and its following zero run. Hence every binary string is generated."
+    },
+    {
+      "id": "toc-regex-035",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which identity is valid for all regular expressions R and S?",
+      "options": [
+        "R+S=S+R",
+        "RS=SR",
+        "R+R=RR",
+        "R*=R+ε"
+      ],
+      "answer": [
+        "R+S=S+R"
+      ],
+      "explanation": "Language union is commutative. Concatenation is not generally commutative, idempotence does not equate union with concatenation, and star includes arbitrarily many copies."
+    },
+    {
+      "id": "toc-regex-036",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is always true for every regular expression R?",
+      "options": [
+        "ε belongs to L(R*)",
+        "ε belongs to L(R)",
+        "L(R*)=L(R)",
+        "R* contains only nonempty strings"
+      ],
+      "answer": [
+        "ε belongs to L(R*)"
+      ],
+      "explanation": "Kleene star permits zero repetitions, which produce ε regardless of whether ε belongs to L(R). The other statements fail for general R."
+    },
+    {
+      "id": "toc-regex-037",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For R=0 and S=1, which string proves that RS and SR need not denote the same language?",
+      "options": [
+        "01",
+        "ε",
+        "00",
+        "11"
+      ],
+      "answer": [
+        "01"
+      ],
+      "explanation": "RS denotes the one-string language {01}, whereas SR denotes {10}. Thus 01 belongs to RS and not to SR, demonstrating noncommutativity."
+    },
+    {
+      "id": "toc-regex-038",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes all strings with at most one block of 1s (zeroes may occur before and after that block)?",
+      "options": [
+        "0*1*0*",
+        "(0+1)*",
+        "0*10*10*",
+        "(01)*"
+      ],
+      "answer": [
+        "0*1*0*"
+      ],
+      "explanation": "The three ordered runs allow zeroes, then ones, then zeroes, with any run empty. Therefore there is at most one contiguous block of ones."
+    },
+    {
+      "id": "toc-regex-039",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings that contain no 1?",
+      "options": [
+        "0*",
+        "1*",
+        "(0+1)*",
+        "0*1*"
+      ],
+      "answer": [
+        "0*"
+      ],
+      "explanation": "The only allowed symbol in the repeated factor is 0, so the expression produces exactly ε, 0, 00, and so on."
+    },
+    {
+      "id": "toc-regex-040",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is denoted by (0+1)*1?",
+      "options": [
+        "All binary strings ending in 1",
+        "All binary strings containing exactly one 1",
+        "All nonempty binary strings",
+        "All binary strings beginning in 1"
+      ],
+      "answer": [
+        "All binary strings ending in 1"
+      ],
+      "explanation": "The arbitrary prefix is followed by a mandatory final 1. The prefix can itself contain any number of 1s."
+    },
+    {
+      "id": "toc-regex-041",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about L((0+1)*00) is correct?",
+      "options": [
+        "Every generated string ends in 00",
+        "Every generated string contains exactly two zeroes",
+        "Every generated string begins with 00",
+        "Every generated string has even length"
+      ],
+      "answer": [
+        "Every generated string ends in 00"
+      ],
+      "explanation": "The fixed suffix is 00 and the prefix has arbitrary length and contents. The prefix may add zeroes or change the overall parity."
+    },
+    {
+      "id": "toc-regex-042",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression describes binary strings whose third symbol from the right is 1?",
+      "options": [
+        "(0+1)*1(0+1)(0+1)",
+        "(0+1)(0+1)1(0+1)*",
+        "(0+1)*11(0+1)",
+        "1(0+1)*"
+      ],
+      "answer": [
+        "(0+1)*1(0+1)(0+1)"
+      ],
+      "explanation": "Two arbitrary symbols follow the specified 1, placing it exactly third from the right; any prefix is allowed."
+    },
+    {
+      "id": "toc-regex-043",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over the unary alphabet {a}, which expression denotes strings of odd length?",
+      "options": [
+        "a(aa)*",
+        "(aa)*",
+        "aa*",
+        "a*a"
+      ],
+      "answer": [
+        "a(aa)*"
+      ],
+      "explanation": "The first a contributes one symbol and each repeated aa contributes two more, so every generated length is odd."
+    },
+    {
+      "id": "toc-regex-044",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over {a,b}, which expression denotes strings containing exactly one b?",
+      "options": [
+        "a*ba*",
+        "a*b*a*",
+        "(a+b)*b(a+b)*",
+        "b(a+b)*"
+      ],
+      "answer": [
+        "a*ba*"
+      ],
+      "explanation": "The single unstarred b is the only b, and both surrounding factors contain only a symbols."
+    },
+    {
+      "id": "toc-regex-045",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} with exactly two occurrences of b?",
+      "options": [
+        "a*ba*ba*",
+        "a*b*a*",
+        "(a+b)*bb(a+b)*",
+        "b*a*b*"
+      ],
+      "answer": [
+        "a*ba*ba*"
+      ],
+      "explanation": "There are exactly two unstarred b symbols; all remaining positions arise from a-only runs, so no third b is possible."
+    },
+    {
+      "id": "toc-regex-046",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} that begin with a and end with b?",
+      "options": [
+        "a(a+b)*b",
+        "(a+b)*a(a+b)*b",
+        "a*b*",
+        "a(a+b)*"
+      ],
+      "answer": [
+        "a(a+b)*b"
+      ],
+      "explanation": "The first and last symbols are fixed, with an arbitrary (possibly empty) middle. The shortest string is ab."
+    },
+    {
+      "id": "toc-regex-047",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is L(a(ba)*) over {a,b}?",
+      "options": [
+        "a, aba, ababa, …",
+        "ε, ba, baba, …",
+        "All strings beginning in a",
+        "All strings with an odd number of a symbols"
+      ],
+      "answer": [
+        "a, aba, ababa, …"
+      ],
+      "explanation": "The expression starts with a and repeats the two-symbol block ba any number of times. Each repetition appends ba, giving the listed sequence of strings."
+    },
+    {
+      "id": "toc-regex-048",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is denoted by (a+b)(a+b)?",
+      "options": [
+        "All strings of length exactly two over {a,b}",
+        "All nonempty strings over {a,b}",
+        "All strings containing both a and b",
+        "Only ab and ba"
+      ],
+      "answer": [
+        "All strings of length exactly two over {a,b}"
+      ],
+      "explanation": "Each of the two factors independently chooses a or b, producing aa, ab, ba, or bb and no other lengths."
+    },
+    {
+      "id": "toc-regex-049",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} ending in abb?",
+      "options": [
+        "(a+b)*abb",
+        "abb(a+b)*",
+        "a*b*",
+        "(a+b)*ab(a+b)*"
+      ],
+      "answer": [
+        "(a+b)*abb"
+      ],
+      "explanation": "The arbitrary prefix is followed by the fixed suffix abb, so every generated string ends with those three symbols."
+    },
+    {
+      "id": "toc-regex-050",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes nonempty strings over {a,b}?",
+      "options": [
+        "(a+b)(a+b)*",
+        "(a+b)*",
+        "a*b*",
+        "ab*"
+      ],
+      "answer": [
+        "(a+b)(a+b)*"
+      ],
+      "explanation": "One symbol is mandatory in the first factor, and the starred factor adds any number of further symbols."
+    },
+    {
+      "id": "toc-regex-051",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression denotes strings over {a,b} with at most one contiguous block of b symbols?",
+      "options": [
+        "a*b*a*",
+        "(a+b)*",
+        "a*ba*ba*",
+        "(ab)*"
+      ],
+      "answer": [
+        "a*b*a*"
+      ],
+      "explanation": "All a symbols occur before or after a single run of b symbols. Since the middle b* may be empty, the expression also includes all-a strings."
+    },
+    {
+      "id": "toc-regex-052",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to a+aa over {a}, where + denotes union?",
+      "options": [
+        "a(ε+a)",
+        "a*",
+        "aa*",
+        "ε+a"
+      ],
+      "answer": [
+        "a(ε+a)"
+      ],
+      "explanation": "Factoring the common initial a gives a(ε+a), which generates a from the ε choice and aa from the a choice."
+    },
+    {
+      "id": "toc-regex-053",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings of length two or three over {0,1}?",
+      "options": [
+        "(0+1)(0+1) + (0+1)(0+1)(0+1)",
+        "(0+1)(0+1)*",
+        "(0+1)^2(0+1)*",
+        "(0+1)(0+1)(0+1)"
+      ],
+      "answer": [
+        "(0+1)(0+1) + (0+1)(0+1)(0+1)"
+      ],
+      "explanation": "The union combines one expression with exactly two symbol choices and one with exactly three. The starred alternatives allow additional lengths."
+    },
+    {
+      "id": "toc-regex-054",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over {0,1}, which expression denotes strings with an even number of symbols?",
+      "options": [
+        "((0+1)(0+1))*",
+        "(0+1)*",
+        "(00+11)*",
+        "(0+1)((0+1)(0+1))*"
+      ],
+      "answer": [
+        "((0+1)(0+1))*"
+      ],
+      "explanation": "Each repeated block contributes exactly two independently chosen symbols. Repeating such blocks yields every even length, including zero."
+    },
+    {
+      "id": "toc-regex-055",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings of odd length over {0,1}?",
+      "options": [
+        "(0+1)((0+1)(0+1))*",
+        "((0+1)(0+1))*",
+        "(0+1)*",
+        "(00+11)*"
+      ],
+      "answer": [
+        "(0+1)((0+1)(0+1))*"
+      ],
+      "explanation": "One arbitrary symbol is followed by zero or more two-symbol blocks, so every generated length is one plus an even number."
+    },
+    {
+      "id": "toc-regex-056",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the shortest string in L((0+1)*101(0+1)*)?",
+      "options": [
+        "101",
+        "ε",
+        "0101",
+        "110"
+      ],
+      "answer": [
+        "101"
+      ],
+      "explanation": "The arbitrary prefix and suffix may both be empty. The mandatory middle substring 101 therefore gives the shortest generated string."
+    },
+    {
+      "id": "toc-regex-057",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings with an even number of 1s?",
+      "options": [
+        "0*(10*10*)*",
+        "0*10*(10*)*",
+        "(0+11)*",
+        "(0+1)*00(0+1)*"
+      ],
+      "answer": [
+        "0*(10*10*)*"
+      ],
+      "explanation": "After an initial zero run, each repeated block contributes exactly two 1s with arbitrary zero runs around them; a final zero run is included in each block."
+    },
+    {
+      "id": "toc-regex-058",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings with an odd number of 1s?",
+      "options": [
+        "0*10*(10*10*)*",
+        "0*(10*10*)*",
+        "(0+11)*",
+        "(0+1)*1(0+1)*"
+      ],
+      "answer": [
+        "0*10*(10*10*)*"
+      ],
+      "explanation": "The initial 1 contributes one occurrence, and every repeated block contributes two more. Arbitrary zero runs do not change the parity."
+    },
+    {
+      "id": "toc-regex-059",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {0,1} that contain no substring 00?",
+      "options": [
+        "(1+01)*(ε+0)",
+        "(0+10)*(ε+1)",
+        "(0+1)*00(0+1)*",
+        "(1*0*)*"
+      ],
+      "answer": [
+        "(1+01)*(ε+0)"
+      ],
+      "explanation": "Each zero in a repeated block is paired with a following 1, and a final zero is optional. Thus no two zeroes can be adjacent, and every string avoiding 00 is generated."
+    },
+    {
+      "id": "toc-regex-060",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is not in L(0*1*)?",
+      "options": [
+        "101",
+        "00111",
+        "ε",
+        "000"
+      ],
+      "answer": [
+        "101"
+      ],
+      "explanation": "The expression permits only a run of zeroes followed by a run of ones. In 101, a zero appears after a one, so no decomposition into those ordered factors exists."
+    },
+    {
+      "id": "toc-regex-061",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string belongs to L((0+10)*)?",
+      "options": [
+        "0100",
+        "11",
+        "1011",
+        "001"
+      ],
+      "answer": [
+        "0100"
+      ],
+      "explanation": "The string 0100 decomposes as 0·10·0, using only allowed tokens. The other choices either contain an unpaired 1 or end with an unpaired 1."
+    },
+    {
+      "id": "toc-regex-062",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings containing both symbols 0 and 1, in either order?",
+      "options": [
+        "(0+1)*0(0+1)*1(0+1)* + (0+1)*1(0+1)*0(0+1)*",
+        "(0+1)*01(0+1)*",
+        "0*1*",
+        "(01)*"
+      ],
+      "answer": [
+        "(0+1)*0(0+1)*1(0+1)* + (0+1)*1(0+1)*0(0+1)*"
+      ],
+      "explanation": "Any string containing both symbols has either a 0 before a 1 or a 1 before a 0. The union covers both orders without constraining intervening symbols."
+    },
+    {
+      "id": "toc-regex-063",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} that contain at least two occurrences of a?",
+      "options": [
+        "(a+b)*a(a+b)*a(a+b)*",
+        "b*ab*",
+        "(a+b)*a",
+        "a(a+b)*"
+      ],
+      "answer": [
+        "(a+b)*a(a+b)*a(a+b)*"
+      ],
+      "explanation": "Two mandatory a symbols appear in order, with arbitrary strings between and around them. The two selected occurrences may be separated by additional a symbols."
+    },
+    {
+      "id": "toc-regex-064",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression describes binary strings whose first two symbols are equal?",
+      "options": [
+        "(00+11)(0+1)*",
+        "(01+10)(0+1)*",
+        "(0+1)*(00+11)",
+        "0(0+1)*0 + 1(0+1)*1"
+      ],
+      "answer": [
+        "(00+11)(0+1)*"
+      ],
+      "explanation": "The prefix is either 00 or 11, and the suffix is arbitrary. The last option instead constrains the first and last symbols."
+    },
+    {
+      "id": "toc-regex-065",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} in which every a is immediately followed by b?",
+      "options": [
+        "(b+ab)*",
+        "(a+b)*ab",
+        "(ab)*",
+        "b*(ab)*"
+      ],
+      "answer": [
+        "(b+ab)*"
+      ],
+      "explanation": "Each token is either a standalone b or an a immediately paired with b. This allows any number of b symbols while forbidding an unpaired a."
+    },
+    {
+      "id": "toc-regex-066",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is generated by (ab+ba)* but not by (ab)*?",
+      "options": [
+        "ba",
+        "abab",
+        "ε",
+        "ab"
+      ],
+      "answer": [
+        "ba"
+      ],
+      "explanation": "The first expression permits ba as one complete block, whereas (ab)* generates only repetitions of ab."
+    },
+    {
+      "id": "toc-regex-067",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression generates all strings over {a,b} with no occurrence of aa?",
+      "options": [
+        "(b+ab)*(ε+a)",
+        "(a+ba)*(ε+b)",
+        "(a+b)*aa(a+b)*",
+        "(b* a*)*"
+      ],
+      "answer": [
+        "(b+ab)*(ε+a)"
+      ],
+      "explanation": "Every a in a repeated token is followed by b; the optional final a can occur only at the end. Therefore no two a symbols are adjacent."
+    },
+    {
+      "id": "toc-regex-068",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which binary strings are in L((0+1)*01(0+1)*)?",
+      "options": [
+        "Exactly strings containing the substring 01",
+        "Exactly strings ending in 01",
+        "Exactly strings with one 0 followed by one 1",
+        "All strings containing both symbols"
+      ],
+      "answer": [
+        "Exactly strings containing the substring 01"
+      ],
+      "explanation": "Arbitrary binary strings may occur before and after the required adjacent substring 01, so this is containment anywhere, not necessarily a suffix."
+    },
+    {
+      "id": "toc-regex-069",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} with an even number of a symbols?",
+      "options": [
+        "b*(ab*ab*)*",
+        "b*(ab*)*",
+        "(a+b)*bb(a+b)*",
+        "(bb+a)*"
+      ],
+      "answer": [
+        "b*(ab*ab*)*"
+      ],
+      "explanation": "The initial b* allows leading b symbols, and every repeated block contains exactly two a symbols with arbitrary b runs. Thus the total number of a symbols is even."
+    },
+    {
+      "id": "toc-regex-070",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {0,1} whose length is a positive multiple of 3?",
+      "options": [
+        "((0+1)(0+1)(0+1))((0+1)(0+1)(0+1))*",
+        "(0+1)(0+1)(0+1)*",
+        "((0+1)(0+1)(0+1))*",
+        "(0+1)*"
+      ],
+      "answer": [
+        "((0+1)(0+1)(0+1))((0+1)(0+1)(0+1))*"
+      ],
+      "explanation": "Each repeated block contributes three arbitrary symbols, and positive closure requires at least one block. This gives lengths 3, 6, 9, and so on."
+    },
+    {
+      "id": "toc-regex-071",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In regular-expression syntax where + means union and concatenation binds more tightly, what does 0+10* denote?",
+      "options": [
+        "The language {0} ∪ {10^k : k≥0}",
+        "All strings beginning in 0 or 1",
+        "The language {0,10}*",
+        "Strings containing exactly one 0"
+      ],
+      "answer": [
+        "The language {0} ∪ {10^k : k≥0}"
+      ],
+      "explanation": "Concatenation binds before union, so the expression parses as 0 + (1·0*). The first branch is only 0; the second is 1 followed by any number of zeroes."
+    },
+    {
+      "id": "toc-regex-072",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string witnesses that (0+1)* is strictly larger than 0*+1*?",
+      "options": [
+        "01",
+        "000",
+        "111",
+        "ε"
+      ],
+      "answer": [
+        "01"
+      ],
+      "explanation": "The universal binary expression includes 01. The union 0*+1* contains only all-zero strings or all-one strings, so it excludes this mixed string."
+    },
+    {
+      "id": "toc-regex-073",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For R=0 and S=1, which string belongs to (R+S)* but not to R*S*?",
+      "options": [
+        "10",
+        "000111",
+        "ε",
+        "0011"
+      ],
+      "answer": [
+        "10"
+      ],
+      "explanation": "(R+S)* permits arbitrary alternation and therefore contains 10. R*S* requires all zeroes before all ones and cannot generate 10."
+    },
+    {
+      "id": "toc-regex-074",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language inclusion is always true for regular expressions R and S?",
+      "options": [
+        "L(R) ⊆ L(R+S)",
+        "L(R+S) ⊆ L(R)",
+        "L(RS) ⊆ L(R)",
+        "L(R*) ⊆ L(R)"
+      ],
+      "answer": [
+        "L(R) ⊆ L(R+S)"
+      ],
+      "explanation": "Union includes every string from either operand. The other inclusions do not hold in general because union may add strings, concatenation appends strings, and star includes ε and repetitions."
+    },
+    {
+      "id": "toc-regex-075",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let R denote strings ending in 0 and S strings ending in 1. What does R+S denote over {0,1}?",
+      "options": [
+        "All nonempty binary strings",
+        "All binary strings",
+        "Only strings of length one",
+        "Strings containing both symbols"
+      ],
+      "answer": [
+        "All nonempty binary strings"
+      ],
+      "explanation": "Every nonempty binary string has exactly one final symbol, either 0 or 1, so it belongs to R or S. The empty string belongs to neither."
+    },
+    {
+      "id": "toc-regex-076",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to 0(0+1)* + 1(0+1)*?",
+      "options": [
+        "All nonempty binary strings",
+        "(0+1)*",
+        "Strings containing both symbols",
+        "Strings beginning and ending in the same symbol"
+      ],
+      "answer": [
+        "All nonempty binary strings"
+      ],
+      "explanation": "The first term covers nonempty strings beginning with 0 and the second covers those beginning with 1. Their union excludes only ε."
+    },
+    {
+      "id": "toc-regex-077",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let A=(0+1)*01 and B=(0+1)*. Which relation holds?",
+      "options": [
+        "L(A) is a proper subset of L(B)",
+        "L(B) is a proper subset of L(A)",
+        "The languages are equal",
+        "They are disjoint"
+      ],
+      "answer": [
+        "L(A) is a proper subset of L(B)"
+      ],
+      "explanation": "Every string in A is binary, hence belongs to B. But B includes ε, which does not end in 01, so the inclusion is proper."
+    },
+    {
+      "id": "toc-regex-078",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to (0+1)0*?",
+      "options": [
+        "0(0*) + 10*",
+        "0*+1*",
+        "(0+1)*",
+        "0*1*"
+      ],
+      "answer": [
+        "0(0*) + 10*"
+      ],
+      "explanation": "The expression chooses initial 0 or 1, then appends zeroes. The 0 branch yields one or more zeroes (0+), and the 1 branch yields 10*."
+    },
+    {
+      "id": "toc-regex-079",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression denotes one or more zeroes?",
+      "options": [
+        "00*",
+        "0*",
+        "0+ε",
+        "ε*"
+      ],
+      "answer": [
+        "00*"
+      ],
+      "explanation": "The first zero is mandatory and the starred factor adds any number of further zeroes. By contrast, 0* includes ε."
+    },
+    {
+      "id": "toc-regex-080",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes all strings over {a,b} that do not end in a?",
+      "options": [
+        "ε + (a+b)*b",
+        "b(a+b)*",
+        "(a+b)*a",
+        "a*b*"
+      ],
+      "answer": [
+        "ε + (a+b)*b"
+      ],
+      "explanation": "A string not ending in a is either empty or has final symbol b, with any prefix. The union captures both cases."
+    },
+    {
+      "id": "toc-regex-081",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} with a as the penultimate symbol?",
+      "options": [
+        "(a+b)*a(a+b)",
+        "(a+b)*aa",
+        "(a+b)a(a+b)*",
+        "a(a+b)*"
+      ],
+      "answer": [
+        "(a+b)*a(a+b)"
+      ],
+      "explanation": "The arbitrary prefix is followed by a and exactly one arbitrary final symbol, placing a in the penultimate position."
+    },
+    {
+      "id": "toc-regex-082",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For R=0*, which language is denoted by R*?",
+      "options": [
+        "0*",
+        "0+",
+        "ε only",
+        "∅"
+      ],
+      "answer": [
+        "0*"
+      ],
+      "explanation": "Zero or more concatenations of zero-only strings still produce exactly zero-only strings, including ε. Thus applying star again changes nothing."
+    },
+    {
+      "id": "toc-regex-083",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression represents binary strings with exactly one occurrence of 00 and no other restriction?",
+      "options": [
+        "(1+01)*00(1+10)*",
+        "(0+1)*00(0+1)*",
+        "1*00 1*",
+        "(00+11)*"
+      ],
+      "answer": [
+        "(1+01)*00(1+10)*"
+      ],
+      "explanation": "Before the distinguished 00, tokens 1 and 01 avoid any earlier 00; after it, tokens 1 and 10 avoid another 00. The middle pair is therefore the unique occurrence."
+    },
+    {
+      "id": "toc-regex-084",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about the expression (0+1)*01(0+1)* is true?",
+      "options": [
+        "It is closed under adding arbitrary prefixes and suffixes",
+        "It contains only strings ending in 01",
+        "It contains no string with 01 as an internal substring",
+        "It denotes exactly one string"
+      ],
+      "answer": [
+        "It is closed under adding arbitrary prefixes and suffixes"
+      ],
+      "explanation": "The arbitrary prefix and suffix factors permit any context around the required substring 01. The string need not end in 01 and the language is infinite."
+    },
+    {
+      "id": "toc-regex-085",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} with exactly one b?",
+      "options": [
+        "a*ba*",
+        "(a+b)*b(a+b)*",
+        "a*b*",
+        "b*a*"
+      ],
+      "answer": [
+        "a*ba*"
+      ],
+      "explanation": "The single unstarred b is the only b; the zero or more a symbols on either side can vary independently."
+    },
+    {
+      "id": "toc-regex-086",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} that start and end with a and have length at least two?",
+      "options": [
+        "a(a+b)*a",
+        "a(a+b)*",
+        "(a+b)*a",
+        "aa(a+b)*"
+      ],
+      "answer": [
+        "a(a+b)*a"
+      ],
+      "explanation": "The first and last symbols are both fixed as a, with an arbitrary middle. Two explicit endpoints guarantee length at least two."
+    },
+    {
+      "id": "toc-regex-087",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} containing aa or bb as a substring?",
+      "options": [
+        "(a+b)*(aa+bb)(a+b)*",
+        "(aa+bb)*",
+        "a*b*",
+        "(a+b)*ab(a+b)*"
+      ],
+      "answer": [
+        "(a+b)*(aa+bb)(a+b)*"
+      ],
+      "explanation": "The middle union selects either adjacent equal pair, while arbitrary contexts allow it to occur anywhere in the string."
+    },
+    {
+      "id": "toc-regex-088",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes all alternating strings over {a,b}, including ε?",
+      "options": [
+        "(ab)*(ε+a) + (ba)*(ε+b)",
+        "(ab)*",
+        "(a+b)*",
+        "(aa+bb)*"
+      ],
+      "answer": [
+        "(ab)*(ε+a) + (ba)*(ε+b)"
+      ],
+      "explanation": "The first branch generates alternating strings beginning with a; the second handles those beginning with b. Their optional final symbol permits both parities and ε."
+    },
+    {
+      "id": "toc-regex-089",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is generated by (ab)* but not by (ba)*?",
+      "options": [
+        "ab",
+        "ba",
+        "ε",
+        "ababba"
+      ],
+      "answer": [
+        "ab"
+      ],
+      "explanation": "The string ab is one complete ab block, while every nonempty string in (ba)* begins with b. ε belongs to both, and the last string is not a repetition of either block."
+    },
+    {
+      "id": "toc-regex-090",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} with an odd number of b symbols?",
+      "options": [
+        "a*ba*(ba*ba*)*",
+        "a*(ba*ba*)*",
+        "(a+b)*b(a+b)*",
+        "a*b*"
+      ],
+      "answer": [
+        "a*ba*(ba*ba*)*"
+      ],
+      "explanation": "The initial b contributes one b; every repeated group contributes two more, and a-runs may separate them. Thus the total number of b symbols is odd."
+    },
+    {
+      "id": "toc-regex-091",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression generates strings over {0,1} whose last two symbols differ?",
+      "options": [
+        "(0+1)*(01+10)",
+        "(0+1)*(00+11)",
+        "(01+10)*",
+        "(0+1)*01(0+1)*"
+      ],
+      "answer": [
+        "(0+1)*(01+10)"
+      ],
+      "explanation": "The suffix is exactly 01 or 10, so the final two bits differ. The prefix is unrestricted."
+    },
+    {
+      "id": "toc-regex-092",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is denoted by (a+b)*a(a+b)*?",
+      "options": [
+        "Strings containing at least one a",
+        "Strings ending in a",
+        "Strings containing exactly one a",
+        "Strings beginning in a"
+      ],
+      "answer": [
+        "Strings containing at least one a"
+      ],
+      "explanation": "The mandatory a may occur anywhere because arbitrary strings are allowed on both sides. Those contexts may contain additional a symbols."
+    },
+    {
+      "id": "toc-regex-093",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {0,1} whose first symbol is 0 and whose final two symbols are 11?",
+      "options": [
+        "0(0+1)*11",
+        "(0+1)*011",
+        "0(0+1)*1",
+        "0*11"
+      ],
+      "answer": [
+        "0(0+1)*11"
+      ],
+      "explanation": "The expression fixes the first symbol to 0, permits any middle string, then fixes the two-symbol suffix 11."
+    },
+    {
+      "id": "toc-regex-094",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings in which every 0 occurs before every 1?",
+      "options": [
+        "0*1*",
+        "1*0*",
+        "(0+1)*",
+        "1*01*"
+      ],
+      "answer": [
+        "0*1*"
+      ],
+      "explanation": "The zero run is generated first and the one run second, so no zero can occur after a one. Either run may be empty."
+    },
+    {
+      "id": "toc-regex-095",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings of length at least one over {a,b} whose first and last symbols are different?",
+      "options": [
+        "a(a+b)*b + b(a+b)*a",
+        "a(a+b)*a + b(a+b)*b",
+        "(a+b)*ab(a+b)*",
+        "(ab+ba)*"
+      ],
+      "answer": [
+        "a(a+b)*b + b(a+b)*a"
+      ],
+      "explanation": "The two union branches cover the only possibilities for distinct endpoint symbols: a…b and b…a."
+    },
+    {
+      "id": "toc-regex-096",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the language L={0^i1^j : i,j≥0}, which string is not in L?",
+      "options": [
+        "101",
+        "000111",
+        "111",
+        "ε"
+      ],
+      "answer": [
+        "101"
+      ],
+      "explanation": "Strings in L have a zero block followed by a one block and cannot return to 0 after a 1. The string 101 violates that order."
+    },
+    {
+      "id": "toc-regex-097",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which expression denotes {a^n b^n : n≥0}?",
+      "options": [
+        "No regular expression over {a,b} denotes this language",
+        "a*b*",
+        "(ab)*",
+        "a*(ba*)*"
+      ],
+      "answer": [
+        "No regular expression over {a,b} denotes this language"
+      ],
+      "explanation": "The language requires the number of a symbols to equal the number of following b symbols and is non-regular. Regular expressions denote only regular languages."
+    },
+    {
+      "id": "toc-regex-098",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is in L((a+b)*ab) but not in L((a+b)*ba)?",
+      "options": [
+        "aab",
+        "aba",
+        "baba",
+        "ba"
+      ],
+      "answer": [
+        "aab"
+      ],
+      "explanation": "The expression ending in ab accepts aab. It does not end in ba, while the other listed strings either end in ba or fail the stated distinction."
+    },
+    {
+      "id": "toc-regex-099",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What language does (00+0)* denote over {0}?",
+      "options": [
+        "All strings 0^n for n≥0",
+        "Only strings of even length",
+        "Strings of positive even length",
+        "Only ε and 0"
+      ],
+      "answer": [
+        "All strings 0^n for n≥0"
+      ],
+      "explanation": "Each token contributes one or two zeroes. Repeating the one-zero token alone produces every nonnegative length, and no other symbols are possible."
+    },
+    {
+      "id": "toc-regex-100",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} of length at most two?",
+      "options": [
+        "ε+(a+b)+(a+b)(a+b)",
+        "(a+b)(a+b)*",
+        "ε+(a+b)*",
+        "(a+b)(a+b)"
+      ],
+      "answer": [
+        "ε+(a+b)+(a+b)(a+b)"
+      ],
+      "explanation": "The three union branches generate length zero, exactly one, and exactly two symbols, respectively; no branch generates a longer string."
+    },
+    {
+      "id": "toc-regex-101",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many distinct strings are denoted by ε+(0+1)+(0+1)(0+1)?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "The branches contribute one empty string, two one-symbol strings, and four two-symbol strings. Their lengths differ, so the total is 1+2+4=7."
+    },
+    {
+      "id": "toc-regex-102",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement correctly distinguishes ∅ from ε in regular expressions?",
+      "options": [
+        "∅ denotes no strings, while ε denotes the language containing the empty string",
+        "Both denote the empty string",
+        "∅ denotes {ε}, while ε denotes no strings",
+        "Both denote the empty language"
+      ],
+      "answer": [
+        "∅ denotes no strings, while ε denotes the language containing the empty string"
+      ],
+      "explanation": "The empty language has cardinality zero; the language {ε} has one element, namely the length-zero string. Confusing them changes union and concatenation results."
+    },
+    {
+      "id": "toc-regex-103",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is L(∅*)?",
+      "options": [
+        "{ε}",
+        "∅",
+        "∅* is undefined",
+        "All strings over the alphabet"
+      ],
+      "answer": [
+        "{ε}"
+      ],
+      "explanation": "A star permits zero repetitions. Repeating a string from the empty language cannot add any nonempty string, but zero repetitions still yield ε."
+    },
+    {
+      "id": "toc-regex-104",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the result of concatenating any language L with {ε}?",
+      "options": [
+        "L",
+        "{ε}",
+        "∅",
+        "L∪{ε} in every case"
+      ],
+      "answer": [
+        "L"
+      ],
+      "explanation": "Concatenating ε to a string leaves that string unchanged, so L{ε}=L and {ε}L=L."
+    },
+    {
+      "id": "toc-regex-105",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is L(R∅) for every regular expression R?",
+      "options": [
+        "∅",
+        "L(R)",
+        "{ε}",
+        "L(R)∪{ε}"
+      ],
+      "answer": [
+        "∅"
+      ],
+      "explanation": "Concatenation requires one string from each operand. Since ∅ supplies no string, no concatenated pair exists."
+    },
+    {
+      "id": "toc-regex-106",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which relationship holds for every language L?",
+      "options": [
+        "L ⊆ L*",
+        "L* ⊆ L",
+        "L*=L∪{ε} only",
+        "L and L* are disjoint"
+      ],
+      "answer": [
+        "L ⊆ L*"
+      ],
+      "explanation": "Every string in L is a one-fold concatenation and therefore belongs to L*. The star may additionally contain ε and concatenations of multiple L strings."
+    },
+    {
+      "id": "toc-regex-107",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes one or more copies of the string ab?",
+      "options": [
+        "(ab)*(ab)",
+        "(ab)*",
+        "a*b*",
+        "(ab)+(ε)"
+      ],
+      "answer": [
+        "(ab)*(ab)"
+      ],
+      "explanation": "The final explicit ab ensures at least one copy; the starred prefix permits any additional copies. The plain star also includes zero copies."
+    },
+    {
+      "id": "toc-regex-108",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a counterexample to the claim L((01)*) ⊆ L(0*1*)?",
+      "options": [
+        "0101",
+        "01",
+        "ε",
+        "0011"
+      ],
+      "answer": [
+        "0101"
+      ],
+      "explanation": "The string 0101 is two repetitions of 01, so it belongs to (01)*. It is not a zero-run followed by a one-run because a 0 occurs after a 1."
+    },
+    {
+      "id": "toc-regex-109",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is a proper subset of (0+1)*?",
+      "options": [
+        "(01)*",
+        "(0+1)*",
+        "0*+1*+ (01)*",
+        "(0+1)*(0+1)*"
+      ],
+      "answer": [
+        "(01)*"
+      ],
+      "explanation": "(01)* generates only repetitions of the fixed block 01, so it is contained in the set of all binary strings. It is proper because, for example, 1 is not generated."
+    },
+    {
+      "id": "toc-regex-110",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is equivalent to (0+00)*?",
+      "options": [
+        "0*",
+        "(00)*",
+        "0+",
+        "ε+00"
+      ],
+      "answer": [
+        "0*"
+      ],
+      "explanation": "The token 0 alone can be repeated any number of times, producing every zero-only string, including ε. No nonzero symbol can be produced."
+    },
+    {
+      "id": "toc-regex-111",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For any language L, what language is denoted by L*L*?",
+      "options": [
+        "L*",
+        "L",
+        "L∅",
+        "{ε}"
+      ],
+      "answer": [
+        "L*"
+      ],
+      "explanation": "Concatenating two finite sequences of L strings yields another finite sequence, so L*L*⊆L*. Conversely, L*=L*{ε}⊆L*L*, since ε∈L*."
+    },
+    {
+      "id": "toc-regex-112",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is not generated by 0*+0*10*?",
+      "options": [
+        "000111",
+        "000",
+        "0100",
+        "00100"
+      ],
+      "answer": [
+        "000111"
+      ],
+      "explanation": "The expression allows either only zeroes or exactly one 1 surrounded by zeroes. The string 000111 contains three ones and cannot be generated."
+    },
+    {
+      "id": "toc-regex-113",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes binary strings with at most one occurrence of 1?",
+      "options": [
+        "0* + 0*10*",
+        "0*10*10*",
+        "(0+1)*",
+        "1*0*"
+      ],
+      "answer": [
+        "0* + 0*10*"
+      ],
+      "explanation": "The first branch has no 1; the second has exactly one 1 with only zeroes around it. Together they describe zero or one occurrence."
+    }
+  ]
+}

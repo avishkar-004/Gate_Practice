@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 5,
+  "questions": [
+    {
+      "id": "toc-cfl-001",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are context-free, which language is guaranteed context-free?",
+      "options": [
+        "L1∪L2",
+        "L1∩L2 in all cases",
+        "complement(L1)",
+        "L1−L2 in all cases"
+      ],
+      "answer": [
+        "L1∪L2"
+      ],
+      "explanation": "Context-free languages are closed under union: a new start variable can choose a grammar for L1 or one for L2."
+    },
+    {
+      "id": "toc-cfl-002",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are context-free languages closed under concatenation?",
+      "options": [
+        "Yes; combine their grammars with a new start production S→S1S2",
+        "No; only regular languages are closed under it",
+        "Only when the languages are finite",
+        "Only over disjoint alphabets"
+      ],
+      "answer": [
+        "Yes; combine their grammars with a new start production S→S1S2"
+      ],
+      "explanation": "If S1 and S2 generate the two CFLs, a fresh start variable producing S1S2 generates their concatenation."
+    },
+    {
+      "id": "toc-cfl-003",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free, is L* context-free?",
+      "options": [
+        "Yes; add a new start that generates ε or concatenates another L string",
+        "No; star destroys context-freeness",
+        "Only if L is regular",
+        "Only if ε∉L"
+      ],
+      "answer": [
+        "Yes; add a new start that generates ε or concatenates another L string"
+      ],
+      "explanation": "A grammar can use S→SS1|ε (with suitable fresh start and original start S1) to generate zero or more strings from L."
+    },
+    {
+      "id": "toc-cfl-004",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are context-free languages closed under reversal?",
+      "options": [
+        "Yes; reverse the right-hand side of every production in a CFG",
+        "No; reversal requires a second stack",
+        "Only if the language is finite",
+        "Only for regular CFLs"
+      ],
+      "answer": [
+        "Yes; reverse the right-hand side of every production in a CFG"
+      ],
+      "explanation": "Reversing each production’s symbol order yields a grammar for reversed terminal yields; structural induction on derivation trees establishes the result."
+    },
+    {
+      "id": "toc-cfl-005",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free and h is a homomorphism, what is true of h(L)?",
+      "options": [
+        "It is context-free",
+        "It is always regular",
+        "It is necessarily finite",
+        "It is context-free only when h is injective"
+      ],
+      "answer": [
+        "It is context-free"
+      ],
+      "explanation": "Replace each terminal in the grammar by its homomorphic image, using ε when a symbol is erased. The resulting grammar generates h(L)."
+    },
+    {
+      "id": "toc-cfl-006",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are context-free languages closed under intersection with regular languages?",
+      "options": [
+        "Yes",
+        "No; CFLs are not closed under any intersection",
+        "Only when the regular language is finite",
+        "Only when the CFL is deterministic"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "A PDA for the CFL can be paired with a DFA for the regular language. The product control tracks the DFA state while the PDA uses its stack."
+    },
+    {
+      "id": "toc-cfl-007",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about intersection of two context-free languages is correct?",
+      "options": [
+        "It need not be context-free",
+        "It is always context-free",
+        "It is always regular",
+        "It is empty unless one language is regular"
+      ],
+      "answer": [
+        "It need not be context-free"
+      ],
+      "explanation": "CFLs are not closed under intersection. Their intersection can enforce simultaneous unbounded count constraints that a single stack cannot handle."
+    },
+    {
+      "id": "toc-cfl-008",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which pair of context-free languages has a non-context-free intersection?",
+      "options": [
+        "{a^n b^n c^m} and {a^m b^n c^n}",
+        "{a*} and {b*}",
+        "{a^n b^n} and {c*}",
+        "{a,b}* and {a^n b^n}"
+      ],
+      "answer": [
+        "{a^n b^n c^m} and {a^m b^n c^n}"
+      ],
+      "explanation": "The first language compares a and b counts; the second compares b and c counts. Their intersection is {a^n b^n c^n}, which is not context-free."
+    },
+    {
+      "id": "toc-cfl-009",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does the pair {a^n b^n c^m} and {a^m b^n c^n} demonstrate non-closure under intersection?",
+      "options": [
+        "Their intersection requires all three block counts to be equal, yielding a non-CFL",
+        "Each input language is non-context-free",
+        "Their intersection is regular",
+        "The alphabets are disjoint"
+      ],
+      "answer": [
+        "Their intersection requires all three block counts to be equal, yielding a non-CFL"
+      ],
+      "explanation": "Membership in the first equates the a and b exponents; membership in the second equates b and c. Together they force n=m for all three blocks."
+    },
+    {
+      "id": "toc-cfl-010",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are context-free languages closed under complement?",
+      "options": [
+        "No",
+        "Yes, because CFG productions can be complemented",
+        "Only deterministic CFLs are closed under complement and therefore all CFLs are",
+        "Only finite CFLs"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "If CFLs were closed under complement, De Morgan’s law and union closure would make them closed under intersection, contradicting the known intersection counterexample."
+    },
+    {
+      "id": "toc-cfl-011",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are context-free languages closed under set difference?",
+      "options": [
+        "No, in general",
+        "Yes, because they are closed under complement",
+        "Only if both languages are finite",
+        "Only over unary alphabets"
+      ],
+      "answer": [
+        "No, in general"
+      ],
+      "explanation": "If CFLs were closed under difference, then L1∩L2=L1−(L1−L2) would also be context-free. This contradicts the known failure of closure under intersection."
+    },
+    {
+      "id": "toc-cfl-012",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is a context-free language that is not regular?",
+      "options": [
+        "{a^n b^n:n≥0}",
+        "The set of strings ending in a",
+        "a*b*",
+        "All finite strings over {a,b}"
+      ],
+      "answer": [
+        "{a^n b^n:n≥0}"
+      ],
+      "explanation": "A CFG S→aSb|ε generates it, and a PDA can match the counts with a stack. The regular pumping lemma shows it is not regular."
+    },
+    {
+      "id": "toc-cfl-013",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about context-free languages is true?",
+      "options": [
+        "Every regular language is context-free",
+        "Every context-free language is regular",
+        "Every CFL is finite",
+        "Every nonregular language is context-free"
+      ],
+      "answer": [
+        "Every regular language is context-free"
+      ],
+      "explanation": "A finite automaton can be simulated by a PDA that ignores its stack, and regular grammars are a special case of CFGs."
+    },
+    {
+      "id": "toc-cfl-014",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the pumping-lemma decomposition for a context-free language?",
+      "options": [
+        "z=uvwxy with |vwx|≤p, |vx|≥1, and uv^i wx^i y∈L for every i≥0",
+        "z=xyz with |xy|≤p and |y|≥1",
+        "z=uvwxy with v and x empty",
+        "Every decomposition of z must pump"
+      ],
+      "answer": [
+        "z=uvwxy with |vwx|≤p, |vx|≥1, and uv^i wx^i y∈L for every i≥0"
+      ],
+      "explanation": "The CFL pumping lemma identifies two possibly separated nonempty pieces v and x within a bounded window; both are repeated the same number of times."
+    },
+    {
+      "id": "toc-cfl-015",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the CFL pumping lemma, which parts are pumped?",
+      "options": [
+        "v and x simultaneously",
+        "Only v",
+        "The entire substring vwx as one block",
+        "u and y"
+      ],
+      "answer": [
+        "v and x simultaneously"
+      ],
+      "explanation": "The pumped string has form uv^i wx^i y. Both v and x are repeated with the same exponent i, while u,w,y remain fixed."
+    },
+    {
+      "id": "toc-cfl-016",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does |vx|≥1 guarantee in the CFL pumping lemma?",
+      "options": [
+        "At least one of v or x is nonempty",
+        "Both v and x are nonempty",
+        "The middle substring w is nonempty",
+        "The full string has length at least p"
+      ],
+      "answer": [
+        "At least one of v or x is nonempty"
+      ],
+      "explanation": "The sum of their lengths is positive, so pumping changes the string. One of the two pieces may still be empty."
+    },
+    {
+      "id": "toc-cfl-017",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the CFL pumping lemma, what does |vwx|≤p constrain?",
+      "options": [
+        "The two pumpable parts and the middle between them fit in a bounded window",
+        "The whole string has length at most p",
+        "The prefix u is empty",
+        "The suffix y is shorter than p"
+      ],
+      "answer": [
+        "The two pumpable parts and the middle between them fit in a bounded window"
+      ],
+      "explanation": "The contiguous substring vwx has bounded length. This limits how many adjacent symbol blocks the pumping region can span in standard proofs."
+    },
+    {
+      "id": "toc-cfl-018",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement correctly contrasts the regular and context-free pumping lemmas?",
+      "options": [
+        "The regular lemma pumps one segment; the CFL lemma pumps two segments in synchrony",
+        "The regular lemma pumps two segments; the CFL lemma pumps one",
+        "Both require every decomposition to pump",
+        "Only the CFL lemma has a length bound"
+      ],
+      "answer": [
+        "The regular lemma pumps one segment; the CFL lemma pumps two segments in synchrony"
+      ],
+      "explanation": "For regular languages the split is xyz and y is repeated. For CFLs the split is uvwxy and v and x are repeated together."
+    },
+    {
+      "id": "toc-cfl-019",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What quantifier pattern is guaranteed by the CFL pumping lemma for a CFL?",
+      "options": [
+        "For every sufficiently long z∈L, there exists a split uvwxy that pumps for all i≥0",
+        "There exists one z and every split pumps",
+        "Every split of every string pumps",
+        "For every split, some i keeps the string in L"
+      ],
+      "answer": [
+        "For every sufficiently long z∈L, there exists a split uvwxy that pumps for all i≥0"
+      ],
+      "explanation": "The lemma is universal over long strings, existential over the decomposition, and universal over the pumping exponent once the valid split is chosen."
+    },
+    {
+      "id": "toc-cfl-020",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "To prove a language is not context-free with the pumping lemma, what must be shown?",
+      "options": [
+        "For every proposed p, choose z∈L and show every legal split fails for some i",
+        "Find one split that fails",
+        "Show one short string cannot be split",
+        "Show the language is infinite"
+      ],
+      "answer": [
+        "For every proposed p, choose z∈L and show every legal split fails for some i"
+      ],
+      "explanation": "The lemma promises one successful split for each sufficiently long string. A contradiction must defeat every valid decomposition of a witness chosen after p."
+    },
+    {
+      "id": "toc-cfl-021",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which witness is standard for proving {a^n b^n c^n:n≥0} is not context-free?",
+      "options": [
+        "a^p b^p c^p",
+        "a^p b^(p+1)c^p",
+        "a^p b^p",
+        "c^p"
+      ],
+      "answer": [
+        "a^p b^p c^p"
+      ],
+      "explanation": "The witness belongs to the language and is long enough. The bounded pumping region cannot include symbols from all three length-p blocks, so pumping changes some counts but leaves another unchanged."
+    },
+    {
+      "id": "toc-cfl-022",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For z=a^p b^p c^p and a CFL pumping split with |vwx|≤p, how many of the three symbol blocks can vwx intersect?",
+      "options": [
+        "At most two adjacent blocks",
+        "All three blocks",
+        "Exactly three blocks",
+        "None"
+      ],
+      "answer": [
+        "At most two adjacent blocks"
+      ],
+      "explanation": "Each block has length p. A contiguous substring of length at most p cannot include at least one symbol from the first and third blocks while also crossing the full middle block."
+    },
+    {
+      "id": "toc-cfl-023",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the pumping-lemma proof for {a^n b^n c^n}, why is pumping down with i=0 useful?",
+      "options": [
+        "It deletes v and x, changing at least one block count while a third block remains unchanged",
+        "It changes all three counts equally",
+        "It turns the string into ε",
+        "It ensures v and x are both nonempty"
+      ],
+      "answer": [
+        "It deletes v and x, changing at least one block count while a third block remains unchanged"
+      ],
+      "explanation": "The condition |vx|≥1 means at least one symbol is removed. Since the bounded region misses at least one of the three blocks, the equal-count condition fails."
+    },
+    {
+      "id": "toc-cfl-024",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For z=a^p b^p c^p, why can vwx not contain both an a and a c when |vwx|≤p?",
+      "options": [
+        "The entire b-block of length p lies between them, making the span longer than p",
+        "The alphabet has only three symbols",
+        "The pumping lemma forbids endpoints in different blocks",
+        "The string length is exactly p"
+      ],
+      "answer": [
+        "The entire b-block of length p lies between them, making the span longer than p"
+      ],
+      "explanation": "Any contiguous substring touching both the a-block and c-block must include all p intervening b symbols plus at least one endpoint symbol, exceeding the allowed length p."
+    },
+    {
+      "id": "toc-cfl-025",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about v and x in the CFL pumping lemma is correct?",
+      "options": [
+        "They may be separated by w, but both are pumped with the same exponent",
+        "They must be adjacent",
+        "They must have equal lengths",
+        "Exactly one of them must be nonempty"
+      ],
+      "answer": [
+        "They may be separated by w, but both are pumped with the same exponent"
+      ],
+      "explanation": "The decomposition is u v w x y. The bounded substring vwx contains both pieces, which need not touch; the same i is used for v and x."
+    },
+    {
+      "id": "toc-cfl-026",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which three factors remain when both pumped factors are removed from z=uvwxy?",
+      "options": [
+        "uwy",
+        "uvwy",
+        "uvwxxy",
+        "vwx"
+      ],
+      "answer": [
+        "uwy"
+      ],
+      "explanation": "Both v and x are removed when their repetition count is zero, leaving u, w, and y in their original order."
+    },
+    {
+      "id": "toc-cfl-027",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does pumping with i=2 produce from z=uvwxy?",
+      "options": [
+        "uvv w xx y",
+        "uvwx y",
+        "uwy",
+        "u v^2 w x y"
+      ],
+      "answer": [
+        "u v^2 w x y"
+      ],
+      "explanation": "The pieces v and x each appear twice, with w between them unchanged: u·vv·w·xx·y."
+    },
+    {
+      "id": "toc-cfl-028",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must a CFL nonmembership proof account for splits where v=ε or x=ε?",
+      "options": [
+        "The lemma requires only |vx|≥1, so either individual piece may be empty",
+        "The lemma requires both to be empty",
+        "Such splits are not legal",
+        "They always pump successfully"
+      ],
+      "answer": [
+        "The lemma requires only |vx|≥1, so either individual piece may be empty"
+      ],
+      "explanation": "The total pumped length is positive, but the condition does not require each of v and x to be nonempty. A proof must cover all legal cases."
+    },
+    {
+      "id": "toc-cfl-029",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is the correct quantifier order when disproving the CFL pumping lemma?",
+      "options": [
+        "For every p choose z; for every legal split choose some i that leaves L",
+        "Choose a split first, then choose p",
+        "Find one z and one failed split",
+        "For every i choose a new language"
+      ],
+      "answer": [
+        "For every p choose z; for every legal split choose some i that leaves L"
+      ],
+      "explanation": "The negation of the lemma’s guarantee requires defeating every possible pumping length and every permitted decomposition of the selected witness."
+    },
+    {
+      "id": "toc-cfl-030",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a regular language, does the CFL pumping lemma also hold?",
+      "options": [
+        "Yes; regular languages are context-free, so they satisfy the CFL pumping lemma",
+        "No; it applies only to nonregular CFLs",
+        "Only if the DFA has one state",
+        "Only for finite languages"
+      ],
+      "answer": [
+        "Yes; regular languages are context-free, so they satisfy the CFL pumping lemma"
+      ],
+      "explanation": "Every regular language is context-free. Therefore it satisfies the pumping lemma for CFLs as well as the stronger regular-language pumping lemma."
+    },
+    {
+      "id": "toc-cfl-031",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language satisfies the CFL pumping condition for some p, what can be concluded?",
+      "options": [
+        "Not necessarily that it is context-free",
+        "It must be regular",
+        "It must be finite",
+        "It is decidable only by a PDA with two stacks"
+      ],
+      "answer": [
+        "Not necessarily that it is context-free"
+      ],
+      "explanation": "The pumping lemma is necessary but not sufficient. Satisfying the stated condition alone does not establish that a CFG or PDA exists."
+    },
+    {
+      "id": "toc-cfl-032",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can the CFL pumping lemma prove that a language is context-free?",
+      "options": [
+        "No; construct a CFG or PDA, or use closure constructions",
+        "Yes, if one decomposition pumps",
+        "Yes, if the language is infinite",
+        "Only when p=1"
+      ],
+      "answer": [
+        "No; construct a CFG or PDA, or use closure constructions"
+      ],
+      "explanation": "A pumping property is only a necessary condition. An explicit grammar, PDA, or valid closure argument establishes context-freeness."
+    },
+    {
+      "id": "toc-cfl-033",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is context-free but not regular and can be pumped by the CFL lemma?",
+      "options": [
+        "{a^n b^n:n≥0}",
+        "The set of all palindromes is regular",
+        "Strings ending in b",
+        "a*b*"
+      ],
+      "answer": [
+        "{a^n b^n:n≥0}"
+      ],
+      "explanation": "The grammar S→aSb|ε proves context-freeness. The language is nonregular, but the stronger stack-aware CFL pumping lemma applies to it."
+    },
+    {
+      "id": "toc-cfl-034",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A proposed witness z for a CFL pumping proof is not in L. Why is this invalid?",
+      "options": [
+        "The lemma only constrains sufficiently long strings that belong to L",
+        "The witness must be shorter than p",
+        "Nonmembers are always pumpable",
+        "The split must be unique"
+      ],
+      "answer": [
+        "The lemma only constrains sufficiently long strings that belong to L"
+      ],
+      "explanation": "To contradict the lemma, the chosen string must satisfy z∈L and |z|≥p. An outside string is not covered by its guarantee."
+    },
+    {
+      "id": "toc-cfl-035",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the CFL pumping lemma, what must be true of the chosen witness length?",
+      "options": [
+        "|z|≥p",
+        "|z|≤p",
+        "|z|=p−1",
+        "It must be even"
+      ],
+      "answer": [
+        "|z|≥p"
+      ],
+      "explanation": "The lemma applies only to strings at least as long as its pumping length. Shorter strings impose no pumping requirement."
+    },
+    {
+      "id": "toc-cfl-036",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a pumping split for z has v=a and x=b. What is the pumped string for i=3?",
+      "options": [
+        "u aa w bbb y",
+        "u a w b y",
+        "u www y",
+        "u aabbb w y"
+      ],
+      "answer": [
+        "u aa w bbb y"
+      ],
+      "explanation": "The exponent repeats v and x three times, yielding u·aaa·w·bbb·y. The original one copy of each is already included in the exponent."
+    },
+    {
+      "id": "toc-cfl-037",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition in the CFL pumping lemma prevents both v and x from being empty?",
+      "options": [
+        "|vx|≥1",
+        "|vwx|≤p",
+        "|z|≥p",
+        "i≥0"
+      ],
+      "answer": [
+        "|vx|≥1"
+      ],
+      "explanation": "The combined length of v and x must be positive. This ensures that changing the exponent can change the string."
+    },
+    {
+      "id": "toc-cfl-038",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition bounds the region from which the two pumped pieces are selected?",
+      "options": [
+        "|vwx|≤p",
+        "|vx|=p",
+        "|uv|≤p",
+        "|y|≤p"
+      ],
+      "answer": [
+        "|vwx|≤p"
+      ],
+      "explanation": "The substring containing v, the intervening w, and x has length at most p. The prefix u and suffix y are outside this bounded window."
+    },
+    {
+      "id": "toc-cfl-039",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a CFL pumping proof, why is it not enough to choose an arbitrary decomposition of z?",
+      "options": [
+        "The lemma promises the existence of some valid decomposition, so every legal one must be shown to fail",
+        "Decompositions are not allowed",
+        "The split always has v=x",
+        "The language must be finite"
+      ],
+      "answer": [
+        "The lemma promises the existence of some valid decomposition, so every legal one must be shown to fail"
+      ],
+      "explanation": "A regularity contradiction must refute the existential split guaranteed for a CFL. A single failed split does not rule out another split that pumps successfully."
+    },
+    {
+      "id": "toc-cfl-040",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which closure property is shared by regular and context-free languages?",
+      "options": [
+        "Closure under union",
+        "Closure under arbitrary intersection",
+        "Closure under complement",
+        "Closure under difference"
+      ],
+      "answer": [
+        "Closure under union"
+      ],
+      "explanation": "Both classes are closed under union. CFLs fail closure under arbitrary intersection, complement, and difference, while regular languages have all three closures."
+    },
+    {
+      "id": "toc-cfl-041",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free and R is regular, which statement is guaranteed?",
+      "options": [
+        "L∩R is context-free",
+        "L∩R is regular",
+        "L−R is always non-context-free",
+        "L∪R is not context-free"
+      ],
+      "answer": [
+        "L∩R is context-free"
+      ],
+      "explanation": "CFLs are closed under intersection with regular languages. A product construction with a DFA can be incorporated into a PDA or CFG."
+    },
+    {
+      "id": "toc-cfl-042",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does intersecting a CFL with a regular language preserve context-freeness?",
+      "options": [
+        "A PDA can track the DFA state in its finite control while using its stack",
+        "The regular language supplies an additional stack",
+        "Every CFL is regular",
+        "Intersection is always closed for CFLs"
+      ],
+      "answer": [
+        "A PDA can track the DFA state in its finite control while using its stack"
+      ],
+      "explanation": "The PDA simulates its original stack behavior and updates a finite DFA state on each input symbol, accepting only when both conditions hold."
+    },
+    {
+      "id": "toc-cfl-043",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free, is Σ*−L necessarily context-free?",
+      "options": [
+        "No; CFLs are not closed under complement",
+        "Yes, by the pumping lemma",
+        "Only if L is deterministic",
+        "No, because Σ* is not regular"
+      ],
+      "answer": [
+        "No; CFLs are not closed under complement"
+      ],
+      "explanation": "General context-free languages are not closed under complement. If they were, closure under intersection would follow by De Morgan’s law, contradicting known counterexamples."
+    },
+    {
+      "id": "toc-cfl-044",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free and R regular, is L−R context-free?",
+      "options": [
+        "Yes, because L−R=L∩complement(R)",
+        "No, difference is never context-free",
+        "Only if L is regular",
+        "Only if R is finite"
+      ],
+      "answer": [
+        "Yes, because L−R=L∩complement(R)"
+      ],
+      "explanation": "Regular languages are closed under complement, and CFLs are closed under intersection with a regular language. Their intersection is therefore context-free."
+    },
+    {
+      "id": "toc-cfl-045",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If R is regular and L is context-free, is R−L guaranteed context-free?",
+      "options": [
+        "No; this would require complementing a CFL in general",
+        "Yes, both classes are closed under difference",
+        "Yes, because R is finite",
+        "No, unless L is empty"
+      ],
+      "answer": [
+        "No; this would require complementing a CFL in general"
+      ],
+      "explanation": "R−L=R∩complement(L). The complement of an arbitrary CFL need not be context-free, so the regular-intersection closure theorem does not guarantee this result."
+    },
+    {
+      "id": "toc-cfl-046",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which operation on CFLs is guaranteed to preserve context-freeness?",
+      "options": [
+        "Concatenation",
+        "Arbitrary intersection",
+        "Complement",
+        "Set difference"
+      ],
+      "answer": [
+        "Concatenation"
+      ],
+      "explanation": "CFLs are closed under concatenation, as a grammar can choose a derivation from each language in sequence. The other listed operations fail in general."
+    },
+    {
+      "id": "toc-cfl-047",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are CFLs closed under reversal?",
+      "options": [
+        "Yes",
+        "No; reversal requires a two-stack PDA",
+        "Only regular CFLs",
+        "Only finite CFLs"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Reverse each production derivation structure (or reverse a PDA computation suitably) to obtain a CFG for the reversed language. CFLs are closed under reversal."
+    },
+    {
+      "id": "toc-cfl-048",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free over Σ, what is the status of L∩{a^i b^j:i,j≥0}?",
+      "options": [
+        "Context-free, since the second language is regular",
+        "Always regular",
+        "Not context-free",
+        "Undecidable"
+      ],
+      "answer": [
+        "Context-free, since the second language is regular"
+      ],
+      "explanation": "The constraint a* b* defines a regular language. Intersecting any CFL with a regular language preserves context-freeness."
+    },
+    {
+      "id": "toc-cfl-049",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language is shown not context-free using a closure argument. What must be true of the operations used?",
+      "options": [
+        "The assumed CFL status must imply a known non-CFL after valid CFL-preserving operations",
+        "Any operation on languages is acceptable",
+        "The resulting language must be regular",
+        "No witness string is needed"
+      ],
+      "answer": [
+        "The assumed CFL status must imply a known non-CFL after valid CFL-preserving operations"
+      ],
+      "explanation": "A contradiction proof must use closure properties that actually hold for CFLs. Starting from a hypothetical CFL and applying such operations should yield a language already proved non-CFL."
+    },
+    {
+      "id": "toc-cfl-050",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can the CFL pumping lemma not establish that a language is context-free?",
+      "options": [
+        "Its pumping condition is necessary but not sufficient",
+        "CFLs do not have pumping lengths",
+        "The lemma applies only to regular languages",
+        "It proves only finiteness"
+      ],
+      "answer": [
+        "Its pumping condition is necessary but not sufficient"
+      ],
+      "explanation": "Every CFL satisfies the lemma, but some non-CFLs can satisfy a pumping-style condition. The lemma is chiefly useful for disproving context-freeness."
+    },
+    {
+      "id": "toc-cfl-051",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A candidate string for the CFL pumping lemma has length less than p. What does the lemma guarantee for it?",
+      "options": [
+        "Nothing; the guarantee starts at length at least p",
+        "A valid split always exists",
+        "It must be pumpable for every i",
+        "It must be outside the language"
+      ],
+      "answer": [
+        "Nothing; the guarantee starts at length at least p"
+      ],
+      "explanation": "The CFL pumping lemma quantifies only over strings z in L with |z|≥p. Shorter strings are not constrained by the statement."
+    },
+    {
+      "id": "toc-cfl-052",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For z=uvwxy, what is the string after pumping with exponent i=0?",
+      "options": [
+        "uwy",
+        "uvwx y",
+        "uvvwxxy",
+        "ε"
+      ],
+      "answer": [
+        "uwy"
+      ],
+      "explanation": "The factors v and x occur zero times, while u, w, and y remain. Concatenation yields uwy."
+    },
+    {
+      "id": "toc-cfl-053",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is the pumped form written when each of v and x is duplicated once in z=uvwxy?",
+      "options": [
+        "uvvwxxy",
+        "uwy",
+        "uvwx y",
+        "uvvvwxxxy"
+      ],
+      "answer": [
+        "uvvwxxy"
+      ],
+      "explanation": "Each of v and x appears twice, with the fixed middle w retained once, giving u·vv·w·xx·y."
+    },
+    {
+      "id": "toc-cfl-054",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are v and x separated by w in the CFL pumping decomposition?",
+      "options": [
+        "The grammar derivation can repeat two linked regions around a fixed middle substring",
+        "Every CFL has two stacks",
+        "It ensures v and x have equal lengths",
+        "It makes the whole string regular"
+      ],
+      "answer": [
+        "The grammar derivation can repeat two linked regions around a fixed middle substring"
+      ],
+      "explanation": "The two pumped pieces arise from repeated nonterminal structure in a parse tree, with w lying between them. They need not have equal lengths or be adjacent."
+    },
+    {
+      "id": "toc-cfl-055",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is guaranteed about the pumping pieces v and x individually?",
+      "options": [
+        "Either may be empty, but they cannot both be empty",
+        "Both must be nonempty",
+        "They have equal length",
+        "They contain different terminals"
+      ],
+      "answer": [
+        "Either may be empty, but they cannot both be empty"
+      ],
+      "explanation": "The lemma requires |vx|≥1, so at least one pumped part contributes a symbol. It does not require each part to be nonempty."
+    },
+    {
+      "id": "toc-cfl-056",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a pumping proof for {a^n b^n}, why is the region bound useful for z=a^p b^p?",
+      "options": [
+        "It can prevent the window from reaching both symbol blocks when p is chosen suitably",
+        "It guarantees v and x have equal counts",
+        "It forces the string to become regular",
+        "It means |z|≤p"
+      ],
+      "answer": [
+        "It can prevent the window from reaching both symbol blocks when p is chosen suitably"
+      ],
+      "explanation": "The a-block and b-block each have length p. A substring of length at most p cannot include symbols from both blocks with a nonempty span crossing the entire boundary in a way that pumps balanced counts; the case split exposes imbalance or order violation."
+    },
+    {
+      "id": "toc-cfl-057",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the usual contradiction goal when pumping a^p b^p in a CFL proof?",
+      "options": [
+        "Find an exponent such as 0 or 2 that changes one side’s count or breaks the block order",
+        "Make the string shorter than p only",
+        "Show every split gives a regular language",
+        "Prove the grammar ambiguous"
+      ],
+      "answer": [
+        "Find an exponent such as 0 or 2 that changes one side’s count or breaks the block order"
+      ],
+      "explanation": "A valid decomposition cannot preserve equal numbers of a and b for every exponent unless the pumped portions contribute appropriately. The pumping argument selects an exponent that leaves the language."
+    },
+    {
+      "id": "toc-cfl-058",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A proposed CFL pumping proof picks p before choosing a witness. What is the required relation?",
+      "options": [
+        "Choose z∈L with |z|≥p after fixing the lemma’s pumping length",
+        "Choose z∉L of length p−1",
+        "Set p=|z| for every split",
+        "The witness must be empty"
+      ],
+      "answer": [
+        "Choose z∈L with |z|≥p after fixing the lemma’s pumping length"
+      ],
+      "explanation": "The adversarial quantifier order fixes a pumping length first. The prover then chooses a sufficiently long member and must handle every decomposition promised by the lemma."
+    },
+    {
+      "id": "toc-cfl-059",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the language {a^n b^n c^n}, why does pumping a substring confined to the b-block cause trouble?",
+      "options": [
+        "It changes the b-count without changing the equal a- and c-counts",
+        "It changes all three counts equally",
+        "It reverses the block order",
+        "It leaves the string length unchanged"
+      ],
+      "answer": [
+        "It changes the b-count without changing the equal a- and c-counts"
+      ],
+      "explanation": "The defining condition requires all three block lengths to match. If pumped material changes only the middle block, pumping down or up breaks that equality."
+    },
+    {
+      "id": "toc-cfl-060",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the CFL pumping lemma, is the fixed middle factor w pumped?",
+      "options": [
+        "No; w remains exactly once for every exponent",
+        "Yes, w is repeated i times",
+        "Only when v is empty",
+        "Only for i=0"
+      ],
+      "answer": [
+        "No; w remains exactly once for every exponent"
+      ],
+      "explanation": "The pumping expression is u v^i w x^i y. Only v and x vary with i; w is fixed."
+    },
+    {
+      "id": "toc-cfl-061",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a CFL pumping split has v=ε and x≠ε, what changes when i varies?",
+      "options": [
+        "Only the number of copies of x changes",
+        "Nothing changes",
+        "Only u and y change",
+        "The fixed w is removed"
+      ],
+      "answer": [
+        "Only the number of copies of x changes"
+      ],
+      "explanation": "The empty v contributes no symbols at any exponent. The nonempty x is repeated i times while u, w, and y remain fixed."
+    },
+    {
+      "id": "toc-cfl-062",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the CFL pumping lemma say about the number of parse-tree levels for sufficiently long strings?",
+      "options": [
+        "Some root-to-leaf path repeats a variable in a sufficiently large parse tree",
+        "Every variable occurs exactly twice",
+        "The grammar has no ambiguity",
+        "The string has equal symbol counts"
+      ],
+      "answer": [
+        "Some root-to-leaf path repeats a variable in a sufficiently large parse tree"
+      ],
+      "explanation": "With finitely many variables, a sufficiently tall parse tree repeats a nonterminal along a path. The repeated derivation segment yields two pumpable substrings."
+    },
+    {
+      "id": "toc-cfl-063",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language is regular, does it satisfy the CFL pumping lemma?",
+      "options": [
+        "Yes; regular languages are context-free",
+        "No; it satisfies only the regular pumping lemma",
+        "Only finite regular languages do",
+        "Only unary regular languages do"
+      ],
+      "answer": [
+        "Yes; regular languages are context-free"
+      ],
+      "explanation": "Every regular language is context-free, so it satisfies the CFL pumping lemma as well as the stronger regular pumping property."
+    },
+    {
+      "id": "toc-cfl-064",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which closure fact can turn a hypothetical CFL into a contradiction involving a known non-CFL?",
+      "options": [
+        "Intersect with a regular language to isolate the non-CFL structure",
+        "Complement the CFL without conditions",
+        "Intersect with any CFL",
+        "Apply arbitrary set difference"
+      ],
+      "answer": [
+        "Intersect with a regular language to isolate the non-CFL structure"
+      ],
+      "explanation": "CFLs are closed under intersection with regular languages. This often filters strings to a useful form while preserving the assumed CFL status."
+    },
+    {
+      "id": "toc-cfl-065",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose L is context-free. What is the status of h(L) for a homomorphism h?",
+      "options": [
+        "Context-free",
+        "Always regular",
+        "Not context-free unless h is injective",
+        "Undecidable"
+      ],
+      "answer": [
+        "Context-free"
+      ],
+      "explanation": "CFLs are closed under homomorphism: replace each terminal in grammar productions by its image and concatenate the resulting strings."
+    },
+    {
+      "id": "toc-cfl-066",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose L is context-free. What is the status of h⁻¹(L) for a homomorphism h?",
+      "options": [
+        "Context-free",
+        "Always finite",
+        "Not context-free",
+        "Regular only"
+      ],
+      "answer": [
+        "Context-free"
+      ],
+      "explanation": "CFLs are closed under inverse homomorphism. A PDA can simulate the image of each input symbol, or a grammar construction can account for the mapping."
+    },
+    {
+      "id": "toc-cfl-067",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are CFLs closed under arbitrary substitution by CFLs?",
+      "options": [
+        "Yes",
+        "No; only regular substitutions",
+        "Only deterministic CFLs",
+        "Only finite substitutions"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "The class of context-free languages is closed under substitution by context-free languages. A grammar can replace terminals with nonterminals generating the substituted languages."
+    },
+    {
+      "id": "toc-cfl-068",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is a CFL and R is regular, what can be said about L∪R?",
+      "options": [
+        "It is context-free",
+        "It need not be context-free",
+        "It is always regular",
+        "It is finite"
+      ],
+      "answer": [
+        "It is context-free"
+      ],
+      "explanation": "Every regular language is context-free, and CFLs are closed under union. Thus their union is context-free, though not necessarily regular."
+    },
+    {
+      "id": "toc-cfl-069",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are deterministic context-free languages closed under complement?",
+      "options": [
+        "Yes, under the standard complete-machine formulation",
+        "No, exactly like all CFLs",
+        "Only if they are regular",
+        "They are not a subset of CFLs"
+      ],
+      "answer": [
+        "Yes, under the standard complete-machine formulation"
+      ],
+      "explanation": "Deterministic CFLs have stronger closure properties than general CFLs; a DPDA can be arranged to halt and swap accepting and rejecting outcomes. General CFLs are not closed under complement."
+    },
+    {
+      "id": "toc-cfl-070",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must a pumping-lemma disproof consider every valid split rather than one selected split?",
+      "options": [
+        "The lemma asserts that at least one split pumps for every exponent",
+        "The split is selected by the prover",
+        "Every split is identical",
+        "The witness may be outside L"
+      ],
+      "answer": [
+        "The lemma asserts that at least one split pumps for every exponent"
+      ],
+      "explanation": "To refute the lemma, show that no decomposition meeting the structural constraints succeeds. Demonstrating failure of a single split does not defeat the existential guarantee."
+    },
+    {
+      "id": "toc-cfl-071",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a contradiction proof, who effectively chooses the decomposition in the pumping lemma?",
+      "options": [
+        "The lemma’s existential guarantee; the proof must handle any valid choice",
+        "The prover may choose the easiest one only",
+        "The alphabet chooses it",
+        "A DFA chooses it"
+      ],
+      "answer": [
+        "The lemma’s existential guarantee; the proof must handle any valid choice"
+      ],
+      "explanation": "After the pumping length and witness are fixed, the lemma promises some valid split. A non-CFL proof must show all splits fail, often by classifying their possible locations."
+    },
+    {
+      "id": "toc-cfl-072",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition in the CFL pumping lemma constrains only the local window?",
+      "options": [
+        "|vwx|≤p",
+        "|uv|≤p",
+        "|u|≤p",
+        "|xy|≥p"
+      ],
+      "answer": [
+        "|vwx|≤p"
+      ],
+      "explanation": "The bounded substring consists of v, the fixed intervening w, and x. The prefix u and suffix y are not included in this length bound."
+    },
+    {
+      "id": "toc-cfl-073",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The regular pumping lemma uses a decomposition xyz, while the CFL lemma uses uvwxy. What key structural difference is captured?",
+      "options": [
+        "The CFL lemma pumps two possibly separated substrings",
+        "The CFL lemma pumps only the prefix",
+        "Regular languages require a stack",
+        "Both pump exactly one symbol"
+      ],
+      "answer": [
+        "The CFL lemma pumps two possibly separated substrings"
+      ],
+      "explanation": "The repeated variable in a parse tree yields v and x on either side of a fixed w. For regular languages, a repeated automaton state gives one contiguous loop y."
+    },
+    {
+      "id": "toc-cfl-074",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a CFL pumping decomposition, which factors remain unchanged under every exponent?",
+      "options": [
+        "u, w, and y",
+        "v and x",
+        "Only w",
+        "Only u and y"
+      ],
+      "answer": [
+        "u, w, and y"
+      ],
+      "explanation": "The pumped strings have form u v^i w x^i y. The outer context u,y and middle piece w stay fixed while v and x are repeated together."
+    },
+    {
+      "id": "toc-cfl-075",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language fails the CFL pumping lemma for one pumping length p. What conclusion is justified?",
+      "options": [
+        "It is not context-free",
+        "It is context-free",
+        "It is regular",
+        "It is undecidable"
+      ],
+      "answer": [
+        "It is not context-free"
+      ],
+      "explanation": "Every CFL must satisfy the lemma for some pumping length. If the proof correctly shows failure for the length guaranteed by the assumed CFL, the assumption is contradicted."
+    },
+    {
+      "id": "toc-cfl-076",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is choosing a convenient pumping length in a non-CFL proof delicate?",
+      "options": [
+        "A CFL assumption supplies some p, so the witness argument must work for arbitrary sufficiently large p",
+        "The pumping length must equal alphabet size",
+        "The prover chooses p after seeing the split",
+        "There is one universal p for all languages"
+      ],
+      "answer": [
+        "A CFL assumption supplies some p, so the witness argument must work for arbitrary sufficiently large p"
+      ],
+      "explanation": "The proof assumes a language is CFL and lets its pumping length be p. It may choose a witness depending on p, but it cannot assume a specific numerical p in advance."
+    },
+    {
+      "id": "toc-cfl-077",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If z=a^p b^p c^p and vwx lies entirely in the a-block, what does pumping i=0 do?",
+      "options": [
+        "Reduces the number of a symbols while b and c counts stay p",
+        "Reduces all block counts equally",
+        "Moves a symbols after c symbols",
+        "Leaves z unchanged"
+      ],
+      "answer": [
+        "Reduces the number of a symbols while b and c counts stay p"
+      ],
+      "explanation": "Only v and x are removed, and both lie among the a symbols. The other blocks remain untouched, so the three counts cease to be equal."
+    },
+    {
+      "id": "toc-cfl-078",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If vwx crosses the a/b boundary in a^p b^p c^p, which unwanted form may pumping create?",
+      "options": [
+        "A symbol-order violation or unequal block counts",
+        "A string with all counts still necessarily equal",
+        "A string in a regular language only",
+        "An empty alphabet"
+      ],
+      "answer": [
+        "A symbol-order violation or unequal block counts"
+      ],
+      "explanation": "Pumped pieces crossing the boundary can alter adjacent block lengths unevenly or create repeated a/b material in an order inconsistent with the required single blocks."
+    },
+    {
+      "id": "toc-cfl-079",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does the language {a^n b^n c^n} serve as a standard non-CFL example?",
+      "options": [
+        "A single stack cannot enforce equality among all three separated counts",
+        "It is finite",
+        "It has no pumping length because it is regular",
+        "It is accepted by every PDA"
+      ],
+      "answer": [
+        "A single stack cannot enforce equality among all three separated counts"
+      ],
+      "explanation": "A PDA can match one pair of counts using its stack, but after the stack is consumed it cannot retain enough information to check a third independent block."
+    },
+    {
+      "id": "toc-cfl-080",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the set {a^i b^j c^k : i=j or j=k} context-free?",
+      "options": [
+        "Yes; it is the union of two CFLs",
+        "No; it requires three equal counts",
+        "It is regular",
+        "It is finite"
+      ],
+      "answer": [
+        "Yes; it is the union of two CFLs"
+      ],
+      "explanation": "The sublanguage i=j with arbitrary c suffix is context-free, and arbitrary a prefix followed by j=k is context-free. CFLs are closed under union."
+    },
+    {
+      "id": "toc-cfl-081",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the intersection of {a^i b^i c^j} and {a^i b^j c^j} when exponents range over nonnegative integers?",
+      "options": [
+        "{a^n b^n c^n:n≥0}",
+        "{a* b* c*}",
+        "{a^n b^n:n≥0}",
+        "∅"
+      ],
+      "answer": [
+        "{a^n b^n c^n:n≥0}"
+      ],
+      "explanation": "The first language enforces equal a and b counts; the second enforces equal b and c counts. Both constraints together require all three exponents equal."
+    },
+    {
+      "id": "toc-cfl-082",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does the previous intersection witness failure of CFL intersection closure?",
+      "options": [
+        "Both component languages are CFLs but their intersection is a known non-CFL",
+        "One component is not context-free",
+        "The intersection is regular",
+        "CFLs are closed under union"
+      ],
+      "answer": [
+        "Both component languages are CFLs but their intersection is a known non-CFL"
+      ],
+      "explanation": "If CFLs were closed under intersection, the intersection would be context-free. Since {a^n b^n c^n} is not, this pair disproves the closure claim."
+    },
+    {
+      "id": "toc-cfl-083",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are {a^n b^n c^m} and {a^m b^n c^n} context-free?",
+      "options": [
+        "Each language equates two adjacent blocks and leaves the third unconstrained",
+        "They are finite unions of regular languages",
+        "They require all three counts equal",
+        "They are regular"
+      ],
+      "answer": [
+        "Each language equates two adjacent blocks and leaves the third unconstrained"
+      ],
+      "explanation": "A PDA can push while reading the first constrained block and pop against the matching second block; the independent third block is then read freely."
+    },
+    {
+      "id": "toc-cfl-084",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is {ww : w∈{0,1}*} context-free?",
+      "options": [
+        "No",
+        "Yes, by concatenation closure",
+        "Yes, every duplication language is regular",
+        "Only for |w|≤1"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "The language of exact duplicated strings over a binary alphabet is not context-free. A one-stack PDA cannot in general compare an arbitrary first half with the second half in the same order."
+    },
+    {
+      "id": "toc-cfl-085",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the palindrome language over a finite alphabet context-free?",
+      "options": [
+        "Yes; a PDA can guess the midpoint and compare mirrored symbols",
+        "No; palindromes are not decidable",
+        "It is regular for every alphabet",
+        "Only even-length palindromes are CFL"
+      ],
+      "answer": [
+        "Yes; a PDA can guess the midpoint and compare mirrored symbols"
+      ],
+      "explanation": "A nondeterministic PDA pushes the first half, guesses the midpoint, then pops and checks matching symbols. This gives a CFG and a PDA for palindromes."
+    },
+    {
+      "id": "toc-cfl-086",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the language of even-length palindromes over {0,1} context-free?",
+      "options": [
+        "Yes; a PDA can nondeterministically select the midpoint and match the halves",
+        "No; even length cannot be counted by a PDA",
+        "It is not decidable",
+        "It is regular"
+      ],
+      "answer": [
+        "Yes; a PDA can nondeterministically select the midpoint and match the halves"
+      ],
+      "explanation": "The PDA pushes the first half, guesses the boundary between the halves, then matches each remaining symbol while popping. Evenness is implicit in paired matching."
+    },
+    {
+      "id": "toc-cfl-087",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is {a^n b^n:n≥0} regular?",
+      "options": [
+        "No, though it is context-free",
+        "Yes, because it is context-free",
+        "No, and it is not context-free",
+        "It is undecidable"
+      ],
+      "answer": [
+        "No, though it is context-free"
+      ],
+      "explanation": "A PDA or grammar can match equal block lengths, so it is context-free. A finite automaton cannot remember an unbounded count of a symbols to compare with b symbols."
+    },
+    {
+      "id": "toc-cfl-088",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is a familiar example that is context-free but not regular?",
+      "options": [
+        "{a^n b^n:n≥0}",
+        "{a,b}*",
+        "{a^n:n≥0}",
+        "∅"
+      ],
+      "answer": [
+        "{a^n b^n:n≥0}"
+      ],
+      "explanation": "A CFG such as S→aSb|ε generates equal a and b counts, while the regular pumping lemma shows no finite automaton can recognize it."
+    },
+    {
+      "id": "toc-cfl-089",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does closure under inverse homomorphism mean for CFL L?",
+      "options": [
+        "For any homomorphism h, {x:h(x)∈L} is context-free",
+        "Every inverse image is regular",
+        "Only injective maps are allowed",
+        "The language complement is context-free"
+      ],
+      "answer": [
+        "For any homomorphism h, {x:h(x)∈L} is context-free"
+      ],
+      "explanation": "Inverse homomorphism takes strings whose mapped image lies in L. CFLs remain context-free under this operation, independent of injectivity."
+    },
+    {
+      "id": "toc-cfl-090",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a CFL is intersected with a finite language, what is the result?",
+      "options": [
+        "Finite and context-free",
+        "Always infinite",
+        "Not context-free",
+        "Undecidable"
+      ],
+      "answer": [
+        "Finite and context-free"
+      ],
+      "explanation": "A finite language is regular. Intersection with a regular language preserves CFL status, and the result is a subset of a finite set, hence finite."
+    },
+    {
+      "id": "toc-cfl-091",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are CFLs, which expression is guaranteed to be a CFL?",
+      "options": [
+        "L1∪L2",
+        "L1∩L2",
+        "complement(L1)",
+        "L1−L2"
+      ],
+      "answer": [
+        "L1∪L2"
+      ],
+      "explanation": "The union construction adds a fresh start variable choosing between grammars for L1 and L2. The other listed operations fail in general for CFLs."
+    },
+    {
+      "id": "toc-cfl-092",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are CFLs closed under Kleene star?",
+      "options": [
+        "Yes",
+        "No; only regular languages are",
+        "Only deterministic CFLs",
+        "Only if ε is excluded"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "A new start variable can generate zero repetitions or concatenate one word from the original CFL with another star word. This gives a CFG for L*."
+    },
+    {
+      "id": "toc-cfl-093",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does the CFL pumping lemma require |vx|≥1 rather than |v|+|x|=p?",
+      "options": [
+        "At least one symbol must change under pumping, but the amount can be smaller than p",
+        "The pumped pieces have fixed length p",
+        "The lemma pumps only the whole string",
+        "The bound applies to u and y"
+      ],
+      "answer": [
+        "At least one symbol must change under pumping, but the amount can be smaller than p"
+      ],
+      "explanation": "Positive total pumped length prevents a vacuous decomposition where every exponent gives the same string. No requirement says the pumped pieces have length p."
+    },
+    {
+      "id": "toc-cfl-094",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a language known to be regular, which pumping guarantee is stronger?",
+      "options": [
+        "The regular pumping lemma’s single contiguous loop decomposition",
+        "The CFL pumping lemma’s two-piece decomposition",
+        "Neither applies",
+        "The CFL lemma requires equal block counts"
+      ],
+      "answer": [
+        "The regular pumping lemma’s single contiguous loop decomposition"
+      ],
+      "explanation": "The regular lemma gives z=xyz with nonempty y and |xy| bounded, pumping y. Regular languages also satisfy the CFL lemma, whose form is less restrictive."
+    },
+    {
+      "id": "toc-cfl-095",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A CFL pumping argument yields a pumped string that is not in L for every possible valid split. What follows?",
+      "options": [
+        "L is not context-free",
+        "L is context-free",
+        "L is regular",
+        "The pumping length was invalid"
+      ],
+      "answer": [
+        "L is not context-free"
+      ],
+      "explanation": "This contradicts the existential decomposition guaranteed for every sufficiently long member of a CFL. The crucial universal coverage of all valid splits makes the proof sound."
+    },
+    {
+      "id": "toc-cfl-096",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the language {a^n b^n c^n} not regular as well as not context-free?",
+      "options": [
+        "Every regular language is context-free, so non-context-freeness already excludes regularity",
+        "Regular languages are not CFLs",
+        "It is finite",
+        "Its alphabet has three symbols"
+      ],
+      "answer": [
+        "Every regular language is context-free, so non-context-freeness already excludes regularity"
+      ],
+      "explanation": "Regular languages form a subclass of CFLs. Since the language is not context-free, it cannot be regular either."
+    },
+    {
+      "id": "toc-cfl-097",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the set of strings with an equal number of 0s and 1s in arbitrary order context-free?",
+      "options": [
+        "Yes; a CFG can generate balanced counts recursively",
+        "No; only one stack cannot count",
+        "It is regular",
+        "It is finite"
+      ],
+      "answer": [
+        "Yes; a CFG can generate balanced counts recursively"
+      ],
+      "explanation": "A grammar such as S→0S1S|1S0S|ε generates strings with equal numbers of each symbol, allowing either symbol order."
+    },
+    {
+      "id": "toc-cfl-098",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Does the language {a^i b^j : i≠j} have to be context-free?",
+      "options": [
+        "Yes; it is the union of i<j and i>j cases, each CFL",
+        "No; inequality cannot be checked by a PDA",
+        "It is regular",
+        "It is finite"
+      ],
+      "answer": [
+        "Yes; it is the union of i<j and i>j cases, each CFL"
+      ],
+      "explanation": "A PDA can recognize each strict inequality by matching symbols and ensuring a leftover on the larger side; CFLs are closed under union."
+    },
+    {
+      "id": "toc-cfl-099",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is context-free, is its reversal L^R context-free even when L is ambiguous?",
+      "options": [
+        "Yes; closure does not require an unambiguous grammar",
+        "No; reversal removes ambiguity",
+        "Only if L is regular",
+        "Only if the grammar is in CNF"
+      ],
+      "answer": [
+        "Yes; closure does not require an unambiguous grammar"
+      ],
+      "explanation": "CFL closure under reversal is a language-level property. Ambiguity of a particular grammar has no bearing on whether the reversed language is context-free."
+    },
+    {
+      "id": "toc-cfl-100",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A grammar for L is context-free, and h maps each terminal to a string (possibly ε). What can be said about h(L)?",
+      "options": [
+        "It is context-free",
+        "It must be regular",
+        "It is not context-free if h erases symbols",
+        "It is finite"
+      ],
+      "answer": [
+        "It is context-free"
+      ],
+      "explanation": "CFLs are closed under arbitrary homomorphism, including erasing homomorphisms that map terminals to ε."
+    }
+  ]
+}

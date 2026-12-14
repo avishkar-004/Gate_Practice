@@ -1,0 +1,1773 @@
+{
+  "topicIndex": 4,
+  "questions": [
+    {
+      "id": "toc-pda-001",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What memory structure distinguishes a pushdown automaton from a finite automaton?",
+      "options": [
+        "An unbounded stack with access to its top",
+        "A second input tape",
+        "A queue with random access",
+        "A finite counter only"
+      ],
+      "answer": [
+        "An unbounded stack with access to its top"
+      ],
+      "explanation": "A PDA has finite control plus a last-in, first-out stack. The stack can grow without a fixed bound, but only its top is directly accessed."
+    },
+    {
+      "id": "toc-pda-002",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA transition δ(q,a,X) contains (p,γ). Under the replace-top convention, what happens?",
+      "options": [
+        "Consume a, pop X, push γ, and enter p",
+        "Consume X from the input and push a",
+        "Read a without examining the stack",
+        "Replace the entire stack by γ"
+      ],
+      "answer": [
+        "Consume a, pop X, push γ, and enter p"
+      ],
+      "explanation": "A transition reads one input symbol (or ε), examines and removes the top symbol X, pushes the replacement string γ, and changes control state to p."
+    },
+    {
+      "id": "toc-pda-003",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an ε-transition in a PDA do?",
+      "options": [
+        "Changes state and/or stack without consuming input",
+        "Consumes the next input symbol ε",
+        "Clears the whole stack",
+        "Accepts immediately"
+      ],
+      "answer": [
+        "Changes state and/or stack without consuming input"
+      ],
+      "explanation": "The transition may be taken without advancing the input head; it can still inspect and update the stack according to its rule."
+    },
+    {
+      "id": "toc-pda-004",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA is in state q with stack top X and next input symbol a. A transition requires input b instead. What happens on this branch?",
+      "options": [
+        "The branch cannot take that transition",
+        "It consumes a and pretends it was b",
+        "It skips both symbols",
+        "It accepts by default"
+      ],
+      "answer": [
+        "The branch cannot take that transition"
+      ],
+      "explanation": "A transition is enabled only when its input label matches the next input symbol (or is ε) and its stack-top requirement matches."
+    },
+    {
+      "id": "toc-pda-005",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is a standard example recognized by a PDA but not by any finite automaton?",
+      "options": [
+        "{a^n b^n:n≥0}",
+        "{a,b}*",
+        "a*b*",
+        "Strings ending in a"
+      ],
+      "answer": [
+        "{a^n b^n:n≥0}"
+      ],
+      "explanation": "A PDA pushes one marker per a and pops one per b, checking equality of the two unbounded block lengths. This language is nonregular."
+    },
+    {
+      "id": "toc-pda-006",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a PDA recognize {a^n b^n:n≥0} by stack behavior?",
+      "options": [
+        "Push one marker for each a, then pop one for each b and accept when input and markers finish together",
+        "Push for every symbol and never pop",
+        "Count a and b in finite control only",
+        "Pop a marker for each a and push for each b"
+      ],
+      "answer": [
+        "Push one marker for each a, then pop one for each b and accept when input and markers finish together"
+      ],
+      "explanation": "The stack stores the number of a symbols. The machine switches to a b-reading phase and removes one marker per b; mismatched counts or order leave input or stack unmatched."
+    },
+    {
+      "id": "toc-pda-007",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the language {a^n b^n:n≥0}, what should a PDA do when it reads an a after it has entered the b-reading phase?",
+      "options": [
+        "Reject that computation branch",
+        "Push another marker",
+        "Return to the a-reading phase",
+        "Ignore the symbol"
+      ],
+      "answer": [
+        "Reject that computation branch"
+      ],
+      "explanation": "The language requires all a symbols before all b symbols. An a after the phase switch violates the required order and cannot be repaired by later input."
+    },
+    {
+      "id": "toc-pda-008",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA pushes X for each a, then reads b symbols by popping X. If the stack reaches its bottom marker before the input ends, what does this indicate for {a^n b^n}?",
+      "options": [
+        "There are more b symbols than a symbols",
+        "There are more a symbols than b symbols",
+        "The input is balanced",
+        "The string is necessarily ε"
+      ],
+      "answer": [
+        "There are more b symbols than a symbols"
+      ],
+      "explanation": "Each b consumes one stored a. Running out of X markers while b input remains means the b-block is longer than the a-block."
+    },
+    {
+      "id": "toc-pda-009",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If input ends while X markers remain above the stack-bottom marker in the a^n b^n PDA, what does this indicate?",
+      "options": [
+        "There are more a symbols than b symbols",
+        "There are more b symbols than a symbols",
+        "The counts are equal",
+        "The input had no a symbols"
+      ],
+      "answer": [
+        "There are more a symbols than b symbols"
+      ],
+      "explanation": "Every b should remove one X. Remaining X markers mean some pushed a markers were never matched by b symbols."
+    },
+    {
+      "id": "toc-pda-010",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nondeterministic PDA accepts by final state. What is the acceptance condition?",
+      "options": [
+        "At least one computation consumes all input and ends in a final state",
+        "Every computation must end in a final state",
+        "The stack must be empty before input is read",
+        "Any computation reaching a final state accepts even with unread input"
+      ],
+      "answer": [
+        "At least one computation consumes all input and ends in a final state"
+      ],
+      "explanation": "Nondeterministic acceptance is existential, but the complete input must be consumed and the ending control state must be final."
+    },
+    {
+      "id": "toc-pda-011",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA accepts by empty stack. What must be true at acceptance?",
+      "options": [
+        "All input has been consumed and the stack is empty",
+        "The control state is final regardless of unread input",
+        "The stack contains its bottom symbol",
+        "At least one input symbol remains"
+      ],
+      "answer": [
+        "All input has been consumed and the stack is empty"
+      ],
+      "explanation": "Acceptance by empty stack requires the computation to finish reading the input with no stack symbols remaining (subject to the chosen bottom-marker convention)."
+    },
+    {
+      "id": "toc-pda-012",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For nondeterministic PDAs, acceptance by final state and acceptance by empty stack have what relationship?",
+      "options": [
+        "They define the same class of languages after suitable machine conversions",
+        "Empty-stack acceptance is strictly more powerful",
+        "Final-state acceptance is strictly more powerful",
+        "They are equivalent only for deterministic PDAs"
+      ],
+      "answer": [
+        "They define the same class of languages after suitable machine conversions"
+      ],
+      "explanation": "A nondeterministic PDA can be augmented with states and stack markers to convert between the two acceptance conventions without changing its language class."
+    },
+    {
+      "id": "toc-pda-013",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the standard CFG-to-PDA construction, what is initially placed on the stack?",
+      "options": [
+        "The grammar start variable (above a bottom marker if used)",
+        "The entire input string",
+        "Every terminal symbol",
+        "An accepting state"
+      ],
+      "answer": [
+        "The grammar start variable (above a bottom marker if used)"
+      ],
+      "explanation": "The PDA begins by simulating a derivation from the grammar start symbol. It nondeterministically expands variables and matches terminals against input."
+    },
+    {
+      "id": "toc-pda-014",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the standard PDA simulation of a CFG, how is a variable A on top of the stack handled?",
+      "options": [
+        "Nondeterministically replace it by the right-hand side of one production for A",
+        "Read A as an input symbol",
+        "Pop it permanently without replacement",
+        "Move to a final state for every A"
+      ],
+      "answer": [
+        "Nondeterministically replace it by the right-hand side of one production for A"
+      ],
+      "explanation": "Choosing a production simulates a grammar derivation step. The pushed symbols are later expanded or matched against input terminals."
+    },
+    {
+      "id": "toc-pda-015",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a CFG-simulating PDA, when a terminal t is on top of the stack, what is the matching action?",
+      "options": [
+        "Consume t from input and pop t from the stack",
+        "Push another t and consume nothing",
+        "Pop t without checking input",
+        "Replace t by the start variable"
+      ],
+      "answer": [
+        "Consume t from input and pop t from the stack"
+      ],
+      "explanation": "The simulated derivation’s terminal yield must match the input in order. A terminal stack symbol is removed only when the next input symbol is identical."
+    },
+    {
+      "id": "toc-pda-016",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the PDA in the standard CFG construction nondeterministic?",
+      "options": [
+        "It may need to guess which production will lead to a match with the remaining input",
+        "A CFG has infinitely many productions",
+        "The stack has finite size",
+        "Input symbols cannot be read deterministically"
+      ],
+      "answer": [
+        "It may need to guess which production will lead to a match with the remaining input"
+      ],
+      "explanation": "When a variable has multiple productions, the machine explores alternatives. An accepting branch corresponds to a successful derivation whose yield matches the input."
+    },
+    {
+      "id": "toc-pda-017",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an accepting computation of the CFG-simulating PDA correspond to?",
+      "options": [
+        "A derivation of the input string from the grammar start symbol",
+        "A derivation of ε only",
+        "A path through every production exactly once",
+        "A parse tree with no terminals"
+      ],
+      "answer": [
+        "A derivation of the input string from the grammar start symbol"
+      ],
+      "explanation": "Variable expansions simulate grammar productions, and terminal matches ensure the resulting yield equals the full input."
+    },
+    {
+      "id": "toc-pda-018",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about the language classes of CFGs and nondeterministic PDAs is correct?",
+      "options": [
+        "They characterize exactly the context-free languages",
+        "Every PDA language is regular",
+        "Every CFG language is finite",
+        "PDAs recognize all decidable languages"
+      ],
+      "answer": [
+        "They characterize exactly the context-free languages"
+      ],
+      "explanation": "A language is context-free exactly when some nondeterministic pushdown automaton recognizes it; standard constructions convert between CFGs and NPDAs."
+    },
+    {
+      "id": "toc-pda-019",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a PDA recognize balanced parentheses using its stack?",
+      "options": [
+        "It pushes an opening marker and pops it when a matching closing parenthesis is read",
+        "It stores the entire input in finite control",
+        "It ignores nesting depth",
+        "It pushes on both opening and closing symbols"
+      ],
+      "answer": [
+        "It pushes an opening marker and pops it when a matching closing parenthesis is read"
+      ],
+      "explanation": "The stack records unmatched opening parentheses. A closing parenthesis must match the most recent unmatched opening one, enforcing nested balance."
+    },
+    {
+      "id": "toc-pda-020",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For balanced parentheses, what should a PDA do if it reads ) while the stack has no unmatched opening-parenthesis marker?",
+      "options": [
+        "Reject that branch",
+        "Push an opening marker",
+        "Ignore the symbol",
+        "Accept immediately"
+      ],
+      "answer": [
+        "Reject that branch"
+      ],
+      "explanation": "A closing parenthesis without a corresponding earlier unmatched opening parenthesis violates prefix balance and cannot be repaired by later input."
+    },
+    {
+      "id": "toc-pda-021",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For balanced parentheses, why must a PDA reject if input ends while opening markers remain on the stack?",
+      "options": [
+        "Some opening parentheses have no matching closing parenthesis",
+        "The input contains too many closing parentheses",
+        "The string is empty",
+        "A PDA cannot accept with a nonempty stack"
+      ],
+      "answer": [
+        "Some opening parentheses have no matching closing parenthesis"
+      ],
+      "explanation": "Each unmatched opening marker represents a parenthesis still awaiting a close. A balanced string must finish with no such markers remaining."
+    },
+    {
+      "id": "toc-pda-022",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA recognizes palindromes over {a,b} by pushing symbols, then nondeterministically guessing the midpoint. What must it do after the guess?",
+      "options": [
+        "Pop and compare one stack symbol for each remaining input symbol",
+        "Clear the stack without reading input",
+        "Push the suffix onto a second stack",
+        "Enter a final state immediately"
+      ],
+      "answer": [
+        "Pop and compare one stack symbol for each remaining input symbol"
+      ],
+      "explanation": "After guessing the center, the remaining suffix must match the reverse of the stored prefix. Pairwise comparison by popping enforces this condition."
+    },
+    {
+      "id": "toc-pda-023",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is nondeterministic midpoint guessing useful for an even-length palindrome?",
+      "options": [
+        "The PDA can choose the split between the two equal-length halves without a marker in the input",
+        "The midpoint is always the first symbol",
+        "The stack can look below its top",
+        "The PDA can reread the input"
+      ],
+      "answer": [
+        "The PDA can choose the split between the two equal-length halves without a marker in the input"
+      ],
+      "explanation": "There is no explicit separator identifying the center. Nondeterminism lets one computation branch guess it; an incorrect guess fails comparison or full-input acceptance."
+    },
+    {
+      "id": "toc-pda-024",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language can a one-stack PDA recognize by pushing a’s and popping them on b’s?",
+      "options": [
+        "{a^n b^n:n≥0}",
+        "{a^n b^n c^n:n≥0}",
+        "{ww:w∈{a,b}*}",
+        "{a^n b^n c^n:n≥1}"
+      ],
+      "answer": [
+        "{a^n b^n:n≥0}"
+      ],
+      "explanation": "The stack stores an unbounded count of a symbols and matches it against the following b block. Matching three independent blocks or copying arbitrary w exceeds this simple one-stack strategy."
+    },
+    {
+      "id": "toc-pda-025",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA reads a^i b^j c^k and pushes one marker per b, then pops one per c. Which condition can it test directly?",
+      "options": [
+        "j=k, while ignoring the initial a-block",
+        "i=j=k",
+        "i=k and j arbitrary",
+        "i+j=k for all orders"
+      ],
+      "answer": [
+        "j=k, while ignoring the initial a-block"
+      ],
+      "explanation": "The stack count is determined by b symbols and consumed by c symbols. The initial a symbols can be read without affecting that count."
+    },
+    {
+      "id": "toc-pda-026",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is naturally recognized by a PDA that pushes for each 0 and pops for each later 1?",
+      "options": [
+        "{0^n1^n:n≥0}",
+        "{0^n1^m:n,m≥0}",
+        "{0^n1^n2^n:n≥0}",
+        "{ww:w∈{0,1}*}"
+      ],
+      "answer": [
+        "{0^n1^n:n≥0}"
+      ],
+      "explanation": "One stack marker per 0 allows the machine to match each with one 1, while a state change enforces that all zeroes precede all ones."
+    },
+    {
+      "id": "toc-pda-027",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA nondeterministically chooses between a branch for L1 and one for L2. Which language can it recognize if the branches accept those languages?",
+      "options": [
+        "L1∪L2",
+        "L1∩L2 only",
+        "L1−L2 only",
+        "L1L2 only"
+      ],
+      "answer": [
+        "L1∪L2"
+      ],
+      "explanation": "An input is accepted if at least one computation branch accepts. Choosing one of the two machines at the start therefore recognizes their union."
+    },
+    {
+      "id": "toc-pda-028",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can an NPDA recognize the union of two context-free languages?",
+      "options": [
+        "It can nondeterministically choose which language’s PDA to simulate",
+        "It needs two stacks simultaneously",
+        "The union of CFLs is not context-free",
+        "It must accept only if both machines accept"
+      ],
+      "answer": [
+        "It can nondeterministically choose which language’s PDA to simulate"
+      ],
+      "explanation": "The initial nondeterministic choice starts one of the two PDA computations. Existential acceptance matches membership in either language."
+    },
+    {
+      "id": "toc-pda-029",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement compares deterministic and nondeterministic PDAs?",
+      "options": [
+        "NPDAs recognize all CFLs, while DPDAs recognize a proper subclass",
+        "DPDAs recognize all CFLs, NPDAs only regular languages",
+        "They recognize exactly the same languages",
+        "NPDAs recognize all recursive languages"
+      ],
+      "answer": [
+        "NPDAs recognize all CFLs, while DPDAs recognize a proper subclass"
+      ],
+      "explanation": "Nondeterministic stack choices are essential for some context-free languages, such as palindromes without a center marker. Deterministic context-free languages form a proper subset of CFLs."
+    },
+    {
+      "id": "toc-pda-030",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which example is context-free but not deterministic context-free under the usual endmarker-free formulation?",
+      "options": [
+        "Palindromes over {a,b} with no middle marker",
+        "{a^n b^n:n≥0}",
+        "a*b*",
+        "Strings ending in 1"
+      ],
+      "answer": [
+        "Palindromes over {a,b} with no middle marker"
+      ],
+      "explanation": "A PDA must guess the midpoint of an unmarked palindrome. A deterministic machine cannot know when to switch from pushing to comparing; an NPDA can guess."
+    },
+    {
+      "id": "toc-pda-031",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Every DFA language can be recognized by a PDA. What can the PDA do with its stack?",
+      "options": [
+        "Leave the stack unchanged and simulate the DFA in finite control",
+        "Push one symbol for every input and never pop",
+        "Use the stack to read input backward",
+        "Replace its states by terminals"
+      ],
+      "answer": [
+        "Leave the stack unchanged and simulate the DFA in finite control"
+      ],
+      "explanation": "A PDA can ignore its extra memory and use its finite control and transitions exactly as a DFA does, so all regular languages are context-free."
+    },
+    {
+      "id": "toc-pda-032",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA has stack top X and transition that replaces X by YZ, with Y at the top under the stated convention. After the move, which symbol is inspected next?",
+      "options": [
+        "Y",
+        "Z",
+        "X",
+        "The bottom marker"
+      ],
+      "answer": [
+        "Y"
+      ],
+      "explanation": "The replacement string is pushed so that its first symbol Y is the new top. The next transition therefore examines Y."
+    },
+    {
+      "id": "toc-pda-033",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA’s stack is LIFO. Which access is permitted in a standard PDA transition?",
+      "options": [
+        "Inspect and replace only the top stack symbol",
+        "Inspect any stack position by index",
+        "Read the bottom symbol without popping",
+        "Swap arbitrary internal stack symbols"
+      ],
+      "answer": [
+        "Inspect and replace only the top stack symbol"
+      ],
+      "explanation": "The stack provides last-in, first-out access. A transition depends on the top symbol and cannot inspect arbitrary deeper positions."
+    },
+    {
+      "id": "toc-pda-034",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an undefined transition in one NPDA branch imply?",
+      "options": [
+        "That branch halts and rejects; other branches may still accept",
+        "The whole machine accepts",
+        "The stack is reset",
+        "All other branches are erased"
+      ],
+      "answer": [
+        "That branch halts and rejects; other branches may still accept"
+      ],
+      "explanation": "A branch with no applicable move cannot continue. Nondeterministic acceptance remains existential, so a different accepting branch can still accept the input."
+    },
+    {
+      "id": "toc-pda-035",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA accepts by final state. Does it have to empty its stack?",
+      "options": [
+        "No; acceptance is determined by consuming input and ending in a final state",
+        "Yes, the stack must be empty",
+        "Only for nonempty inputs",
+        "Only if it is deterministic"
+      ],
+      "answer": [
+        "No; acceptance is determined by consuming input and ending in a final state"
+      ],
+      "explanation": "Under final-state acceptance, the stack may contain symbols at the end. The acceptance convention checks input exhaustion and final control state."
+    },
+    {
+      "id": "toc-pda-036",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA accepts by empty stack. Does its control state have to be final?",
+      "options": [
+        "No; empty-stack acceptance does not require a final control state",
+        "Yes, always",
+        "Only if the input is ε",
+        "Only for nondeterministic machines"
+      ],
+      "answer": [
+        "No; empty-stack acceptance does not require a final control state"
+      ],
+      "explanation": "The criterion is that the full input is consumed and the stack is empty. The current state’s final/nonfinal label is irrelevant under this convention."
+    },
+    {
+      "id": "toc-pda-037",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A CFG G generates L. What does CFG–PDA equivalence guarantee?",
+      "options": [
+        "There exists an NPDA recognizing exactly L",
+        "There exists a DFA recognizing L",
+        "Every grammar derivation has a deterministic stack trace",
+        "L must be regular"
+      ],
+      "answer": [
+        "There exists an NPDA recognizing exactly L"
+      ],
+      "explanation": "Every context-free language generated by a CFG can be recognized by an NPDA, and every NPDA language has an equivalent CFG."
+    },
+    {
+      "id": "toc-pda-038",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why does a PDA for {a^n b^n c^n:n≥0} not follow from the usual one-stack matching strategy?",
+      "options": [
+        "One stack cannot independently retain and compare all three unbounded counts in the required order",
+        "The language contains no terminal symbols",
+        "PDA transitions cannot read a symbol",
+        "The language is finite"
+      ],
+      "answer": [
+        "One stack cannot independently retain and compare all three unbounded counts in the required order"
+      ],
+      "explanation": "A single stack can match one unbounded block against a later block, but after popping to compare the second block it has lost the count needed for the third. The language is not context-free."
+    },
+    {
+      "id": "toc-pda-039",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA is designed for L={wcw^R:w∈{a,b}*}. What should it do before reading the separator c?",
+      "options": [
+        "Push each symbol of w onto the stack",
+        "Pop one symbol for each input symbol",
+        "Ignore all input symbols",
+        "Push the separator c"
+      ],
+      "answer": [
+        "Push each symbol of w onto the stack"
+      ],
+      "explanation": "The stack stores the first half in reverse order of access. After the separator, the machine can compare the remaining input against the popped symbols."
+    },
+    {
+      "id": "toc-pda-040",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "After the separator c in the PDA for {wcw^R}, what must each suffix symbol do?",
+      "options": [
+        "Match and pop the current stack-top symbol",
+        "Push a copy of itself",
+        "Be ignored",
+        "Match the bottom marker only"
+      ],
+      "answer": [
+        "Match and pop the current stack-top symbol"
+      ],
+      "explanation": "The suffix must be the reverse of the stored prefix. Matching the top symbol and popping it enforces the reverse order."
+    },
+    {
+      "id": "toc-pda-041",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the language {wcw^R:w∈{a,b}*}, what string corresponds to w=ab?",
+      "options": [
+        "abcba",
+        "ab c ab",
+        "abccba",
+        "bacab"
+      ],
+      "answer": [
+        "abcba"
+      ],
+      "explanation": "The separator form is w c w^R. For w=ab, its reversal is ba, giving ab·c·ba=abcba."
+    },
+    {
+      "id": "toc-pda-042",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can an NPDA recognize even-length palindromes without a separator?",
+      "options": [
+        "It nondeterministically guesses the midpoint and then compares the second half with the stack",
+        "It scans the input twice",
+        "It stores the whole input in finite control",
+        "It uses a queue"
+      ],
+      "answer": [
+        "It nondeterministically guesses the midpoint and then compares the second half with the stack"
+      ],
+      "explanation": "Before the guess it pushes symbols; after the guess it pops and compares. A correct guess yields an accepting branch exactly for palindromes."
+    },
+    {
+      "id": "toc-pda-043",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a PDA matching a^n b^n, what stack action handles the n=0 case when acceptance is by final state?",
+      "options": [
+        "Allow the start configuration to accept ε",
+        "Push one marker even though no a is read",
+        "Require one b",
+        "Reject ε"
+      ],
+      "answer": [
+        "Allow the start configuration to accept ε"
+      ],
+      "explanation": "The language includes ε for n=0. The machine must accept without reading input, for example by making its initial state final with the bottom marker unchanged."
+    },
+    {
+      "id": "toc-pda-044",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for {a^n b^n:n≥1} differs from one for n≥0 in what way?",
+      "options": [
+        "It must reject ε and require at least one matched pair",
+        "It must accept every string",
+        "It no longer needs a stack",
+        "It accepts only when the stack is nonempty"
+      ],
+      "answer": [
+        "It must reject ε and require at least one matched pair"
+      ],
+      "explanation": "The positive-index language excludes the empty input. Control states can ensure at least one a was pushed and one corresponding b was read."
+    },
+    {
+      "id": "toc-pda-045",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language can be checked by pushing one marker per a and allowing extra b symbols after the stack returns to bottom?",
+      "options": [
+        "{a^n b^m:n≤m}",
+        "{a^n b^m:n>m}",
+        "{a^n b^n c^n}",
+        "{a^n b^m:m=2n and b precedes a}"
+      ],
+      "answer": [
+        "{a^n b^m:n≤m}"
+      ],
+      "explanation": "The first n b symbols pop the n markers. Once the stack reaches bottom, additional b symbols are allowed, so m may exceed n but cannot be smaller."
+    },
+    {
+      "id": "toc-pda-046",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For {a^n b^m:n≥m}, what happens to stack markers after all b symbols have been read?",
+      "options": [
+        "Zero or more unmatched a-markers may remain",
+        "The stack must be empty",
+        "The stack must contain more markers than the input length",
+        "The PDA must read a c"
+      ],
+      "answer": [
+        "Zero or more unmatched a-markers may remain"
+      ],
+      "explanation": "Each b removes one a-marker. If n≥m, all b symbols can be matched and any excess a-markers remain; acceptance can test that no underflow occurred."
+    },
+    {
+      "id": "toc-pda-047",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA recognizes {a^i b^j c^k:i=j or j=k}. How can nondeterminism help?",
+      "options": [
+        "Choose at the start whether to match a with b or b with c",
+        "It stores all three counts simultaneously in finite control",
+        "It reverses the input",
+        "It uses two stacks"
+      ],
+      "answer": [
+        "Choose at the start whether to match a with b or b with c"
+      ],
+      "explanation": "The language is a union of two context-free conditions. One branch pushes for a and pops for b; the other ignores a and matches b against c."
+    },
+    {
+      "id": "toc-pda-048",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is recognized by a PDA that pushes for each b and pops for each following c, while allowing any initial a-prefix?",
+      "options": [
+        "{a^i b^n c^n:i,n≥0}",
+        "{a^n b^n c^n:n≥0}",
+        "{a^i b^j c^k:i=j}",
+        "{b^n c^m:n≠m}"
+      ],
+      "answer": [
+        "{a^i b^n c^n:i,n≥0}"
+      ],
+      "explanation": "The initial a symbols do not affect the stack count. Each b contributes a marker and each c removes one, enforcing equal b and c block lengths."
+    },
+    {
+      "id": "toc-pda-049",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA reads strings of the form b^n a^n. Which phase order is appropriate?",
+      "options": [
+        "Push on b symbols, then pop on a symbols",
+        "Push on a symbols, then pop on b symbols",
+        "Pop on both blocks",
+        "Use no phase change"
+      ],
+      "answer": [
+        "Push on b symbols, then pop on a symbols"
+      ],
+      "explanation": "The first block is b, so its count must be stored before the later a block is matched by popping. A state change enforces the block order."
+    },
+    {
+      "id": "toc-pda-050",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a stack-bottom marker in many PDA constructions?",
+      "options": [
+        "To detect when all pushed symbols have been removed without confusing an empty stack with a missing top",
+        "To store the entire input",
+        "To mark the midpoint automatically",
+        "To create an additional input symbol"
+      ],
+      "answer": [
+        "To detect when all pushed symbols have been removed without confusing an empty stack with a missing top"
+      ],
+      "explanation": "A distinguished bottom marker remains beneath pushed symbols. Its exposure signals that the auxiliary stack content has been exhausted."
+    },
+    {
+      "id": "toc-pda-051",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A transition δ(q,ε,X)=(p,YX) is taken. What happens to the unread input?",
+      "options": [
+        "It remains unchanged",
+        "One input symbol is consumed",
+        "The entire input is consumed",
+        "The first X is consumed from input"
+      ],
+      "answer": [
+        "It remains unchanged"
+      ],
+      "explanation": "The input label ε means no input symbol is read. The stack top X is replaced by YX and the control changes to p."
+    },
+    {
+      "id": "toc-pda-052",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA transition uses an input label a and stack-top label X. If the next input symbol is a but the stack top is Y≠X, is the move enabled?",
+      "options": [
+        "No; both the input label and stack-top condition must match",
+        "Yes; matching input is enough",
+        "Yes; stack symbols are ignored",
+        "Only if Y is the bottom marker"
+      ],
+      "answer": [
+        "No; both the input label and stack-top condition must match"
+      ],
+      "explanation": "A transition is enabled only when the current state, next input symbol (or ε), and required stack-top symbol all agree."
+    },
+    {
+      "id": "toc-pda-053",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA with a finite stack alphabet can still use unbounded memory because:",
+      "options": [
+        "The stack can contain arbitrarily many copies of its finite set of symbols",
+        "The stack alphabet grows with the input",
+        "Finite control has infinitely many states",
+        "Input symbols are stored permanently"
+      ],
+      "answer": [
+        "The stack can contain arbitrarily many copies of its finite set of symbols"
+      ],
+      "explanation": "The number of distinct stack symbols is finite, but stack height has no fixed bound. Repeated symbols encode unbounded counts and nested structure."
+    },
+    {
+      "id": "toc-pda-054",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a PDA recognize nested but not arbitrary cross-serial matching patterns with one stack?",
+      "options": [
+        "LIFO access naturally matches the most recently opened item first",
+        "A PDA cannot store symbols",
+        "A PDA reads only the final input symbol",
+        "The stack is finite"
+      ],
+      "answer": [
+        "LIFO access naturally matches the most recently opened item first"
+      ],
+      "explanation": "Nested structures such as parentheses close in reverse opening order, matching a stack. Arbitrary crossing dependencies need access beyond the top."
+    },
+    {
+      "id": "toc-pda-055",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When does an NPDA accept a string if multiple branches are explored?",
+      "options": [
+        "If at least one branch is accepting",
+        "Only if every branch is accepting",
+        "Only if exactly two branches accept",
+        "If no branch reaches a final state"
+      ],
+      "answer": [
+        "If at least one branch is accepting"
+      ],
+      "explanation": "Nondeterministic acceptance uses an existential path: a single complete accepting computation suffices, regardless of other branches."
+    },
+    {
+      "id": "toc-pda-056",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can an NPDA reject a string even though one branch reaches a final state before consuming all input?",
+      "options": [
+        "Yes; that branch has not consumed the full string",
+        "No; reaching final always accepts",
+        "Only if the stack is empty",
+        "No; all inputs end at final states"
+      ],
+      "answer": [
+        "Yes; that branch has not consumed the full string"
+      ],
+      "explanation": "Acceptance requires a computation that consumes the entire input. A final state reached with unread symbols is not by itself an accepting computation."
+    },
+    {
+      "id": "toc-pda-057",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A CFG has a production A→ε. How does its standard PDA simulation realize that production?",
+      "options": [
+        "Replace A on the stack by ε using an input-free move",
+        "Consume an input ε symbol",
+        "Push A again",
+        "Pop one terminal from input"
+      ],
+      "answer": [
+        "Replace A on the stack by ε using an input-free move"
+      ],
+      "explanation": "The grammar step deletes A without emitting input, so the PDA uses an ε-transition that pops A and pushes no replacement symbols."
+    },
+    {
+      "id": "toc-pda-058",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA can recognize a language by final state while leaving stack symbols behind. What is a standard way to convert this to empty-stack acceptance?",
+      "options": [
+        "Add a new drain mode that pops the remaining stack after entering an accepting state",
+        "Delete all final states",
+        "Reverse every transition",
+        "Require the input to be read twice"
+      ],
+      "answer": [
+        "Add a new drain mode that pops the remaining stack after entering an accepting state"
+      ],
+      "explanation": "On reaching an old final state after consuming input, the machine can switch to a new state that repeatedly pops symbols until the stack is empty."
+    },
+    {
+      "id": "toc-pda-059",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A CFG-to-PDA construction places the grammar start symbol on the stack. What must the PDA ensure before accepting input w?",
+      "options": [
+        "The stack’s terminal sequence is matched exactly against all of w",
+        "The stack contains every grammar variable",
+        "The input is a prefix of the stack alphabet",
+        "At least one production remains unused"
+      ],
+      "answer": [
+        "The stack’s terminal sequence is matched exactly against all of w"
+      ],
+      "explanation": "The PDA nondeterministically expands variables, then matches terminal stack symbols to input symbols in order. Acceptance requires consuming the full input."
+    },
+    {
+      "id": "toc-pda-060",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "In the standard PDA-to-CFG construction, a variable commonly written [pAq] represents:",
+      "options": [
+        "Strings that take the PDA from state p with A on top to state q after removing A",
+        "The input symbol read in state A",
+        "All strings accepted from state q",
+        "The stack bottom marker"
+      ],
+      "answer": [
+        "Strings that take the PDA from state p with A on top to state q after removing A"
+      ],
+      "explanation": "The variable summarizes a computation segment that starts with stack top A in state p and ends in q after A and all symbols pushed above it have been removed."
+    },
+    {
+      "id": "toc-pda-061",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Why does the PDA-to-CFG construction need variables indexed by states and stack symbols?",
+      "options": [
+        "They summarize how a stack symbol is removed while tracking entry and exit control states",
+        "They encode the entire input in a finite grammar",
+        "They make the PDA deterministic",
+        "They replace terminals by states"
+      ],
+      "answer": [
+        "They summarize how a stack symbol is removed while tracking entry and exit control states"
+      ],
+      "explanation": "A single stack symbol may be expanded into several pushed symbols. The construction records the states where the computation begins and finishes removing that symbol."
+    },
+    {
+      "id": "toc-pda-062",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What language does the grammar S→aSb|ε make easy for a PDA to recognize?",
+      "options": [
+        "Equal-length a-block followed by b-block",
+        "All palindromes",
+        "Strings with more a than b in arbitrary order",
+        "All strings over {a,b}"
+      ],
+      "answer": [
+        "Equal-length a-block followed by b-block"
+      ],
+      "explanation": "The grammar generates exactly a^n b^n. A PDA simulation follows its productions, or a direct machine can push a markers and pop them on b symbols."
+    },
+    {
+      "id": "toc-pda-063",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA transition replaces top symbol X by YZ, with Y at the top. Which stack is produced from αX?",
+      "options": [
+        "αYZ with Y on top",
+        "αZY with Z on top",
+        "YZα",
+        "αX unchanged"
+      ],
+      "answer": [
+        "αYZ with Y on top"
+      ],
+      "explanation": "Under the stated convention, the replacement string is placed where X was and its leftmost symbol becomes the new top."
+    },
+    {
+      "id": "toc-pda-064",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA pushes a symbol A for each input 0 and pops one A for each input 1. Which string causes an underflow if no bottom-pop transition exists?",
+      "options": [
+        "011",
+        "0011",
+        "001",
+        "000111"
+      ],
+      "answer": [
+        "011"
+      ],
+      "explanation": "The first 0 pushes one A. The first 1 pops it; the second 1 has no A available to pop, so this computation cannot continue."
+    },
+    {
+      "id": "toc-pda-065",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the same push-on-0, pop-on-1 behavior, which listed input leaves one A marker after all input is read?",
+      "options": [
+        "001",
+        "011",
+        "0011",
+        "000111"
+      ],
+      "answer": [
+        "001"
+      ],
+      "explanation": "Two zeroes push two markers and the single 1 removes one, leaving one A. The other strings either balance or attempt to pop too many markers."
+    },
+    {
+      "id": "toc-pda-066",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for a^n b^n uses a bottom marker Z and pushes A above it for each a. After reading aabb, what stack content remains after processing the two b symbols?",
+      "options": [
+        "Z",
+        "ZAA",
+        "ZA",
+        "Empty before end marker"
+      ],
+      "answer": [
+        "Z"
+      ],
+      "explanation": "The two a symbols push two A markers. Each b pops one, so after both b symbols only the bottom marker Z remains."
+    },
+    {
+      "id": "toc-pda-067",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a PDA recognizing a^n b^n by final state, after input aabb and stack Z, what must the control state verify?",
+      "options": [
+        "The machine is in the b-reading phase and all input is consumed",
+        "There is another a to push",
+        "The stack contains two A symbols",
+        "The input begins with b"
+      ],
+      "answer": [
+        "The machine is in the b-reading phase and all input is consumed"
+      ],
+      "explanation": "The empty auxiliary stack confirms equal counts, while the control state confirms valid block order and the acceptance condition requires full input consumption."
+    },
+    {
+      "id": "toc-pda-068",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for balanced parentheses reads prefix (()(. How many unmatched opening parentheses should its stack represent?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The prefix has three opening parentheses and one closing parenthesis. The close pops one marker, leaving two unmatched openings."
+    },
+    {
+      "id": "toc-pda-069",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for balanced parentheses reads prefix ((()))(. How many unmatched opening markers remain?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "explanation": "The prefix has four openings and three closings; each closing pops one marker, leaving one unmatched opening parenthesis."
+    },
+    {
+      "id": "toc-pda-070",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A stack used for nested parentheses has top marker for the most recently opened parenthesis. Which close operation is valid next?",
+      "options": [
+        "Match and pop the most recent unmatched opening",
+        "Pop the oldest opening marker",
+        "Pop every opening marker",
+        "Push another opening marker"
+      ],
+      "answer": [
+        "Match and pop the most recent unmatched opening"
+      ],
+      "explanation": "Nested parentheses close in last-in, first-out order. The most recently opened unmatched parenthesis must be matched first."
+    },
+    {
+      "id": "toc-pda-071",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about a PDA’s finite control is correct?",
+      "options": [
+        "It has finitely many states, while the stack provides unbounded auxiliary storage",
+        "It has one state per possible stack string",
+        "It can directly inspect every stack position",
+        "It stores the whole input permanently"
+      ],
+      "answer": [
+        "It has finitely many states, while the stack provides unbounded auxiliary storage"
+      ],
+      "explanation": "The control component is finite-state. The stack height is unbounded, but transitions can inspect only its top symbol."
+    },
+    {
+      "id": "toc-pda-072",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language has a CFG, what does CFG–PDA equivalence guarantee about it?",
+      "options": [
+        "It is recognized by some nondeterministic PDA",
+        "It is recognized by a DFA",
+        "It is finite",
+        "It is deterministic context-free"
+      ],
+      "answer": [
+        "It is recognized by some nondeterministic PDA"
+      ],
+      "explanation": "The equivalence theorem identifies context-free languages exactly with languages recognized by nondeterministic pushdown automata."
+    },
+    {
+      "id": "toc-pda-073",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If an NPDA accepts by empty stack, can it leave input unread and still accept?",
+      "options": [
+        "No; the entire input must be consumed",
+        "Yes, if the stack is empty",
+        "Yes, if the current state is final",
+        "Only when the input is ε"
+      ],
+      "answer": [
+        "No; the entire input must be consumed"
+      ],
+      "explanation": "Empty-stack acceptance is checked at the end of a complete computation on the input. An empty stack with remaining input is not acceptance."
+    },
+    {
+      "id": "toc-pda-074",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NPDA branch reaches a final state, then has an available ε-loop. Must the machine take the loop to accept?",
+      "options": [
+        "No; a finite accepting computation can stop after consuming all input in the final state",
+        "Yes, every ε-transition is mandatory",
+        "Yes, until the stack is empty",
+        "No branch can stop in a final state"
+      ],
+      "answer": [
+        "No; a finite accepting computation can stop after consuming all input in the final state"
+      ],
+      "explanation": "Transitions are choices, not mandatory actions. A branch accepts when it has consumed the input and is in a final state; it need not continue along optional loops."
+    },
+    {
+      "id": "toc-pda-075",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA’s input alphabet and stack alphabet are distinct. What is true?",
+      "options": [
+        "A stack symbol need not be an input symbol",
+        "Every stack symbol must appear in the input",
+        "The stack alphabet must be a subset of input strings",
+        "The alphabets must be identical"
+      ],
+      "answer": [
+        "A stack symbol need not be an input symbol"
+      ],
+      "explanation": "The stack alphabet Γ is an auxiliary set used for memory and may contain markers not present in the input alphabet Σ."
+    },
+    {
+      "id": "toc-pda-076",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a PDA use ε-transitions to change stack contents while keeping the control state unchanged?",
+      "options": [
+        "Yes, if the transition definition permits that move",
+        "No; every transition must change state",
+        "Only when the stack is empty",
+        "Only for deterministic PDAs"
+      ],
+      "answer": [
+        "Yes, if the transition definition permits that move"
+      ],
+      "explanation": "A transition may keep the same state while replacing the stack top and consuming no input. The transition function allows state and stack updates to be specified independently."
+    },
+    {
+      "id": "toc-pda-077",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DPDA has an ε-transition available from (q,X). Under the standard determinism restriction, when may it also have an input-consuming transition from (q,X)?",
+      "options": [
+        "It may not have a competing input transition for the same state and stack top",
+        "Always; determinism concerns only states",
+        "Only if every input symbol is consumed",
+        "Only when the ε-transition pushes X"
+      ],
+      "answer": [
+        "It may not have a competing input transition for the same state and stack top"
+      ],
+      "explanation": "If both an ε-move and an input-consuming move were possible from the same configuration, the machine would have a choice and would not be deterministic."
+    },
+    {
+      "id": "toc-pda-078",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is {a^n b^n:n≥0} recognizable by a deterministic PDA?",
+      "options": [
+        "The a/b boundary is visible, so the machine can push during a’s and pop during b’s without guessing",
+        "It must guess the midpoint",
+        "The language is regular",
+        "It needs two stacks"
+      ],
+      "answer": [
+        "The a/b boundary is visible, so the machine can push during a’s and pop during b’s without guessing"
+      ],
+      "explanation": "Once the first b appears, the deterministic machine switches to popping mode. Block order gives an unambiguous point at which to change stack behavior."
+    },
+    {
+      "id": "toc-pda-079",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the palindrome language over {a,b} more difficult for a deterministic PDA than {a^n b^n}?",
+      "options": [
+        "Without a separator, the midpoint is not visibly marked and must be guessed",
+        "A palindrome has no stack-friendly symmetry",
+        "The alphabet is too large",
+        "A PDA cannot read from left to right"
+      ],
+      "answer": [
+        "Without a separator, the midpoint is not visibly marked and must be guessed"
+      ],
+      "explanation": "For a^n b^n the change from a to b reveals the matching phase. In an unmarked palindrome, the machine cannot know when to stop pushing and begin comparing without nondeterminism."
+    },
+    {
+      "id": "toc-pda-080",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA recognizes a language using at most one stack symbol above a bottom marker at all times. What kind of memory does this restrict it to?",
+      "options": [
+        "Finite-state-like memory with only finitely many stack configurations",
+        "An unbounded counter",
+        "Two independent counters",
+        "A queue"
+      ],
+      "answer": [
+        "Finite-state-like memory with only finitely many stack configurations"
+      ],
+      "explanation": "With a fixed bound on stack height and a finite stack alphabet, only finitely many stack contents exist. Combined with finite control, the machine can be simulated by a finite automaton."
+    },
+    {
+      "id": "toc-pda-081",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If the stack height of a PDA is bounded by a constant independent of input length, what language class does the machine recognize?",
+      "options": [
+        "Regular languages",
+        "All context-sensitive languages",
+        "All context-free languages",
+        "Undecidable languages"
+      ],
+      "answer": [
+        "Regular languages"
+      ],
+      "explanation": "A finite stack alphabet and constant height yield only finitely many configurations, so the PDA’s behavior can be represented by a finite-state machine."
+    },
+    {
+      "id": "toc-pda-082",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about the stack alphabet Γ is correct?",
+      "options": [
+        "It is finite even though stack strings can have unbounded length",
+        "It must contain every possible stack string",
+        "It is the same as the input alphabet Σ",
+        "It can grow dynamically with each transition"
+      ],
+      "answer": [
+        "It is finite even though stack strings can have unbounded length"
+      ],
+      "explanation": "The PDA chooses stack symbols from a fixed finite Γ. Unbounded storage comes from arbitrary-length sequences of those symbols."
+    },
+    {
+      "id": "toc-pda-083",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA uses a bottom marker Z0 that is never removed. What is a common acceptance convention with this marker?",
+      "options": [
+        "Accept when input is consumed and only Z0 remains, or enter a final state",
+        "Accept whenever Z0 is pushed",
+        "Accept only if the stack is physically empty before input ends",
+        "Reject every ε input"
+      ],
+      "answer": [
+        "Accept when input is consumed and only Z0 remains, or enter a final state"
+      ],
+      "explanation": "The bottom marker distinguishes the base of the stack from an empty auxiliary portion. The machine may test that all pushed markers have been removed when Z0 is exposed."
+    },
+    {
+      "id": "toc-pda-084",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NPDA has two possible transitions on the same input and stack top. What is its acceptance rule?",
+      "options": [
+        "Accept if some resulting branch eventually accepts",
+        "Accept only if both resulting branches accept",
+        "Reject if the branches differ",
+        "Choose the branch with the shorter stack"
+      ],
+      "answer": [
+        "Accept if some resulting branch eventually accepts"
+      ],
+      "explanation": "Nondeterminism represents a set of possible computations. A single accepting computation is enough; the machine does not need to resolve choices deterministically."
+    },
+    {
+      "id": "toc-pda-085",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for {a^n b^n} begins with bottom symbol Z0. After reading n a symbols, what stack string is present under a push-one-marker-per-a design?",
+      "options": [
+        "A^n Z0",
+        "Z0 A^n",
+        "A^n only with no bottom marker",
+        "Z0 only"
+      ],
+      "answer": [
+        "A^n Z0"
+      ],
+      "explanation": "Each a pushes one A above the bottom marker. With the convention that the leftmost symbol is top, the stack is A repeated n times followed by Z0."
+    },
+    {
+      "id": "toc-pda-086",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA pushes one marker per a and pops one per b. Which control-state information is needed to enforce a^n b^n order?",
+      "options": [
+        "Whether it is still reading a’s or has switched to the b phase",
+        "The exact number n in finite control",
+        "The last three stack symbols",
+        "Whether the input length is prime"
+      ],
+      "answer": [
+        "Whether it is still reading a’s or has switched to the b phase"
+      ],
+      "explanation": "The stack handles the unbounded count, while finite control enforces the block order and prevents a from appearing after the first b."
+    },
+    {
+      "id": "toc-pda-087",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for {a^n b^n} reads a string with a b followed by an a. What should happen?",
+      "options": [
+        "Reject, because the input violates the required block order",
+        "Return to pushing mode",
+        "Ignore the later a",
+        "Accept if counts are equal"
+      ],
+      "answer": [
+        "Reject, because the input violates the required block order"
+      ],
+      "explanation": "The machine switches permanently from its push phase to its pop phase at the first b. A later a has no valid transition and the string is rejected."
+    },
+    {
+      "id": "toc-pda-088",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For {a^n b^n}, what does a PDA do if it reaches the bottom marker while there are still b symbols unread?",
+      "options": [
+        "Reject because there are more b’s than a’s",
+        "Push a new A and continue",
+        "Accept by empty stack",
+        "Switch back to the a phase"
+      ],
+      "answer": [
+        "Reject because there are more b’s than a’s"
+      ],
+      "explanation": "All stored a markers have already been matched, so any further b has no marker to pop and makes the counts unequal."
+    },
+    {
+      "id": "toc-pda-089",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA is given a grammar production A→BC. In a stack simulation, how can the PDA nondeterministically realize it?",
+      "options": [
+        "Pop A and push B and C in an order consistent with the stack’s top convention",
+        "Consume B and C from the input",
+        "Push only A again",
+        "Enter a final state without changing the stack"
+      ],
+      "answer": [
+        "Pop A and push B and C in an order consistent with the stack’s top convention"
+      ],
+      "explanation": "The production replaces A by the two-symbol string BC. The PDA updates the top accordingly, pushing in reverse order if needed by its stack convention."
+    },
+    {
+      "id": "toc-pda-090",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For CFG-to-PDA simulation, why may the PDA need ε-transitions when expanding variables?",
+      "options": [
+        "Grammar production applications do not consume input",
+        "Variables are input symbols",
+        "The input alphabet contains ε",
+        "ε-transitions pop the whole stack"
+      ],
+      "answer": [
+        "Grammar production applications do not consume input"
+      ],
+      "explanation": "A derivation can expand a variable without emitting a terminal yet, so the PDA must update its stack while leaving the input head in place."
+    },
+    {
+      "id": "toc-pda-091",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA transition reads input a but replaces the stack top with ε. What stack effect occurs?",
+      "options": [
+        "The top symbol is popped after consuming a",
+        "The input is not consumed",
+        "The entire stack is cleared",
+        "The symbol a is pushed"
+      ],
+      "answer": [
+        "The top symbol is popped after consuming a"
+      ],
+      "explanation": "The transition consumes the input symbol a and replaces the top symbol with the empty string, which removes that one top symbol."
+    },
+    {
+      "id": "toc-pda-092",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA has a transition δ(q,a,X)={(p,Y),(r,Z)}. What does this indicate?",
+      "options": [
+        "The PDA is nondeterministic at that configuration",
+        "The PDA has two stacks",
+        "The transition is invalid for every PDA",
+        "Both moves occur simultaneously"
+      ],
+      "answer": [
+        "The PDA is nondeterministic at that configuration"
+      ],
+      "explanation": "From the same state, input symbol, and stack top, two successor configurations are possible. The machine branches into alternatives rather than executing both at once."
+    },
+    {
+      "id": "toc-pda-093",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which relationship holds between deterministic context-free languages and context-free languages?",
+      "options": [
+        "Every deterministic CFL is context-free, but some CFLs are not deterministic CFLs",
+        "Every CFL is deterministic",
+        "No deterministic CFL is context-free",
+        "The two classes are disjoint"
+      ],
+      "answer": [
+        "Every deterministic CFL is context-free, but some CFLs are not deterministic CFLs"
+      ],
+      "explanation": "A DPDA is a special case of an NPDA, so its language is context-free. Nondeterministic midpoint guessing gives CFLs beyond deterministic recognition."
+    },
+    {
+      "id": "toc-pda-094",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA for a language is converted to a CFG. What is guaranteed about the resulting grammar?",
+      "options": [
+        "It generates exactly the PDA’s accepted language",
+        "It has the same number of states as the PDA",
+        "It is always unambiguous",
+        "It is automatically in CNF"
+      ],
+      "answer": [
+        "It generates exactly the PDA’s accepted language"
+      ],
+      "explanation": "The conversion preserves the language, but it does not generally preserve machine size, grammar ambiguity, or a particular normal form."
+    },
+    {
+      "id": "toc-pda-095",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A CFG is converted to an NPDA by simulating derivations. Does this imply the resulting NPDA is deterministic?",
+      "options": [
+        "No; production choices may require nondeterministic branching",
+        "Yes, every grammar has one production per variable",
+        "Yes, because the stack is LIFO",
+        "Only if the grammar is ambiguous"
+      ],
+      "answer": [
+        "No; production choices may require nondeterministic branching"
+      ],
+      "explanation": "A variable may have several productions, and the machine can guess which one leads to the remaining input. The standard equivalence is with NPDAs."
+    },
+    {
+      "id": "toc-pda-096",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA transition function returns a set of next configurations. What is the largest source of nondeterminism?",
+      "options": [
+        "Several moves may be enabled for the same state, input symbol, and stack top",
+        "The stack alphabet has several symbols",
+        "The input contains repeated symbols",
+        "The machine has more than one final state"
+      ],
+      "answer": [
+        "Several moves may be enabled for the same state, input symbol, and stack top"
+      ],
+      "explanation": "Nondeterminism concerns multiple possible moves from one current configuration. Merely having many stack symbols or final states does not force a choice."
+    },
+    {
+      "id": "toc-pda-097",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA has finite control and one unbounded stack. Which operation can it not perform in a single transition?",
+      "options": [
+        "Inspect an arbitrary symbol deep below the stack top",
+        "Read the next input symbol",
+        "Replace the stack top",
+        "Change control state"
+      ],
+      "answer": [
+        "Inspect an arbitrary symbol deep below the stack top"
+      ],
+      "explanation": "A standard PDA transition can inspect only the current stack top. Access to a deeper symbol would require popping the symbols above it."
+    },
+    {
+      "id": "toc-pda-098",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA reads a^n b^n and accepts by empty stack using bottom marker Z0. What final stack condition should hold?",
+      "options": [
+        "Only Z0 remains, then it may be removed by a final ε-move",
+        "n A markers remain",
+        "The stack contains one marker per b",
+        "The stack is full of b symbols"
+      ],
+      "answer": [
+        "Only Z0 remains, then it may be removed by a final ε-move"
+      ],
+      "explanation": "Each b removes one A pushed for an a. Equal counts expose Z0 exactly after the input is consumed; a final ε-move can remove the marker if strict emptiness is required."
+    },
+    {
+      "id": "toc-pda-099",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a PDA with a bottom marker, what does seeing Z0 on top during the b-phase of the a^n b^n machine indicate?",
+      "options": [
+        "All a markers have been matched",
+        "No a symbol was ever read",
+        "The input contains an extra a",
+        "The stack is unbounded"
+      ],
+      "answer": [
+        "All a markers have been matched"
+      ],
+      "explanation": "The auxiliary A symbols sit above Z0 and are popped by b symbols. Exposing Z0 means the stored a count has been exhausted."
+    },
+    {
+      "id": "toc-pda-100",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a PDA transition δ(q,a,X)={(p,Y),(r,Z)}, what are the two possible successors?",
+      "options": [
+        "One moves to p and replaces X by Y; the other moves to r and replaces X by Z",
+        "Both Y and Z are pushed simultaneously",
+        "The input a is read twice",
+        "The machine enters both states in one configuration"
+      ],
+      "answer": [
+        "One moves to p and replaces X by Y; the other moves to r and replaces X by Z"
+      ],
+      "explanation": "The set contains alternative transitions. An NPDA branches into separate computations; it does not combine the stack updates or occupy two states at once."
+    },
+    {
+      "id": "toc-pda-101",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition distinguishes a PDA acceptance by final state from acceptance by empty stack?",
+      "options": [
+        "Final-state acceptance tests control state; empty-stack acceptance tests stack emptiness",
+        "Final-state acceptance requires ε input",
+        "Empty-stack acceptance requires a final state",
+        "There is no difference in the acceptance condition"
+      ],
+      "answer": [
+        "Final-state acceptance tests control state; empty-stack acceptance tests stack emptiness"
+      ],
+      "explanation": "Both require full input consumption, but one checks whether the ending state is final and the other checks whether the stack has been emptied."
+    },
+    {
+      "id": "toc-pda-102",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can every regular language be recognized by a PDA whose stack is never used?",
+      "options": [
+        "Yes; simulate its DFA in the PDA’s finite control",
+        "No; a PDA must push on every input",
+        "Only finite regular languages",
+        "Only languages containing ε"
+      ],
+      "answer": [
+        "Yes; simulate its DFA in the PDA’s finite control"
+      ],
+      "explanation": "The PDA can leave a bottom marker unchanged and use the same states and transitions as a DFA. Its stack capability is optional."
+    },
+    {
+      "id": "toc-pda-103",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA can count arbitrarily many opening parentheses by pushing one marker per symbol. What prevents it from accepting an invalid close order?",
+      "options": [
+        "Each closing parenthesis must match and pop the current top marker",
+        "The machine counts parentheses in finite control",
+        "It ignores the stack after the first close",
+        "The input must be reversed"
+      ],
+      "answer": [
+        "Each closing parenthesis must match and pop the current top marker"
+      ],
+      "explanation": "The top marker represents the most recently unmatched opening. Matching only that marker enforces properly nested order and rejects premature closes."
+    },
+    {
+      "id": "toc-pda-104",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A PDA is restricted to a stack of height at most 2 over a finite stack alphabet. Why can its language be recognized by a DFA?",
+      "options": [
+        "Only finitely many stack configurations can occur, so they can be included in DFA states",
+        "The PDA then recognizes only ε",
+        "A height bound makes the input alphabet finite",
+        "The stack becomes a queue"
+      ],
+      "answer": [
+        "Only finitely many stack configurations can occur, so they can be included in DFA states"
+      ],
+      "explanation": "With a finite alphabet and fixed maximum height, there are finitely many stack contents. Pairing each with a control state yields a finite configuration graph."
+    }
+  ]
+}

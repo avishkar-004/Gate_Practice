@@ -1,0 +1,1943 @@
+{
+  "topicIndex": 2,
+  "questions": [
+    {
+      "id": "toc-regular-001",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are regular, which construction proves that L1∪L2 is regular?",
+      "options": [
+        "A product DFA accepting when either component is final",
+        "A PDA that pushes one symbol per input",
+        "A Turing machine with an unbounded tape",
+        "A grammar requiring equal numbers of symbols"
+      ],
+      "answer": [
+        "A product DFA accepting when either component is final"
+      ],
+      "explanation": "The product automaton simulates both finite automata in parallel. Marking a pair final when at least one coordinate is final recognizes the union."
+    },
+    {
+      "id": "toc-regular-002",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Regular languages are closed under intersection because:",
+      "options": [
+        "A product DFA can require both component states to be final",
+        "Every intersection is finite",
+        "A regex can always be obtained by concatenating the expressions",
+        "Intersection removes nondeterminism"
+      ],
+      "answer": [
+        "A product DFA can require both component states to be final"
+      ],
+      "explanation": "The product machine tracks both component states on the same input and accepts exactly when both machines accept."
+    },
+    {
+      "id": "toc-regular-003",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular, what is needed to construct a DFA for its complement by swapping final states?",
+      "options": [
+        "A complete DFA for L",
+        "A minimal NFA for L",
+        "A context-free grammar for L",
+        "A DFA with exactly one final state"
+      ],
+      "answer": [
+        "A complete DFA for L"
+      ],
+      "explanation": "Completeness ensures every string ends in a state whose acceptance can be flipped. An incomplete DFA needs a rejecting sink added first."
+    },
+    {
+      "id": "toc-regular-004",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are regular, why is L1−L2 regular?",
+      "options": [
+        "L1−L2=L1∩complement(L2), and regular languages are closed under complement and intersection",
+        "Difference is always finite",
+        "A PDA recognizes every difference",
+        "Difference equals concatenation"
+      ],
+      "answer": [
+        "L1−L2=L1∩complement(L2), and regular languages are closed under complement and intersection"
+      ],
+      "explanation": "A string belongs to the difference exactly when it belongs to L1 and not L2. Closure under complement followed by intersection proves regularity."
+    },
+    {
+      "id": "toc-regular-005",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which operation on regular languages is implemented directly by concatenating their regular expressions?",
+      "options": [
+        "Concatenation",
+        "Intersection",
+        "Complement",
+        "Difference"
+      ],
+      "answer": [
+        "Concatenation"
+      ],
+      "explanation": "If R and S denote L1 and L2, then RS denotes all strings xy with x∈L1 and y∈L2, which is language concatenation."
+    },
+    {
+      "id": "toc-regular-006",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular, why is L* regular?",
+      "options": [
+        "A finite automaton can be augmented with ε-transitions to repeat accepting computations",
+        "Kleene star makes every language finite",
+        "The complement of L is regular",
+        "A DFA can have infinitely many states"
+      ],
+      "answer": [
+        "A finite automaton can be augmented with ε-transitions to repeat accepting computations"
+      ],
+      "explanation": "An NFA can restart an accepting run after each accepted word and may accept ε via a zero-repetition path. NFAs recognize regular languages."
+    },
+    {
+      "id": "toc-regular-007",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular, is its reversal L^R regular?",
+      "options": [
+        "Yes; reverse transitions and exchange initial/final roles using an NFA construction",
+        "No; reversal requires a stack",
+        "Only if L is finite",
+        "Only if the DFA is minimal"
+      ],
+      "answer": [
+        "Yes; reverse transitions and exchange initial/final roles using an NFA construction"
+      ],
+      "explanation": "Reverse every transition and use the old final states as initial states (with a new ε-start if needed), while making the old start final. The resulting NFA recognizes reversed strings."
+    },
+    {
+      "id": "toc-regular-008",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a homomorphism h on symbols, if L is regular, what is true of h(L)?",
+      "options": [
+        "h(L) is regular",
+        "h(L) must be context-free but not regular",
+        "h(L) is finite",
+        "Regularity is preserved only if h is one-to-one"
+      ],
+      "answer": [
+        "h(L) is regular"
+      ],
+      "explanation": "Replace each transition label a by the finite string h(a), using intermediate states for multi-symbol labels and ε-moves for erased symbols. This yields a finite automaton."
+    },
+    {
+      "id": "toc-regular-009",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular and h is a homomorphism that erases some symbols, must h(L) remain regular?",
+      "options": [
+        "Yes",
+        "No, erasing a symbol can create a nonregular language",
+        "Only if L is finite",
+        "Only if no accepting state is reachable"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Homomorphic images of regular languages remain regular even when a symbol maps to ε; the corresponding automaton transition becomes an ε-transition."
+    },
+    {
+      "id": "toc-regular-010",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular and h is a homomorphism, what can be said about h^−1(L)?",
+      "options": [
+        "It is regular",
+        "It is necessarily finite",
+        "It is nonregular when h is not injective",
+        "It is always equal to L"
+      ],
+      "answer": [
+        "It is regular"
+      ],
+      "explanation": "An automaton for L can simulate the image h(w) while reading w, replacing each input symbol by its fixed image string. The inverse image is therefore regular."
+    },
+    {
+      "id": "toc-regular-011",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about finite languages over a finite alphabet is correct?",
+      "options": [
+        "Every finite language is regular",
+        "Only singleton languages are regular",
+        "A finite language is regular only if it contains ε",
+        "Finite languages are context-free but not regular"
+      ],
+      "answer": [
+        "Every finite language is regular"
+      ],
+      "explanation": "A finite automaton can recognize each fixed word with a path and combine finitely many such paths using a finite union construction."
+    },
+    {
+      "id": "toc-regular-012",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about cofinite languages over a finite alphabet is correct?",
+      "options": [
+        "Every cofinite language is regular",
+        "A cofinite language is never regular",
+        "It is regular only when its complement is empty",
+        "It must be finite"
+      ],
+      "answer": [
+        "Every cofinite language is regular"
+      ],
+      "explanation": "A cofinite language has a finite complement. Finite languages are regular, and regular languages are closed under complement."
+    },
+    {
+      "id": "toc-regular-013",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can emptiness of a DFA language be decided?",
+      "options": [
+        "Perform graph reachability from the start and check whether a final state is reachable",
+        "Enumerate all strings in lexicographic order",
+        "Check whether every state is final",
+        "Minimize and check whether the start has a self-loop"
+      ],
+      "answer": [
+        "Perform graph reachability from the start and check whether a final state is reachable"
+      ],
+      "explanation": "A DFA accepts some string exactly if its transition graph has a path from the start to an accepting state. Finite graph search decides this."
+    },
+    {
+      "id": "toc-regular-014",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can equivalence of two DFAs A and B be decided?",
+      "options": [
+        "Test emptiness of their symmetric-difference language",
+        "Compare their state counts",
+        "Check whether their final states have the same names",
+        "Compare only transitions from the start"
+      ],
+      "answer": [
+        "Test emptiness of their symmetric-difference language"
+      ],
+      "explanation": "The machines are equivalent exactly when no string is accepted by one and rejected by the other. A product DFA recognizes the symmetric difference, whose emptiness is decidable."
+    },
+    {
+      "id": "toc-regular-015",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can inclusion L(A)⊆L(B) of two regular languages be decided?",
+      "options": [
+        "Test whether L(A)∩complement(L(B)) is empty",
+        "Compare the number of final states",
+        "Check whether A has fewer states than B",
+        "Test whether L(A)∩L(B) is empty"
+      ],
+      "answer": [
+        "Test whether L(A)∩complement(L(B)) is empty"
+      ],
+      "explanation": "A counterexample to inclusion is a string accepted by A and rejected by B. The intersection with B’s complement captures exactly those counterexamples."
+    },
+    {
+      "id": "toc-regular-016",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can universality of a DFA language over Σ be decided?",
+      "options": [
+        "Check emptiness of its complement",
+        "Check whether the start state is final",
+        "Check whether every state is reachable",
+        "Check whether the DFA has one state"
+      ],
+      "answer": [
+        "Check emptiness of its complement"
+      ],
+      "explanation": "The language equals Σ* exactly when its complement contains no string. Complementing a complete DFA and testing emptiness decides universality."
+    },
+    {
+      "id": "toc-regular-017",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has no reachable final state. What follows?",
+      "options": [
+        "Its language is empty",
+        "Its language is Σ*",
+        "Its language contains ε",
+        "Its language is infinite"
+      ],
+      "answer": [
+        "Its language is empty"
+      ],
+      "explanation": "Acceptance requires reaching a final state from the start. If none is reachable, no input can lead to acceptance."
+    },
+    {
+      "id": "toc-regular-018",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which property of regular languages lets a DFA decide whether two regular expressions denote the same language?",
+      "options": [
+        "Equivalence is decidable by converting each expression to an automaton and testing symmetric difference for emptiness",
+        "Regular expressions can only denote finite languages",
+        "Every pair of expressions has identical syntax",
+        "The intersection of two expressions is empty"
+      ],
+      "answer": [
+        "Equivalence is decidable by converting each expression to an automaton and testing symmetric difference for emptiness"
+      ],
+      "explanation": "Each expression can be converted to a finite automaton. Their symmetric difference is regular, and reachability determines whether it is empty."
+    },
+    {
+      "id": "toc-regular-019",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are regular, what is true of L1∩L2?",
+      "options": [
+        "It is regular even if it is empty or infinite",
+        "It is regular only when both are finite",
+        "It is always finite",
+        "It may be undecidable"
+      ],
+      "answer": [
+        "It is regular even if it is empty or infinite"
+      ],
+      "explanation": "Intersection closure applies to arbitrary regular languages, regardless of their cardinality or whether the result is empty."
+    },
+    {
+      "id": "toc-regular-020",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement is the pumping lemma condition for a regular language with pumping length p?",
+      "options": [
+        "Every w∈L with |w|≥p has some split w=xyz with |xy|≤p, |y|≥1, and xy^iz∈L for every i≥0",
+        "Every w∈L has every split pumpable",
+        "Some string of length p can be pumped for i=1 only",
+        "Every long string has a split with |y|=p"
+      ],
+      "answer": [
+        "Every w∈L with |w|≥p has some split w=xyz with |xy|≤p, |y|≥1, and xy^iz∈L for every i≥0"
+      ],
+      "explanation": "The lemma quantifies over every sufficiently long string in L, then guarantees at least one valid decomposition whose nonempty y segment can be repeated any number of times."
+    },
+    {
+      "id": "toc-regular-021",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a DFA with n states recognizing L, what pumping length can be chosen?",
+      "options": [
+        "n",
+        "2^n only",
+        "n! only",
+        "The number of accepting states"
+      ],
+      "answer": [
+        "n"
+      ],
+      "explanation": "Any string of length at least n visits n+1 state positions and repeats a state. The loop between the repeated states supplies a nonempty pumpable segment."
+    },
+    {
+      "id": "toc-regular-022",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the regular-language pumping lemma, why must |y| be at least 1?",
+      "options": [
+        "To ensure pumping changes the string rather than leaving it unchanged",
+        "To force x to be nonempty",
+        "To ensure y contains every alphabet symbol",
+        "To guarantee xy is accepted"
+      ],
+      "answer": [
+        "To ensure pumping changes the string rather than leaving it unchanged"
+      ],
+      "explanation": "If y were empty, xy^iz would equal the original string for every i, providing no useful consequence about repeated transitions or string length."
+    },
+    {
+      "id": "toc-regular-023",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the condition |xy|≤p ensure when applying the lemma to w=0^p1^p?",
+      "options": [
+        "The segment y lies entirely within the initial block of zeroes",
+        "The segment y contains a 1",
+        "The segment z is empty",
+        "The split must have x=ε"
+      ],
+      "answer": [
+        "The segment y lies entirely within the initial block of zeroes"
+      ],
+      "explanation": "Since the first p symbols are all zeroes and y is nonempty while ending by position p, y consists only of one or more zeroes."
+    },
+    {
+      "id": "toc-regular-024",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "To prove L={0^n1^n:n≥0} is nonregular using pumping length p, which witness is appropriate?",
+      "options": [
+        "0^p1^p",
+        "0^p1^(p+1)",
+        "1^p0^p1^p",
+        "0^p"
+      ],
+      "answer": [
+        "0^p1^p"
+      ],
+      "explanation": "The chosen string belongs to L and has length at least p. Every legal y lies among its first p zeroes, so pumping changes the zero count but not the one count."
+    },
+    {
+      "id": "toc-regular-025",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For w=0^p1^p and any legal split w=xyz with |xy|≤p and |y|>0, what form must y have?",
+      "options": [
+        "0^k for some k≥1",
+        "1^k for some k≥1",
+        "0^i1^j with i,j>0",
+        "A string containing equal numbers of 0 and 1"
+      ],
+      "answer": [
+        "0^k for some k≥1"
+      ],
+      "explanation": "The first p symbols of w are zeroes, and y is a nonempty segment ending within those positions. It therefore consists exclusively of zeroes."
+    },
+    {
+      "id": "toc-regular-026",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the standard pumping-lemma proof for {0^n1^n}, what does pumping down with i=0 produce?",
+      "options": [
+        "0^(p−k)1^p, which has unequal block lengths",
+        "0^p1^(p−k), which remains in the language",
+        "0^p1^p",
+        "ε"
+      ],
+      "answer": [
+        "0^(p−k)1^p, which has unequal block lengths"
+      ],
+      "explanation": "Since y=0^k for k≥1, deleting it reduces the number of zeroes while leaving p ones. The resulting string violates the equal-count condition."
+    },
+    {
+      "id": "toc-regular-027",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must a nonregularity proof using the pumping lemma handle every valid decomposition of the chosen string?",
+      "options": [
+        "The lemma guarantees that some decomposition works for a regular language, so a contradiction must rule out all candidates",
+        "The lemma says the decomposition is unique",
+        "There are no restrictions on x,y,z",
+        "Only the shortest decomposition matters"
+      ],
+      "answer": [
+        "The lemma guarantees that some decomposition works for a regular language, so a contradiction must rule out all candidates"
+      ],
+      "explanation": "To contradict the existential decomposition promised by regularity, one must show that every decomposition satisfying the bounds fails for some pumping exponent."
+    },
+    {
+      "id": "toc-regular-028",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which quantifier order correctly captures a pumping-lemma nonregularity argument?",
+      "options": [
+        "For every proposed p, choose w; then for every legal split, choose an i that makes xy^iz∉L",
+        "Choose one p and one split that fail",
+        "For every split, choose a different language",
+        "Choose i first, then allow p to depend on the split"
+      ],
+      "answer": [
+        "For every proposed p, choose w; then for every legal split, choose an i that makes xy^iz∉L"
+      ],
+      "explanation": "The proof negates the lemma’s universal claim: no pumping length can work, because a witness string defeats every legal decomposition with an appropriate exponent."
+    },
+    {
+      "id": "toc-regular-029",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The pumping lemma is necessary for regularity. If a language satisfies the pumping condition for some p, what follows?",
+      "options": [
+        "Not necessarily that the language is regular",
+        "It must be finite",
+        "It must be accepted by a one-state DFA",
+        "It must be context-free but nonregular"
+      ],
+      "answer": [
+        "Not necessarily that the language is regular"
+      ],
+      "explanation": "The pumping lemma gives a necessary property, not a sufficient characterization. Some nonregular languages also satisfy the pumping condition, so it cannot alone prove regularity."
+    },
+    {
+      "id": "toc-regular-030",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can the pumping lemma be used to prove that a language is regular?",
+      "options": [
+        "No; use a construction or closure argument for regularity",
+        "Yes, if one string pumps",
+        "Yes, if the language is infinite",
+        "Only when the alphabet is unary"
+      ],
+      "answer": [
+        "No; use a construction or closure argument for regularity"
+      ],
+      "explanation": "Showing the pumping property does not establish regularity. A DFA, NFA, regular expression, or closure construction is needed to prove a language regular."
+    },
+    {
+      "id": "toc-regular-031",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language is finite with maximum string length M. Does this contradict the pumping lemma for regular languages?",
+      "options": [
+        "No; choose a pumping length greater than M, making the long-string condition vacuous",
+        "Yes; every language must contain a string of length p",
+        "Yes; finite languages cannot be regular",
+        "No; pump every string including ε"
+      ],
+      "answer": [
+        "No; choose a pumping length greater than M, making the long-string condition vacuous"
+      ],
+      "explanation": "If p>M, no string in the finite language has length at least p. The lemma’s implication is then true vacuously, consistent with every finite language being regular."
+    },
+    {
+      "id": "toc-regular-032",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a regular language with pumping length p, what is guaranteed about strings w∈L with |w|≥p?",
+      "options": [
+        "At least one legal decomposition can be pumped for all i≥0",
+        "Every substring of length p can be pumped",
+        "The first p symbols repeat in w",
+        "The string contains a loop in every DFA"
+      ],
+      "answer": [
+        "At least one legal decomposition can be pumped for all i≥0"
+      ],
+      "explanation": "A repeated state in a DFA run yields one nonempty loop segment within the first p symbols. The lemma promises existence, not that every segment works."
+    },
+    {
+      "id": "toc-regular-033",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a pumping-lemma proof, is the pumping length necessarily the minimum DFA state count?",
+      "options": [
+        "No; the lemma only guarantees that some suitable p exists",
+        "Yes, always",
+        "It equals the alphabet size",
+        "It equals the longest accepted string"
+      ],
+      "answer": [
+        "No; the lemma only guarantees that some suitable p exists"
+      ],
+      "explanation": "The number of DFA states is one possible pumping length, but a larger value may also work. The lemma does not identify the minimum automaton size."
+    },
+    {
+      "id": "toc-regular-034",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For L={a^nb^n:n≥0}, a proposed pumping length is p=4. Which string is the standard witness?",
+      "options": [
+        "aaaabbbb",
+        "aaaabbbbb",
+        "bbbb",
+        "abababab"
+      ],
+      "answer": [
+        "aaaabbbb"
+      ],
+      "explanation": "The string a^4b^4 belongs to L and has length at least 4. Any legal y lies in the initial a-block, so pumping it down breaks equality."
+    },
+    {
+      "id": "toc-regular-035",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language is regular, which statement must hold for every string w∈L of length at least its pumping length?",
+      "options": [
+        "There exists a decomposition satisfying the pumping conditions",
+        "For every decomposition, pumping preserves membership",
+        "Pumping up by any substring preserves membership",
+        "Deleting any prefix preserves membership"
+      ],
+      "answer": [
+        "There exists a decomposition satisfying the pumping conditions"
+      ],
+      "explanation": "Only one suitable decomposition is promised for each sufficiently long w. The lemma does not claim arbitrary decompositions or arbitrary deletions work."
+    },
+    {
+      "id": "toc-regular-036",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which error invalidates the usual pumping proof for {0^n1^n}?",
+      "options": [
+        "Choosing y to contain both a 0 and a 1 despite |xy|≤p",
+        "Choosing w=0^p1^p",
+        "Pumping with i=0",
+        "Showing the pumped string has unequal block counts"
+      ],
+      "answer": [
+        "Choosing y to contain both a 0 and a 1 despite |xy|≤p"
+      ],
+      "explanation": "The bound |xy|≤p forces y into the initial block of p zeroes. A proof cannot assume y crosses into the one-block."
+    },
+    {
+      "id": "toc-regular-037",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A student chooses one convenient split of 0^p1^p and pumps it down. Why is that insufficient by itself?",
+      "options": [
+        "The regular-language lemma could use a different legal split",
+        "A split cannot be pumped down",
+        "The witness string is not in the language",
+        "Pumping length must be one"
+      ],
+      "answer": [
+        "The regular-language lemma could use a different legal split"
+      ],
+      "explanation": "The decomposition is existential from the lemma’s perspective. A contradiction must show that every legal split fails, not just a chosen convenient one."
+    },
+    {
+      "id": "toc-regular-038",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a DFA with p states and an accepted string w of length p or more, why does some nonempty loop occur within the first p input symbols?",
+      "options": [
+        "The p+1 visited state positions include a repeated state",
+        "A DFA has p transitions total",
+        "The accepting state must repeat",
+        "The input alphabet has p symbols"
+      ],
+      "answer": [
+        "The p+1 visited state positions include a repeated state"
+      ],
+      "explanation": "By the pigeonhole principle, among the states after reading 0,1,…,p symbols, two positions have the same state. The intervening nonempty substring labels a loop."
+    },
+    {
+      "id": "toc-regular-039",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which witness is suitable for proving {a^nb^nc^m:n=m} is nonregular by the regular pumping lemma?",
+      "options": [
+        "a^p b^p c^p",
+        "a^p b^(p+1)c^p",
+        "a^p b^p",
+        "c^p"
+      ],
+      "answer": [
+        "a^p b^p c^p"
+      ],
+      "explanation": "This string belongs to the language. Since |xy|≤p, the pumpable y consists only of a symbols; pumping down changes the a count but leaves the matching c count fixed."
+    },
+    {
+      "id": "toc-regular-040",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let L={0^n:n is a perfect square}. For a proposed pumping length p, choose w=0^(q^2) with 2q−1>p. Why does pumping down any legal y=0^k fail?",
+      "options": [
+        "q²−k lies strictly between (q−1)² and q² and is not a square",
+        "It creates a 1 symbol",
+        "The pumped word becomes longer than q²",
+        "It remains a perfect square for every k"
+      ],
+      "answer": [
+        "q²−k lies strictly between (q−1)² and q² and is not a square"
+      ],
+      "explanation": "Because 1≤k≤p<2q−1, we have (q−1)²<q²−k<q². No integer square lies strictly between consecutive squares, so the pumped string leaves L."
+    },
+    {
+      "id": "toc-regular-041",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For L={0^n:n is prime}, choose prime q≥p and w=0^q. If y=0^k with k≥1, which pumping exponent makes the length composite?",
+      "options": [
+        "i=q+1",
+        "i=0",
+        "i=1",
+        "i=2 always"
+      ],
+      "answer": [
+        "i=q+1"
+      ],
+      "explanation": "The pumped length is q−k+(q+1)k=q+qk=q(1+k), a product of two integers greater than one. Thus it is not prime."
+    },
+    {
+      "id": "toc-regular-042",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let L={a^i b^j:i>j}. With witness a^p b^(p−1), what form does every legal y have?",
+      "options": [
+        "a^k with 1≤k≤p",
+        "b^k with 1≤k≤p−1",
+        "a^k b^k",
+        "A string containing both symbols"
+      ],
+      "answer": [
+        "a^k with 1≤k≤p"
+      ],
+      "explanation": "The first p symbols of the witness are a symbols and |xy|≤p, so the nonempty y segment lies wholly in that initial block."
+    },
+    {
+      "id": "toc-regular-043",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the proof for L={a^i b^j:i>j}, why does pumping down y=a^k from a^p b^(p−1) leave L?",
+      "options": [
+        "The a count becomes p−k≤p−1, so it is no longer greater than the b count",
+        "The string contains a c",
+        "The b count becomes zero",
+        "The pumped string has equal length blocks in every case"
+      ],
+      "answer": [
+        "The a count becomes p−k≤p−1, so it is no longer greater than the b count"
+      ],
+      "explanation": "Since k≥1, p−k is at most p−1, while the number of b symbols remains p−1. The strict inequality required by L is violated."
+    },
+    {
+      "id": "toc-regular-044",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For L={0^i1^j:i≠j}, why does the witness 0^p1^(p+1) not immediately yield a pumping contradiction by deleting y?",
+      "options": [
+        "The pumped string may still have unequal block lengths and remain in L",
+        "It is not in L",
+        "Every y contains both symbols",
+        "Pumping down is not allowed"
+      ],
+      "answer": [
+        "The pumped string may still have unequal block lengths and remain in L"
+      ],
+      "explanation": "This language includes unequal block lengths in either direction. Deleting some leading zeroes still leaves unequal counts, so that choice alone does not contradict membership."
+    },
+    {
+      "id": "toc-regular-045",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which conclusion follows from closure under complement?",
+      "options": [
+        "If the complement of L is nonregular, then L is nonregular",
+        "If L is nonregular, its complement is regular",
+        "Every complement is finite",
+        "Regularity is not preserved by complement"
+      ],
+      "answer": [
+        "If the complement of L is nonregular, then L is nonregular"
+      ],
+      "explanation": "If L were regular, closure would make its complement regular. The contrapositive gives the stated implication."
+    },
+    {
+      "id": "toc-regular-046",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is nonregular and R is regular, can L∩R be regular?",
+      "options": [
+        "Yes; nonregularity of L alone does not determine the intersection",
+        "No, intersections with regular languages preserve nonregularity",
+        "Only if R is finite",
+        "Never, because regular languages are closed under intersection"
+      ],
+      "answer": [
+        "Yes; nonregularity of L alone does not determine the intersection"
+      ],
+      "explanation": "The intersection could discard the part responsible for nonregularity or even be empty. Closure says regular∩regular is regular, not that intersecting a nonregular language with a regular one remains nonregular."
+    },
+    {
+      "id": "toc-regular-047",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let L be nonregular and R regular. If L∩R is shown nonregular, what can be concluded about L?",
+      "options": [
+        "L is nonregular",
+        "L must be regular",
+        "R is nonregular",
+        "No conclusion is possible"
+      ],
+      "answer": [
+        "L is nonregular"
+      ],
+      "explanation": "If L were regular, then intersection closure with regular R would make L∩R regular. The observed nonregular intersection contradicts that assumption."
+    },
+    {
+      "id": "toc-regular-048",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can the union of two nonregular languages be regular?",
+      "options": [
+        "Yes; nonregular languages can have a regular union",
+        "No; a union is regular only if both operands are regular",
+        "Only over unary alphabets",
+        "No, because union preserves nonregularity"
+      ],
+      "answer": [
+        "Yes; nonregular languages can have a regular union"
+      ],
+      "explanation": "For any nonregular L over Σ, its complement is also nonregular; their union is Σ*, which is regular. Union closure applies only when both inputs are regular."
+    },
+    {
+      "id": "toc-regular-049",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1∪L2 is nonregular, which statement must be true?",
+      "options": [
+        "At least one of L1 or L2 is nonregular",
+        "Both L1 and L2 are nonregular",
+        "Neither language is regular",
+        "Their intersection is nonregular"
+      ],
+      "answer": [
+        "At least one of L1 or L2 is nonregular"
+      ],
+      "explanation": "If both component languages were regular, closure under union would make their union regular. Thus a nonregular union requires at least one nonregular operand."
+    },
+    {
+      "id": "toc-regular-050",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1∩L2 is nonregular, what follows?",
+      "options": [
+        "At least one of L1 or L2 is nonregular",
+        "Both must be nonregular",
+        "Both must be regular",
+        "Their union is empty"
+      ],
+      "answer": [
+        "At least one of L1 or L2 is nonregular"
+      ],
+      "explanation": "The intersection of two regular languages is regular. Therefore a nonregular intersection implies that at least one operand is nonregular."
+    },
+    {
+      "id": "toc-regular-051",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose L is nonregular and R is regular. Which transformation can be used to derive a contradiction if L∩R is regular?",
+      "options": [
+        "No contradiction follows without additional information about L and R",
+        "Closure under intersection proves L regular",
+        "Closure under union proves R nonregular",
+        "Complementing L∩R proves L nonregular"
+      ],
+      "answer": [
+        "No contradiction follows without additional information about L and R"
+      ],
+      "explanation": "A regular intersection does not imply either operand is regular. One needs a chosen R for which the intersection recovers a known nonregular language."
+    },
+    {
+      "id": "toc-regular-052",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is intersection with a carefully chosen regular language useful in a nonregularity proof?",
+      "options": [
+        "It can isolate a structured subset; if that intersection is known nonregular, the original language cannot be regular",
+        "It turns every language into a finite language",
+        "It avoids checking pumping-lemma quantifiers",
+        "It proves the regular language itself is nonregular"
+      ],
+      "answer": [
+        "It can isolate a structured subset; if that intersection is known nonregular, the original language cannot be regular"
+      ],
+      "explanation": "If the original language were regular, closure under intersection with the chosen regular set would make the isolated language regular, giving a contradiction."
+    },
+    {
+      "id": "toc-regular-053",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Let L={0^n1^n:n≥1}∪1*. Which regular language R isolates {0^n1^n:n≥1} through L∩R?",
+      "options": [
+        "0(0+1)*",
+        "1*",
+        "0*",
+        "(0+1)*"
+      ],
+      "answer": [
+        "0(0+1)*"
+      ],
+      "explanation": "The target strings all begin with 0, while every string in the extra component 1* does not. Intersecting with strings beginning in 0 retains exactly the equal-count component."
+    },
+    {
+      "id": "toc-regular-054",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is R=0*1* not a valid isolating language for L={0^n1^n:n≥1}∪1*?",
+      "options": [
+        "The extra component 1* is already a subset of 0*1*",
+        "0*1* is nonregular",
+        "No target string belongs to 0*1*",
+        "The target strings contain alternating symbols"
+      ],
+      "answer": [
+        "The extra component 1* is already a subset of 0*1*"
+      ],
+      "explanation": "Every all-one string has a zero prefix of length zero followed by a one run, so it belongs to 0*1*. The intersection would retain the unwanted component."
+    },
+    {
+      "id": "toc-regular-055",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a language L, what is a valid way to prove L is regular using closure properties?",
+      "options": [
+        "Express L using known regular languages and operations that preserve regularity",
+        "Show that every long string pumps",
+        "Show L is infinite",
+        "Show its complement is nonempty"
+      ],
+      "answer": [
+        "Express L using known regular languages and operations that preserve regularity"
+      ],
+      "explanation": "Starting from known regular languages, finite applications of union, concatenation, star, complement, and other valid closure operations establish regularity."
+    },
+    {
+      "id": "toc-regular-056",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For a regular language L, is the left quotient K⁻¹L regular for every language K?",
+      "options": [
+        "Yes; for a DFA for L, mark states reachable from an initial state after some word in K",
+        "No; only if K is regular",
+        "Only if K is finite",
+        "It equals L in every case"
+      ],
+      "answer": [
+        "Yes; for a DFA for L, mark states reachable from an initial state after some word in K"
+      ],
+      "explanation": "The left quotient contains x when some y∈K makes yx∈L. The finite DFA can use as initial states all states reachable by such y, giving a regular language."
+    },
+    {
+      "id": "toc-regular-057",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Regular languages are closed under symmetric difference because it can be expressed as:",
+      "options": [
+        "(L1∩complement(L2))∪(L2∩complement(L1))",
+        "L1L2∩L2L1",
+        "complement(L1∪L2)",
+        "L1∩L2"
+      ],
+      "answer": [
+        "(L1∩complement(L2))∪(L2∩complement(L1))"
+      ],
+      "explanation": "A string belongs to symmetric difference when it is in exactly one language. The expression is a union of the two one-sided differences, built from closure-preserving operations."
+    },
+    {
+      "id": "toc-regular-058",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular, which construction demonstrates that its reversal L^R is regular?",
+      "options": [
+        "Reverse the edges of an NFA for L and exchange start/final roles",
+        "Complement the DFA for L",
+        "Delete all loops in the DFA",
+        "Apply the pumping lemma to every string"
+      ],
+      "answer": [
+        "Reverse the edges of an NFA for L and exchange start/final roles"
+      ],
+      "explanation": "A path labeled w in the original automaton becomes a path labeled w^R after edge reversal. A new ε-start handles multiple old final states."
+    },
+    {
+      "id": "toc-regular-059",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let h(a)=01 and h(b)=ε. If L is regular, what is true of h(L)?",
+      "options": [
+        "It is regular",
+        "It is necessarily finite",
+        "It is nonregular because b is erased",
+        "It equals L"
+      ],
+      "answer": [
+        "It is regular"
+      ],
+      "explanation": "A regular automaton can replace each a transition with a path labeled 01 and each b transition with an ε-transition, producing an NFA for h(L)."
+    },
+    {
+      "id": "toc-regular-060",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about the homomorphic image of a regular language is correct?",
+      "options": [
+        "It remains regular even if some symbols map to multi-symbol strings",
+        "It remains regular only for one-symbol images",
+        "It can become context-free but not regular",
+        "It is regular only if h is injective"
+      ],
+      "answer": [
+        "It remains regular even if some symbols map to multi-symbol strings"
+      ],
+      "explanation": "Finite strings used as homomorphic images can be realized by finite paths with intermediate states. Erasures use ε-transitions, so injectivity is not required."
+    },
+    {
+      "id": "toc-regular-061",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If R is regular and h is a homomorphism, why is h^−1(R) regular?",
+      "options": [
+        "An automaton can simulate the fixed image h(a) whenever it reads symbol a",
+        "Inverse images require a stack",
+        "The preimage is always finite",
+        "Only bijective homomorphisms preserve regularity"
+      ],
+      "answer": [
+        "An automaton can simulate the fixed image h(a) whenever it reads symbol a"
+      ],
+      "explanation": "For each input symbol, the automaton updates through the finite sequence h(a) in the automaton for R. This recognizes exactly strings whose image lies in R."
+    },
+    {
+      "id": "toc-regular-062",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular and F is finite, what can be said about L∩F?",
+      "options": [
+        "It is finite and regular",
+        "It may be nonregular",
+        "It is always empty",
+        "It equals L"
+      ],
+      "answer": [
+        "It is finite and regular"
+      ],
+      "explanation": "A subset of a finite language is finite, and every finite language has a regular expression or finite automaton."
+    },
+    {
+      "id": "toc-regular-063",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the finite union of regular languages regular?",
+      "options": [
+        "Yes",
+        "No, unless the languages are disjoint",
+        "Only if each language is finite",
+        "Only over unary alphabets"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Repeated application of closure under binary union proves closure under every finite union."
+    },
+    {
+      "id": "toc-regular-064",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is an arbitrary infinite union of regular languages necessarily regular?",
+      "options": [
+        "No; an infinite union can be nonregular",
+        "Yes, by repeated finite union",
+        "Yes, if every component is a singleton",
+        "No infinite union is a language"
+      ],
+      "answer": [
+        "No; an infinite union can be nonregular"
+      ],
+      "explanation": "Each singleton language is regular, but the union of the singleton sets {0^n1^n} over all n is {0^n1^n}, which is nonregular. Finite-union closure does not extend to arbitrary infinite unions."
+    },
+    {
+      "id": "toc-regular-065",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does closure under finite union not imply closure under arbitrary infinite union?",
+      "options": [
+        "A finite automaton construction uses finitely many component automata; an infinite union may require unbounded structure",
+        "Infinite unions are not sets",
+        "The union operator is not associative",
+        "Every infinite union is empty"
+      ],
+      "answer": [
+        "A finite automaton construction uses finitely many component automata; an infinite union may require unbounded structure"
+      ],
+      "explanation": "Closure proofs combine finitely many finite machines. An infinite family can encode a nonregular language, so no finite iteration argument suffices."
+    },
+    {
+      "id": "toc-regular-066",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For languages L and K, what does x∈L/K mean for the right quotient?",
+      "options": [
+        "There exists y∈K such that xy∈L",
+        "There exists y∈K such that yx∈L",
+        "For every y∈K, xy∈L",
+        "x belongs to both L and K"
+      ],
+      "answer": [
+        "There exists y∈K such that xy∈L"
+      ],
+      "explanation": "Right quotient removes a suffix from L: x qualifies when some word y from K can be appended to x to produce a string in L."
+    },
+    {
+      "id": "toc-regular-067",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If L is regular and K is arbitrary, why is L/K regular?",
+      "options": [
+        "A DFA for L can mark states from which some suffix in K reaches a final state",
+        "K must be finite",
+        "The quotient is a subset of K",
+        "The operation is equivalent to complement"
+      ],
+      "answer": [
+        "A DFA for L can mark states from which some suffix in K reaches a final state"
+      ],
+      "explanation": "There are finitely many DFA states. Mark as final each state admitting some continuation in K to an old final state; this finite final set recognizes the quotient."
+    },
+    {
+      "id": "toc-regular-068",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular, which language is guaranteed regular by concatenation closure?",
+      "options": [
+        "LΣ*",
+        "The set of all prefixes of strings in L is always finite",
+        "The set {ww:w∈L}",
+        "The set of prime-length strings in L"
+      ],
+      "answer": [
+        "LΣ*"
+      ],
+      "explanation": "The language Σ* is regular and regular languages are closed under concatenation. The other constructions are not guaranteed to preserve regularity."
+    },
+    {
+      "id": "toc-regular-069",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the set of prefixes of a regular language regular?",
+      "options": [
+        "Yes; make final every state from which some old final state is reachable",
+        "No, prefixes require unbounded memory",
+        "Only when the language is finite",
+        "Only when ε is not in the language"
+      ],
+      "answer": [
+        "Yes; make final every state from which some old final state is reachable"
+      ],
+      "explanation": "A prefix is accepted when the current state can be extended to an old final state. The set of such states is finite, so changing the final set yields a DFA."
+    },
+    {
+      "id": "toc-regular-070",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the set of suffixes of a regular language regular?",
+      "options": [
+        "Yes; use as NFA initial states states reachable after prefixes of accepted strings",
+        "No, suffixes cannot be recognized finitely",
+        "Only if the original language is finite",
+        "Only for a unary alphabet"
+      ],
+      "answer": [
+        "Yes; use as NFA initial states states reachable after prefixes of accepted strings"
+      ],
+      "explanation": "There are finitely many states that can occur after prefixes of accepted strings. Making these possible states initial in an NFA recognizes the suffixes."
+    },
+    {
+      "id": "toc-regular-071",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "If L is regular and K is nonregular, is L/K necessarily regular?",
+      "options": [
+        "Yes; right quotient of a regular language by any language is regular",
+        "No; both operands must be regular",
+        "Only if K is finite",
+        "It is always equal to L"
+      ],
+      "answer": [
+        "Yes; right quotient of a regular language by any language is regular"
+      ],
+      "explanation": "A DFA for L has only finitely many states. The quotient is recognized by changing its final-state set to states from which some K-suffix reaches an old final state."
+    },
+    {
+      "id": "toc-regular-072",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "Which operation is not guaranteed to preserve regularity when applied to a regular language?",
+      "options": [
+        "Commutative closure",
+        "Reversal",
+        "Complement",
+        "Homomorphic image"
+      ],
+      "answer": [
+        "Commutative closure"
+      ],
+      "explanation": "The commutative closure of (ab)* contains exactly strings with equal numbers of a and b, a nonregular language. The other listed operations preserve regularity."
+    },
+    {
+      "id": "toc-regular-073",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are regular, what follows about their symmetric difference?",
+      "options": [
+        "It is regular",
+        "It is necessarily finite",
+        "It is necessarily nonempty",
+        "It equals their concatenation"
+      ],
+      "answer": [
+        "It is regular"
+      ],
+      "explanation": "Symmetric difference is a union of intersections with complements. Regular languages are closed under each of those operations."
+    },
+    {
+      "id": "toc-regular-074",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is nonregular, what follows about its complement?",
+      "options": [
+        "Its complement is nonregular",
+        "Its complement is regular",
+        "Its complement is finite",
+        "It equals L"
+      ],
+      "answer": [
+        "Its complement is nonregular"
+      ],
+      "explanation": "If the complement were regular, closure under complement would make L regular as well, contradicting the premise."
+    },
+    {
+      "id": "toc-regular-075",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about intersecting a nonregular language L with a regular language R is valid?",
+      "options": [
+        "The result may be regular or nonregular, depending on R",
+        "The result must be nonregular",
+        "The result must be regular",
+        "The result must be empty"
+      ],
+      "answer": [
+        "The result may be regular or nonregular, depending on R"
+      ],
+      "explanation": "Choosing R=∅ gives a regular empty intersection; a carefully chosen R can isolate a nonregular subset. There is no fixed outcome from L being nonregular alone."
+    },
+    {
+      "id": "toc-regular-076",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L∩R is nonregular and R is regular, what follows about L?",
+      "options": [
+        "L is nonregular",
+        "L is regular",
+        "R is nonregular",
+        "L must be finite"
+      ],
+      "answer": [
+        "L is nonregular"
+      ],
+      "explanation": "If L were regular, closure under intersection with regular R would imply L∩R is regular, contradicting the given nonregularity."
+    },
+    {
+      "id": "toc-regular-077",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For L={0^n1^n:n≥0}, choose w=0^p1^p. If every legal y is 0^k, what exponent makes the pumped string have too many zeroes?",
+      "options": [
+        "i=2",
+        "i=0",
+        "i=1",
+        "i=−1"
+      ],
+      "answer": [
+        "i=2"
+      ],
+      "explanation": "Pumping up gives 0^(p+k)1^p with k≥1, so the zero and one counts differ. The exponent i=2 is allowed by the lemma’s requirement i≥0."
+    },
+    {
+      "id": "toc-regular-078",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let L={0^n1^n:n≥0}. In a pumping-lemma proof, which property of w=0^p1^p ensures the argument covers every legal y?",
+      "options": [
+        "The first p symbols are all 0",
+        "The last p symbols are all 1",
+        "The string has odd length",
+        "The alphabet is unary"
+      ],
+      "answer": [
+        "The first p symbols are all 0"
+      ],
+      "explanation": "The bound |xy|≤p confines y to the first p input positions. Since those positions are all zeroes, every legal nonempty y is a zero-only string."
+    },
+    {
+      "id": "toc-regular-079",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language can be shown nonregular by pumping a block of leading zeroes in 0^p1 0^p?",
+      "options": [
+        "Binary palindromes",
+        "Strings ending in 1",
+        "0*1*",
+        "Strings with an even number of zeroes"
+      ],
+      "answer": [
+        "Binary palindromes"
+      ],
+      "explanation": "The witness 0^p1 0^p is a palindrome. Any legal y lies in the leading zero block; pumping it down makes the two sides of the central 1 have different lengths."
+    },
+    {
+      "id": "toc-regular-080",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let L={a^i b^j:i≤j}. For witness a^p b^p, legal y lies in the a-block. Which pumping exponent violates i≤j?",
+      "options": [
+        "i=2",
+        "i=0",
+        "i=1",
+        "No exponent can violate it"
+      ],
+      "answer": [
+        "i=2"
+      ],
+      "explanation": "Pumping y=a^k up produces a^(p+k)b^p. Since k≥1, the number of a symbols becomes greater than the number of b symbols."
+    },
+    {
+      "id": "toc-regular-081",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For L={a^i b^j:i<j}, use w=a^p b^(p+1) and legal y=a^k. If k=1, which pumping exponent gives a string outside L?",
+      "options": [
+        "i=3",
+        "i=0",
+        "i=1",
+        "i=2"
+      ],
+      "answer": [
+        "i=3"
+      ],
+      "explanation": "With k=1 and i=3, the a-count is p+2 while the b-count is p+1, so the strict inequality a-count < b-count fails."
+    },
+    {
+      "id": "toc-regular-082",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For L={a^i b^j:i<j}, with w=a^p b^(p+1) and y=a^k where k≥2, which exponent suffices?",
+      "options": [
+        "i=2",
+        "i=0",
+        "i=1",
+        "i=3 always"
+      ],
+      "answer": [
+        "i=2"
+      ],
+      "explanation": "Pumping once beyond the original copy gives p+k a symbols and p+1 b symbols. Since k≥2, p+k>p+1, violating the required inequality."
+    },
+    {
+      "id": "toc-regular-083",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which proof strategy correctly shows that L={w∈{0,1}*: #0(w)=#1(w)} is nonregular?",
+      "options": [
+        "Choose 0^p1^p; any legal y lies in the zero block, and pumping down breaks equality",
+        "Choose 01 and pump its final symbol",
+        "Use closure under union alone",
+        "Show every string has a repeated symbol"
+      ],
+      "answer": [
+        "Choose 0^p1^p; any legal y lies in the zero block, and pumping down breaks equality"
+      ],
+      "explanation": "The witness has equal counts and length at least p. Since the first p symbols are zeroes, deleting a nonempty y decreases only the zero count."
+    },
+    {
+      "id": "toc-regular-084",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which choice of witness is appropriate to show {a^nb^nc^n:n≥0} is not regular?",
+      "options": [
+        "a^p b^p c^p",
+        "a^p b^(p+1)c^p",
+        "a^p",
+        "b^pc^p"
+      ],
+      "answer": [
+        "a^p b^p c^p"
+      ],
+      "explanation": "The witness belongs to the language and the first p symbols are all a. Pumping that segment changes only the a-count, so all three counts can no longer be equal."
+    },
+    {
+      "id": "toc-regular-085",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For L={0^n:n is a power of 2}, choose w=0^(2^m) with 2^(m−1)>p. Why does pumping down a legal y=0^k leave L?",
+      "options": [
+        "2^m−k lies strictly between consecutive powers 2^(m−1) and 2^m",
+        "The result contains a 1",
+        "The resulting length is negative",
+        "The exponent becomes odd"
+      ],
+      "answer": [
+        "2^m−k lies strictly between consecutive powers 2^(m−1) and 2^m"
+      ],
+      "explanation": "The pump segment length satisfies 1≤k≤p<2^(m−1). Therefore 2^(m−1)<2^m−k<2^m, an interval containing no power of two."
+    },
+    {
+      "id": "toc-regular-086",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the key role of the pumping length in a regular-language pumping proof?",
+      "options": [
+        "It is fixed by the assumed regular language before the witness string is chosen",
+        "It can be chosen after seeing the decomposition",
+        "It must equal the witness length",
+        "It is the number of alphabet symbols"
+      ],
+      "answer": [
+        "It is fixed by the assumed regular language before the witness string is chosen"
+      ],
+      "explanation": "To negate regularity, the proof assumes some pumping length p exists, then selects a sufficiently long witness depending on p. Choosing p after the split reverses the quantifiers."
+    },
+    {
+      "id": "toc-regular-087",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a nonregularity proof finds one valid decomposition that pumps successfully, what has been shown?",
+      "options": [
+        "Nothing decisive about regularity; other legal decompositions may fail",
+        "The language is regular",
+        "The pumping lemma is false",
+        "The language is finite"
+      ],
+      "answer": [
+        "Nothing decisive about regularity; other legal decompositions may fail"
+      ],
+      "explanation": "For a regular language, the lemma only needs one successful split for each long string. Finding one split that works does not prove such a split exists for every long string."
+    },
+    {
+      "id": "toc-regular-088",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language fails the pumping lemma condition for every possible pumping length, what follows?",
+      "options": [
+        "It is nonregular",
+        "It is context-free",
+        "It is finite",
+        "It is undecidable"
+      ],
+      "answer": [
+        "It is nonregular"
+      ],
+      "explanation": "Every regular language satisfies the pumping lemma for some pumping length. Failure for all candidate lengths contradicts regularity."
+    },
+    {
+      "id": "toc-regular-089",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a finite language L, which statement about the regular pumping lemma is correct?",
+      "options": [
+        "A pumping length larger than every word length makes the condition vacuously true",
+        "No pumping length can work",
+        "Every word must be pumped to a longer word in L",
+        "Finite languages are nonregular"
+      ],
+      "answer": [
+        "A pumping length larger than every word length makes the condition vacuously true"
+      ],
+      "explanation": "With p greater than the maximum word length, there are no strings in L of length at least p, so the universal condition over such strings has no counterexample."
+    },
+    {
+      "id": "toc-regular-090",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A regular language has a DFA with 9 states. Which is a guaranteed pumping length?",
+      "options": [
+        "9",
+        "8",
+        "1",
+        "The number of final states"
+      ],
+      "answer": [
+        "9"
+      ],
+      "explanation": "Any string of length at least 9 visits at least 10 state positions, forcing a repeated state and a nonempty loop within the first 9 symbols."
+    },
+    {
+      "id": "toc-regular-091",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has p states. For an input string of length p, how many state positions are visited including the initial state?",
+      "options": [
+        "p+1",
+        "p",
+        "2p",
+        "p−1"
+      ],
+      "answer": [
+        "p+1"
+      ],
+      "explanation": "The computation starts at one state and visits one state after each of the p input symbols, for p+1 positions total."
+    },
+    {
+      "id": "toc-regular-092",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a language is regular and a long string w has two repeated states along its DFA computation. What can be inferred?",
+      "options": [
+        "The input segment between those visits can be pumped while preserving acceptance",
+        "Every substring can be pumped",
+        "The DFA has no accepting states",
+        "The language is finite"
+      ],
+      "answer": [
+        "The input segment between those visits can be pumped while preserving acceptance"
+      ],
+      "explanation": "The repeated-state segment labels a loop. Traversing it zero, one, or multiple times returns to the same state before the remaining suffix is read."
+    },
+    {
+      "id": "toc-regular-093",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition on the pumpable substring y in the regular pumping lemma is correct?",
+      "options": [
+        "It is nonempty and lies within the first p symbols when |xy|≤p",
+        "It must be the final p symbols",
+        "It must contain a final state",
+        "It must have length exactly p"
+      ],
+      "answer": [
+        "It is nonempty and lies within the first p symbols when |xy|≤p"
+      ],
+      "explanation": "The lemma requires |y|≥1 and |xy|≤p. Therefore y is nonempty and its end occurs no later than position p."
+    },
+    {
+      "id": "toc-regular-094",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The regular pumping lemma allows which values of i?",
+      "options": [
+        "Every integer i≥0",
+        "Only i=0 and i=1",
+        "Every positive real number",
+        "Only i≥2"
+      ],
+      "answer": [
+        "Every integer i≥0"
+      ],
+      "explanation": "The exponent counts repetitions of y and can be zero (delete y), one (original string), or any larger integer."
+    },
+    {
+      "id": "toc-regular-095",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the empty pumping exponent i=0 especially useful in proofs?",
+      "options": [
+        "It deletes y and can expose a violated length or symbol-count constraint",
+        "It repeats y infinitely often",
+        "It changes only the suffix z",
+        "It guarantees the result is empty"
+      ],
+      "answer": [
+        "It deletes y and can expose a violated length or symbol-count constraint"
+      ],
+      "explanation": "Since xy^0z=xz, pumping down removes the loop segment. Carefully chosen witnesses make that deletion break the defining condition of the language."
+    },
+    {
+      "id": "toc-regular-096",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA accepts infinitely many strings exactly when its transition graph has:",
+      "options": [
+        "A reachable cycle from which some accepting state is reachable",
+        "Any cycle anywhere in the graph",
+        "An unreachable accepting state",
+        "A self-loop at the start state only"
+      ],
+      "answer": [
+        "A reachable cycle from which some accepting state is reachable"
+      ],
+      "explanation": "The cycle can be traversed arbitrarily many times before continuing to a final state, producing infinitely many accepted strings. An irrelevant or unreachable cycle does not suffice."
+    },
+    {
+      "id": "toc-regular-097",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has a cycle reachable from the start, but no accepting state is reachable from that cycle. What does this imply about the language?",
+      "options": [
+        "The cycle alone does not make the language infinite",
+        "The language must be infinite",
+        "The language must be Σ*",
+        "The DFA is nonregular"
+      ],
+      "answer": [
+        "The cycle alone does not make the language infinite"
+      ],
+      "explanation": "Accepted strings must eventually reach a final state. If the cycle cannot lead to any final state, looping there creates no accepted strings."
+    },
+    {
+      "id": "toc-regular-098",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can finiteness of a DFA language be decided?",
+      "options": [
+        "Check whether a cycle is reachable from the start and can reach a final state",
+        "Count the accepted strings directly",
+        "Check whether the DFA is minimal",
+        "Count its final states"
+      ],
+      "answer": [
+        "Check whether a cycle is reachable from the start and can reach a final state"
+      ],
+      "explanation": "Such a useful cycle can be repeated to produce infinitely many accepted strings. If none exists, every accepting path has bounded length and the language is finite."
+    },
+    {
+      "id": "toc-regular-099",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a DFA has a path from its start state to a final state, what can be concluded even if the language is finite?",
+      "options": [
+        "The language is nonempty",
+        "The language is infinite",
+        "The language contains every string on the path prefix",
+        "The DFA is minimal"
+      ],
+      "answer": [
+        "The language is nonempty"
+      ],
+      "explanation": "The labels on that path form an accepted string. A cycle is needed for the language to be infinite; a single accepting path only proves nonemptiness."
+    },
+    {
+      "id": "toc-regular-100",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A regular language L is finite. What can be said about the number of strings of length at least p for sufficiently large p?",
+      "options": [
+        "There are none once p exceeds the maximum accepted length",
+        "There are infinitely many",
+        "There is exactly one",
+        "The pumping lemma forces a cycle"
+      ],
+      "answer": [
+        "There are none once p exceeds the maximum accepted length"
+      ],
+      "explanation": "A finite language has a maximum word length (unless empty, when the statement is immediate). Choosing p above it leaves no long strings to test."
+    },
+    {
+      "id": "toc-regular-101",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the regular pumping lemma, may x or z be empty?",
+      "options": [
+        "Yes; only y is required to be nonempty",
+        "No; all three parts must be nonempty",
+        "Only x may be empty",
+        "Only z may be empty"
+      ],
+      "answer": [
+        "Yes; only y is required to be nonempty"
+      ],
+      "explanation": "The constraints are |xy|≤p and |y|≥1. They impose no positive lower bound on |x| or |z|."
+    },
+    {
+      "id": "toc-regular-102",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Does the regular pumping lemma guarantee a decomposition for strings shorter than p?",
+      "options": [
+        "No; it makes no claim about strings of length less than p",
+        "Yes, for every string",
+        "Only for ε",
+        "Only when the language is infinite"
+      ],
+      "answer": [
+        "No; it makes no claim about strings of length less than p"
+      ],
+      "explanation": "The implication applies only to w∈L with |w|≥p. Shorter accepted strings need not admit a useful pumpable decomposition."
+    },
+    {
+      "id": "toc-regular-103",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When a regular language pumping length is p, is every substring y of length at most p pumpable?",
+      "options": [
+        "No; the lemma guarantees existence of a suitable split, not arbitrary y",
+        "Yes, every such substring works",
+        "Only substrings at the end work",
+        "Only if y begins at position p"
+      ],
+      "answer": [
+        "No; the lemma guarantees existence of a suitable split, not arbitrary y"
+      ],
+      "explanation": "The decomposition is existential and must satisfy both |xy|≤p and the all-exponents membership property. An arbitrary substring need not label a loop."
+    },
+    {
+      "id": "toc-regular-104",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a regular language, what does pumping with i=1 produce?",
+      "options": [
+        "The original string w=xyz",
+        "The string with y removed",
+        "A string with y duplicated",
+        "The empty string"
+      ],
+      "answer": [
+        "The original string w=xyz"
+      ],
+      "explanation": "Since y^1=y, xy^1z=xyz=w. The nontrivial consequences arise from exponents different from one."
+    },
+    {
+      "id": "toc-regular-105",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a witness string for a pumping-lemma proof chosen after assuming a pumping length p?",
+      "options": [
+        "Its structure must depend on p while ensuring |w|≥p",
+        "The witness must be shorter than p",
+        "The lemma lets the prover choose the split first",
+        "The witness must be accepted for every p without changing"
+      ],
+      "answer": [
+        "Its structure must depend on p while ensuring |w|≥p"
+      ],
+      "explanation": "The proof assumes a candidate p and then selects a member of L long enough to trigger the lemma, commonly using p in its block lengths."
+    },
+    {
+      "id": "toc-regular-106",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about pumping up is correct?",
+      "options": [
+        "For a valid split of a regular-language witness, xy^iz remains in L for every integer i≥0",
+        "Only i=2 is guaranteed",
+        "Pumping up is allowed only when y is one symbol",
+        "The result need not remain in L"
+      ],
+      "answer": [
+        "For a valid split of a regular-language witness, xy^iz remains in L for every integer i≥0"
+      ],
+      "explanation": "The pumping property covers zero, one, and arbitrarily many repetitions of the same nonempty segment y."
+    },
+    {
+      "id": "toc-regular-107",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language L is nonregular. Could it still have some pumping length p for which every sufficiently long w∈L has a pumpable decomposition?",
+      "options": [
+        "Yes; the pumping condition is necessary but not sufficient for regularity",
+        "No; satisfying it proves L regular",
+        "Only if L is finite",
+        "Only if its complement is finite"
+      ],
+      "answer": [
+        "Yes; the pumping condition is necessary but not sufficient for regularity"
+      ],
+      "explanation": "The regular pumping lemma is a one-way implication. There exist nonregular languages satisfying its string-pumping condition, so other methods may be needed to prove nonregularity."
+    },
+    {
+      "id": "toc-regular-108",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is the safest method to prove a language is regular?",
+      "options": [
+        "Give a finite automaton or regular expression that recognizes it",
+        "Show one long string pumps",
+        "Fail to find a pumping counterexample",
+        "Show the language is infinite"
+      ],
+      "answer": [
+        "Give a finite automaton or regular expression that recognizes it"
+      ],
+      "explanation": "An explicit finite-state recognizer or regular expression directly establishes regularity. Pumping behavior alone is only a necessary test and infinitude is not decisive."
+    },
+    {
+      "id": "toc-regular-109",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If two regular expressions denote L1 and L2, how can one find a counterexample to L1⊆L2?",
+      "options": [
+        "Search the DFA for L1∩complement(L2) for a reachable accepting state",
+        "Search only L1 for an accepting state",
+        "Compare expression lengths",
+        "Check whether L2 is infinite"
+      ],
+      "answer": [
+        "Search the DFA for L1∩complement(L2) for a reachable accepting state"
+      ],
+      "explanation": "Any accepted string in the difference is a witness in L1 but not L2. Product construction and reachability find one if inclusion fails."
+    },
+    {
+      "id": "toc-regular-110",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If the symmetric difference of two regular languages is empty, what follows?",
+      "options": [
+        "The languages are equal",
+        "One language is empty",
+        "Both are finite",
+        "Their intersection is empty"
+      ],
+      "answer": [
+        "The languages are equal"
+      ],
+      "explanation": "Symmetric difference contains exactly strings belonging to one language but not the other. It is empty precisely when membership agrees for every string."
+    },
+    {
+      "id": "toc-regular-111",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose DFA A and B are equivalent. What is the language of their symmetric-difference product?",
+      "options": [
+        "∅",
+        "Σ*",
+        "L(A)",
+        "L(A)∩L(B)"
+      ],
+      "answer": [
+        "∅"
+      ],
+      "explanation": "Equivalent automata agree on every string, so no string is accepted by exactly one of them. Their symmetric difference is empty."
+    },
+    {
+      "id": "toc-regular-112",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is regular, which statement about its complement relative to alphabet Σ is correct?",
+      "options": [
+        "Σ*−L is regular",
+        "Σ−L is always the complement",
+        "The complement is finite",
+        "It equals the reversal of L"
+      ],
+      "answer": [
+        "Σ*−L is regular"
+      ],
+      "explanation": "The universe of strings over Σ is Σ*. A complete DFA for L with final states swapped recognizes exactly Σ*−L."
+    },
+    {
+      "id": "toc-regular-113",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a DFA language L, what does an accepting cycle reachable from the start imply if the cycle has at least one transition?",
+      "options": [
+        "L is infinite",
+        "L is finite",
+        "L is empty",
+        "L contains only ε"
+      ],
+      "answer": [
+        "L is infinite"
+      ],
+      "explanation": "A nonempty cycle can be traversed zero, one, two, and arbitrarily many times along a path to acceptance, yielding accepted strings of unbounded lengths."
+    },
+    {
+      "id": "toc-regular-114",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A cycle lies on some path from the start to a final state. Why does this prove the DFA language is infinite?",
+      "options": [
+        "Repeat the cycle different numbers of times to obtain accepted strings of unbounded length",
+        "A cycle makes every state final",
+        "The DFA has infinitely many states",
+        "The cycle must be an ε-transition"
+      ],
+      "answer": [
+        "Repeat the cycle different numbers of times to obtain accepted strings of unbounded length"
+      ],
+      "explanation": "The path before and after the cycle remains fixed, while repeating a nonempty cycle adds input symbols each time and preserves arrival at a final state."
+    }
+  ]
+}

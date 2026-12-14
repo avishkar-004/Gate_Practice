@@ -1,0 +1,1960 @@
+{
+  "topicIndex": 1,
+  "questions": [
+    {
+      "id": "toc-fa-001",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA over {0,1} accepts exactly strings ending in 1. What is the minimum number of states?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "The machine must distinguish prefixes that currently end in 1 from those that do not. These two residual behaviors are different and a two-state DFA suffices."
+    },
+    {
+      "id": "toc-fa-002",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA over {0,1} accepts strings containing substring 01. What is the minimum state count?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The states track: no useful 0 seen, a 0 that may begin 01, and substring 01 already found. Once found, the accepting state can loop on both symbols."
+    },
+    {
+      "id": "toc-fa-003",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum number of states in a DFA that accepts binary strings with an even number of 1s?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "Only the parity of the number of 1s matters. One state represents even parity and is accepting; the other represents odd parity, with 1 toggling between them."
+    },
+    {
+      "id": "toc-fa-004",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over a unary alphabet {a}, what is the minimum DFA state count for lengths divisible by 5?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "10"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The automaton must remember the length modulo 5. All five remainders have different acceptance behavior under suitable additional a symbols, so five states are necessary and sufficient."
+    },
+    {
+      "id": "toc-fa-005",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA must accept strings whose length is congruent to 2 modulo 4. What is the minimum number of states over any nonempty alphabet?",
+      "options": [
+        "4",
+        "2",
+        "5",
+        "8"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The machine cycles through the four possible length remainders. The accepting state is remainder 2; the other residues cannot be merged because future suffix lengths distinguish them."
+    },
+    {
+      "id": "toc-fa-006",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Consider a DFA with start state q0 and final state q1. On each symbol, it moves to q1 for input 1 and to q0 for input 0, regardless of its current state. What does it recognize?",
+      "options": [
+        "Strings ending in 1",
+        "Strings containing at least one 1",
+        "Strings with an odd number of 1s",
+        "The string 1 only"
+      ],
+      "answer": [
+        "Strings ending in 1"
+      ],
+      "explanation": "After every input symbol the state records that symbol: q1 for 1 and q0 for 0. Thus acceptance depends only on the last symbol."
+    },
+    {
+      "id": "toc-fa-007",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A two-state DFA has qE as start and only accepting state. Input 1 toggles qE↔qO, while input 0 leaves the state unchanged. Which language is accepted?",
+      "options": [
+        "Strings with an even number of 1s",
+        "Strings with an even number of 0s",
+        "Strings ending in 0",
+        "All strings containing 1"
+      ],
+      "answer": [
+        "Strings with an even number of 1s"
+      ],
+      "explanation": "Each 1 changes the parity state and each 0 preserves it. The machine ends in qE exactly when the number of 1s is even, including zero."
+    },
+    {
+      "id": "toc-fa-008",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA accepts strings containing substring 11. How many states are required in a complete minimal DFA?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "8"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The machine distinguishes no pending 1, a last symbol 1 that may begin 11, and the accepting state where 11 has already occurred. These three residual behaviors are distinct."
+    },
+    {
+      "id": "toc-fa-009",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA over {0,1} accepts strings whose third symbol from the right is 1. What is the minimum number of states?",
+      "options": [
+        "8",
+        "4",
+        "3",
+        "16"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "The DFA must retain the last three bits so that the oldest of them is known at end of input. All 2^3 possible length-three suffixes are distinguishable, requiring eight states."
+    },
+    {
+      "id": "toc-fa-010",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has δ(q0,0)=q1, δ(q0,1)=q0, δ(q1,0)=q2, δ(q1,1)=q0, and q2 is the only accepting state. Starting at q0, which input is accepted?",
+      "options": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "answer": [
+        "00"
+      ],
+      "explanation": "On the first 0 the machine moves to q1; the second 0 moves it to q2, the accepting state. Each listed alternative ends in a nonaccepting state."
+    },
+    {
+      "id": "toc-fa-011",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an NFA with state set Q of size n, what is the largest number of states in the DFA obtained by subset construction?",
+      "options": [
+        "2^n",
+        "n^2",
+        "2n",
+        "n!"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "Each DFA state represents a subset of Q, and an n-element set has 2^n subsets. Some subsets may be unreachable, but none beyond this bound are needed."
+    },
+    {
+      "id": "toc-fa-012",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In subset construction, the start state of the equivalent DFA for an NFA without ε-transitions is:",
+      "options": [
+        "The singleton set containing the NFA start state",
+        "The set of all NFA states",
+        "The set of NFA final states",
+        "The empty set"
+      ],
+      "answer": [
+        "The singleton set containing the NFA start state"
+      ],
+      "explanation": "Before any input is read, the NFA is in its start state only. Therefore the initial subset is {q0}; ε-closure is added only when ε-transitions exist."
+    },
+    {
+      "id": "toc-fa-013",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has start state q0 and transitions δ(q0,a)={q1}, δ(q1,b)={q2}; q2 is final and there are no other transitions. Which string is accepted?",
+      "options": [
+        "ab",
+        "aab",
+        "b",
+        "aba"
+      ],
+      "answer": [
+        "ab"
+      ],
+      "explanation": "On a the NFA may remain in q0 or move to q1; the following b from q1 reaches final q2. No other listed string has a path consuming the entire input and ending final."
+    },
+    {
+      "id": "toc-fa-014",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an NFA whose ε-transitions include q0→q1 and q1→q2, what is ε-closure(q0)?",
+      "options": [
+        "{q0,q1,q2}",
+        "{q1,q2}",
+        "{q0}",
+        "{q0,q2}"
+      ],
+      "answer": [
+        "{q0,q1,q2}"
+      ],
+      "explanation": "The ε-closure contains q0 itself and every state reachable using only ε-transitions. The chain reaches both q1 and q2."
+    },
+    {
+      "id": "toc-fa-015",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the subset construction, δD({q0,q1},a) equals:",
+      "options": [
+        "δN(q0,a)∪δN(q1,a), with ε-closure if needed",
+        "δN(q0,a)∩δN(q1,a)",
+        "A single arbitrarily chosen successor",
+        "The set {q0,q1} for every symbol"
+      ],
+      "answer": [
+        "δN(q0,a)∪δN(q1,a), with ε-closure if needed"
+      ],
+      "explanation": "The DFA tracks every NFA state that could be active. After reading a, it unions all a-successors of states in the current subset and then closes under ε if the NFA has such moves."
+    },
+    {
+      "id": "toc-fa-016",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When is a subset-state S accepting in the DFA produced from an NFA?",
+      "options": [
+        "When S contains at least one NFA accepting state",
+        "Only when every state in S is accepting",
+        "When S is nonempty",
+        "When S contains the NFA start state"
+      ],
+      "answer": [
+        "When S contains at least one NFA accepting state"
+      ],
+      "explanation": "An NFA accepts if at least one computation path ends in a final state. The subset DFA must therefore accept exactly those subsets intersecting the NFA final-state set."
+    },
+    {
+      "id": "toc-fa-017",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA with 12 states has 5 unreachable states. What is the state count after removing unreachable states, before any further minimization?",
+      "options": [
+        "7",
+        "5",
+        "12",
+        "17"
+      ],
+      "answer": [
+        "7"
+      ],
+      "explanation": "Unreachable states can never occur during a computation from the start state. Removing the five leaves seven reachable states."
+    },
+    {
+      "id": "toc-fa-018",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Two DFA states p and q are equivalent if:",
+      "options": [
+        "Every suffix is accepted from p exactly when it is accepted from q",
+        "They have identical names",
+        "Both are accepting or both are nonaccepting",
+        "They have the same outgoing transition labels"
+      ],
+      "answer": [
+        "Every suffix is accepted from p exactly when it is accepted from q"
+      ],
+      "explanation": "State equivalence is behavioral: no continuation distinguishes the states with respect to acceptance. Equal final/nonfinal status alone is insufficient."
+    },
+    {
+      "id": "toc-fa-019",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In DFA minimization, a final state and a nonfinal state can be merged only if:",
+      "options": [
+        "Never; ε distinguishes them",
+        "Their outgoing transitions are identical",
+        "They have no incoming edges",
+        "The alphabet has one symbol"
+      ],
+      "answer": [
+        "Never; ε distinguishes them"
+      ],
+      "explanation": "The empty suffix is accepted from a final state and rejected from a nonfinal state. Hence their right languages differ and they cannot be equivalent."
+    },
+    {
+      "id": "toc-fa-020",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA over alphabet Σ has a missing transition from state q on symbol a. How is it completed without changing its language?",
+      "options": [
+        "Add a nonfinal sink and direct the missing transition and all sink transitions to it",
+        "Delete q",
+        "Make q final",
+        "Redirect the transition to the start state"
+      ],
+      "answer": [
+        "Add a nonfinal sink and direct the missing transition and all sink transitions to it"
+      ],
+      "explanation": "The sink represents a computation that can never recover to acceptance. Sending the missing transition there and looping on every symbol preserves the recognized language."
+    },
+    {
+      "id": "toc-fa-021",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA has n states and another complete DFA has m states over the same alphabet. What is an upper bound on the states in the standard product DFA for their intersection?",
+      "options": [
+        "nm",
+        "n+m",
+        "2^(n+m)",
+        "max(n,m)"
+      ],
+      "answer": [
+        "nm"
+      ],
+      "explanation": "A product state is an ordered pair consisting of one state from each machine. There are n·m such pairs, though some may be unreachable."
+    },
+    {
+      "id": "toc-fa-022",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a product construction for L(A)∩L(B), which product states are accepting?",
+      "options": [
+        "Pairs in which both component states are accepting",
+        "Pairs in which at least one component is accepting",
+        "Pairs in which neither component is accepting",
+        "All pairs reachable from the start"
+      ],
+      "answer": [
+        "Pairs in which both component states are accepting"
+      ],
+      "explanation": "A string belongs to an intersection only if it is accepted by both automata. Therefore both coordinates of the ending product state must be final."
+    },
+    {
+      "id": "toc-fa-023",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a product DFA recognizing L(A)∪L(B), what is the final-state condition?",
+      "options": [
+        "At least one component state is accepting",
+        "Both component states are accepting",
+        "Neither component is accepting",
+        "The first component is accepting only"
+      ],
+      "answer": [
+        "At least one component state is accepting"
+      ],
+      "explanation": "Union accepts a string if either machine accepts it. Thus a product state is final whenever at least one coordinate is final."
+    },
+    {
+      "id": "toc-fa-024",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA for L has final set F. Which final set gives the complement language?",
+      "options": [
+        "Q\\F",
+        "F",
+        "Q∩F",
+        "The set of states with self-loops"
+      ],
+      "answer": [
+        "Q\\F"
+      ],
+      "explanation": "The complement machine retains the same complete transition graph and makes exactly the formerly nonfinal states accepting."
+    },
+    {
+      "id": "toc-fa-025",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is completeness needed before complementing a DFA by swapping final and nonfinal states?",
+      "options": [
+        "A missing transition otherwise rejects implicitly and may not be complemented by a final-state swap alone",
+        "Completeness guarantees the DFA is minimal",
+        "Incomplete DFAs cannot recognize languages",
+        "A complete DFA has no accepting states"
+      ],
+      "answer": [
+        "A missing transition otherwise rejects implicitly and may not be complemented by a final-state swap alone"
+      ],
+      "explanation": "If a transition is undefined, the original computation may reject without reaching a state. Swapping final states cannot turn that missing computation into acceptance; first add a rejecting sink."
+    },
+    {
+      "id": "toc-fa-026",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has no transition on input symbol 1 from state q. What successor set does it have on 1?",
+      "options": [
+        "∅",
+        "{q}",
+        "The set of all final states",
+        "An unspecified but nonempty set"
+      ],
+      "answer": [
+        "∅"
+      ],
+      "explanation": "An absent NFA transition means there is no computation path for that symbol from q. In set notation, its successor set is empty."
+    },
+    {
+      "id": "toc-fa-027",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA accepts by final state and has an ε-path from its start state to a final state. Which additional string must it accept?",
+      "options": [
+        "ε",
+        "Every one-symbol string",
+        "No string; ε moves consume input",
+        "Only the label on the path"
+      ],
+      "answer": [
+        "ε"
+      ],
+      "explanation": "An ε-transition consumes no input. The path reaches a final state before reading any symbol, so the empty string is accepted."
+    },
+    {
+      "id": "toc-fa-028",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a DFA transition function δ, which recursive definition of the extended transition δ* is correct?",
+      "options": [
+        "δ*(q,wa)=δ(δ*(q,w),a)",
+        "δ*(q,wa)=δ(q,a)",
+        "δ*(q,ε)=δ(q,ε)",
+        "δ*(q,wa)=δ*(δ(q,w),a)"
+      ],
+      "answer": [
+        "δ*(q,wa)=δ(δ*(q,w),a)"
+      ],
+      "explanation": "First process the prefix w to reach δ*(q,w), then process the final symbol a using the ordinary one-symbol transition δ. Also δ*(q,ε)=q."
+    },
+    {
+      "id": "toc-fa-029",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In DFA minimization, if two states are distinguished by suffix w, what does that mean?",
+      "options": [
+        "Exactly one of the two states reaches a final state after w",
+        "Both states are unreachable",
+        "The states have different transition labels",
+        "w is accepted from both states"
+      ],
+      "answer": [
+        "Exactly one of the two states reaches a final state after w"
+      ],
+      "explanation": "A distinguishing suffix separates their right languages: starting from one state it leads to acceptance, and starting from the other it does not."
+    },
+    {
+      "id": "toc-fa-030",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If two states of a DFA are equivalent, what can be said about their outgoing transitions on symbol a?",
+      "options": [
+        "Their a-successor states are equivalent",
+        "Their a-successors must be the same state",
+        "Both successors must be final",
+        "Both successors must be nonfinal"
+      ],
+      "answer": [
+        "Their a-successor states are equivalent"
+      ],
+      "explanation": "If the successors could be distinguished by some suffix, prefixing that suffix with a would distinguish the original states. Equality of successor identities is not required."
+    },
+    {
+      "id": "toc-fa-031",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has two distinct states p and q with identical right languages. What does minimization do to them?",
+      "options": [
+        "Merges them into one equivalence class",
+        "Deletes both states",
+        "Makes both accepting",
+        "Adds a new start state between them"
+      ],
+      "answer": [
+        "Merges them into one equivalence class"
+      ],
+      "explanation": "States with the same accepted continuations are equivalent and can be represented by a single state in the quotient DFA."
+    },
+    {
+      "id": "toc-fa-032",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has n states. What is the number of possible subsets that could appear as subset-construction states, including the empty set?",
+      "options": [
+        "2^n",
+        "2^n−1",
+        "n!",
+        "n^2"
+      ],
+      "answer": [
+        "2^n"
+      ],
+      "explanation": "The power set contains every subset, including ∅, and has cardinality 2^n. The empty subset acts as a dead state when reached."
+    },
+    {
+      "id": "toc-fa-033",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA with 4 states is converted by subset construction. What is the maximum possible number of reachable DFA states?",
+      "options": [
+        "16",
+        "15",
+        "8",
+        "24"
+      ],
+      "answer": [
+        "16"
+      ],
+      "explanation": "There are 2^4=16 subsets of the four NFA states. A particular NFA may reach fewer, but 16 is the general maximum."
+    },
+    {
+      "id": "toc-fa-034",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has 9 states, of which 4 are reachable from the start. After minimization, how many states can the result have at most?",
+      "options": [
+        "4",
+        "5",
+        "9",
+        "13"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Minimization first discards unreachable states. It can merge equivalent reachable states but cannot increase their count, so at most four remain."
+    },
+    {
+      "id": "toc-fa-035",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a complete DFA with one state q and alphabet {a,b}, what must its transitions be?",
+      "options": [
+        "δ(q,a)=q and δ(q,b)=q",
+        "At least one transition must be undefined",
+        "The machine must have a second state",
+        "Only a may have a transition"
+      ],
+      "answer": [
+        "δ(q,a)=q and δ(q,b)=q"
+      ],
+      "explanation": "Completeness requires a transition for each state-symbol pair. With only q available, both symbols must loop to q."
+    },
+    {
+      "id": "toc-fa-036",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A one-state complete DFA recognizes which languages over a fixed alphabet?",
+      "options": [
+        "Either Σ* or ∅",
+        "Only {ε}",
+        "Only the empty language",
+        "Every finite language"
+      ],
+      "answer": [
+        "Either Σ* or ∅"
+      ],
+      "explanation": "The sole state is either accepting, in which case every input ends there and Σ* is accepted, or nonaccepting, in which case no input is accepted."
+    },
+    {
+      "id": "toc-fa-037",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA transition on a symbol leads from one state to two states. Does this make the automaton more expressive than a DFA?",
+      "options": [
+        "No; every NFA has an equivalent DFA",
+        "Yes; it can recognize nonregular languages",
+        "Yes, but only over unary alphabets",
+        "No; such transitions are not allowed"
+      ],
+      "answer": [
+        "No; every NFA has an equivalent DFA"
+      ],
+      "explanation": "Nondeterminism can be eliminated by tracking the set of possible states. This may increase the state count exponentially, but it does not increase language-recognition power."
+    },
+    {
+      "id": "toc-fa-038",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "How can a DFA for the reversal of a language recognized by an NFA be constructed?",
+      "options": [
+        "Reverse all transitions, make the old final states initial, and the old start state final (using a new start if needed)",
+        "Swap final and nonfinal states only",
+        "Reverse each transition label",
+        "Delete all transitions entering a final state"
+      ],
+      "answer": [
+        "Reverse all transitions, make the old final states initial, and the old start state final (using a new start if needed)"
+      ],
+      "explanation": "Reversing every accepting path reverses the recognized string. Multiple old final states are handled by a new start state with ε-transitions to them."
+    },
+    {
+      "id": "toc-fa-039",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA A has L(A)=Σ*. What does complementing its final states produce?",
+      "options": [
+        "∅",
+        "Σ*",
+        "{ε}",
+        "Σ"
+      ],
+      "answer": [
+        "∅"
+      ],
+      "explanation": "Every string was accepted by A. After final states are swapped in a complete DFA, every string is rejected, giving the empty language."
+    },
+    {
+      "id": "toc-fa-040",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has states {p,q,r}, start p, final r, and transitions δ(p,0)={p,q}, δ(p,1)={p}, δ(q,1)={r}. What subset follows from {p} on input 0?",
+      "options": [
+        "{p,q}",
+        "{p}",
+        "{q,r}",
+        "{p,q,r}"
+      ],
+      "answer": [
+        "{p,q}"
+      ],
+      "explanation": "The 0-successors of p are p and q. Subset construction takes their union, giving {p,q}; no ε-transitions are specified."
+    },
+    {
+      "id": "toc-fa-041",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the same NFA, what subset follows from {p,q} on input 1?",
+      "options": [
+        "{p,r}",
+        "{p}",
+        "{q,r}",
+        "{p,q,r}"
+      ],
+      "answer": [
+        "{p,r}"
+      ],
+      "explanation": "On 1, p reaches p and q reaches r. Their union is {p,r}, which is accepting because it contains final state r."
+    },
+    {
+      "id": "toc-fa-042",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Using the NFA above, is 01 accepted?",
+      "options": [
+        "Yes, because p can move to q on 0 and then to r on 1",
+        "No, because the first move is nondeterministic",
+        "No, because r is not the start state",
+        "Yes, but only if every path reaches r"
+      ],
+      "answer": [
+        "Yes, because p can move to q on 0 and then to r on 1"
+      ],
+      "explanation": "An NFA accepts when at least one path consumes the full input and ends in a final state. The path p→q on 0 followed by q→r on 1 is accepting."
+    },
+    {
+      "id": "toc-fa-043",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA accepts by final state. If one complete path on input w ends in a final state and another ends in a nonfinal state, what is the NFA result?",
+      "options": [
+        "It accepts w",
+        "It rejects w",
+        "The result is undefined",
+        "It accepts only if both paths are final"
+      ],
+      "answer": [
+        "It accepts w"
+      ],
+      "explanation": "Nondeterministic acceptance is existential: one accepting computation suffices. Nonaccepting alternative paths do not invalidate it."
+    },
+    {
+      "id": "toc-fa-044",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for strings ending in 00 has states representing suffixes ε, 0, and 00. What happens after reading 1 from the state representing suffix 00?",
+      "options": [
+        "It moves to the state representing ε",
+        "It remains in state 00",
+        "It moves to state 0",
+        "It enters a rejecting sink"
+      ],
+      "answer": [
+        "It moves to the state representing ε"
+      ],
+      "explanation": "After appending 1, the current string ends in 1 and has no nonempty suffix matching a prefix of 00. The relevant remembered suffix is therefore ε."
+    },
+    {
+      "id": "toc-fa-045",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a DFA that accepts strings ending in 00, what is the transition from the state “last symbol was 0 but suffix 00 not yet formed” on input 0?",
+      "options": [
+        "To the accepting state for suffix 00",
+        "To the initial suffix state",
+        "To a dead state",
+        "To itself"
+      ],
+      "answer": [
+        "To the accepting state for suffix 00"
+      ],
+      "explanation": "The newly read 0 combines with the previously remembered 0 to form the required suffix 00."
+    },
+    {
+      "id": "toc-fa-046",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a DFA has reachable states p and q with different final status. Which statement follows?",
+      "options": [
+        "They are distinguishable by ε and cannot be merged",
+        "They can always be merged if their transitions match",
+        "They are equivalent if both are reachable",
+        "They must have different outgoing degrees"
+      ],
+      "answer": [
+        "They are distinguishable by ε and cannot be merged"
+      ],
+      "explanation": "The empty continuation preserves the current state. It is accepted from the final state and rejected from the nonfinal state, so it distinguishes p and q."
+    },
+    {
+      "id": "toc-fa-047",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A minimal DFA has two states p and q. What property must hold for every distinct pair of states?",
+      "options": [
+        "Some suffix distinguishes them",
+        "They must have different final status",
+        "One must be unreachable",
+        "They must transition to different states on every symbol"
+      ],
+      "answer": [
+        "Some suffix distinguishes them"
+      ],
+      "explanation": "If no suffix distinguished a pair, the states would have identical right languages and could be merged. Minimality therefore requires pairwise distinguishability."
+    },
+    {
+      "id": "toc-fa-048",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The transition graph of a DFA is reversed and initial/final states are exchanged. What issue arises if the original DFA had multiple final states?",
+      "options": [
+        "The reversed machine has multiple initial states, handled with a new start and ε-transitions",
+        "The reversed machine necessarily becomes deterministic",
+        "The language is unchanged",
+        "No issue; a DFA can have multiple initial states"
+      ],
+      "answer": [
+        "The reversed machine has multiple initial states, handled with a new start and ε-transitions"
+      ],
+      "explanation": "Every old final state is a start state of a reversed accepting path. A standard NFA adds one new start with ε-transitions to all of them."
+    },
+    {
+      "id": "toc-fa-049",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA has m states. What is the upper bound on the number of states in the standard product DFA for the symmetric difference of two such m-state DFAs?",
+      "options": [
+        "m^2",
+        "2m",
+        "2^m",
+        "m!"
+      ],
+      "answer": [
+        "m^2"
+      ],
+      "explanation": "The product state space consists of ordered pairs, one state from each m-state component, so it has m·m=m² states at most."
+    },
+    {
+      "id": "toc-fa-050",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a product automaton, the final condition for symmetric difference is:",
+      "options": [
+        "Exactly one component state is final",
+        "Both component states are final",
+        "Neither component state is final",
+        "The first component is final"
+      ],
+      "answer": [
+        "Exactly one component state is final"
+      ],
+      "explanation": "Symmetric difference contains strings accepted by one of the two languages but not both. Therefore precisely one coordinate must be accepting."
+    },
+    {
+      "id": "toc-fa-051",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA recognizes L. Which DFA property ensures swapping final and nonfinal states recognizes the complement?",
+      "options": [
+        "Every input string has exactly one computation ending in a state",
+        "Every state is accepting",
+        "The DFA is minimal",
+        "The alphabet is binary"
+      ],
+      "answer": [
+        "Every input string has exactly one computation ending in a state"
+      ],
+      "explanation": "Completeness and determinism ensure every string ends in exactly one state. Flipping that state’s acceptance status reverses the decision for every string."
+    },
+    {
+      "id": "toc-fa-052",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has 6 states and its alphabet has 3 symbols. How many entries are in its complete transition table?",
+      "options": [
+        "18",
+        "9",
+        "6",
+        "216"
+      ],
+      "answer": [
+        "18"
+      ],
+      "explanation": "A complete transition table has one entry for every state-symbol pair. There are 6×3=18 such pairs."
+    },
+    {
+      "id": "toc-fa-053",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA’s transition function maps a state-symbol pair to:",
+      "options": [
+        "Exactly one state",
+        "A set of states",
+        "A string of states",
+        "A final-state flag only"
+      ],
+      "answer": [
+        "Exactly one state"
+      ],
+      "explanation": "Determinism means that for each state and input symbol there is one defined next state. An NFA instead maps to a set of possible next states."
+    },
+    {
+      "id": "toc-fa-054",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about DFA and NFA language recognition is correct?",
+      "options": [
+        "They recognize exactly the regular languages",
+        "NFAs recognize all context-free languages",
+        "DFAs are strictly more powerful than NFAs",
+        "NFAs cannot recognize finite languages"
+      ],
+      "answer": [
+        "They recognize exactly the regular languages"
+      ],
+      "explanation": "Every DFA is an NFA, and subset construction converts every NFA to an equivalent DFA. Thus both models recognize precisely the regular languages."
+    },
+    {
+      "id": "toc-fa-055",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has an accepting state reachable from the start. What can be concluded about its language?",
+      "options": [
+        "It is nonempty",
+        "It contains ε",
+        "It is infinite",
+        "It is Σ*"
+      ],
+      "answer": [
+        "It is nonempty"
+      ],
+      "explanation": "A path from the start to an accepting state is labeled by some finite string, which the DFA accepts. The path may be nonempty, and there may be only finitely many accepted strings."
+    },
+    {
+      "id": "toc-fa-056",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can DFA language emptiness be decided?",
+      "options": [
+        "Check whether any accepting state is reachable from the start",
+        "Check whether every state has a self-loop",
+        "Count all strings in the language",
+        "Minimize and see whether there are two states"
+      ],
+      "answer": [
+        "Check whether any accepting state is reachable from the start"
+      ],
+      "explanation": "A DFA accepts some string exactly when an accepting state is reachable by a path from the start. Graph reachability decides this in finite time."
+    },
+    {
+      "id": "toc-fa-057",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has a reachable final state, but every path to it requires an ε-transition and no input symbols. Which string is accepted?",
+      "options": [
+        "ε",
+        "No string",
+        "Every string",
+        "The ε-transition label is not an input string"
+      ],
+      "answer": [
+        "ε"
+      ],
+      "explanation": "ε-transitions consume no symbols, so the path is a complete accepting computation on the empty input."
+    },
+    {
+      "id": "toc-fa-058",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA with one accepting state and one rejecting sink loops in each state on every symbol. If the start is the accepting state, what language does it recognize?",
+      "options": [
+        "Σ*",
+        "∅",
+        "{ε}",
+        "Only strings of length one"
+      ],
+      "answer": [
+        "Σ*"
+      ],
+      "explanation": "Every input keeps the machine in the accepting start state because all transitions loop there. The sink is unreachable, so all strings are accepted."
+    },
+    {
+      "id": "toc-fa-059",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum number of states in a DFA over {0,1} that accepts strings ending in 01?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The machine distinguishes no useful suffix, a suffix 0 that may begin 01, and a completed suffix 01. These three residual behaviors are pairwise distinguishable."
+    },
+    {
+      "id": "toc-fa-060",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the minimum number of states in a complete DFA that accepts strings containing at least two a symbols?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The states record zero a symbols, exactly one a, or at least two a symbols. These cases have distinct future acceptance behavior."
+    },
+    {
+      "id": "toc-fa-061",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA over {a,b} accepts strings with an odd number of a symbols. What transition behavior is sufficient?",
+      "options": [
+        "a toggles between two parity states and b leaves the state unchanged",
+        "Both symbols toggle between two states",
+        "a loops and b toggles",
+        "Every transition goes to a final state"
+      ],
+      "answer": [
+        "a toggles between two parity states and b leaves the state unchanged"
+      ],
+      "explanation": "Only parity of a-count matters. Reading a flips parity, while b does not affect the count; the odd state is accepting."
+    },
+    {
+      "id": "toc-fa-062",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA tracks the length modulo 6. How many states are needed in the direct remainder construction?",
+      "options": [
+        "6",
+        "3",
+        "7",
+        "12"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "One state for each residue 0 through 5 suffices; every input symbol advances the residue by one modulo 6."
+    },
+    {
+      "id": "toc-fa-063",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which DFA construction recognizes L1∩L2 when given complete DFAs A1 and A2?",
+      "options": [
+        "Product states, accepting only pairs whose two components are final",
+        "Union of the state sets, accepting either final set",
+        "Reverse A1 and keep A2 unchanged",
+        "Use only states final in both inputs"
+      ],
+      "answer": [
+        "Product states, accepting only pairs whose two components are final"
+      ],
+      "explanation": "The product simulates both machines on the same string. Acceptance requires that both component computations finish in final states."
+    },
+    {
+      "id": "toc-fa-064",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A product DFA for L(A)−L(B) should accept a pair (p,q) exactly when:",
+      "options": [
+        "p is final in A1 and q is nonfinal in A2",
+        "p and q are both final",
+        "p is nonfinal and q is final",
+        "p or q is final"
+      ],
+      "answer": [
+        "p is final in A1 and q is nonfinal in A2"
+      ],
+      "explanation": "Set difference contains strings accepted by A1 but rejected by A2. The product acceptance condition therefore combines finality in the first component with nonfinality in the second."
+    },
+    {
+      "id": "toc-fa-065",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA A has 5 states and B has 7 states. Which is the tightest general upper bound for a direct product recognizing L(A)∩L(B)?",
+      "options": [
+        "35",
+        "12",
+        "128",
+        "25"
+      ],
+      "answer": [
+        "35"
+      ],
+      "explanation": "The Cartesian product has 5×7=35 ordered pairs. Reachability or equivalence may reduce the actual size, but 35 is the direct construction bound."
+    },
+    {
+      "id": "toc-fa-066",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has four states and subset construction reaches only five subsets from the start. How many states are in the resulting reachable DFA?",
+      "options": [
+        "5",
+        "16",
+        "4",
+        "20"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The construction may have up to 2^4=16 subsets, but only reachable subsets are retained in the reachable DFA. The problem states that exactly five are reached."
+    },
+    {
+      "id": "toc-fa-067",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has state set {p,q,r}, start p, and ε-transitions p→q and q→r. What is ε-closure({q})?",
+      "options": [
+        "{q,r}",
+        "{p,q,r}",
+        "{q}",
+        "{p,r}"
+      ],
+      "answer": [
+        "{q,r}"
+      ],
+      "explanation": "The closure contains q and states reachable from q using only ε-moves. From q the machine reaches r, but there is no ε-path backward to p."
+    },
+    {
+      "id": "toc-fa-068",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an NFA with ε-transitions, what is the initial subset used in subset construction?",
+      "options": [
+        "ε-closure of the NFA start state",
+        "The set of all states",
+        "The final-state set",
+        "The empty set"
+      ],
+      "answer": [
+        "ε-closure of the NFA start state"
+      ],
+      "explanation": "Before consuming input, the NFA may follow any number of ε-transitions from its start. The DFA initial state must include all such reachable states."
+    },
+    {
+      "id": "toc-fa-069",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a subset-construction DFA, if the current subset is ∅, what is its transition on every input symbol?",
+      "options": [
+        "It remains ∅",
+        "It becomes the NFA start state",
+        "It becomes the set of final states",
+        "It is undefined"
+      ],
+      "answer": [
+        "It remains ∅"
+      ],
+      "explanation": "No NFA state is active, so there are no successors on any symbol. The empty subset transitions to itself and behaves as a rejecting sink."
+    },
+    {
+      "id": "toc-fa-070",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Two states p and q of a DFA have the same final status, but δ(p,0) and δ(q,0) are distinguishable. What follows?",
+      "options": [
+        "p and q are distinguishable by a suffix beginning with 0",
+        "p and q are equivalent",
+        "p and q must be unreachable",
+        "They can be merged because final status matches"
+      ],
+      "answer": [
+        "p and q are distinguishable by a suffix beginning with 0"
+      ],
+      "explanation": "A suffix z distinguishing the 0-successors yields the suffix 0z distinguishing p and q. Equal current final status is not enough for equivalence."
+    },
+    {
+      "id": "toc-fa-071",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "After the initial partition into final and nonfinal states in table-filling minimization, what is the next test for a pair p,q?",
+      "options": [
+        "Whether some symbol sends them to an already distinguishable pair",
+        "Whether p and q have the same names",
+        "Whether either state is unreachable",
+        "Whether they have equal numbers of incoming edges"
+      ],
+      "answer": [
+        "Whether some symbol sends them to an already distinguishable pair"
+      ],
+      "explanation": "If a symbol leads to states already known to differ, that symbol followed by a distinguishing suffix separates p and q. Repeating this test refines the partition."
+    },
+    {
+      "id": "toc-fa-072",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA is minimized after removing unreachable states. Can its state count increase?",
+      "options": [
+        "No; minimization only removes or merges states",
+        "Yes, every merge creates two states",
+        "Yes, one sink is always added",
+        "Only if the alphabet has more than two symbols"
+      ],
+      "answer": [
+        "No; minimization only removes or merges states"
+      ],
+      "explanation": "The quotient by equivalent states has no more states than the reachable machine. A sink is added only if needed to complete an incomplete transition graph, not as a minimization step."
+    },
+    {
+      "id": "toc-fa-073",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which transition function type is allowed in a DFA?",
+      "options": [
+        "δ: Q×Σ→Q",
+        "δ: Q×Σ→2^Q only",
+        "δ: Q→Σ",
+        "δ: Σ→Q×Q"
+      ],
+      "answer": [
+        "δ: Q×Σ→Q"
+      ],
+      "explanation": "A DFA assigns exactly one next state for each state and input symbol. The power-set codomain describes an NFA transition function."
+    },
+    {
+      "id": "toc-fa-074",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA state q is reachable if:",
+      "options": [
+        "Some string takes the start state to q",
+        "q has an outgoing transition",
+        "q is final",
+        "Every string takes the start state to q"
+      ],
+      "answer": [
+        "Some string takes the start state to q"
+      ],
+      "explanation": "Reachability is defined from the start by a finite input path. It is independent of whether q is accepting or has outgoing transitions."
+    },
+    {
+      "id": "toc-fa-075",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA has a reachable nonfinal state from which no final state is reachable. What is true about all prefixes reaching that state?",
+      "options": [
+        "No extension of such a prefix is accepted",
+        "The prefix itself must be accepted",
+        "Every extension is accepted",
+        "The language is necessarily infinite"
+      ],
+      "answer": [
+        "No extension of such a prefix is accepted"
+      ],
+      "explanation": "From that state no accepting state can be reached, so appending any suffix cannot lead to acceptance. Such a state may be merged with a dead state if its future behavior matches."
+    },
+    {
+      "id": "toc-fa-076",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA accepts the language of strings containing at least one 1. What is the minimum state count?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": [
+        "2"
+      ],
+      "explanation": "One state records that no 1 has appeared and is nonfinal; the other records that a 1 has appeared and is final. The latter loops on both symbols."
+    },
+    {
+      "id": "toc-fa-077",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA over {0,1} accepts strings whose numeric value is divisible by 2, with leading zeroes allowed and ε excluded. Which design is sufficient?",
+      "options": [
+        "A start state plus even- and odd-remainder states",
+        "Only two remainder states with remainder 0 as the start",
+        "Three parity states",
+        "A single accepting state"
+      ],
+      "answer": [
+        "A start state plus even- and odd-remainder states"
+      ],
+      "explanation": "After at least one bit, divisibility by 2 depends on the final bit, giving even and odd states. A distinct nonfinal start state prevents ε from being mistaken for the representation of zero."
+    },
+    {
+      "id": "toc-fa-078",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA over {a,b} tracks #a modulo 2 and #b modulo 3. How many states are in the direct product construction?",
+      "options": [
+        "6",
+        "5",
+        "2",
+        "8"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "The first counter has two residues and the second has three. Their product has 2×3=6 state pairs."
+    },
+    {
+      "id": "toc-fa-079",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA tracks whether the number of a symbols is even and whether the number of b symbols is even. How many product states are sufficient?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "8"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Each of the two independent parities has two values. The state is their ordered pair, so four combinations suffice."
+    },
+    {
+      "id": "toc-fa-080",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA accepts when the number of 0s is even and the input ends in 1. What is the size of the direct product construction?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Track the parity of zeroes in two states and the last-symbol condition in two states. The direct product therefore has four pairs."
+    },
+    {
+      "id": "toc-fa-081",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language over {a,b} requires #a−#b ≡ 0 (mod 5). Which finite-state information is sufficient?",
+      "options": [
+        "The difference #a−#b modulo 5",
+        "The exact values of #a and #b",
+        "Only the last symbol",
+        "The total length modulo 2"
+      ],
+      "answer": [
+        "The difference #a−#b modulo 5"
+      ],
+      "explanation": "Each a increments the residue and each b decrements it modulo 5. The exact counts are unnecessary; the current residue completely determines future acceptance."
+    },
+    {
+      "id": "toc-fa-082",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA recognizes strings with an even number of a symbols and an even number of b symbols. Which state invariant is useful?",
+      "options": [
+        "The ordered pair of parities (a-count mod 2, b-count mod 2)",
+        "The last two symbols",
+        "The total number of symbols exactly",
+        "Whether an a has ever occurred"
+      ],
+      "answer": [
+        "The ordered pair of parities (a-count mod 2, b-count mod 2)"
+      ],
+      "explanation": "Appending a toggles only the first component and appending b toggles only the second. The accepting state is (even,even)."
+    },
+    {
+      "id": "toc-fa-083",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A minimal DFA has 8 states for a language over a binary alphabet. What does this imply about the language?",
+      "options": [
+        "Its Myhill–Nerode equivalence has exactly 8 classes",
+        "The language contains exactly 8 strings",
+        "Every string has length at most 8",
+        "The DFA has exactly 8 accepting states"
+      ],
+      "answer": [
+        "Its Myhill–Nerode equivalence has exactly 8 classes"
+      ],
+      "explanation": "The number of states in a minimal DFA equals the number of equivalence classes of indistinguishable prefixes, not the number of strings or accepting states."
+    },
+    {
+      "id": "toc-fa-084",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "CHALLENGING",
+      "prompt": "For L={w∈{0,1}*: the third symbol from the right is 1}, why can distinct length-3 suffixes require distinct DFA states?",
+      "options": [
+        "A suitable continuation can make one suffix accepted and the other rejected",
+        "All suffixes have the same length",
+        "Every suffix is accepting",
+        "A DFA cannot remember suffixes"
+      ],
+      "answer": [
+        "A suitable continuation can make one suffix accepted and the other rejected"
+      ],
+      "explanation": "Two different three-bit histories differ at some position. By appending enough symbols, that differing bit can be shifted into the third-from-right position, distinguishing the histories."
+    },
+    {
+      "id": "toc-fa-085",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Consider prefixes 0 and 1 for the language of binary strings ending in 0. Which suffix distinguishes these prefixes?",
+      "options": [
+        "ε",
+        "00",
+        "01",
+        "10"
+      ],
+      "answer": [
+        "ε"
+      ],
+      "explanation": "After prefix 0 the current string is accepted, while after prefix 1 it is rejected. The empty suffix already distinguishes the two prefixes."
+    },
+    {
+      "id": "toc-fa-086",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the language of strings ending in 01, which pair of prefixes is distinguished by suffix 1?",
+      "options": [
+        "ε and 0",
+        "01 and 010",
+        "10 and 101",
+        "00 and 100"
+      ],
+      "answer": [
+        "ε and 0"
+      ],
+      "explanation": "Appending 1 to ε gives 1, which does not end in 01; appending 1 to 0 gives 01, which does. Hence suffix 1 distinguishes these prefixes."
+    },
+    {
+      "id": "toc-fa-087",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA state records that the input seen so far ends in suffix 10. What should happen on the next input 1 when tracking the pattern 101?",
+      "options": [
+        "Move to the state for suffix 101 already found",
+        "Move to the start state",
+        "Remain in suffix 10",
+        "Move to suffix 0"
+      ],
+      "answer": [
+        "Move to the state for suffix 101 already found"
+      ],
+      "explanation": "The new symbol completes the target substring 101. A DFA for substring detection can enter an accepting sink that records it has been seen."
+    },
+    {
+      "id": "toc-fa-088",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for substring 101 tracks the longest suffix of the input that is also a prefix of 101. After reading 10, which state is represented?",
+      "options": [
+        "The state for matched prefix 10",
+        "The accepting state",
+        "The state for matched prefix 1",
+        "The start state"
+      ],
+      "answer": [
+        "The state for matched prefix 10"
+      ],
+      "explanation": "The last two symbols 10 form the longest prefix of 101 that is also a suffix of the input, so the machine records a partial match of length two."
+    },
+    {
+      "id": "toc-fa-089",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for strings ending in 01 is in its “last symbol is 0” state. On reading 0, what should it remember?",
+      "options": [
+        "The last symbol is still 0",
+        "The string now ends in 01",
+        "It must accept",
+        "No suffix of the pattern is present"
+      ],
+      "answer": [
+        "The last symbol is still 0"
+      ],
+      "explanation": "Appending another 0 leaves the input ending in 0, which can still begin the target suffix 01. It does not yet complete 01."
+    },
+    {
+      "id": "toc-fa-090",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for strings ending in 01 is in its accepting state and reads another 1. Which state information is correct?",
+      "options": [
+        "The current suffix is 1, so the machine is in the “last symbol 1” state",
+        "It stays accepting because 01 occurred earlier",
+        "It moves to the empty-language sink",
+        "It returns to the state for suffix 0"
+      ],
+      "answer": [
+        "The current suffix is 1, so the machine is in the “last symbol 1” state"
+      ],
+      "explanation": "The language requires the string to end in 01, not merely contain it. After appending 1 the ending is 11; the suffix 1 may begin a future match."
+    },
+    {
+      "id": "toc-fa-091",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA accepts strings in which every occurrence of 0 is followed immediately by 1. Which state must distinguish “just saw 0” from the safe state?",
+      "options": [
+        "A state that requires the next symbol to be 1",
+        "An accepting sink",
+        "A state that requires another 0",
+        "No additional state is needed"
+      ],
+      "answer": [
+        "A state that requires the next symbol to be 1"
+      ],
+      "explanation": "After reading 0, the property is not yet violated but the next symbol is constrained. A following 1 returns to a safe state; a following 0 violates the condition."
+    },
+    {
+      "id": "toc-fa-092",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the condition “every 0 is immediately followed by 1,” what happens if the input ends while the DFA is in the just-saw-0 state?",
+      "options": [
+        "Reject, because the final 0 has no following 1",
+        "Accept, because the next symbol is unconstrained",
+        "Accept only if the string is nonempty",
+        "The DFA cannot decide"
+      ],
+      "answer": [
+        "Reject, because the final 0 has no following 1"
+      ],
+      "explanation": "The required successor 1 is absent at end of input. The pending state must therefore be nonfinal; a dead state handles a violation earlier in the input."
+    },
+    {
+      "id": "toc-fa-093",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for binary strings with no adjacent 1s reads the prefix 101. What information should its state retain?",
+      "options": [
+        "The last symbol was 1, but no violation has occurred",
+        "A violation has occurred",
+        "The prefix has an even number of 1s",
+        "The string must end in 0"
+      ],
+      "answer": [
+        "The last symbol was 1, but no violation has occurred"
+      ],
+      "explanation": "The prefix 101 contains no 11, and its last symbol is 1. A following 1 would violate the rule, so the automaton must retain that last-symbol fact."
+    },
+    {
+      "id": "toc-fa-094",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For strings with no adjacent 1s, after the prefix 11 has been read, what state behavior is appropriate?",
+      "options": [
+        "A rejecting sink",
+        "An accepting state that loops on 0",
+        "The start state",
+        "A state waiting for 0 before accepting"
+      ],
+      "answer": [
+        "A rejecting sink"
+      ],
+      "explanation": "The forbidden substring has already occurred and cannot be undone by later input. The automaton must remain rejecting for every continuation."
+    },
+    {
+      "id": "toc-fa-095",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA for a language has a rejecting sink. Which property defines that sink?",
+      "options": [
+        "It is nonfinal and every symbol loops to it",
+        "It is final and every symbol loops to it",
+        "It has no outgoing transitions",
+        "It is the only reachable state"
+      ],
+      "answer": [
+        "It is nonfinal and every symbol loops to it"
+      ],
+      "explanation": "Once computation enters the sink, no continuation can lead to acceptance. Completeness is maintained by looping on every alphabet symbol."
+    },
+    {
+      "id": "toc-fa-096",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA transition table has states q0,q1,q2 and alphabet {a,b}. How many transition entries must be specified for completeness?",
+      "options": [
+        "6",
+        "3",
+        "5",
+        "9"
+      ],
+      "answer": [
+        "6"
+      ],
+      "explanation": "Completeness requires an entry for each of the three states under each of the two symbols: 3×2=6 transitions."
+    },
+    {
+      "id": "toc-fa-097",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA tracks the remainder modulo 3 of a binary number read left to right using r′=(2r+b) mod 3. Starting at remainder 0, what state follows input 110?",
+      "options": [
+        "Remainder 0",
+        "Remainder 1",
+        "Remainder 2",
+        "No state; leading 1 is invalid"
+      ],
+      "answer": [
+        "Remainder 0"
+      ],
+      "explanation": "The input 110 represents decimal 6. Since 6 mod 3=0, the transition recurrence returns to remainder state 0."
+    },
+    {
+      "id": "toc-fa-098",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Using the same binary-remainder DFA, where does state r=1 move on input bit 0?",
+      "options": [
+        "r=2",
+        "r=0",
+        "r=1",
+        "A sink state"
+      ],
+      "answer": [
+        "r=2"
+      ],
+      "explanation": "The new remainder is (2·1+0) mod 3=2. The state update follows the binary positional-value recurrence."
+    },
+    {
+      "id": "toc-fa-099",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA over {a,b} accepts exactly the string ab and rejects all other strings. What is the minimum state count in a complete DFA?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The machine needs states for the start, after a, after the complete accepted string ab, and a dead state for any mismatch or extra symbol. These behaviors are distinguishable."
+    },
+    {
+      "id": "toc-fa-100",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Over unary alphabet {a}, what is the minimum complete DFA state count for the finite language {ε,a}?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The start accepts ε, the next state accepts a, and a further a must reach a rejecting sink. These three residual languages differ."
+    },
+    {
+      "id": "toc-fa-101",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a nonempty alphabet, what is the minimum complete DFA size for strings of length at most 2?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The machine distinguishes lengths 0, 1, and 2, all accepting, plus length at least 3, which is rejecting and remains so. Appending symbols separates each length class."
+    },
+    {
+      "id": "toc-fa-102",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A complete DFA over {a,b} accepts strings whose first two symbols are ab, regardless of the suffix. How many states are sufficient in a minimal construction?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "Track the start, a matched first a, the accepting state after ab, and a dead state for a first-symbol mismatch or a wrong second symbol."
+    },
+    {
+      "id": "toc-fa-103",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA recognizes strings containing both a and b. How many states are needed in the direct “symbols seen” construction?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The four histories are neither symbol seen, only a seen, only b seen, and both seen. The last is accepting and loops on both symbols."
+    },
+    {
+      "id": "toc-fa-104",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA over {a,b} accepts strings containing substring ab. What is its minimum state count?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "The states represent no pending a, a just-seen a that may start ab, and an accepting state after ab is found. These behaviors cannot be merged."
+    },
+    {
+      "id": "toc-fa-105",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a DFA recognizing strings containing substring ab, which transition is correct from the “just saw a” state on symbol a?",
+      "options": [
+        "Remain in the “just saw a” state",
+        "Enter the accepting state",
+        "Return to the state with no pending a",
+        "Enter a rejecting sink"
+      ],
+      "answer": [
+        "Remain in the “just saw a” state"
+      ],
+      "explanation": "The new a can itself be the first symbol of a future ab. No target substring is completed, so the machine continues to remember a pending a."
+    },
+    {
+      "id": "toc-fa-106",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For strings containing substring ab, which transition is correct from the “just saw a” state on symbol b?",
+      "options": [
+        "Enter the accepting state",
+        "Remain in the start state",
+        "Enter a dead state",
+        "Return to the “just saw a” state"
+      ],
+      "answer": [
+        "Enter the accepting state"
+      ],
+      "explanation": "The sequence a followed by b completes the required substring. Once found, all continuations remain accepted."
+    },
+    {
+      "id": "toc-fa-107",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language requires both that the input end in a and that it contain an even number of b symbols. How many states are in the direct product of the two basic DFAs?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "6"
+      ],
+      "answer": [
+        "4"
+      ],
+      "explanation": "The ending-symbol DFA has two states and the b-parity DFA has two states. Their direct product contains four pairs."
+    },
+    {
+      "id": "toc-fa-108",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA state is accepting exactly when the number of a symbols seen is divisible by 3. On input a, what is the transition from residue state 2?",
+      "options": [
+        "To residue 0",
+        "To residue 1",
+        "Remain in residue 2",
+        "To a sink"
+      ],
+      "answer": [
+        "To residue 0"
+      ],
+      "explanation": "Reading another a increments the count: (2+1) mod 3=0. The residue-zero state is accepting."
+    },
+    {
+      "id": "toc-fa-109",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA over {a,b} tracks the number of a symbols modulo 3. What happens to its state on input b?",
+      "options": [
+        "It stays in the same residue state",
+        "It advances one residue",
+        "It returns to the start state",
+        "It enters a sink"
+      ],
+      "answer": [
+        "It stays in the same residue state"
+      ],
+      "explanation": "The symbol b does not change the count of a symbols, so the modulo-3 residue is unchanged."
+    },
+    {
+      "id": "toc-fa-110",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for strings with a number of 1s congruent to 2 modulo 4 is currently in residue state 2. What is true before reading another symbol?",
+      "options": [
+        "The state is accepting",
+        "The state is rejecting",
+        "The machine has not read input",
+        "The input must end in 1"
+      ],
+      "answer": [
+        "The state is accepting"
+      ],
+      "explanation": "The acceptance condition is precisely residue 2 modulo 4. The symbol history and final input symbol do not matter beyond the stored residue."
+    },
+    {
+      "id": "toc-fa-111",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA tracks length modulo 3, with residue 0 as the only final state. Which input lengths are accepted?",
+      "options": [
+        "Multiples of 3, including zero",
+        "Lengths congruent to 1 modulo 3",
+        "Positive lengths only",
+        "All odd lengths"
+      ],
+      "answer": [
+        "Multiples of 3, including zero"
+      ],
+      "explanation": "The start state records residue 0 and is accepting, so ε is included along with lengths 3,6,9,… ."
+    },
+    {
+      "id": "toc-fa-112",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a DFA has a transition path from the start to a final state labeled w. What conclusion follows?",
+      "options": [
+        "w belongs to the language",
+        "Every prefix of w belongs to the language",
+        "The language is infinite",
+        "The DFA is minimal"
+      ],
+      "answer": [
+        "w belongs to the language"
+      ],
+      "explanation": "The deterministic computation on w ends in the reachable final state, which is exactly the acceptance condition. Nothing here implies infinitely many accepted strings or minimality."
+    },
+    {
+      "id": "toc-fa-113",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA accepts one string w and no other strings. If |w|=k over a nonempty alphabet, what is an upper bound on a straightforward complete DFA construction?",
+      "options": [
+        "k+2 states",
+        "k states",
+        "2^k states",
+        "2k states"
+      ],
+      "answer": [
+        "k+2 states"
+      ],
+      "explanation": "Use a start state, one state after each of the k matching prefixes, and a dead state for any mismatch or extra symbol. This gives k+2 states."
+    },
+    {
+      "id": "toc-fa-114",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An NFA has two initial states in an equivalent-NFA convention. How can it be converted to the standard single-initial-state form?",
+      "options": [
+        "Add a new start state with ε-transitions to both old initial states",
+        "Choose either old initial state and discard the other",
+        "Make all states initial",
+        "Reverse all transitions"
+      ],
+      "answer": [
+        "Add a new start state with ε-transitions to both old initial states"
+      ],
+      "explanation": "The new start nondeterministically enters either old initial state without consuming input, preserving all original accepting computations."
+    },
+    {
+      "id": "toc-fa-115",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When converting a DFA to an NFA, how many possible next states does each state-symbol pair have?",
+      "options": [
+        "Exactly one",
+        "Zero or more arbitrarily",
+        "At least two",
+        "One final and one nonfinal"
+      ],
+      "answer": [
+        "Exactly one"
+      ],
+      "explanation": "A DFA is a special case of an NFA: every transition set contains exactly the one state selected by the deterministic transition function."
+    }
+  ]
+}

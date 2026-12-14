@@ -6,6 +6,7 @@ const path = require('node:path');
 const repoRoot = path.resolve(__dirname, '..');
 const subjectRoot = path.join(repoRoot, 'content', 'subjects');
 const outputPath = path.join(repoRoot, 'content', 'catalog.json');
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const subjectDirs = fs.readdirSync(subjectRoot, {withFileTypes: true})
   .filter(entry => entry.isDirectory())
   .map(entry => path.join(subjectRoot, entry.name));
@@ -18,7 +19,7 @@ const subjects = subjectDirs.map(directory => {
   const manifestPath = path.join(directory, 'subject.json');
   const sourcePath = path.join(directory, 'question-bank.js');
   const dataPath = path.join(directory, 'questions.json');
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const manifest = readJson(manifestPath);
   for (const field of ['id', 'title', 'short', 'description']) {
     if (typeof manifest[field] !== 'string' || !manifest[field].trim()) {
       throw new Error(`${manifestPath} must define a non-empty ${field}`);
@@ -29,7 +30,7 @@ const subjects = subjectDirs.map(directory => {
 
   let generated;
   if (fs.existsSync(dataPath)) {
-    generated = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    generated = readJson(dataPath);
   } else {
     if (!fs.existsSync(sourcePath)) throw new Error(`${directory} needs questions.json or question-bank.js`);
     const context = {window: {}};
@@ -50,7 +51,7 @@ const subjects = subjectDirs.map(directory => {
   if (fs.existsSync(authoredDir)) {
     for (const entry of fs.readdirSync(authoredDir, {withFileTypes: true}).filter(item => item.isFile() && item.name.endsWith('.json'))) {
       const authoredPath = path.join(authoredDir, entry.name);
-      const authored = JSON.parse(fs.readFileSync(authoredPath, 'utf8'));
+      const authored = readJson(authoredPath);
       const index = authored.topicIndex;
       if (!Number.isInteger(index) || !generated.topics[index]) throw new Error(`${authoredPath} has an invalid topicIndex`);
       if (authoredTopics.has(index)) throw new Error(`${manifest.id} has multiple authored banks for topic ${index + 1}`);

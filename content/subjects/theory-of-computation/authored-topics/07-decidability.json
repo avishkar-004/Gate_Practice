@@ -1,0 +1,1756 @@
+{
+  "topicIndex": 7,
+  "questions": [
+    {
+      "id": "toc-dec-001",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language L is decidable if and only if what condition holds?",
+      "options": [
+        "Some TM halts on every input and accepts exactly L",
+        "Some TM accepts L, possibly looping on nonmembers",
+        "L is finite",
+        "L has a regular expression"
+      ],
+      "answer": [
+        "Some TM halts on every input and accepts exactly L"
+      ],
+      "explanation": "Decidability requires a total membership algorithm: members accept and nonmembers reject, with termination on every input."
+    },
+    {
+      "id": "toc-dec-002",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which description defines a Turing-recognizable language?",
+      "options": [
+        "A TM accepts every member and does not accept any nonmember; it may loop on nonmembers",
+        "A TM halts and rejects every member",
+        "A DFA accepts the language",
+        "A TM halts on all inputs"
+      ],
+      "answer": [
+        "A TM accepts every member and does not accept any nonmember; it may loop on nonmembers"
+      ],
+      "explanation": "Recognition guarantees eventual acceptance for members. For nonmembers, rejection or divergence is allowed."
+    },
+    {
+      "id": "toc-dec-003",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L and its complement are both Turing-recognizable, which conclusion follows?",
+      "options": [
+        "L is decidable",
+        "L is undecidable",
+        "L is regular",
+        "L is finite"
+      ],
+      "answer": [
+        "L is decidable"
+      ],
+      "explanation": "Dovetail the recognizers. Exactly one accepts each input, so the combined procedure eventually halts with the correct answer."
+    },
+    {
+      "id": "toc-dec-004",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the halting problem undecidable?",
+      "options": [
+        "A hypothetical decider leads to a diagonal machine that contradicts its own prediction",
+        "No TM can simulate another TM",
+        "Every TM halts",
+        "The set of machine encodings is finite"
+      ],
+      "answer": [
+        "A hypothetical decider leads to a diagonal machine that contradicts its own prediction"
+      ],
+      "explanation": "Assuming a halting decider, construct a machine that on its own encoding halts exactly when the decider says it does not halt. Either prediction contradicts the constructed behavior."
+    },
+    {
+      "id": "toc-dec-005",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the halting problem language K?",
+      "options": [
+        "Encodings ⟨M,w⟩ for which M eventually halts on w",
+        "Inputs accepted by every TM",
+        "Encodings of TMs that halt on all strings",
+        "Pairs for which M rejects w"
+      ],
+      "answer": [
+        "Encodings ⟨M,w⟩ for which M eventually halts on w"
+      ],
+      "explanation": "K asks about one machine-input pair and includes it exactly when that computation terminates, whether by acceptance or rejection."
+    },
+    {
+      "id": "toc-dec-006",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The language K of halting machine-input pairs is which kind of language?",
+      "options": [
+        "Recognizable but undecidable",
+        "Decidable but not recognizable",
+        "Regular",
+        "Not recognizable"
+      ],
+      "answer": [
+        "Recognizable but undecidable"
+      ],
+      "explanation": "Simulating M on w recognizes K because halting can be witnessed. A decider for K is ruled out by the halting problem diagonal argument."
+    },
+    {
+      "id": "toc-dec-007",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a many-one reduction A≤mB require?",
+      "options": [
+        "A computable mapping f with x∈A iff f(x)∈B",
+        "A bijection between A and B",
+        "A finite automaton for each language",
+        "B must be a subset of A"
+      ],
+      "answer": [
+        "A computable mapping f with x∈A iff f(x)∈B"
+      ],
+      "explanation": "The mapping transforms instances effectively and preserves yes/no membership in both directions. It transfers decision procedures and hardness."
+    },
+    {
+      "id": "toc-dec-008",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A≤mB and B is decidable, what follows?",
+      "options": [
+        "A is decidable",
+        "A is undecidable",
+        "B is recognizable only",
+        "A must equal B"
+      ],
+      "answer": [
+        "A is decidable"
+      ],
+      "explanation": "Compute f(x), then run the decider for B. The equivalence x∈A iff f(x)∈B yields a halting correct decision for A."
+    },
+    {
+      "id": "toc-dec-009",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A is known undecidable and A≤mB, what follows?",
+      "options": [
+        "B is undecidable",
+        "B is decidable",
+        "A is regular",
+        "No relation can be inferred"
+      ],
+      "answer": [
+        "B is undecidable"
+      ],
+      "explanation": "If B were decidable, the reduction would decide A. That contradicts A’s undecidability, so B cannot be decidable."
+    },
+    {
+      "id": "toc-dec-010",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "To prove B undecidable by reduction, which direction should the reduction go?",
+      "options": [
+        "A known undecidable language A reduces to B",
+        "B reduces to an easy decidable language",
+        "A known decidable language reduces to B",
+        "Any direction works"
+      ],
+      "answer": [
+        "A known undecidable language A reduces to B"
+      ],
+      "explanation": "A≤mB transfers a hypothetical B decider to A. Thus undecidability of A forces undecidability of B."
+    },
+    {
+      "id": "toc-dec-011",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A≤mB and A is undecidable, does it follow that B is recognizable?",
+      "options": [
+        "No; the reduction only implies B is undecidable",
+        "Yes, every undecidable language is recognizable",
+        "Yes, by definition of reduction",
+        "Only if A is finite"
+      ],
+      "answer": [
+        "No; the reduction only implies B is undecidable"
+      ],
+      "explanation": "The reduction transfers decision power, not recognizability automatically in this direction. Some undecidable languages are not recognizable."
+    },
+    {
+      "id": "toc-dec-012",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the key distinction between a mapping reduction and an oracle/Turing reduction?",
+      "options": [
+        "A mapping reduction computes one transformed instance; an oracle reduction may make multiple queries",
+        "Mapping reductions need not be computable",
+        "Oracle reductions preserve no answers",
+        "They are identical by definition"
+      ],
+      "answer": [
+        "A mapping reduction computes one transformed instance; an oracle reduction may make multiple queries"
+      ],
+      "explanation": "Many-one reductions use a computable function and a single membership test in the target. Turing reductions allow a more general algorithm with oracle access."
+    },
+    {
+      "id": "toc-dec-013",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The acceptance problem A_TM contains which encodings?",
+      "options": [
+        "⟨M,w⟩ where M accepts w",
+        "⟨M,w⟩ where M halts on every input",
+        "All strings rejected by M",
+        "Encodings of finite automata only"
+      ],
+      "answer": [
+        "⟨M,w⟩ where M accepts w"
+      ],
+      "explanation": "A_TM is the set of machine-input pairs whose specified computation eventually enters an accepting state."
+    },
+    {
+      "id": "toc-dec-014",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is A_TM Turing-recognizable?",
+      "options": [
+        "Yes, by simulating M on w and accepting if it accepts",
+        "No, because it is undecidable",
+        "Yes, because it is regular",
+        "No, because encodings are infinite"
+      ],
+      "answer": [
+        "Yes, by simulating M on w and accepting if it accepts"
+      ],
+      "explanation": "On a yes-instance the simulated machine eventually accepts, so the recognizer accepts. On a no-instance it may reject or loop."
+    },
+    {
+      "id": "toc-dec-015",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is true of A_TM?",
+      "options": [
+        "It is recognizable but undecidable",
+        "It is decidable",
+        "It is not recognizable",
+        "It is finite"
+      ],
+      "answer": [
+        "It is recognizable but undecidable"
+      ],
+      "explanation": "Simulation recognizes acceptance, while a reduction from the halting problem or diagonalization shows no algorithm decides all instances."
+    },
+    {
+      "id": "toc-dec-016",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language L is decidable, what can be said about its complement?",
+      "options": [
+        "The complement is decidable",
+        "The complement is never recognizable",
+        "The complement is finite",
+        "No conclusion follows"
+      ],
+      "answer": [
+        "The complement is decidable"
+      ],
+      "explanation": "A decider for L can have its accept and reject outcomes swapped. It still halts on every input and decides the complement."
+    },
+    {
+      "id": "toc-dec-017",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is recognizable, is its complement necessarily recognizable?",
+      "options": [
+        "No",
+        "Yes, by swapping accepting and rejecting states",
+        "Only if L is infinite",
+        "Only if L is regular"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "A recognizer may loop on nonmembers, so swapping halting labels does not ensure acceptance of complement members. Both-sided recognizability is equivalent to decidability."
+    },
+    {
+      "id": "toc-dec-018",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A proof that A_TM is undecidable often reduces which problem to it?",
+      "options": [
+        "The halting problem",
+        "DFA equivalence",
+        "Regular-expression membership",
+        "CFG derivability"
+      ],
+      "answer": [
+        "The halting problem"
+      ],
+      "explanation": "Given ⟨M,w⟩ for halting, effectively construct a machine that accepts a fixed input exactly when M halts on w. A decider for A_TM would decide halting."
+    },
+    {
+      "id": "toc-dec-019",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a reduction need to be computable?",
+      "options": [
+        "The transformed instance must be constructible by an effective algorithm",
+        "Otherwise it is automatically a DFA",
+        "To force the target language finite",
+        "To guarantee the answer is yes"
+      ],
+      "answer": [
+        "The transformed instance must be constructible by an effective algorithm"
+      ],
+      "explanation": "A reduction is an algorithmic transformation. Without computability, composing it with a target decider would not yield an effective procedure for the source."
+    },
+    {
+      "id": "toc-dec-020",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A≤mB and B is recognizable, what follows about A?",
+      "options": [
+        "A is recognizable",
+        "A is decidable",
+        "A is finite",
+        "B is undecidable"
+      ],
+      "answer": [
+        "A is recognizable"
+      ],
+      "explanation": "Compute f(x) and run the recognizer for B. If x∈A, f(x)∈B and it eventually accepts; for nonmembers it does not accept."
+    },
+    {
+      "id": "toc-dec-021",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A≤mB and B is co-recognizable, what follows about A?",
+      "options": [
+        "A is co-recognizable",
+        "A is necessarily decidable",
+        "A is regular",
+        "A is not recognizable"
+      ],
+      "answer": [
+        "A is co-recognizable"
+      ],
+      "explanation": "The same computable mapping reduces complement membership: x∉A iff f(x)∉B. A recognizer for the complement of B therefore recognizes the complement of A."
+    },
+    {
+      "id": "toc-dec-022",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is Rice’s theorem about?",
+      "options": [
+        "Every nontrivial semantic property of TM-recognized languages is undecidable",
+        "Every syntactic property of TM descriptions is undecidable",
+        "Every regular language is undecidable",
+        "All properties of finite automata are undecidable"
+      ],
+      "answer": [
+        "Every nontrivial semantic property of TM-recognized languages is undecidable"
+      ],
+      "explanation": "Rice’s theorem applies to nontrivial properties depending only on the language recognized by a TM, not arbitrary syntactic properties of machine descriptions."
+    },
+    {
+      "id": "toc-dec-023",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which property is semantic in the sense relevant to Rice’s theorem?",
+      "options": [
+        "The language recognized by M is empty",
+        "M has exactly five states",
+        "M’s first state is named q0",
+        "The transition table has 12 rows"
+      ],
+      "answer": [
+        "The language recognized by M is empty"
+      ],
+      "explanation": "Emptiness depends only on the set of strings accepted. State counts and naming are syntactic details that can change without changing the language."
+    },
+    {
+      "id": "toc-dec-024",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the property “M has an even number of states” outside Rice’s theorem?",
+      "options": [
+        "It is syntactic and may vary across equivalent descriptions of the same language",
+        "It is undecidable by Rice automatically",
+        "It is a language property",
+        "It is nontrivial and semantic"
+      ],
+      "answer": [
+        "It is syntactic and may vary across equivalent descriptions of the same language"
+      ],
+      "explanation": "Rice’s theorem concerns properties of the recognized language. Equivalent machines can have different numbers of states, so state-count parity is not semantic."
+    },
+    {
+      "id": "toc-dec-025",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A semantic property P is trivial if what condition holds?",
+      "options": [
+        "It holds for all recognizable languages or for none",
+        "It holds for exactly one machine encoding",
+        "It is undecidable",
+        "It refers to the number of states"
+      ],
+      "answer": [
+        "It holds for all recognizable languages or for none"
+      ],
+      "explanation": "Rice’s theorem requires nontriviality: at least one recognizable language has P and at least one does not. Universal and empty properties are trivial."
+    },
+    {
+      "id": "toc-dec-026",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the property “L(M) is finite” covered by Rice’s theorem?",
+      "options": [
+        "Yes; it is a nontrivial property of the recognized language",
+        "No; finiteness is syntactic",
+        "No; all recognized languages are finite",
+        "Yes, but it is decidable"
+      ],
+      "answer": [
+        "Yes; it is a nontrivial property of the recognized language"
+      ],
+      "explanation": "Finiteness depends only on L(M), and some recognizable languages are finite while others are infinite. Rice’s theorem makes deciding it from M impossible."
+    },
+    {
+      "id": "toc-dec-027",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the property “M accepts the string 101” covered by Rice’s theorem?",
+      "options": [
+        "Yes; it is a nontrivial semantic property",
+        "No; it concerns one computation, not a language",
+        "No; it is a syntactic property",
+        "Yes, and it is decidable"
+      ],
+      "answer": [
+        "Yes; it is a nontrivial semantic property"
+      ],
+      "explanation": "The property is equivalent to 101∈L(M), depends only on the recognized language, and is nontrivial. Rice’s theorem implies undecidability."
+    },
+    {
+      "id": "toc-dec-028",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the property “M halts on input ε” directly an instance of Rice’s theorem?",
+      "options": [
+        "No; it is a property of a computation and may differ for equivalent-language machines",
+        "Yes; every property of a machine qualifies",
+        "Yes; it is a language property",
+        "No; halting is decidable"
+      ],
+      "answer": [
+        "No; it is a property of a computation and may differ for equivalent-language machines"
+      ],
+      "explanation": "Rice’s theorem concerns semantic properties of L(M). Whether a particular machine halts on ε is not determined solely by the language it recognizes."
+    },
+    {
+      "id": "toc-dec-029",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which proposition follows immediately from Rice’s theorem?",
+      "options": [
+        "There is no algorithm deciding whether an arbitrary TM recognizes ∅",
+        "Every TM has an undecidable language",
+        "No TM recognizes a finite language",
+        "Emptiness is undecidable for DFAs"
+      ],
+      "answer": [
+        "There is no algorithm deciding whether an arbitrary TM recognizes ∅"
+      ],
+      "explanation": "Recognized-language emptiness is nontrivial and semantic, so Rice’s theorem applies to arbitrary TM descriptions. DFA emptiness is decidable by graph reachability."
+    },
+    {
+      "id": "toc-dec-030",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does Rice’s theorem not imply DFA emptiness is undecidable?",
+      "options": [
+        "Its premise concerns properties of languages recognized by arbitrary TMs given as input",
+        "DFA languages are not languages",
+        "DFA encodings are infinite",
+        "Rice applies only to finite languages"
+      ],
+      "answer": [
+        "Its premise concerns properties of languages recognized by arbitrary TMs given as input"
+      ],
+      "explanation": "The theorem applies to a decision problem over TM descriptions. A restricted representation such as DFA has an effective graph algorithm for emptiness."
+    },
+    {
+      "id": "toc-dec-031",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is an example of a decidable problem about finite automata?",
+      "options": [
+        "Whether a DFA accepts at least one string",
+        "Whether an arbitrary TM accepts any string",
+        "Whether an arbitrary TM halts on ε",
+        "Whether two arbitrary TMs recognize equal languages"
+      ],
+      "answer": [
+        "Whether a DFA accepts at least one string"
+      ],
+      "explanation": "DFA nonemptiness is decided by checking whether any accepting state is reachable from the start state. The TM questions listed are classic undecidable problems."
+    },
+    {
+      "id": "toc-dec-032",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Given a DFA D, how can emptiness of L(D) be decided?",
+      "options": [
+        "Search the finite transition graph for a reachable accepting state",
+        "Simulate D on every string in order until one is accepted",
+        "Apply the CFL pumping lemma",
+        "Construct a universal TM"
+      ],
+      "answer": [
+        "Search the finite transition graph for a reachable accepting state"
+      ],
+      "explanation": "A finite graph traversal determines whether any final state is reachable. If none is reachable, no input can lead D to acceptance."
+    },
+    {
+      "id": "toc-dec-033",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Given two DFAs A and B, why is language equivalence decidable?",
+      "options": [
+        "Construct a product automaton for their symmetric difference and test emptiness",
+        "Compare their state counts",
+        "Use Rice’s theorem",
+        "Enumerate strings forever"
+      ],
+      "answer": [
+        "Construct a product automaton for their symmetric difference and test emptiness"
+      ],
+      "explanation": "The symmetric difference is regular and its DFA is effectively constructible. The languages are equal exactly when that difference is empty, a decidable DFA property."
+    },
+    {
+      "id": "toc-dec-034",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Given two arbitrary TMs, is equivalence of their recognized languages decidable?",
+      "options": [
+        "No; it is a nontrivial semantic property and follows from Rice-style undecidability",
+        "Yes, compare their state names",
+        "Yes, simulate both for the same number of steps",
+        "Only if both are deterministic"
+      ],
+      "answer": [
+        "No; it is a nontrivial semantic property and follows from Rice-style undecidability"
+      ],
+      "explanation": "Language equivalence for arbitrary TM descriptions is undecidable. Finite simulations cannot rule out later disagreement, and Rice’s theorem gives a standard route to the result."
+    },
+    {
+      "id": "toc-dec-035",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does diagonalization exploit in the proof that no TM decides A_TM?",
+      "options": [
+        "A machine can be run on its own encoding and made to oppose the supposed decider",
+        "Every input has a unique factorization",
+        "DFA states can be minimized",
+        "The tape alphabet is finite"
+      ],
+      "answer": [
+        "A machine can be run on its own encoding and made to oppose the supposed decider"
+      ],
+      "explanation": "Self-reference lets the constructed machine query the hypothetical decider about its own behavior and then do the opposite, creating a contradiction."
+    },
+    {
+      "id": "toc-dec-036",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a standard reduction from A_TM to HALT_TM, what should the constructed machine do?",
+      "options": [
+        "On a fixed input, simulate M on w and halt exactly if M accepts w",
+        "Accept every input immediately",
+        "Loop exactly when M accepts w",
+        "Decide whether M halts on all strings"
+      ],
+      "answer": [
+        "On a fixed input, simulate M on w and halt exactly if M accepts w"
+      ],
+      "explanation": "This maps ⟨M,w⟩ to a machine whose halting behavior encodes acceptance. A halting decider would then decide A_TM."
+    },
+    {
+      "id": "toc-dec-037",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a reduction f from A to B, which equivalence is essential?",
+      "options": [
+        "x∈A iff f(x)∈B",
+        "x∈A iff x∈B",
+        "f(x)=x for all x",
+        "x∉A iff f(x)∈B"
+      ],
+      "answer": [
+        "x∈A iff f(x)∈B"
+      ],
+      "explanation": "Both yes-instances and no-instances must be preserved. This biconditional makes a B decision procedure yield the correct answer for A."
+    },
+    {
+      "id": "toc-dec-038",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose A≤mB and B is undecidable. Can A still be decidable?",
+      "options": [
+        "Yes; a harder target may contain more difficult instances than the source",
+        "No; every source of an undecidable target is undecidable",
+        "Only if B is recognizable",
+        "No, because reductions are bijections"
+      ],
+      "answer": [
+        "Yes; a harder target may contain more difficult instances than the source"
+      ],
+      "explanation": "The implication is one-way: if B were decidable then A would be decidable. An undecidable B does not prevent an easy A from reducing to it."
+    },
+    {
+      "id": "toc-dec-039",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose A≤mB and A is decidable. Does that imply B is decidable?",
+      "options": [
+        "No",
+        "Yes, by running the A decider",
+        "Yes, if f is computable",
+        "Only if A is infinite"
+      ],
+      "answer": [
+        "No"
+      ],
+      "explanation": "A reduction gives a way to decide A using B, not a way to decide arbitrary B instances using A. Decidability does not transfer upward from A to B."
+    },
+    {
+      "id": "toc-dec-040",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A≤mB and B is not recognizable, can A be recognizable?",
+      "options": [
+        "Yes; the reduction gives no such prohibition",
+        "No; nonrecognizability transfers backward",
+        "No, unless A is empty",
+        "Only if B is decidable"
+      ],
+      "answer": [
+        "Yes; the reduction gives no such prohibition"
+      ],
+      "explanation": "A reduction from A to B would let B-recognizability imply A-recognizability, but the converse is not guaranteed. A may be simple even when B is not recognizable."
+    },
+    {
+      "id": "toc-dec-041",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about decidable languages is correct?",
+      "options": [
+        "Every decidable language is recognizable",
+        "Every recognizable language is decidable",
+        "Every undecidable language is unrecognizable",
+        "Every co-recognizable language is decidable"
+      ],
+      "answer": [
+        "Every decidable language is recognizable"
+      ],
+      "explanation": "A decider is also a recognizer because it accepts members and halts. The converses fail in general; recognizable languages may loop on nonmembers."
+    },
+    {
+      "id": "toc-dec-042",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about co-recognizable languages is correct?",
+      "options": [
+        "L is co-recognizable when its complement is recognizable",
+        "It means both L and its complement are undecidable",
+        "It means L is recognized by a co-NFA",
+        "It means L is finite"
+      ],
+      "answer": [
+        "L is co-recognizable when its complement is recognizable"
+      ],
+      "explanation": "Co-recognizability is defined through recognition of the complement. A language is decidable exactly when it is both recognizable and co-recognizable."
+    },
+    {
+      "id": "toc-dec-043",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L is recognizable but not decidable, what is true about its complement?",
+      "options": [
+        "Its complement is not recognizable",
+        "Its complement is decidable",
+        "Its complement is regular",
+        "It is necessarily finite"
+      ],
+      "answer": [
+        "Its complement is not recognizable"
+      ],
+      "explanation": "If both L and its complement were recognizable, dovetailing would decide L. Since L is not decidable, its complement cannot also be recognizable."
+    },
+    {
+      "id": "toc-dec-044",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which task is a decision problem?",
+      "options": [
+        "Given ⟨M,w⟩, determine whether M accepts w",
+        "Print all strings accepted by M",
+        "Construct a shortest accepting computation for every TM",
+        "List infinitely many members of an arbitrary language"
+      ],
+      "answer": [
+        "Given ⟨M,w⟩, determine whether M accepts w"
+      ],
+      "explanation": "A decision problem asks for a yes/no answer on each encoded instance. The other tasks request potentially unbounded output or construction."
+    },
+    {
+      "id": "toc-dec-045",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A property is nontrivial for Rice’s theorem when it holds for what collection?",
+      "options": [
+        "Some recognizable languages but not all",
+        "Exactly all finite languages",
+        "No TM descriptions",
+        "Only machines with one state"
+      ],
+      "answer": [
+        "Some recognizable languages but not all"
+      ],
+      "explanation": "Nontriviality means there is at least one recognizable language satisfying the property and at least one not satisfying it."
+    },
+    {
+      "id": "toc-dec-046",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is “L(M) contains ε” a nontrivial semantic property?",
+      "options": [
+        "Yes",
+        "No; ε is not a string",
+        "No; it depends on state names",
+        "Yes, and Rice makes it decidable"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "Whether ε belongs to L(M) depends only on the language, and the property is true for some recognizable languages and false for others. Rice implies undecidability."
+    },
+    {
+      "id": "toc-dec-047",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is “M has an accepting state” a semantic property of L(M)?",
+      "options": [
+        "No; machine syntax may include an unreachable accepting state",
+        "Yes, every property of a TM is semantic",
+        "Yes; it means L(M) is nonempty",
+        "No; accepting states are forbidden"
+      ],
+      "answer": [
+        "No; machine syntax may include an unreachable accepting state"
+      ],
+      "explanation": "A machine may have an accepting state that is unreachable, or equivalent machines can use different state structures. The property is not determined by the recognized language."
+    },
+    {
+      "id": "toc-dec-048",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does Rice’s theorem require the property to be nontrivial?",
+      "options": [
+        "Trivial always-true or always-false properties have immediate deciders",
+        "Because every language has infinitely many members",
+        "To ensure the machine halts",
+        "To exclude finite encodings"
+      ],
+      "answer": [
+        "Trivial always-true or always-false properties have immediate deciders"
+      ],
+      "explanation": "If every recognized language has the property or none does, the answer is constant. Only nontrivial semantic properties yield the undecidability conclusion."
+    },
+    {
+      "id": "toc-dec-049",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language is recursively enumerable under the classical terminology. What is the equivalent modern term?",
+      "options": [
+        "Turing-recognizable",
+        "Turing-decidable",
+        "Regular",
+        "Context-free"
+      ],
+      "answer": [
+        "Turing-recognizable"
+      ],
+      "explanation": "Recursively enumerable (RE) is the traditional name for languages recognized by a Turing machine, which may fail to halt on nonmembers."
+    },
+    {
+      "id": "toc-dec-050",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a recursive language in classical terminology?",
+      "options": [
+        "A decidable language",
+        "Any recognizable language",
+        "A non-context-free language",
+        "A language enumerated in reverse order"
+      ],
+      "answer": [
+        "A decidable language"
+      ],
+      "explanation": "Recursive languages have total membership algorithms. This is synonymous with Turing-decidable, unlike recursively enumerable languages, which may only be recognized."
+    },
+    {
+      "id": "toc-dec-051",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language is finite, is it decidable?",
+      "options": [
+        "Yes; a machine can compare the input with its finite list of members",
+        "No; finite languages cannot be encoded",
+        "Only if it is regular",
+        "Only if it is empty"
+      ],
+      "answer": [
+        "Yes; a machine can compare the input with its finite list of members"
+      ],
+      "explanation": "A finite list can be hardwired into a machine that halts after checking the input against each listed string. Thus every finite language is decidable."
+    },
+    {
+      "id": "toc-dec-052",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are all finite languages regular?",
+      "options": [
+        "Yes",
+        "No; some finite languages are undecidable",
+        "Only over a unary alphabet",
+        "Only when they contain ε"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "For any finite set of strings, a regular expression can be formed as the union of the literal strings, with ∅ for the empty set."
+    },
+    {
+      "id": "toc-dec-053",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which implication between language classes is valid?",
+      "options": [
+        "Regular ⊆ decidable ⊆ recognizable",
+        "Recognizable ⊆ decidable ⊆ regular",
+        "Decidable ⊆ regular ⊆ recognizable",
+        "These classes are disjoint"
+      ],
+      "answer": [
+        "Regular ⊆ decidable ⊆ recognizable"
+      ],
+      "explanation": "Finite automata can be simulated by deciders, and every decider is a recognizer. Each inclusion is strict in the general theory."
+    },
+    {
+      "id": "toc-dec-054",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can no algorithm list all nonmembers of an arbitrary recognizable language and know when the list is complete?",
+      "options": [
+        "Nonmembership may not have a finite certificate or halting recognition procedure",
+        "Recognizable languages are always finite",
+        "TMs cannot output strings",
+        "Every nonmember eventually enters an accepting state"
+      ],
+      "answer": [
+        "Nonmembership may not have a finite certificate or halting recognition procedure"
+      ],
+      "explanation": "A recognizer provides positive evidence for membership but may run forever on nonmembers. Without complement recognizability, completeness of a nonmember enumeration is unavailable."
+    },
+    {
+      "id": "toc-dec-055",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A computable function f satisfies x∈A iff f(x)∈B. If B has a decider, what algorithm decides A?",
+      "options": [
+        "Compute f(x), then run B’s decider on f(x)",
+        "Run A’s recognizer and wait",
+        "Enumerate B and compare once",
+        "Invert f without computation"
+      ],
+      "answer": [
+        "Compute f(x), then run B’s decider on f(x)"
+      ],
+      "explanation": "The function is effective, and B’s decider terminates. Membership equivalence gives the correct answer for A, establishing closure of decidability downward under many-one reductions."
+    },
+    {
+      "id": "toc-dec-056",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a many-one reduction be used to prove that a target B is undecidable from a known undecidable A?",
+      "options": [
+        "Yes, if A≤mB",
+        "Yes, only if B≤mA",
+        "No, reductions prove decidability only",
+        "Only when A and B are equal"
+      ],
+      "answer": [
+        "Yes, if A≤mB"
+      ],
+      "explanation": "If B were decidable, composition with the computable reduction would decide A. The contradiction proves B undecidable."
+    },
+    {
+      "id": "toc-dec-057",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is reducing an undecidable B to a known undecidable A insufficient to prove B undecidable?",
+      "options": [
+        "A might be harder than B; the direction does not transfer a B decider into an A decider",
+        "Because reductions cannot involve TMs",
+        "Because A is undecidable",
+        "It always proves B decidable"
+      ],
+      "answer": [
+        "A might be harder than B; the direction does not transfer a B decider into an A decider"
+      ],
+      "explanation": "To derive a contradiction from a hypothetical B decider, one needs to decide the known-hard source A using B. Thus the useful direction is A≤mB."
+    },
+    {
+      "id": "toc-dec-058",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose an alleged decider for HALT_TM is used to decide A_TM via a computable mapping. What is the contradiction?",
+      "options": [
+        "A_TM is undecidable",
+        "HALT_TM is finite",
+        "A_TM is not recognizable",
+        "All TMs reject"
+      ],
+      "answer": [
+        "A_TM is undecidable"
+      ],
+      "explanation": "The reduction would turn the alleged halting decider into a decider for acceptance, contradicting the established undecidability of A_TM."
+    },
+    {
+      "id": "toc-dec-059",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A_TM is recognizable. What kind of finite evidence verifies a yes-instance?",
+      "options": [
+        "A finite accepting computation of M on w",
+        "A proof that M never halts",
+        "An infinite rejecting run",
+        "The number of states in M"
+      ],
+      "answer": [
+        "A finite accepting computation of M on w"
+      ],
+      "explanation": "A simulator can check each transition of a proposed finite run and verify that its last configuration is accepting. This certificate allows a recognizer to accept."
+    },
+    {
+      "id": "toc-dec-060",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a finite accepting computation not enough to decide a no-instance of A_TM?",
+      "options": [
+        "A nonaccepting machine may run forever, so absence of a certificate cannot be confirmed by finite simulation",
+        "Because accepting computations are not checkable",
+        "Because all no-instances reject in one step",
+        "Because A_TM has finite inputs only"
+      ],
+      "answer": [
+        "A nonaccepting machine may run forever, so absence of a certificate cannot be confirmed by finite simulation"
+      ],
+      "explanation": "Simulation can discover acceptance if it occurs, but waiting does not reveal that acceptance will never happen. This is why A_TM is recognizable but undecidable."
+    },
+    {
+      "id": "toc-dec-061",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which problem asks whether a TM accepts at least one input?",
+      "options": [
+        "TM language nonemptiness",
+        "The fixed-input halting problem",
+        "DFA equivalence",
+        "The Post correspondence problem"
+      ],
+      "answer": [
+        "TM language nonemptiness"
+      ],
+      "explanation": "Nonemptiness asks whether L(M)≠∅, equivalently whether some string is accepted. It is a semantic TM property and is undecidable by Rice’s theorem."
+    },
+    {
+      "id": "toc-dec-062",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is deciding whether L(M)=∅ for an arbitrary TM possible?",
+      "options": [
+        "No; it is a nontrivial semantic property",
+        "Yes; simulate M on ε",
+        "Yes; inspect its accepting states",
+        "Only when M is deterministic"
+      ],
+      "answer": [
+        "No; it is a nontrivial semantic property"
+      ],
+      "explanation": "A machine’s language emptiness depends on its accepted set, and some TMs have empty language while others do not. Rice’s theorem makes the problem undecidable."
+    },
+    {
+      "id": "toc-dec-063",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which TM property is decidable by simply inspecting the finite encoding?",
+      "options": [
+        "Whether the description contains a state named q7",
+        "Whether its language is empty",
+        "Whether it accepts ε",
+        "Whether it halts on all inputs"
+      ],
+      "answer": [
+        "Whether the description contains a state named q7"
+      ],
+      "explanation": "A syntactic property can be checked from the finite description. The other options depend on the machine’s behavior or recognized language and are undecidable in general."
+    },
+    {
+      "id": "toc-dec-064",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the problem “does M accept ε?” undecidable for arbitrary M?",
+      "options": [
+        "It is a nontrivial property of L(M), covered by Rice’s theorem",
+        "ε cannot be input to a TM",
+        "It is equivalent to DFA emptiness",
+        "Every TM accepts ε"
+      ],
+      "answer": [
+        "It is a nontrivial property of L(M), covered by Rice’s theorem"
+      ],
+      "explanation": "The property is exactly ε∈L(M), a nontrivial semantic property. Rice’s theorem applies to the machine description as input."
+    },
+    {
+      "id": "toc-dec-065",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If B is undecidable and A≤mB, which conclusion is not justified?",
+      "options": [
+        "A must be undecidable",
+        "A may be decidable",
+        "B is undecidable",
+        "A’s decidability cannot be inferred from B alone"
+      ],
+      "answer": [
+        "A must be undecidable"
+      ],
+      "explanation": "An easy language can reduce to a difficult one. The reduction direction only states that B decidability would imply A decidability; it does not say an undecidable B forces A hard."
+    },
+    {
+      "id": "toc-dec-066",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which class is closed under complement?",
+      "options": [
+        "Decidable languages",
+        "Recognizable languages in general",
+        "Undecidable languages only",
+        "Non-recognizable languages"
+      ],
+      "answer": [
+        "Decidable languages"
+      ],
+      "explanation": "A decider always halts, so swapping its outcomes decides the complement. Recognizable languages are not closed under complement in general."
+    },
+    {
+      "id": "toc-dec-067",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language is both recognizable and co-recognizable, why does dovetailing halt?",
+      "options": [
+        "On each input one of the two recognizers has that input as a member and eventually accepts",
+        "Both recognizers always accept together",
+        "Every branch is finite",
+        "The input is eventually erased"
+      ],
+      "answer": [
+        "On each input one of the two recognizers has that input as a member and eventually accepts"
+      ],
+      "explanation": "For an input in L, the L recognizer accepts; otherwise the complement recognizer accepts. Alternating simulation eventually observes that acceptance and returns the corresponding answer."
+    },
+    {
+      "id": "toc-dec-068",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the complement of A_TM not being recognizable equivalent to?",
+      "options": [
+        "A_TM is recognizable but its complement is not",
+        "A_TM is decidable",
+        "A_TM is regular",
+        "HALT_TM is finite"
+      ],
+      "answer": [
+        "A_TM is recognizable but its complement is not"
+      ],
+      "explanation": "A_TM has a direct simulator recognizer. If its complement were also recognizable, the dovetailing theorem would make A_TM decidable, contradicting undecidability."
+    },
+    {
+      "id": "toc-dec-069",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An enumerator for L prints every member, possibly with repetitions. What is the relationship to recognizability?",
+      "options": [
+        "L is recognizable iff some enumerator prints exactly its members",
+        "Every enumerator decides L",
+        "Enumeration is possible only for finite L",
+        "An enumerator must print nonmembers too"
+      ],
+      "answer": [
+        "L is recognizable iff some enumerator prints exactly its members"
+      ],
+      "explanation": "A recognizer can be converted to an enumerator by dovetailing over inputs and computation times; an enumerator yields a recognizer by waiting for the queried string to appear."
+    },
+    {
+      "id": "toc-dec-070",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does an enumerator for an infinite language need not halt?",
+      "options": [
+        "It must keep producing members and cannot signal that no further member exists",
+        "It has an infinite transition table",
+        "It must repeat every member infinitely often",
+        "Infinite languages are undecidable"
+      ],
+      "answer": [
+        "It must keep producing members and cannot signal that no further member exists"
+      ],
+      "explanation": "An enumeration may run forever while outputting all members. This does not decide membership because a string absent from the output may never be conclusively identified."
+    },
+    {
+      "id": "toc-dec-071",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language is decidable, can an enumerator for it be made to halt after printing all members?",
+      "options": [
+        "Not necessarily; the language may be infinite",
+        "Yes, every decidable language is finite",
+        "Only if it is unrecognizable",
+        "No, decidable languages cannot be enumerated"
+      ],
+      "answer": [
+        "Not necessarily; the language may be infinite"
+      ],
+      "explanation": "A decidable infinite language can be enumerated, but no finite stopping point signals completion of an infinite list. For finite languages, a hardwired finite list can halt."
+    },
+    {
+      "id": "toc-dec-072",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the Post Correspondence Problem ask?",
+      "options": [
+        "Whether some nonempty sequence of tiles yields equal top and bottom concatenations",
+        "Whether a TM halts on every input",
+        "Whether two DFAs have equal states",
+        "Whether a CFG is in CNF"
+      ],
+      "answer": [
+        "Whether some nonempty sequence of tiles yields equal top and bottom concatenations"
+      ],
+      "explanation": "Each tile contributes a top and bottom string. The decision question is whether a finite sequence, with repetition allowed, makes the concatenated strings identical; PCP is undecidable."
+    },
+    {
+      "id": "toc-dec-073",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can PCP be recognizable despite being undecidable?",
+      "options": [
+        "Sequences of tiles can be enumerated and checked until a match is found",
+        "No candidate sequence can be checked",
+        "Every instance has no solution",
+        "It is finite-state"
+      ],
+      "answer": [
+        "Sequences of tiles can be enumerated and checked until a match is found"
+      ],
+      "explanation": "A solution is a finite sequence and can be verified by comparing concatenations. If no solution exists, exhaustive search may run forever."
+    },
+    {
+      "id": "toc-dec-074",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A reduction maps every source instance to a target instance in finite time. What happens to no-instances?",
+      "options": [
+        "They map to target no-instances by the membership biconditional",
+        "They may map arbitrarily",
+        "They must map to empty strings",
+        "They become undecidable"
+      ],
+      "answer": [
+        "They map to target no-instances by the membership biconditional"
+      ],
+      "explanation": "The equivalence x∈A iff f(x)∈B means x∉A iff f(x)∉B. Correct reductions preserve both yes and no answers."
+    },
+    {
+      "id": "toc-dec-075",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a valid way to prove a language C undecidable using Rice’s theorem?",
+      "options": [
+        "Show C asks whether L(M) has a nontrivial semantic property",
+        "Show C concerns a finite automaton",
+        "Show C has infinitely many strings",
+        "Show every machine description is unique"
+      ],
+      "answer": [
+        "Show C asks whether L(M) has a nontrivial semantic property"
+      ],
+      "explanation": "Rice’s theorem directly applies when the input is a TM description and the question depends only on its recognized language, with both property outcomes possible."
+    },
+    {
+      "id": "toc-dec-076",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Does Rice’s theorem decide whether an arbitrary TM’s transition table is syntactically well formed?",
+      "options": [
+        "No; syntactic validity is decidable by parsing and is outside Rice’s semantic premise",
+        "Yes; all TM questions are undecidable",
+        "No; malformed strings are not inputs",
+        "Yes, because validity is nontrivial"
+      ],
+      "answer": [
+        "No; syntactic validity is decidable by parsing and is outside Rice’s semantic premise"
+      ],
+      "explanation": "A finite encoding can be checked for syntax effectively. Rice’s theorem does not apply to properties that depend on representation rather than recognized language."
+    },
+    {
+      "id": "toc-dec-077",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does “nontrivial semantic property” mean in Rice’s theorem?",
+      "options": [
+        "A property of the accepted language true for at least one TM language and false for another",
+        "A property of state names that is hard to inspect",
+        "Any property that mentions a TM",
+        "A property true of all finite languages"
+      ],
+      "answer": [
+        "A property of the accepted language true for at least one TM language and false for another"
+      ],
+      "explanation": "Semantic means invariant under replacing a machine with another recognizing the same language. Nontrivial means it does not have a constant answer over all recognizable languages."
+    },
+    {
+      "id": "toc-dec-078",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is “L(M) is exactly {0,1}*” covered by Rice’s theorem?",
+      "options": [
+        "Yes; equality to a fixed language is nontrivial and semantic",
+        "No; it names symbols",
+        "No; the property is trivial",
+        "Yes, but the answer is always yes"
+      ],
+      "answer": [
+        "Yes; equality to a fixed language is nontrivial and semantic"
+      ],
+      "explanation": "The property depends only on L(M), holds for a machine accepting the universe, and fails for one accepting the empty language. It is therefore undecidable by Rice."
+    },
+    {
+      "id": "toc-dec-079",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which machine-language question can be decided by finite graph search rather than Rice’s theorem?",
+      "options": [
+        "Whether a DFA accepts some string",
+        "Whether a TM accepts some string",
+        "Whether a TM language equals Σ*",
+        "Whether a TM language is finite"
+      ],
+      "answer": [
+        "Whether a DFA accepts some string"
+      ],
+      "explanation": "For a DFA, reachability of a final state in its finite transition graph settles nonemptiness. TM language properties generally require reasoning about unbounded computations."
+    },
+    {
+      "id": "toc-dec-080",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language A reduces to B and B reduces to C. What follows?",
+      "options": [
+        "A reduces to C by composing the computable mappings",
+        "C reduces to A automatically",
+        "A equals C",
+        "B must be decidable"
+      ],
+      "answer": [
+        "A reduces to C by composing the computable mappings"
+      ],
+      "explanation": "If f witnesses A≤mB and g witnesses B≤mC, then g∘f is computable and preserves membership, witnessing A≤mC."
+    },
+    {
+      "id": "toc-dec-081",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose A≤mB, B≤mC, and C is decidable. What follows?",
+      "options": [
+        "A and B are decidable",
+        "Only C is decidable",
+        "A is undecidable",
+        "B is recognizable but not decidable"
+      ],
+      "answer": [
+        "A and B are decidable"
+      ],
+      "explanation": "Decidability transfers from a target to each source under a computable many-one reduction. Apply the decider for C through the reduction for B, then similarly for A."
+    },
+    {
+      "id": "toc-dec-082",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If A is undecidable and A≤mB≤mC, which language must be undecidable?",
+      "options": [
+        "Both B and C",
+        "Only A",
+        "Neither B nor C",
+        "Only C may be decidable"
+      ],
+      "answer": [
+        "Both B and C"
+      ],
+      "explanation": "If either B or C were decidable, reductions would decide A (using composition for C). Thus both targets must be undecidable."
+    },
+    {
+      "id": "toc-dec-083",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is the set of all valid TM encodings decidable?",
+      "options": [
+        "Yes; validity is a finite syntactic property",
+        "No; Rice’s theorem applies",
+        "No; it contains all machines",
+        "Only if all machines halt"
+      ],
+      "answer": [
+        "Yes; validity is a finite syntactic property"
+      ],
+      "explanation": "A parser can verify that a finite string encodes states, symbols, and well-formed transitions. This says nothing about the behavior of the encoded machine."
+    },
+    {
+      "id": "toc-dec-084",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does undecidable mean for a language?",
+      "options": [
+        "No TM halts on every input and decides membership correctly",
+        "No TM can ever accept its members",
+        "It is not recognizable",
+        "It is infinite"
+      ],
+      "answer": [
+        "No TM halts on every input and decides membership correctly"
+      ],
+      "explanation": "Undecidability rules out a total correct algorithm. An undecidable language may still be recognizable, as A_TM is."
+    },
+    {
+      "id": "toc-dec-085",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Does undecidability imply unrecognizability?",
+      "options": [
+        "No; some undecidable languages are recognizable",
+        "Yes, by definition",
+        "Only for infinite languages",
+        "Yes, unless the language is regular"
+      ],
+      "answer": [
+        "No; some undecidable languages are recognizable"
+      ],
+      "explanation": "A_TM and HALT_TM are recognizable but undecidable. Recognition gives a one-sided procedure without guaranteeing termination on no-instances."
+    },
+    {
+      "id": "toc-dec-086",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a decision procedure required to output on every input?",
+      "options": [
+        "A correct yes or no answer after finite time",
+        "A proof of the answer",
+        "An accepting computation only",
+        "A list of all strings"
+      ],
+      "answer": [
+        "A correct yes or no answer after finite time"
+      ],
+      "explanation": "A decider is an algorithm that halts on every instance and correctly classifies it as a member or nonmember."
+    },
+    {
+      "id": "toc-dec-087",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A recognizer for L is run on a member x. What must happen?",
+      "options": [
+        "It eventually accepts",
+        "It may loop forever",
+        "It must reject",
+        "It must accept in one step"
+      ],
+      "answer": [
+        "It eventually accepts"
+      ],
+      "explanation": "Eventual acceptance on every member is required for recognition. The runtime can vary and need not be bounded by one step."
+    },
+    {
+      "id": "toc-dec-088",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A recognizer for L is run on a nonmember y. Which outcomes are consistent with recognition?",
+      "options": [
+        "Halting rejection or looping",
+        "Acceptance or rejection only",
+        "Acceptance only",
+        "It must halt and reject"
+      ],
+      "answer": [
+        "Halting rejection or looping"
+      ],
+      "explanation": "A nonmember must never be accepted. Recognition does not require termination on it, so either rejection or divergence is allowed."
+    },
+    {
+      "id": "toc-dec-089",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a decider for L also decide its complement after swapping outcomes?",
+      "options": [
+        "It halts on all inputs, so the reversed answer is always available",
+        "A complement has the same members",
+        "Swapping outcomes removes all transitions",
+        "The machine becomes nondeterministic"
+      ],
+      "answer": [
+        "It halts on all inputs, so the reversed answer is always available"
+      ],
+      "explanation": "Because the original computation terminates on every input, exchanging accept and reject yields a terminating correct answer for the opposite membership condition."
+    },
+    {
+      "id": "toc-dec-090",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a proposed reduction f is not total: it fails to produce an output for some x. What is wrong?",
+      "options": [
+        "It is not a valid many-one reduction on all instances",
+        "It proves both languages undecidable",
+        "It is valid if x is a no-instance",
+        "It can be replaced by an oracle automatically"
+      ],
+      "answer": [
+        "It is not a valid many-one reduction on all instances"
+      ],
+      "explanation": "A computable mapping reduction must produce a target instance for every source input and preserve membership. A partial transformation does not define the required reduction."
+    },
+    {
+      "id": "toc-dec-091",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A reduction computes f(x) but the proof establishes only x∈A implies f(x)∈B. Why is this insufficient?",
+      "options": [
+        "No-instances might also map to yes-instances, breaking the decision equivalence",
+        "It makes f noncomputable",
+        "It proves B regular",
+        "It means A is finite"
+      ],
+      "answer": [
+        "No-instances might also map to yes-instances, breaking the decision equivalence"
+      ],
+      "explanation": "A target decider would not distinguish source no-instances if the mapping can send them into B. The reverse implication is required as well."
+    },
+    {
+      "id": "toc-dec-092",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a decidable language have an undecidable complement?",
+      "options": [
+        "No; complements of decidable languages are decidable",
+        "Yes, if it is infinite",
+        "Yes, if it is recognizable",
+        "Only when the alphabet is binary"
+      ],
+      "answer": [
+        "No; complements of decidable languages are decidable"
+      ],
+      "explanation": "Swapping the outcomes of a total decider decides the complement, so decidability is closed under complement."
+    },
+    {
+      "id": "toc-dec-093",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about recognizable languages and union is correct?",
+      "options": [
+        "Recognizable languages are closed under union",
+        "They are never closed under union",
+        "Union closure implies every language decidable",
+        "Only finite recognizable languages can be unioned"
+      ],
+      "answer": [
+        "Recognizable languages are closed under union"
+      ],
+      "explanation": "Simulate the two recognizers in parallel and accept if either accepts. A member of the union eventually triggers acceptance, while a nonmember never does."
+    },
+    {
+      "id": "toc-dec-094",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are recognizable languages closed under intersection?",
+      "options": [
+        "Yes; dovetail both recognizers and accept when both have accepted",
+        "No; intersection is always undecidable",
+        "Only for regular languages",
+        "Yes, by complementing one recognizer"
+      ],
+      "answer": [
+        "Yes; dovetail both recognizers and accept when both have accepted"
+      ],
+      "explanation": "For a string in both languages, each recognizer eventually accepts, so parallel simulation eventually observes both events. If either does not accept, the combined machine does not falsely accept."
+    },
+    {
+      "id": "toc-dec-095",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Are recognizable languages closed under complement?",
+      "options": [
+        "No, not in general",
+        "Yes, always",
+        "Only when infinite",
+        "Only for deterministic recognizers"
+      ],
+      "answer": [
+        "No, not in general"
+      ],
+      "explanation": "If recognition were closed under complement, every recognizable language and its complement would be recognizable, making every recognizable language decidable, contrary to A_TM."
+    },
+    {
+      "id": "toc-dec-096",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a language is decidable, is it closed under union with another decidable language?",
+      "options": [
+        "Yes; decide both and accept if either accepts",
+        "No; union may be undecidable",
+        "Only if the languages are disjoint",
+        "Only if both are finite"
+      ],
+      "answer": [
+        "Yes; decide both and accept if either accepts"
+      ],
+      "explanation": "Run both total deciders and combine their Boolean answers. This halts and decides the union."
+    },
+    {
+      "id": "toc-dec-097",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If L1 and L2 are recognizable, why can their intersection recognizer avoid false acceptance?",
+      "options": [
+        "It accepts only after both simulations accept",
+        "It accepts after either one loops",
+        "It complements both answers",
+        "It checks only the first machine"
+      ],
+      "answer": [
+        "It accepts only after both simulations accept"
+      ],
+      "explanation": "If x is outside either language, that recognizer never accepts, so the condition “both accepted” is never reached."
+    },
+    {
+      "id": "toc-dec-098",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the principal limitation of enumerating candidate proofs of nonmembership for A_TM?",
+      "options": [
+        "There is no general finite certificate that an arbitrary machine never accepts",
+        "All machines accept eventually",
+        "Candidate proofs are not strings",
+        "A_TM has no nonmembers"
+      ],
+      "answer": [
+        "There is no general finite certificate that an arbitrary machine never accepts"
+      ],
+      "explanation": "Nonacceptance can result from rejection or infinite looping. In general, finite simulation cannot certify that acceptance will never occur."
+    },
+    {
+      "id": "toc-dec-099",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which claim about HALT_TM follows from its recognizer?",
+      "options": [
+        "Halting instances can be confirmed by finite simulation",
+        "Nonhalting instances can always be confirmed by finite simulation",
+        "It is decidable",
+        "Every machine halts"
+      ],
+      "answer": [
+        "Halting instances can be confirmed by finite simulation"
+      ],
+      "explanation": "If M halts on w, simulation eventually reaches a halting state. If it never halts, the simulation provides no finite point at which to safely conclude that fact."
+    },
+    {
+      "id": "toc-dec-100",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is the correct conclusion from A≤mB and A undecidable?",
+      "options": [
+        "B cannot be decidable",
+        "B cannot be recognizable",
+        "A must be regular",
+        "B must reduce to A"
+      ],
+      "answer": [
+        "B cannot be decidable"
+      ],
+      "explanation": "A B decider composed with the reduction would decide A. Therefore B is undecidable, but it may still be recognizable."
+    },
+    {
+      "id": "toc-dec-101",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nontrivial semantic property P holds for some TM languages but not others. What does Rice’s theorem say about its index set?",
+      "options": [
+        "Undecidable",
+        "Finite",
+        "Regular",
+        "Always recognizable and decidable"
+      ],
+      "answer": [
+        "Undecidable"
+      ],
+      "explanation": "The set of descriptions of TMs whose recognized language has P is undecidable whenever P is nontrivial and semantic. Recognizability may vary by property."
+    },
+    {
+      "id": "toc-dec-102",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is meant by the index set of a language property P?",
+      "options": [
+        "Encodings of machines whose recognized languages satisfy P",
+        "Strings that are indices in binary numerals",
+        "The set of machine states",
+        "All members of the language itself"
+      ],
+      "answer": [
+        "Encodings of machines whose recognized languages satisfy P"
+      ],
+      "explanation": "An index set groups descriptions by a property of the language each machine recognizes. Rice’s theorem states nontrivial such sets are undecidable."
+    },
+    {
+      "id": "toc-dec-103",
+      "topicIndex": 7,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Does Rice’s theorem say every undecidable problem involving TMs is recognizable?",
+      "options": [
+        "No; it concludes undecidability only",
+        "Yes, all are recognizable",
+        "Yes, if semantic",
+        "No; it concludes regularity"
+      ],
+      "answer": [
+        "No; it concludes undecidability only"
+      ],
+      "explanation": "Rice’s theorem rules out a decider for the specified semantic property. It does not in general settle whether the property’s yes-instances can be recognized."
+    }
+  ]
+}
