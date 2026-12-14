@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 1,
+  "questions": [
+    {
+      "id": "compiler-parse-001",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aSb | ε, which string is generated?",
+      "options": [
+        "aabb",
+        "abab",
+        "aaab",
+        "bbaa"
+      ],
+      "answer": [
+        "aabb"
+      ],
+      "explanation": "Each recursive step adds one a at the front and one b at the end, so two recursive steps followed by ε give `aabb`. The grammar generates a^n b^n."
+    },
+    {
+      "id": "compiler-parse-002",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which grammar is directly left recursive?",
+      "options": [
+        "E→E+T | T",
+        "E→T+E | T",
+        "E→(E) | id",
+        "E→T"
+      ],
+      "answer": [
+        "E→E+T | T"
+      ],
+      "explanation": "A production is immediately left recursive when its right-hand side begins with the same nonterminal. Here E appears as the leftmost symbol in E’s own production."
+    },
+    {
+      "id": "compiler-parse-003",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "After eliminating immediate left recursion from A→Aα | β, with β not beginning in A, which standard form results?",
+      "options": [
+        "A→βA′; A′→αA′ | ε",
+        "A→A′β; A′→Aα | ε",
+        "A→βα; A′→ε",
+        "A→αA′ | β"
+      ],
+      "answer": [
+        "A→βA′; A′→αA′ | ε"
+      ],
+      "explanation": "The nonrecursive alternative starts a derivation, then A′ generates zero or more α suffixes. This preserves β(α)* while removing immediate left recursion."
+    },
+    {
+      "id": "compiler-parse-004",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For E→E+T | T, T→id, what is the result after eliminating immediate left recursion?",
+      "options": [
+        "E→TE′, E′→+TE′|ε",
+        "E→E′T, E′→T+E′|ε",
+        "E→T+E|T",
+        "E→TE′, E′→T+E′"
+      ],
+      "answer": [
+        "E→TE′, E′→+TE′|ε"
+      ],
+      "explanation": "This is the standard transformation with β=T and α=+T. The helper E′ appends zero or more `+T` groups after an initial T."
+    },
+    {
+      "id": "compiler-parse-005",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does left factoring accomplish for A→αβ1 | αβ2?",
+      "options": [
+        "Extracts the common prefix: A→αA′, A′→β1|β2",
+        "Removes all recursion",
+        "Makes every grammar unambiguous",
+        "Converts the grammar to CNF"
+      ],
+      "answer": [
+        "Extracts the common prefix: A→αA′, A′→β1|β2"
+      ],
+      "explanation": "Left factoring delays the choice until after the shared prefix has been recognized. It can enable predictive parsing but does not by itself guarantee an LL(1) grammar or remove ambiguity."
+    },
+    {
+      "id": "compiler-parse-006",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aA | aB, A→c, B→d, what is the left-factored start production?",
+      "options": [
+        "S→aS′, S′→A|B",
+        "S→S′a, S′→A|B",
+        "S→a(A|B)",
+        "S→A′|B′"
+      ],
+      "answer": [
+        "S→aS′, S′→A|B"
+      ],
+      "explanation": "Both alternatives share prefix a. Factoring emits a once and leaves the choice between A and B in a new nonterminal."
+    },
+    {
+      "id": "compiler-parse-007",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a grammar G, FIRST(X) contains terminals that can appear where?",
+      "options": [
+        "At the beginning of strings derivable from X, plus ε if X can derive ε",
+        "At the end of every derivation",
+        "Only after a nonterminal",
+        "In FOLLOW(X) by definition"
+      ],
+      "answer": [
+        "At the beginning of strings derivable from X, plus ε if X can derive ε"
+      ],
+      "explanation": "FIRST captures possible leading terminals for a grammar symbol or sequence. The empty string is included precisely when that symbol or sequence is nullable."
+    },
+    {
+      "id": "compiler-parse-008",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar A→aB | ε, what is FIRST(A)?",
+      "options": [
+        "{a, ε}",
+        "{a}",
+        "{B, ε}",
+        "{ε}"
+      ],
+      "answer": [
+        "{a, ε}"
+      ],
+      "explanation": "The production aB contributes terminal a, and the epsilon production contributes ε. Nonterminal B itself is not included as a terminal in FIRST(A)."
+    },
+    {
+      "id": "compiler-parse-009",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a sequence X1X2…Xn, how is FIRST computed when X1 is nullable?",
+      "options": [
+        "Include FIRST(X1)−{ε} and continue to X2; include ε only if every Xi is nullable",
+        "Use only FIRST(X1)",
+        "Use FOLLOW(Xn)",
+        "Always include ε"
+      ],
+      "answer": [
+        "Include FIRST(X1)−{ε} and continue to X2; include ε only if every Xi is nullable"
+      ],
+      "explanation": "A leading nullable symbol may disappear, exposing the next symbol. Continue until a nonnullable symbol is reached; the full sequence is nullable only if all components are."
+    },
+    {
+      "id": "compiler-parse-010",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "FOLLOW(A) contains which terminals?",
+      "options": [
+        "Terminals that can appear immediately to the right of A in some sentential form",
+        "Terminals that begin strings derived from A",
+        "All terminals in productions of A",
+        "Only end marker $"
+      ],
+      "answer": [
+        "Terminals that can appear immediately to the right of A in some sentential form"
+      ],
+      "explanation": "FOLLOW captures the possible next input symbols after a nonterminal occurrence. For the start symbol, the end marker is included."
+    },
+    {
+      "id": "compiler-parse-011",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which symbol must be in FOLLOW(S) when S is the start symbol?",
+      "options": [
+        "$",
+        "ε",
+        "Every terminal",
+        "The first terminal of every production"
+      ],
+      "answer": [
+        "$"
+      ],
+      "explanation": "The end marker denotes completion of the input and is included in FOLLOW of the start symbol, allowing the parser to recognize a complete derivation."
+    },
+    {
+      "id": "compiler-parse-012",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For S→AB, A→a|ε, B→b, what is FIRST(S)?",
+      "options": [
+        "{a,b}",
+        "{a,ε}",
+        "{b}",
+        "{a,b,ε}"
+      ],
+      "answer": [
+        "{a,b}"
+      ],
+      "explanation": "A can begin with a, or disappear and expose B’s leading b. Since B is not nullable, the whole sequence cannot derive ε."
+    },
+    {
+      "id": "compiler-parse-013",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For S→AB and A nullable, which contribution is added to FOLLOW(A) from this production?",
+      "options": [
+        "FIRST(B)−{ε}",
+        "FIRST(A)",
+        "FOLLOW(B)−{ε}",
+        "Only ε"
+      ],
+      "answer": [
+        "FIRST(B)−{ε}"
+      ],
+      "explanation": "Symbols that can begin strings derived from B may immediately follow A. If B is nullable, FOLLOW(S) is also propagated to FOLLOW(A)."
+    },
+    {
+      "id": "compiler-parse-014",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When is a context-free grammar LL(1)?",
+      "options": [
+        "Its predictive parsing table has at most one production in each cell",
+        "It has no terminals",
+        "Every production has one symbol",
+        "It is necessarily right-linear"
+      ],
+      "answer": [
+        "Its predictive parsing table has at most one production in each cell"
+      ],
+      "explanation": "LL(1) parsing uses one lookahead symbol and a deterministic table choice. Conflicting entries indicate the grammar is not LL(1) in that form."
+    },
+    {
+      "id": "compiler-parse-015",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For A→aB | bC, what is the table-entry condition for choosing the first production in an LL(1) parser?",
+      "options": [
+        "Place it in M[A,a]",
+        "Place it in M[A,$]",
+        "Place both productions in M[A,a]",
+        "Place it in FOLLOW(B)"
+      ],
+      "answer": [
+        "Place it in M[A,a]"
+      ],
+      "explanation": "The production begins with terminal a, so a is in FIRST(aB). The predictive table places A→aB in the row A, column a."
+    },
+    {
+      "id": "compiler-parse-016",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For A→ε, where is the production entered in an LL(1) table?",
+      "options": [
+        "In M[A,t] for every t in FOLLOW(A)",
+        "In every column of row A",
+        "Only in M[A,ε]",
+        "In the start-symbol row under $ only"
+      ],
+      "answer": [
+        "In M[A,t] for every t in FOLLOW(A)"
+      ],
+      "explanation": "An epsilon production is selected when the lookahead can legally follow A. Thus it is entered for each terminal in FOLLOW(A), including $ where applicable."
+    },
+    {
+      "id": "compiler-parse-017",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An LL(1) parsing table has two different productions in cell M[A,a]. What does this indicate?",
+      "options": [
+        "The grammar is not LL(1)",
+        "The grammar is ambiguous in every case",
+        "The input must contain an error",
+        "A is unreachable"
+      ],
+      "answer": [
+        "The grammar is not LL(1)"
+      ],
+      "explanation": "A predictive parser cannot uniquely choose a production from nonterminal A and lookahead a. The grammar may need transformation or more lookahead; the conflict alone does not prove ambiguity."
+    },
+    {
+      "id": "compiler-parse-018",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the leftmost derivation policy used by a predictive top-down parser?",
+      "options": [
+        "Expand the leftmost unexpanded nonterminal at each step",
+        "Expand the rightmost terminal",
+        "Reduce the most recent handle",
+        "Choose any nonterminal arbitrarily"
+      ],
+      "answer": [
+        "Expand the leftmost unexpanded nonterminal at each step"
+      ],
+      "explanation": "LL parsing constructs a leftmost derivation using the lookahead token to choose each production. This is the first L in LL."
+    },
+    {
+      "id": "compiler-parse-019",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is immediate left recursion problematic for a naive recursive-descent parser?",
+      "options": [
+        "It can recurse indefinitely before consuming input",
+        "It prevents any rightmost derivation",
+        "It requires an LR stack",
+        "It makes FIRST sets undefined"
+      ],
+      "answer": [
+        "It can recurse indefinitely before consuming input"
+      ],
+      "explanation": "For A→Aα, a procedure for A may call itself again without advancing the input, causing infinite recursion. Transforming or using a suitable parsing method avoids this."
+    },
+    {
+      "id": "compiler-parse-020",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar E→E+T|T, which associativity is represented by the usual left-recursive form?",
+      "options": [
+        "Left associativity for +",
+        "Right associativity for +",
+        "No associativity",
+        "Associativity depends only on the lexer"
+      ],
+      "answer": [
+        "Left associativity for +"
+      ],
+      "explanation": "The derivation for a+b+c groups as (a+b)+c under the left-recursive expression grammar. The transformed grammar can preserve this with appropriate semantic actions."
+    },
+    {
+      "id": "compiler-parse-021",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In bottom-up parsing, a handle is best described as what?",
+      "options": [
+        "A substring matching the right side of a production that is the next reduction in the reverse of a rightmost derivation",
+        "Any terminal prefix",
+        "The entire parse stack",
+        "A nullable nonterminal"
+      ],
+      "answer": [
+        "A substring matching the right side of a production that is the next reduction in the reverse of a rightmost derivation"
+      ],
+      "explanation": "Shift-reduce parsing repeatedly identifies handles and reduces them to their production left sides, constructing a rightmost derivation in reverse."
+    },
+    {
+      "id": "compiler-parse-022",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which operation is a reduce action in a shift-reduce parser?",
+      "options": [
+        "Replace a handle on top of the stack by its production’s left-hand nonterminal",
+        "Read the next input token and push it",
+        "Discard the entire input",
+        "Compute FIRST of the grammar"
+      ],
+      "answer": [
+        "Replace a handle on top of the stack by its production’s left-hand nonterminal"
+      ],
+      "explanation": "A reduction recognizes that the stack suffix matches a production right-hand side and replaces that suffix with the corresponding left-hand side."
+    },
+    {
+      "id": "compiler-parse-023",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a shift action do?",
+      "options": [
+        "Consumes the next input token and pushes it onto the parser stack",
+        "Replaces a handle by a nonterminal",
+        "Accepts without reading input",
+        "Computes a FOLLOW set"
+      ],
+      "answer": [
+        "Consumes the next input token and pushes it onto the parser stack"
+      ],
+      "explanation": "Shifting advances the input pointer and records the token on the stack, delaying reduction until a handle is recognized."
+    },
+    {
+      "id": "compiler-parse-024",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a shift-reduce conflict?",
+      "options": [
+        "A parsing-table situation in which both shifting and reducing are possible",
+        "Two grammar symbols share a terminal name",
+        "A conflict between FIRST and FOLLOW definitions",
+        "An error caused only by left recursion"
+      ],
+      "answer": [
+        "A parsing-table situation in which both shifting and reducing are possible"
+      ],
+      "explanation": "The parser cannot decide whether to consume another token or reduce the current handle. Such conflicts may signal ambiguity or insufficient parser power for that grammar."
+    },
+    {
+      "id": "compiler-parse-025",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a reduce-reduce conflict?",
+      "options": [
+        "Two distinct productions could be reduced at the same parser configuration",
+        "A token can be shifted twice",
+        "The start symbol has two names",
+        "A DFA has two outgoing edges"
+      ],
+      "answer": [
+        "Two distinct productions could be reduced at the same parser configuration"
+      ],
+      "explanation": "The parser has two possible reductions for the same state and lookahead. This typically indicates a grammar conflict requiring restructuring or stronger context."
+    },
+    {
+      "id": "compiler-parse-026",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An LR(0) item A→α·β indicates what?",
+      "options": [
+        "α has been recognized and β is expected next",
+        "β has already been reduced",
+        "The parser has read αβ completely",
+        "A is nullable"
+      ],
+      "answer": [
+        "α has been recognized and β is expected next"
+      ],
+      "explanation": "The dot marks the parser’s position within a production. Symbols left of the dot have been seen; those right of it remain to be recognized."
+    },
+    {
+      "id": "compiler-parse-027",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the closure of an LR item set used for?",
+      "options": [
+        "Add items for productions of a nonterminal immediately after a dot",
+        "Remove all completed items",
+        "Compute the FOLLOW set",
+        "Minimize the grammar"
+      ],
+      "answer": [
+        "Add items for productions of a nonterminal immediately after a dot"
+      ],
+      "explanation": "If an item expects nonterminal B next, closure adds B productions with the dot at the start, representing possible parser expansions."
+    },
+    {
+      "id": "compiler-parse-028",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does GOTO(I,X) represent in LR item construction?",
+      "options": [
+        "The closure of items reached by advancing the dot over grammar symbol X",
+        "The set of terminals following X in all derivations",
+        "The reduction table for state I",
+        "The grammar after removing X"
+      ],
+      "answer": [
+        "The closure of items reached by advancing the dot over grammar symbol X"
+      ],
+      "explanation": "GOTO moves the dot past X in all items where X follows it, then takes closure. The resulting item set forms a DFA transition from state I on X."
+    },
+    {
+      "id": "compiler-parse-029",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An LR item A→α· is complete. What parser action may it support?",
+      "options": [
+        "Reduce by A→α, subject to the parser’s lookahead rules",
+        "Shift α again",
+        "Expand A recursively",
+        "Accept on every lookahead"
+      ],
+      "answer": [
+        "Reduce by A→α, subject to the parser’s lookahead rules"
+      ],
+      "explanation": "A completed item has no expected grammar symbols remaining. It supports reduction; LR(0), SLR, and LR(1) differ in which lookaheads permit that reduction."
+    },
+    {
+      "id": "compiler-parse-030",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What additional information does an LR(1) item carry compared with an LR(0) item?",
+      "options": [
+        "A one-token lookahead terminal",
+        "The entire remaining input",
+        "A parse tree",
+        "The token’s numeric value"
+      ],
+      "answer": [
+        "A one-token lookahead terminal"
+      ],
+      "explanation": "An LR(1) item is commonly written [A→α·β, a], where a constrains when a completed production may reduce."
+    },
+    {
+      "id": "compiler-parse-031",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does SLR(1) decide lookaheads for a completed item A→α·?",
+      "options": [
+        "Use FOLLOW(A)",
+        "Use FIRST(α)",
+        "Use every possible token unconditionally",
+        "Use the state number"
+      ],
+      "answer": [
+        "Use FOLLOW(A)"
+      ],
+      "explanation": "SLR places the reduction by A→α on terminals in FOLLOW(A). This global approximation can cause conflicts that canonical LR(1) avoids."
+    },
+    {
+      "id": "compiler-parse-032",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What distinguishes canonical LR(1) from SLR(1) in reduction placement?",
+      "options": [
+        "Canonical LR(1) uses item-specific lookaheads rather than the entire FOLLOW set",
+        "Canonical LR(1) has no states",
+        "SLR uses more lookahead context",
+        "Canonical LR(1) uses only FIRST of the start symbol"
+      ],
+      "answer": [
+        "Canonical LR(1) uses item-specific lookaheads rather than the entire FOLLOW set"
+      ],
+      "explanation": "LR(1) items propagate context-specific terminals through closure. SLR’s FOLLOW sets can be broader, potentially introducing spurious reduce conflicts."
+    },
+    {
+      "id": "compiler-parse-033",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is LALR(1) state merging based on?",
+      "options": [
+        "Merge canonical LR(1) states with the same LR(0) core and combine lookaheads",
+        "Merge every pair of states with the same number",
+        "Merge all completed items",
+        "Merge the grammar’s nonterminals"
+      ],
+      "answer": [
+        "Merge canonical LR(1) states with the same LR(0) core and combine lookaheads"
+      ],
+      "explanation": "States sharing the same productions and dot positions form an LR(0) core. LALR combines their lookahead sets to obtain a smaller table, sometimes introducing conflicts."
+    },
+    {
+      "id": "compiler-parse-034",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which parser class generally has the greatest grammar-recognition power among SLR(1), LALR(1), and canonical LR(1)?",
+      "options": [
+        "Canonical LR(1)",
+        "SLR(1)",
+        "LALR(1)",
+        "They recognize exactly the same grammars"
+      ],
+      "answer": [
+        "Canonical LR(1)"
+      ],
+      "explanation": "Canonical LR(1) keeps the most precise lookahead context. The standard inclusion is SLR(1) ⊆ LALR(1) ⊆ LR(1), with canonical LR tables often largest."
+    },
+    {
+      "id": "compiler-parse-035",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of augmenting a grammar with S′→S before LR construction?",
+      "options": [
+        "Provide a unique start production whose completion signals acceptance",
+        "Remove terminals from productions",
+        "Eliminate ambiguity",
+        "Make every grammar LR(1)"
+      ],
+      "answer": [
+        "Provide a unique start production whose completion signals acceptance"
+      ],
+      "explanation": "The augmented start item S′→·S represents beginning the parse. Completion of S′→S· with end marker establishes that the entire input has been parsed."
+    },
+    {
+      "id": "compiler-parse-036",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an LR parsing table, what does an `accept` action mean?",
+      "options": [
+        "The augmented start production is complete and the lookahead is end of input",
+        "A terminal should be pushed",
+        "A reduction conflict occurred",
+        "The parser should restart"
+      ],
+      "answer": [
+        "The augmented start production is complete and the lookahead is end of input"
+      ],
+      "explanation": "Acceptance occurs after recognizing the start symbol and seeing the end marker, confirming that no input remains outside the parse."
+    },
+    {
+      "id": "compiler-parse-037",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is a CFG ambiguity demonstrated?",
+      "options": [
+        "Exhibit one string with two distinct parse trees or leftmost derivations",
+        "Show one string has two tokenizations",
+        "Show two grammars generate the same language",
+        "Find a nullable production"
+      ],
+      "answer": [
+        "Exhibit one string with two distinct parse trees or leftmost derivations"
+      ],
+      "explanation": "Ambiguity is a property of a grammar: one generated string has multiple distinct structural derivations. Equivalent unambiguous grammars may still generate the same language."
+    },
+    {
+      "id": "compiler-parse-038",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For E→E+E | E*E | id, why can `id+id*id` be ambiguous?",
+      "options": [
+        "The grammar does not enforce precedence between + and *",
+        "The lexer cannot recognize id",
+        "The grammar has no terminals",
+        "All left-recursive grammars are ambiguous"
+      ],
+      "answer": [
+        "The grammar does not enforce precedence between + and *"
+      ],
+      "explanation": "The expression can be grouped as (id+id)*id or id+(id*id), yielding distinct parse trees because no production hierarchy specifies precedence."
+    },
+    {
+      "id": "compiler-parse-039",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a layered expression grammar encode multiplication precedence over addition?",
+      "options": [
+        "Use separate nonterminals, with expressions built from terms and terms from factors",
+        "Put + and * in one undifferentiated production",
+        "Use only right recursion",
+        "Remove all parentheses"
+      ],
+      "answer": [
+        "Use separate nonterminals, with expressions built from terms and terms from factors"
+      ],
+      "explanation": "An E→E+T|T layer combines terms, while T→T*F|F combines factors. This structural hierarchy makes multiplication bind more tightly than addition."
+    },
+    {
+      "id": "compiler-parse-040",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is left factoring not a general ambiguity-removal algorithm?",
+      "options": [
+        "It only restructures common prefixes; ambiguity can remain in other derivation choices",
+        "It always increases ambiguity",
+        "It removes every terminal",
+        "Ambiguity is only caused by common prefixes"
+      ],
+      "answer": [
+        "It only restructures common prefixes; ambiguity can remain in other derivation choices"
+      ],
+      "explanation": "Factoring postpones a production choice when alternatives share a prefix. Ambiguity can arise from multiple parse structures that are not fixed by prefix factoring."
+    },
+    {
+      "id": "compiler-parse-041",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a viable prefix in LR parsing?",
+      "options": [
+        "A prefix of a right-sentential form that does not extend beyond the handle",
+        "Any prefix of the input alphabet",
+        "A string generated only by the start symbol",
+        "The suffix after a reduction"
+      ],
+      "answer": [
+        "A prefix of a right-sentential form that does not extend beyond the handle"
+      ],
+      "explanation": "LR parser states recognize viable prefixes: stack contents that can occur during a shift-reduce parse without having passed the right end of the next handle."
+    },
+    {
+      "id": "compiler-parse-042",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What information does an LR parser stack commonly contain?",
+      "options": [
+        "Grammar symbols interleaved with parser states",
+        "Only source characters",
+        "Only semantic values",
+        "The entire parse table copied at each step"
+      ],
+      "answer": [
+        "Grammar symbols interleaved with parser states"
+      ],
+      "explanation": "A common representation alternates symbols and states, with the top state guiding shift, reduce, or accept actions. Some implementations store states only with equivalent behavior."
+    },
+    {
+      "id": "compiler-parse-043",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "After reducing A→β in an LR parser, how is the next state selected?",
+      "options": [
+        "Use GOTO on the state now on top of stack and nonterminal A",
+        "Use SHIFT on the first symbol of β",
+        "Return to state 0 unconditionally",
+        "Use FOLLOW(β)"
+      ],
+      "answer": [
+        "Use GOTO on the state now on top of stack and nonterminal A"
+      ],
+      "explanation": "The parser pops the symbols and states corresponding to β, then consults GOTO(current-top-state,A) and pushes that destination state."
+    },
+    {
+      "id": "compiler-parse-044",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a grammar with no LL(1) table conflict still require checking for ε productions carefully?",
+      "options": [
+        "Nullable alternatives populate table cells using FOLLOW sets and can create conflicts",
+        "ε cannot appear in a CFG",
+        "FOLLOW is irrelevant to LL parsing",
+        "A nullable production always makes the grammar ambiguous"
+      ],
+      "answer": [
+        "Nullable alternatives populate table cells using FOLLOW sets and can create conflicts"
+      ],
+      "explanation": "For A→ε, table entries are placed for every terminal in FOLLOW(A). These can overlap with entries from other alternatives even when their FIRST sets look disjoint."
+    },
+    {
+      "id": "compiler-parse-045",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an LL(1) grammar, what condition prevents a conflict between alternatives A→α and A→β when both may derive ε?",
+      "options": [
+        "Their relevant FIRST sets are disjoint, and nullable alternatives’ FOLLOW interactions do not collide",
+        "The right sides have equal length",
+        "A is the start symbol",
+        "Neither production has terminals"
+      ],
+      "answer": [
+        "Their relevant FIRST sets are disjoint, and nullable alternatives’ FOLLOW interactions do not collide"
+      ],
+      "explanation": "LL(1) conditions require disjoint FIRST choices and, when an alternative is nullable, no overlap between the other alternatives’ FIRST terminals and FOLLOW(A)."
+    },
+    {
+      "id": "compiler-parse-046",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a parser error entry in an LL(1) table represent?",
+      "options": [
+        "No production is valid for that nonterminal and lookahead pair",
+        "The grammar has accepted",
+        "A reduction is required",
+        "The token should be reclassified"
+      ],
+      "answer": [
+        "No production is valid for that nonterminal and lookahead pair"
+      ],
+      "explanation": "An empty table cell means the current nonterminal cannot derive a string beginning with that lookahead in the current context, indicating invalid syntax or a need for recovery."
+    },
+    {
+      "id": "compiler-parse-047",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aS | b, which strings are generated?",
+      "options": [
+        "a^n b for n≥0",
+        "ab^n for n≥0",
+        "a* b*",
+        "Only b"
+      ],
+      "answer": [
+        "a^n b for n≥0"
+      ],
+      "explanation": "Each recursive use adds one a before S, and the base production contributes b. Thus zero or more a symbols precede exactly one b."
+    },
+    {
+      "id": "compiler-parse-048",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which production set is left recursive but not immediately left recursive?",
+      "options": [
+        "A→Ba, B→A|b",
+        "A→Aa|b",
+        "A→aA|b",
+        "A→b"
+      ],
+      "answer": [
+        "A→Ba, B→A|b"
+      ],
+      "explanation": "A can derive B a, then A a, so recursion returns to A indirectly through B. No A production begins directly with A, making it indirect rather than immediate left recursion."
+    },
+    {
+      "id": "compiler-parse-049",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What should be done before eliminating left recursion from a grammar with indirect recursion?",
+      "options": [
+        "Order nonterminals and substitute earlier productions to expose immediate recursion",
+        "Compute a DFA for each production",
+        "Remove all terminals",
+        "Add ε to every nonterminal"
+      ],
+      "answer": [
+        "Order nonterminals and substitute earlier productions to expose immediate recursion"
+      ],
+      "explanation": "The standard algorithm processes nonterminals in order, replacing leading earlier nonterminals by their alternatives, then removes any immediate recursion that results."
+    },
+    {
+      "id": "compiler-parse-050",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a grammar be unambiguous but fail to be LL(1)?",
+      "options": [
+        "Yes; LL(1) is a stricter deterministic parsing condition",
+        "No; every unambiguous grammar is LL(1)",
+        "Only if it contains ε",
+        "Only if it is regular"
+      ],
+      "answer": [
+        "Yes; LL(1) is a stricter deterministic parsing condition"
+      ],
+      "explanation": "Some unambiguous grammars require more lookahead or a different parsing strategy. LL(1) is sufficient for unambiguous deterministic parsing, but not necessary."
+    },
+    {
+      "id": "compiler-parse-051",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can an ambiguous grammar generate a language that also has an unambiguous grammar?",
+      "options": [
+        "Yes; ambiguity may belong to a particular grammar, not necessarily the language",
+        "No; every grammar for that language is ambiguous",
+        "Only if the language is finite",
+        "No CFG can be ambiguous"
+      ],
+      "answer": [
+        "Yes; ambiguity may belong to a particular grammar, not necessarily the language"
+      ],
+      "explanation": "A language is inherently ambiguous only when every grammar for it is ambiguous. Many languages have both ambiguous and unambiguous grammars."
+    },
+    {
+      "id": "compiler-parse-052",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the dot position in LR item A→α·Bβ require the closure operation to add?",
+      "options": [
+        "Items for each production of B with the dot at its beginning",
+        "Items for α productions only",
+        "A reduction by A→αBβ",
+        "FOLLOW(B) to every state"
+      ],
+      "answer": [
+        "Items for each production of B with the dot at its beginning"
+      ],
+      "explanation": "Since B is the next expected nonterminal, the parser may begin recognizing any B production. Closure adds those possibilities before advancing the automaton."
+    },
+    {
+      "id": "compiler-parse-053",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In LR(1) closure, if [A→α·Bβ, a] is present, which lookaheads accompany B productions?",
+      "options": [
+        "Terminals in FIRST(βa)",
+        "FOLLOW(A) only",
+        "FIRST(α)",
+        "The symbol B"
+      ],
+      "answer": [
+        "Terminals in FIRST(βa)"
+      ],
+      "explanation": "A production B→·γ is added with lookaheads from FIRST(βa). If β derives ε, the original lookahead a can follow B."
+    },
+    {
+      "id": "compiler-parse-054",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can SLR(1) have a reduce conflict that canonical LR(1) avoids?",
+      "options": [
+        "FOLLOW(A) may include terminals that are not valid lookaheads for a particular LR state item",
+        "Canonical LR has no reductions",
+        "SLR ignores all terminals",
+        "SLR has more lookahead than LR(1)"
+      ],
+      "answer": [
+        "FOLLOW(A) may include terminals that are not valid lookaheads for a particular LR state item"
+      ],
+      "explanation": "SLR uses a global FOLLOW set for each completed A production. Canonical LR retains state-specific lookahead contexts, preventing some spurious reductions."
+    },
+    {
+      "id": "compiler-parse-055",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a transition on a terminal in the LR automaton correspond to in the parser table?",
+      "options": [
+        "A shift action",
+        "A reduce action",
+        "An accept action",
+        "A grammar transformation"
+      ],
+      "answer": [
+        "A shift action"
+      ],
+      "explanation": "The automaton transition advances the parser state after consuming a terminal. In the ACTION table, this is represented as shift to the destination state."
+    },
+    {
+      "id": "compiler-parse-056",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a transition on a nonterminal in the LR automaton correspond to?",
+      "options": [
+        "A GOTO table entry after reduction",
+        "A shift on input",
+        "An error recovery rule",
+        "An accept action"
+      ],
+      "answer": [
+        "A GOTO table entry after reduction"
+      ],
+      "explanation": "After reducing to a nonterminal, the parser consults GOTO using the current state and that nonterminal to select the next state."
+    },
+    {
+      "id": "compiler-parse-057",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In canonical LR(1), which item signals acceptance in the augmented grammar?",
+      "options": [
+        "[S′→S·, $]",
+        "[S→·S, $]",
+        "[S′→·S, $]",
+        "[S→S·$, ε]"
+      ],
+      "answer": [
+        "[S′→S·, $]"
+      ],
+      "explanation": "The augmented start production is complete and the lookahead is end marker. This state/action combination means the complete input has been recognized."
+    },
+    {
+      "id": "compiler-parse-058",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a grammar’s LR(0) item automaton have a state with a completed item and an outgoing terminal transition?",
+      "options": [
+        "Different viable prefixes can require both reduction and shift, creating a conflict in LR(0)",
+        "Completed items cannot coexist with any other item",
+        "The grammar is automatically accepted",
+        "The transition is always removed"
+      ],
+      "answer": [
+        "Different viable prefixes can require both reduction and shift, creating a conflict in LR(0)"
+      ],
+      "explanation": "A state may contain both a completed item and an item expecting a terminal. LR(0) would reduce on all lookaheads and also shift that terminal, producing a shift-reduce conflict."
+    },
+    {
+      "id": "compiler-parse-059",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a canonical collection of LR(0) items?",
+      "options": [
+        "The DFA state set obtained by repeatedly applying closure and GOTO from the augmented start item",
+        "The set of all grammar derivations",
+        "The FOLLOW set of every nonterminal",
+        "A list of terminal strings accepted by the grammar"
+      ],
+      "answer": [
+        "The DFA state set obtained by repeatedly applying closure and GOTO from the augmented start item"
+      ],
+      "explanation": "Start with closure of S′→·S and repeatedly compute transitions on grammar symbols until no new item sets appear. These sets form the LR automaton."
+    },
+    {
+      "id": "compiler-parse-060",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main tradeoff of LALR(1) relative to canonical LR(1)?",
+      "options": [
+        "Smaller parser tables but possible conflicts introduced by merging states",
+        "Larger tables and strictly more lookahead",
+        "No ability to parse any CFG",
+        "It removes all grammar ambiguity"
+      ],
+      "answer": [
+        "Smaller parser tables but possible conflicts introduced by merging states"
+      ],
+      "explanation": "Merging states with identical LR(0) cores reduces table size. Combining lookaheads can sometimes create a conflict absent in the canonical collection."
+    },
+    {
+      "id": "compiler-parse-061",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which grammar is a typical example of an ambiguous dangling-else structure?",
+      "options": [
+        "if E then if E then S else S",
+        "id+id",
+        "S→aS|ε",
+        "A→a"
+      ],
+      "answer": [
+        "if E then if E then S else S"
+      ],
+      "explanation": "Without a rule assigning `else` to the nearest unmatched `if`, the sample can attach else to either conditional, producing distinct parse trees."
+    },
+    {
+      "id": "compiler-parse-062",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How do precedence declarations in parser generators commonly resolve expression conflicts?",
+      "options": [
+        "They choose shift or reduce according to declared operator precedence and associativity",
+        "They change tokens into identifiers",
+        "They remove all parse states",
+        "They guarantee every grammar is LR(1)"
+      ],
+      "answer": [
+        "They choose shift or reduce according to declared operator precedence and associativity"
+      ],
+      "explanation": "A shift-reduce conflict at an operator boundary can be resolved by comparing operator precedence; associativity settles equal-precedence cases. This is a policy, not a proof the grammar is unambiguous."
+    },
+    {
+      "id": "compiler-parse-063",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For left-associative subtraction, what grouping should `a-b-c` have?",
+      "options": [
+        "(a-b)-c",
+        "a-(b-c)",
+        "a-b-c has no parse",
+        "Either grouping equally"
+      ],
+      "answer": [
+        "(a-b)-c"
+      ],
+      "explanation": "Left associativity groups a sequence from the left. A grammar such as E→E-E|id yields the left grouping under its intended parse."
+    },
+    {
+      "id": "compiler-parse-064",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For right-associative exponentiation, what grouping should `a^b^c` have?",
+      "options": [
+        "a^(b^c)",
+        "(a^b)^c",
+        "Neither grouping",
+        "The lexer decides"
+      ],
+      "answer": [
+        "a^(b^c)"
+      ],
+      "explanation": "Right associativity groups operators from the right. A right-recursive grammar such as E→F^E|F captures this convention."
+    },
+    {
+      "id": "compiler-parse-065",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a parse table conflict not necessarily proof that the language itself is ambiguous?",
+      "options": [
+        "A grammar may fail the parser class while another grammar for the same language succeeds",
+        "Conflicts are always ignored",
+        "Every parser accepts every string",
+        "A language has no grammar"
+      ],
+      "answer": [
+        "A grammar may fail the parser class while another grammar for the same language succeeds"
+      ],
+      "explanation": "A conflict demonstrates that a particular grammar cannot be handled by that table construction as-is. It may be ambiguous, or it may need transformation or a stronger parser."
+    },
+    {
+      "id": "compiler-parse-066",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which parsing method constructs a leftmost derivation?",
+      "options": [
+        "LL parsing",
+        "LR parsing",
+        "Shift-reduce parsing only",
+        "DFA minimization"
+      ],
+      "answer": [
+        "LL parsing"
+      ],
+      "explanation": "LL parsers scan input left to right and construct a leftmost derivation. LR parsers scan left to right while constructing a rightmost derivation in reverse."
+    },
+    {
+      "id": "compiler-parse-067",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which parsing method constructs a rightmost derivation in reverse?",
+      "options": [
+        "LR parsing",
+        "LL parsing",
+        "Lexical analysis",
+        "Recursive descent with FIRST sets"
+      ],
+      "answer": [
+        "LR parsing"
+      ],
+      "explanation": "Bottom-up LR parsing reduces handles, reversing the steps of a rightmost derivation. This is the meaning of the R in LR."
+    },
+    {
+      "id": "compiler-parse-068",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A grammar contains A→ε. What is the length of the right-hand side for this production?",
+      "options": [
+        "Zero",
+        "One",
+        "The length of A",
+        "Undefined"
+      ],
+      "answer": [
+        "Zero"
+      ],
+      "explanation": "ε denotes the empty string, which has length zero. It is a production that derives no terminal symbols."
+    },
+    {
+      "id": "compiler-parse-069",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a parser distinguish a terminal from a nonterminal in a grammar?",
+      "options": [
+        "Terminals are input token kinds; nonterminals are syntactic variables expanded or reduced",
+        "Terminals are always uppercase",
+        "Nonterminals are characters only",
+        "There is no distinction in parsing"
+      ],
+      "answer": [
+        "Terminals are input token kinds; nonterminals are syntactic variables expanded or reduced"
+      ],
+      "explanation": "Terminals form the parser’s input alphabet, while nonterminals represent grammatical structures and appear in derivations and reductions. Naming conventions are only notation."
+    },
+    {
+      "id": "compiler-parse-070",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which fact about grammar ambiguity is correct?",
+      "options": [
+        "An unambiguous grammar gives at most one parse tree per generated string",
+        "An ambiguous grammar generates no strings",
+        "Ambiguity means two grammars have different languages",
+        "Every CFG is ambiguous"
+      ],
+      "answer": [
+        "An unambiguous grammar gives at most one parse tree per generated string"
+      ],
+      "explanation": "Unambiguity means each sentence has a unique parse tree (equivalently unique leftmost/rightmost derivation). It says nothing about how many grammars generate the language."
+    },
+    {
+      "id": "compiler-parse-071",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A CFG is transformed by eliminating left recursion. What must be preserved?",
+      "options": [
+        "The generated language",
+        "The number of productions",
+        "The exact parse trees",
+        "The terminal alphabet order"
+      ],
+      "answer": [
+        "The generated language"
+      ],
+      "explanation": "Grammar transformations for parsing should preserve the language, although they can alter parse-tree shape and semantic-action placement."
+    },
+    {
+      "id": "compiler-parse-072",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When computing FOLLOW(A) for a production B→αAβ, which set is added to FOLLOW(A)?",
+      "options": [
+        "FIRST(β)−{ε}",
+        "FIRST(A)",
+        "FOLLOW(β)",
+        "All terminals"
+      ],
+      "answer": [
+        "FIRST(β)−{ε}"
+      ],
+      "explanation": "Any terminal that can begin a string derived from β may immediately follow A. If β is nullable, FOLLOW(B) is also added."
+    },
+    {
+      "id": "compiler-parse-073",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When computing FOLLOW(A) for B→αA and A is at the end, what is added?",
+      "options": [
+        "FOLLOW(B)",
+        "FIRST(B)",
+        "FIRST(α)",
+        "ε"
+      ],
+      "answer": [
+        "FOLLOW(B)"
+      ],
+      "explanation": "Since nothing follows A in that production, whatever can follow B can also follow A. This dependency is propagated until the FOLLOW sets reach a fixed point."
+    },
+    {
+      "id": "compiler-parse-074",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are FIRST and FOLLOW sets often computed iteratively?",
+      "options": [
+        "Their definitions depend recursively on other nonterminals and require propagation to a fixed point",
+        "They are infinite sets",
+        "The grammar changes each iteration",
+        "They depend on runtime values"
+      ],
+      "answer": [
+        "Their definitions depend recursively on other nonterminals and require propagation to a fixed point"
+      ],
+      "explanation": "A terminal may flow through chains of productions and nullable symbols. Repeatedly applying the set rules until no set changes computes the least fixed point."
+    },
+    {
+      "id": "compiler-parse-075",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a grammar be both left recursive and unambiguous?",
+      "options": [
+        "Yes; left recursion alone does not imply ambiguity",
+        "No; all left recursion creates two trees",
+        "Only for regular languages",
+        "No CFG with recursion is unambiguous"
+      ],
+      "answer": [
+        "Yes; left recursion alone does not imply ambiguity"
+      ],
+      "explanation": "For example, E→E+T|T is left recursive and can be unambiguous when the expression hierarchy is well designed. Left recursion is a parsing-method concern, not a synonym for ambiguity."
+    },
+    {
+      "id": "compiler-parse-076",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the `goto` function in LR parser construction consume as its second argument?",
+      "options": [
+        "A grammar symbol, terminal or nonterminal",
+        "A whole input string",
+        "A parse tree",
+        "A semantic attribute"
+      ],
+      "answer": [
+        "A grammar symbol, terminal or nonterminal"
+      ],
+      "explanation": "GOTO(I,X) advances dots over grammar symbol X and closes the resulting set. The resulting automaton has transitions for both terminals and nonterminals."
+    },
+    {
+      "id": "compiler-parse-077",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which parser family is typically used by table-driven bottom-up parsers?",
+      "options": [
+        "LR",
+        "LL",
+        "Finite-state lexical scanner",
+        "Regular-expression engine"
+      ],
+      "answer": [
+        "LR"
+      ],
+      "explanation": "LR parsing uses ACTION and GOTO tables with a state stack and shift/reduce actions, providing a general bottom-up parsing framework."
+    },
+    {
+      "id": "compiler-parse-078",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the role of the end marker `$` in a parsing table?",
+      "options": [
+        "It indicates that no input tokens remain and helps trigger accept or end-of-input actions",
+        "It is an ordinary identifier",
+        "It represents ε in every production",
+        "It marks the beginning of each token"
+      ],
+      "answer": [
+        "It indicates that no input tokens remain and helps trigger accept or end-of-input actions"
+      ],
+      "explanation": "The end marker is appended to the token stream as a special boundary symbol. Parsers use it to determine whether the start derivation has consumed the full input."
+    },
+    {
+      "id": "compiler-parse-079",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A predictive parser stack has top nonterminal A and lookahead a; table entry is empty. What is the immediate diagnosis?",
+      "options": [
+        "Syntax error at this parser configuration",
+        "Accept",
+        "Reduce by the start production",
+        "The lexer must merge two tokens"
+      ],
+      "answer": [
+        "Syntax error at this parser configuration"
+      ],
+      "explanation": "No production allows A to expand consistently with lookahead a in the table. The parser can report an error or invoke a recovery strategy."
+    },
+    {
+      "id": "compiler-parse-080",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about parser error recovery is most appropriate?",
+      "options": [
+        "It may synchronize at tokens such as semicolon or a token in FOLLOW(A)",
+        "It should always delete the entire file",
+        "It changes the language definition",
+        "It is performed by DFA minimization"
+      ],
+      "answer": [
+        "It may synchronize at tokens such as semicolon or a token in FOLLOW(A)"
+      ],
+      "explanation": "Panic-mode recovery often discards input until a synchronization token is found, sometimes using FOLLOW sets. The goal is to resume parsing with a useful diagnostic."
+    },
+    {
+      "id": "compiler-parse-081",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a grammar has a production A→αB and B derives ε, what can be concluded about FIRST(A)?",
+      "options": [
+        "FIRST(αB) may include FIRST symbols from B only if α is nullable",
+        "FIRST(A) always contains ε",
+        "FOLLOW(B) is FIRST(A)",
+        "A is necessarily ambiguous"
+      ],
+      "answer": [
+        "FIRST(αB) may include FIRST symbols from B only if α is nullable"
+      ],
+      "explanation": "FIRST is computed left to right: terminals from later symbols contribute only when all preceding symbols can derive ε. B being nullable alone does not make the full right side nullable."
+    },
+    {
+      "id": "compiler-parse-082",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the central constraint of one-symbol lookahead in LL(1) parsing?",
+      "options": [
+        "The next production choice must be determined from the current nonterminal and one next token",
+        "The parser may inspect the whole remaining input",
+        "The parser only works on one-character tokens",
+        "The input must be palindromic"
+      ],
+      "answer": [
+        "The next production choice must be determined from the current nonterminal and one next token"
+      ],
+      "explanation": "LL(1) tables index by a nonterminal on the stack and one lookahead terminal. Token kinds can represent multi-character lexemes; the “1” is lookahead count."
+    },
+    {
+      "id": "compiler-parse-083",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aS | ε, what is FOLLOW(S) when S is the start symbol?",
+      "options": [
+        "{$}",
+        "{a}",
+        "{a,$}",
+        "{ε}"
+      ],
+      "answer": [
+        "{$}"
+      ],
+      "explanation": "S occurs at the end of its own recursive production, so FOLLOW(S) includes itself recursively but adds no new terminal there. The start-symbol rule contributes only end marker $."
+    },
+    {
+      "id": "compiler-parse-084",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For S→AB, A→a|ε, B→b|ε, what is FIRST(S)?",
+      "options": [
+        "{a,b,ε}",
+        "{a,b}",
+        "{a,ε}",
+        "{b,ε}"
+      ],
+      "answer": [
+        "{a,b,ε}"
+      ],
+      "explanation": "A contributes a; because A is nullable, B contributes b; and since both A and B can derive ε, the entire sequence can derive ε."
+    },
+    {
+      "id": "compiler-parse-085",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which property does a grammar need for a predictive parser to avoid backtracking with one token?",
+      "options": [
+        "A unique table production for every reachable nonterminal/lookahead pair",
+        "No nonterminals",
+        "Every production must be left recursive",
+        "Every token must be unique in the input"
+      ],
+      "answer": [
+        "A unique table production for every reachable nonterminal/lookahead pair"
+      ],
+      "explanation": "A conflict-free LL(1) table lets the parser make each production choice directly from one lookahead token without trying alternatives and backtracking."
+    },
+    {
+      "id": "compiler-parse-086",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aS|bS|ε, what language is generated?",
+      "options": [
+        "{a,b}*",
+        "a*b*",
+        "(ab)*",
+        "Only ε"
+      ],
+      "answer": [
+        "{a,b}*"
+      ],
+      "explanation": "Each recursive step emits either a or b, and the epsilon production terminates. Any finite string over {a,b} can therefore be generated."
+    },
+    {
+      "id": "compiler-parse-087",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aSb|ab, which language is generated?",
+      "options": [
+        "{a^n b^n:n≥1}",
+        "{a^n b^m:n,m≥1}",
+        "{(ab)^n:n≥1}",
+        "{a^n b:n≥1}"
+      ],
+      "answer": [
+        "{a^n b^n:n≥1}"
+      ],
+      "explanation": "The base case gives one a and one b; each recursive step adds one a before S and one b after it, preserving equal counts and block order."
+    },
+    {
+      "id": "compiler-parse-088",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For A→aA|ε, what is FIRST(A)?",
+      "options": [
+        "{a,ε}",
+        "{a}",
+        "{ε}",
+        "{A}"
+      ],
+      "answer": [
+        "{a,ε}"
+      ],
+      "explanation": "The recursive alternative begins with a, and the epsilon production makes A nullable."
+    },
+    {
+      "id": "compiler-parse-089",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For S→AB, A→a|ε, B→b|ε, what is FOLLOW(A) from the production S→AB if S is the start symbol?",
+      "options": [
+        "{b,$}",
+        "{a,$}",
+        "{ε}",
+        "{a,b}"
+      ],
+      "answer": [
+        "{b,$}"
+      ],
+      "explanation": "FIRST(B)−{ε} contributes b. Since B is nullable, FOLLOW(S)={ $ } also propagates to FOLLOW(A)."
+    },
+    {
+      "id": "compiler-parse-090",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For grammar S→aA, A→b|ε, what is FOLLOW(A)?",
+      "options": [
+        "{$}",
+        "{a}",
+        "{b}",
+        "{ε}"
+      ],
+      "answer": [
+        "{$}"
+      ],
+      "explanation": "A is at the end of the start production, so FOLLOW(S) is included in FOLLOW(A). The start symbol contributes the end marker $."
+    },
+    {
+      "id": "compiler-parse-091",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which transformation is needed to make a recursive-descent parser avoid the common prefix in A→ab|ac?",
+      "options": [
+        "Left factoring to A→aA′, A′→b|c",
+        "Eliminate all terminals",
+        "Convert to CNF only",
+        "Add left recursion"
+      ],
+      "answer": [
+        "Left factoring to A→aA′, A′→b|c"
+      ],
+      "explanation": "The alternatives share prefix a. Factoring consumes the common part once and makes the choice using the next symbol b or c."
+    },
+    {
+      "id": "compiler-parse-092",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an LL(1) grammar, if A→a and A→b, what must be true of their FIRST sets?",
+      "options": [
+        "They are disjoint",
+        "They are identical",
+        "Both contain ε",
+        "They must equal FOLLOW(A)"
+      ],
+      "answer": [
+        "They are disjoint"
+      ],
+      "explanation": "The alternatives begin with different terminals, so the parser can select the production from one lookahead token. Overlapping FIRST sets would create a table conflict."
+    },
+    {
+      "id": "compiler-parse-093",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the LR(0) closure of item set containing A→α·Bβ?",
+      "options": [
+        "Include B→·γ for each production B→γ",
+        "Include A→αB·β only",
+        "Include all FOLLOW(B) terminals as items",
+        "Delete the original item"
+      ],
+      "answer": [
+        "Include B→·γ for each production B→γ"
+      ],
+      "explanation": "The dot precedes nonterminal B, so parsing may begin any B production. Closure adds those productions with their dots at the beginning."
+    },
+    {
+      "id": "compiler-parse-094",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For item A→α·aβ, what does GOTO on terminal a do?",
+      "options": [
+        "Advance the dot to A→αa·β",
+        "Reduce A immediately",
+        "Delete the item",
+        "Add B productions for every nonterminal"
+      ],
+      "answer": [
+        "Advance the dot to A→αa·β"
+      ],
+      "explanation": "GOTO advances the dot over the given grammar symbol and then computes closure of the resulting item set."
+    },
+    {
+      "id": "compiler-parse-095",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which LR family uses FOLLOW sets to place reductions for completed items?",
+      "options": [
+        "SLR(1)",
+        "Canonical LR(1)",
+        "LL(1)",
+        "Recursive descent"
+      ],
+      "answer": [
+        "SLR(1)"
+      ],
+      "explanation": "SLR reduces by A→α on terminals in FOLLOW(A). Canonical LR(1) uses specific lookahead symbols attached to items."
+    },
+    {
+      "id": "compiler-parse-096",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which LR method generally creates the largest parser table among SLR(1), LALR(1), and canonical LR(1)?",
+      "options": [
+        "Canonical LR(1)",
+        "SLR(1)",
+        "LALR(1)",
+        "All have identical state sets"
+      ],
+      "answer": [
+        "Canonical LR(1)"
+      ],
+      "explanation": "Canonical LR(1) preserves lookahead context in its states and therefore commonly has more states than the merged LALR collection or SLR automaton."
+    },
+    {
+      "id": "compiler-parse-097",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A completed LR item A→α· appears in an SLR state. On which lookaheads is reduction by A→α entered?",
+      "options": [
+        "FOLLOW(A)",
+        "FIRST(α)",
+        "All nonterminals",
+        "Only ε"
+      ],
+      "answer": [
+        "FOLLOW(A)"
+      ],
+      "explanation": "SLR uses the grammar-wide FOLLOW set for the left-hand nonterminal to determine valid reduction columns."
+    },
+    {
+      "id": "compiler-parse-098",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an LR parser do after a reduce action by A→β?",
+      "options": [
+        "Pop β’s symbols/states, then push A and the GOTO destination state",
+        "Consume another input token",
+        "Clear the stack",
+        "Return to the start state unconditionally"
+      ],
+      "answer": [
+        "Pop β’s symbols/states, then push A and the GOTO destination state"
+      ],
+      "explanation": "Reduction replaces the recognized right-hand side by its left-hand nonterminal. GOTO from the exposed state determines the new parser state."
+    },
+    {
+      "id": "compiler-parse-099",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can canonical LR(1) parse some grammars that SLR(1) cannot?",
+      "options": [
+        "It keeps item-specific lookaheads and avoids reductions on unrelated FOLLOW terminals",
+        "It ignores the grammar",
+        "It has no reduce actions",
+        "It uses zero lookahead"
+      ],
+      "answer": [
+        "It keeps item-specific lookaheads and avoids reductions on unrelated FOLLOW terminals"
+      ],
+      "explanation": "SLR’s global FOLLOW sets may be too broad in a particular state. Canonical LR(1) carries precise context, preventing some spurious conflicts."
+    },
+    {
+      "id": "compiler-parse-100",
+      "topicIndex": 1,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition marks an accepting configuration of an LR parser?",
+      "options": [
+        "The augmented start item is complete and the lookahead is end marker",
+        "The stack is empty before reading input",
+        "Any completed item is present",
+        "The lexer returns an identifier"
+      ],
+      "answer": [
+        "The augmented start item is complete and the lookahead is end marker"
+      ],
+      "explanation": "Acceptance confirms the start production has been recognized and the input is fully consumed, represented by the completed augmented item with $."
+    }
+  ]
+}

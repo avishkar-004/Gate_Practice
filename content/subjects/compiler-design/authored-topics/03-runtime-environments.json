@@ -1,0 +1,2147 @@
+{
+  "topicIndex": 3,
+  "questions": [
+    {
+      "id": "compiler-runtime-001",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which region typically stores procedure activation records for nested calls and recursion?",
+      "options": [
+        "The runtime stack",
+        "The lexical input buffer",
+        "The parser table",
+        "The read-only token alphabet"
+      ],
+      "answer": [
+        "The runtime stack"
+      ],
+      "explanation": "Each active procedure call needs its own local state. A stack naturally allocates a new activation record on call and releases it on return."
+    },
+    {
+      "id": "compiler-runtime-002",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an activation record usually contain?",
+      "options": [
+        "Parameters, return address, saved state, and local data",
+        "Only the source tokens",
+        "The entire executable file",
+        "Only global variables"
+      ],
+      "answer": [
+        "Parameters, return address, saved state, and local data"
+      ],
+      "explanation": "An activation record holds information needed for one invocation, with exact fields depending on calling convention and optimization."
+    },
+    {
+      "id": "compiler-runtime-003",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are activation records for recursive invocations separate?",
+      "options": [
+        "Each invocation needs distinct locals and return information",
+        "Recursion shares one set of locals by definition",
+        "The parser creates one frame per grammar rule",
+        "The heap cannot store variables"
+      ],
+      "answer": [
+        "Each invocation needs distinct locals and return information"
+      ],
+      "explanation": "Recursive calls overlap in lifetime. Separate frames preserve each call’s parameters, local values, and return location until that call completes."
+    },
+    {
+      "id": "compiler-runtime-004",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a control link (dynamic link) in an activation record point to?",
+      "options": [
+        "The caller’s activation record",
+        "The lexically enclosing function’s record in all cases",
+        "The first token of the function",
+        "The next instruction in the callee"
+      ],
+      "answer": [
+        "The caller’s activation record"
+      ],
+      "explanation": "The dynamic link records the activation record of the procedure that made the call. It supports restoring the caller’s frame on return."
+    },
+    {
+      "id": "compiler-runtime-005",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a static link (access link) point toward in a statically scoped language?",
+      "options": [
+        "The activation record of the lexically enclosing scope",
+        "The most recent caller regardless of lexical nesting",
+        "The end of the heap",
+        "The return address"
+      ],
+      "answer": [
+        "The activation record of the lexically enclosing scope"
+      ],
+      "explanation": "A static link follows lexical nesting rather than call history, enabling access to nonlocal variables declared in enclosing procedures."
+    },
+    {
+      "id": "compiler-runtime-006",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nested function is called by a function that is not its lexical parent. Which link helps access its enclosing variables under static scoping?",
+      "options": [
+        "Static link",
+        "Dynamic link only",
+        "Return address",
+        "Stack limit"
+      ],
+      "answer": [
+        "Static link"
+      ],
+      "explanation": "The static link is established to the record corresponding to the callee’s lexical parent, independent of which procedure happened to call it."
+    },
+    {
+      "id": "compiler-runtime-007",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the return address in a procedure activation record?",
+      "options": [
+        "The instruction location to resume after the call returns",
+        "The address of the function’s first parameter",
+        "The static scope depth",
+        "The heap’s initial address"
+      ],
+      "answer": [
+        "The instruction location to resume after the call returns"
+      ],
+      "explanation": "A call saves the continuation point so control can resume in the caller after the callee completes."
+    },
+    {
+      "id": "compiler-runtime-008",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which variables are commonly stored in static storage rather than a per-call stack frame?",
+      "options": [
+        "Global variables with program-wide lifetime",
+        "Every recursive local variable",
+        "Temporary parser lookahead tokens",
+        "All dynamically allocated objects"
+      ],
+      "answer": [
+        "Global variables with program-wide lifetime"
+      ],
+      "explanation": "Globals and statically allocated objects have lifetimes spanning much or all of program execution and do not need a separate instance per call."
+    },
+    {
+      "id": "compiler-runtime-009",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a typical use of the heap?",
+      "options": [
+        "Objects whose lifetimes or sizes are not tied to a single procedure call",
+        "Return addresses only",
+        "The parser’s FIRST sets",
+        "Only fixed-size globals"
+      ],
+      "answer": [
+        "Objects whose lifetimes or sizes are not tied to a single procedure call"
+      ],
+      "explanation": "Dynamic allocation supports data that can outlive the creating call or whose size is determined at runtime. Heap management reclaims such storage."
+    },
+    {
+      "id": "compiler-runtime-010",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main property of stack allocation?",
+      "options": [
+        "Allocation and deallocation follow last-in, first-out call lifetimes",
+        "Objects can be freed in arbitrary order automatically",
+        "It supports only global variables",
+        "It requires garbage collection"
+      ],
+      "answer": [
+        "Allocation and deallocation follow last-in, first-out call lifetimes"
+      ],
+      "explanation": "Procedure calls nest, so the most recent activation typically returns first. A stack pointer can allocate and reclaim frames efficiently."
+    },
+    {
+      "id": "compiler-runtime-011",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A local variable whose address escapes its procedure may need special treatment because what assumption fails?",
+      "options": [
+        "Its lifetime is not necessarily limited to the activation record",
+        "It has no type",
+        "It cannot be referenced by name",
+        "It is always constant"
+      ],
+      "answer": [
+        "Its lifetime is not necessarily limited to the activation record"
+      ],
+      "explanation": "If another object retains a pointer to a local after the procedure returns, placing it only in a reclaimed stack frame would leave a dangling reference."
+    },
+    {
+      "id": "compiler-runtime-012",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Under call-by-value, what does a function receive for a scalar actual argument?",
+      "options": [
+        "A copy of the argument value",
+        "The caller variable’s storage address necessarily",
+        "The entire caller activation record",
+        "A reference to the source token"
+      ],
+      "answer": [
+        "A copy of the argument value"
+      ],
+      "explanation": "The callee’s parameter is initialized from the actual value. Assigning to the parameter does not normally change the caller’s variable."
+    },
+    {
+      "id": "compiler-runtime-013",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Under call-by-reference, what does a parameter typically denote?",
+      "options": [
+        "An alias for the caller’s argument location",
+        "A copied value independent of the caller",
+        "A return address",
+        "A global constant"
+      ],
+      "answer": [
+        "An alias for the caller’s argument location"
+      ],
+      "explanation": "The callee accesses the same storage location supplied by the caller. Assignments through the parameter can therefore update the actual argument."
+    },
+    {
+      "id": "compiler-runtime-014",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of call-by-value-result (copy-in/copy-out)?",
+      "options": [
+        "Copy the actual value in at call and copy the final parameter value back at return",
+        "Pass only an address with no copy",
+        "Pass a function’s code address",
+        "Copy the value only when the function is entered and never back"
+      ],
+      "answer": [
+        "Copy the actual value in at call and copy the final parameter value back at return"
+      ],
+      "explanation": "The parameter behaves locally during execution, then its final value is assigned back to the actual argument upon return."
+    },
+    {
+      "id": "compiler-runtime-015",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a consequence of call-by-name in Algol-like semantics?",
+      "options": [
+        "The actual expression is conceptually reevaluated when the formal parameter is used",
+        "The actual value is copied exactly once",
+        "The caller’s storage address is always passed",
+        "The expression is evaluated after return"
+      ],
+      "answer": [
+        "The actual expression is conceptually reevaluated when the formal parameter is used"
+      ],
+      "explanation": "Call-by-name behaves like textual substitution with delayed evaluation, often implemented using thunks. Repeated parameter use may reevaluate the actual expression."
+    },
+    {
+      "id": "compiler-runtime-016",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A compiler uses a frame pointer. What is its typical role?",
+      "options": [
+        "Provide a stable base for accessing parameters and locals in the current frame",
+        "Point to the next lexical token",
+        "Identify the top of the heap only",
+        "Replace all return addresses"
+      ],
+      "answer": [
+        "Provide a stable base for accessing parameters and locals in the current frame"
+      ],
+      "explanation": "The stack pointer can move during temporary pushes, while a frame pointer offers fixed offsets for locals and parameters during a procedure activation."
+    },
+    {
+      "id": "compiler-runtime-017",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may a stack pointer differ from a frame pointer during a procedure?",
+      "options": [
+        "Temporary pushes and variable-sized allocations can move the stack top while the frame base stays fixed",
+        "They always point to different processes",
+        "The frame pointer stores source code",
+        "The stack pointer points to global storage"
+      ],
+      "answer": [
+        "Temporary pushes and variable-sized allocations can move the stack top while the frame base stays fixed"
+      ],
+      "explanation": "The frame pointer anchors a frame; the stack pointer tracks current stack extent. Their relative positions can change as temporaries or dynamic objects are pushed."
+    },
+    {
+      "id": "compiler-runtime-018",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a calling convention specify?",
+      "options": [
+        "How arguments, return values, registers, and saved state are passed between caller and callee",
+        "How FIRST sets are computed",
+        "How identifiers are tokenized",
+        "How comments are nested"
+      ],
+      "answer": [
+        "How arguments, return values, registers, and saved state are passed between caller and callee"
+      ],
+      "explanation": "Caller and callee must agree on parameter locations, return-value mechanism, register preservation, stack cleanup, and related interface details."
+    },
+    {
+      "id": "compiler-runtime-019",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which component usually saves a return address during a call?",
+      "options": [
+        "The call mechanism or caller’s activation record",
+        "The lexer buffer sentinel",
+        "The data-flow GEN set",
+        "The grammar start symbol"
+      ],
+      "answer": [
+        "The call mechanism or caller’s activation record"
+      ],
+      "explanation": "The call instruction or calling sequence records where execution should continue after the callee returns, often in a stack slot or link register."
+    },
+    {
+      "id": "compiler-runtime-020",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a heap allocator need to track?",
+      "options": [
+        "Available and allocated dynamic memory blocks",
+        "Only the call stack depth",
+        "The grammar’s nullable symbols",
+        "The current parse table state"
+      ],
+      "answer": [
+        "Available and allocated dynamic memory blocks"
+      ],
+      "explanation": "Dynamic allocation must locate free space, record allocation metadata, and later reclaim blocks through explicit deallocation or garbage collection."
+    },
+    {
+      "id": "compiler-runtime-021",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is fragmentation in dynamic memory management?",
+      "options": [
+        "Free memory split into pieces that may not satisfy a large allocation request",
+        "A parse tree with repeated nodes",
+        "The separation of tokens by whitespace",
+        "An activation record’s return address"
+      ],
+      "answer": [
+        "Free memory split into pieces that may not satisfy a large allocation request"
+      ],
+      "explanation": "External fragmentation leaves enough total free memory but not in one contiguous region; internal fragmentation is unused space within allocated blocks."
+    },
+    {
+      "id": "compiler-runtime-022",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a local array with compile-time fixed size, where can its storage commonly be allocated?",
+      "options": [
+        "In the activation record of the procedure",
+        "Only in the global data area",
+        "Only in the parser stack",
+        "In the lexer’s input buffer"
+      ],
+      "answer": [
+        "In the activation record of the procedure"
+      ],
+      "explanation": "A fixed-size local has a known frame offset and lifetime bounded by the activation, making stack-frame allocation suitable."
+    },
+    {
+      "id": "compiler-runtime-023",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A variable-length local array whose size is known only at runtime is often allocated where?",
+      "options": [
+        "In a variable-sized region of the current stack frame or on the heap",
+        "In the finite automaton state table",
+        "At a fixed compile-time offset only",
+        "In the source token stream"
+      ],
+      "answer": [
+        "In a variable-sized region of the current stack frame or on the heap"
+      ],
+      "explanation": "Runtime size prevents a fixed offset layout without extra mechanisms. Implementations may adjust the frame dynamically or allocate the object on the heap."
+    },
+    {
+      "id": "compiler-runtime-024",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the lifetime of an automatic local variable in a typical stack-based implementation?",
+      "options": [
+        "The duration of its activation, subject to language escape rules",
+        "The whole process lifetime",
+        "Until the next lexical token",
+        "Until the compiler exits"
+      ],
+      "answer": [
+        "The duration of its activation, subject to language escape rules"
+      ],
+      "explanation": "Automatic locals are allocated on entry and reclaimed on return. Language features such as closures or escaping addresses can require promotion or another representation."
+    },
+    {
+      "id": "compiler-runtime-025",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function f calls g, and g returns to f. Which frame is on top of the stack immediately before g returns?",
+      "options": [
+        "g’s activation record",
+        "f’s activation record",
+        "main’s frame always",
+        "The global data segment"
+      ],
+      "answer": [
+        "g’s activation record"
+      ],
+      "explanation": "The most recent call is g, so its record is the active top frame. Returning removes it and restores the caller’s frame."
+    },
+    {
+      "id": "compiler-runtime-026",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does recursion require reentrant procedure code?",
+      "options": [
+        "Multiple active invocations must execute without overwriting shared per-call state",
+        "The source must contain no local variables",
+        "Each recursion level needs a new copy of machine code",
+        "The heap is disabled"
+      ],
+      "answer": [
+        "Multiple active invocations must execute without overwriting shared per-call state"
+      ],
+      "explanation": "The code can be shared if invocation-specific parameters, locals, and return state reside in separate activation records rather than fixed global locations."
+    },
+    {
+      "id": "compiler-runtime-027",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a statically scoped nested procedure, how is a variable at lexical depth d commonly located?",
+      "options": [
+        "Follow a known number of static links, then use its frame offset",
+        "Follow dynamic links until the same name appears",
+        "Scan the input token stream",
+        "Search the heap linearly"
+      ],
+      "answer": [
+        "Follow a known number of static links, then use its frame offset"
+      ],
+      "explanation": "The compiler knows lexical nesting depth and assigns offsets. Runtime follows static links to the correct enclosing activation record and indexes the variable."
+    },
+    {
+      "id": "compiler-runtime-028",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the difference between a static link and a return address?",
+      "options": [
+        "Static link locates lexical environment; return address locates continuation code",
+        "They both point to the caller’s first parameter",
+        "A return address identifies lexical parent",
+        "Static link is used only by the lexer"
+      ],
+      "answer": [
+        "Static link locates lexical environment; return address locates continuation code"
+      ],
+      "explanation": "These fields serve different purposes: the static link supports nonlocal variable access under lexical scope, while the return address resumes execution after a call."
+    },
+    {
+      "id": "compiler-runtime-029",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a dynamic link be insufficient for accessing a lexically enclosing variable?",
+      "options": [
+        "The caller need not be the lexical parent under static scoping",
+        "Dynamic links point to the heap",
+        "The dynamic link stores types only",
+        "There is no call stack"
+      ],
+      "answer": [
+        "The caller need not be the lexical parent under static scoping"
+      ],
+      "explanation": "The call chain reflects runtime callers, not lexical nesting. A nested function may be called from another scope, so static links or displays are needed."
+    },
+    {
+      "id": "compiler-runtime-030",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a display in runtime environment implementation?",
+      "options": [
+        "An array of pointers to active frames at each lexical nesting level",
+        "A list of tokens to print",
+        "A heap free list",
+        "A parse-table row"
+      ],
+      "answer": [
+        "An array of pointers to active frames at each lexical nesting level"
+      ],
+      "explanation": "A display provides direct access to the currently active frame for each lexical depth, reducing repeated static-link traversals for nonlocal references."
+    },
+    {
+      "id": "compiler-runtime-031",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a common advantage of passing arguments in registers?",
+      "options": [
+        "Avoid some memory traffic and stack accesses for a limited number of arguments",
+        "It supports an unlimited number of registers",
+        "It eliminates the need for a calling convention",
+        "It stores all locals globally"
+      ],
+      "answer": [
+        "Avoid some memory traffic and stack accesses for a limited number of arguments"
+      ],
+      "explanation": "Registers provide fast argument transfer, but the convention must specify which registers are used and what happens when arguments exceed available registers."
+    },
+    {
+      "id": "compiler-runtime-032",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What must a caller preserve across a call under a caller-save convention?",
+      "options": [
+        "Any caller-owned register values it needs after the call",
+        "Every callee local variable",
+        "The callee’s return value before it exists",
+        "All global variables"
+      ],
+      "answer": [
+        "Any caller-owned register values it needs after the call"
+      ],
+      "explanation": "Caller-save registers may be overwritten by the callee. The caller saves live values before calling and restores them afterward if they are needed."
+    },
+    {
+      "id": "compiler-runtime-033",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Under a callee-save convention, who preserves designated registers?",
+      "options": [
+        "The callee saves and restores them if it uses them",
+        "The caller always saves every register",
+        "The lexer saves them",
+        "The operating system only"
+      ],
+      "answer": [
+        "The callee saves and restores them if it uses them"
+      ],
+      "explanation": "Callee-save registers must retain their incoming values across the call. A callee that modifies one saves its old value and restores it before returning."
+    },
+    {
+      "id": "compiler-runtime-034",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a function’s prologue?",
+      "options": [
+        "Establish its activation record and save required state",
+        "Tokenize its body",
+        "Compute FOLLOW sets",
+        "Return the result before execution"
+      ],
+      "answer": [
+        "Establish its activation record and save required state"
+      ],
+      "explanation": "The prologue adjusts the stack, saves registers or frame state, and establishes a frame pointer or other access convention."
+    },
+    {
+      "id": "compiler-runtime-035",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of an epilogue?",
+      "options": [
+        "Restore saved state and release the current frame before returning",
+        "Allocate all global variables",
+        "Build an AST",
+        "Resolve overloaded operators"
+      ],
+      "answer": [
+        "Restore saved state and release the current frame before returning"
+      ],
+      "explanation": "The epilogue undoes the frame setup, restores registers and caller context as required, and transfers control to the saved return address."
+    },
+    {
+      "id": "compiler-runtime-036",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a function returns a large structure, what is a common calling-convention strategy?",
+      "options": [
+        "Caller provides a hidden result address for the callee to fill",
+        "Return every byte in one register",
+        "Store the result in the parser stack",
+        "Return only its type name"
+      ],
+      "answer": [
+        "Caller provides a hidden result address for the callee to fill"
+      ],
+      "explanation": "Large aggregate results may not fit in registers. A hidden pointer to caller-allocated storage lets the callee write the result there."
+    },
+    {
+      "id": "compiler-runtime-037",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a closure in a language with nested functions?",
+      "options": [
+        "A function value paired with its needed lexical environment",
+        "A function’s return address only",
+        "A closed file descriptor",
+        "A DFA that recognizes calls"
+      ],
+      "answer": [
+        "A function value paired with its needed lexical environment"
+      ],
+      "explanation": "A closure packages code with captured bindings so a nested function can access variables from its defining scope even when that scope has returned."
+    },
+    {
+      "id": "compiler-runtime-038",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may captured local variables need heap allocation?",
+      "options": [
+        "Their lifetime can extend beyond the declaring activation",
+        "They are always global by syntax",
+        "Static links cannot represent variables",
+        "They cannot have types"
+      ],
+      "answer": [
+        "Their lifetime can extend beyond the declaring activation"
+      ],
+      "explanation": "If a closure outlives its creator, captured values cannot remain only in a reclaimed stack frame. Heap environments can preserve them."
+    },
+    {
+      "id": "compiler-runtime-039",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does garbage collection reclaim?",
+      "options": [
+        "Heap objects no longer reachable by the program",
+        "Every returned activation record only",
+        "All static variables at each call",
+        "Compiler symbol tables during parsing"
+      ],
+      "answer": [
+        "Heap objects no longer reachable by the program"
+      ],
+      "explanation": "Tracing collectors identify objects reachable from roots and reclaim unreachable heap storage. Stack frames are usually reclaimed directly on return."
+    },
+    {
+      "id": "compiler-runtime-040",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a dangling pointer?",
+      "options": [
+        "A pointer referring to storage whose lifetime has ended or been deallocated",
+        "A pointer to a live heap object",
+        "A static link to an enclosing frame",
+        "A return address"
+      ],
+      "answer": [
+        "A pointer referring to storage whose lifetime has ended or been deallocated"
+      ],
+      "explanation": "Using a dangling pointer accesses invalid storage, often caused by returning an address to a stack local or freeing an object while references remain."
+    },
+    {
+      "id": "compiler-runtime-041",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is passing an array by reference often more efficient than copying it by value?",
+      "options": [
+        "It avoids copying all array elements",
+        "It forces the array onto the parser stack",
+        "It guarantees immutability",
+        "It removes bounds checks"
+      ],
+      "answer": [
+        "It avoids copying all array elements"
+      ],
+      "explanation": "Passing an address or descriptor is usually constant-size, while copying an n-element array requires work proportional to its size. Semantics still determine whether mutation is visible."
+    },
+    {
+      "id": "compiler-runtime-042",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What information may an array descriptor (dope vector) contain?",
+      "options": [
+        "Base address, bounds, and element-size or stride information",
+        "Only the array’s variable name",
+        "The parser state and lookahead",
+        "The caller’s return address"
+      ],
+      "answer": [
+        "Base address, bounds, and element-size or stride information"
+      ],
+      "explanation": "A descriptor supports runtime indexing for arrays whose bounds or layout may be dynamic. Its fields allow address calculation and optional bounds checking."
+    },
+    {
+      "id": "compiler-runtime-043",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a one-dimensional array with lower bound L, element width w, and base address B, what is the address of A[i] in row-major contiguous layout?",
+      "options": [
+        "B+(i−L)w",
+        "B+iw+L",
+        "B+(L−i)w",
+        "B+w/L"
+      ],
+      "answer": [
+        "B+(i−L)w"
+      ],
+      "explanation": "The zero-based displacement from the declared lower bound is i−L elements. Multiplying by element width gives byte offset from base B."
+    },
+    {
+      "id": "compiler-runtime-044",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a two-dimensional row-major array A with n columns, element width w, and zero-based indices i,j, what is the offset from the base?",
+      "options": [
+        "(i·n+j)w",
+        "(j·n+i)w",
+        "(i+j)nw",
+        "(i·j+n)w"
+      ],
+      "answer": [
+        "(i·n+j)w"
+      ],
+      "explanation": "Row-major order stores each complete row contiguously. Row i contributes i·n elements before column j, so the linear index is i·n+j."
+    },
+    {
+      "id": "compiler-runtime-045",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does static allocation mean in a runtime environment?",
+      "options": [
+        "Storage locations are fixed before execution and remain for a predetermined lifetime",
+        "Storage is allocated only when a recursive call occurs",
+        "Every object is garbage collected",
+        "Memory is allocated by the parser"
+      ],
+      "answer": [
+        "Storage locations are fixed before execution and remain for a predetermined lifetime"
+      ],
+      "explanation": "Static allocation assigns fixed addresses at compile or load time. It is suitable for globals and fixed-lifetime data but not arbitrary recursion with separate locals."
+    },
+    {
+      "id": "compiler-runtime-046",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is pure static allocation unsuitable for general recursive procedures with local variables?",
+      "options": [
+        "Each active invocation would need distinct storage for its locals",
+        "Static addresses cannot store integers",
+        "Recursion uses no variables",
+        "The heap must be empty"
+      ],
+      "answer": [
+        "Each active invocation would need distinct storage for its locals"
+      ],
+      "explanation": "A single fixed location for each local would be overwritten by recursive calls. Stack frames provide a fresh instance per active invocation."
+    },
+    {
+      "id": "compiler-runtime-047",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main advantage of stack allocation for procedure calls?",
+      "options": [
+        "It matches nested lifetimes and supports recursion efficiently",
+        "It allows arbitrary deallocation order",
+        "It never overflows",
+        "It requires no return address"
+      ],
+      "answer": [
+        "It matches nested lifetimes and supports recursion efficiently"
+      ],
+      "explanation": "Call and return lifetimes are usually nested, exactly matching LIFO allocation. Frame creation and reclamation can be performed by adjusting a stack pointer."
+    },
+    {
+      "id": "compiler-runtime-048",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A procedure allocates a local object and returns its address. Under ordinary stack allocation, what is the risk?",
+      "options": [
+        "The returned pointer may refer to a frame that has been reclaimed",
+        "The object becomes a global automatically",
+        "The address is always copied to the heap",
+        "The return address changes type"
+      ],
+      "answer": [
+        "The returned pointer may refer to a frame that has been reclaimed"
+      ],
+      "explanation": "After return, the activation record can be reused. A pointer into that storage becomes dangling unless the object is moved or allocated with a longer lifetime."
+    },
+    {
+      "id": "compiler-runtime-049",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a reentrant procedure implementation?",
+      "options": [
+        "One that can have multiple active invocations without corrupting per-call state",
+        "One that cannot call itself",
+        "One that uses only global variables",
+        "One that returns without a frame"
+      ],
+      "answer": [
+        "One that can have multiple active invocations without corrupting per-call state"
+      ],
+      "explanation": "Reentrancy is achieved by keeping mutable invocation data in separate frames or otherwise isolating state, while code can be shared."
+    },
+    {
+      "id": "compiler-runtime-050",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a stack frame, why are local variables often assigned fixed offsets from a frame pointer?",
+      "options": [
+        "The compiler can generate direct address calculations independent of temporary stack movement",
+        "The variables become global",
+        "Offsets encode token priorities",
+        "It eliminates type checking"
+      ],
+      "answer": [
+        "The compiler can generate direct address calculations independent of temporary stack movement"
+      ],
+      "explanation": "Known offsets enable efficient load/store instructions. A stable frame base keeps access valid even when the stack pointer changes for temporaries."
+    },
+    {
+      "id": "compiler-runtime-051",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which component of an activation record points to the saved caller frame for returning through nested calls?",
+      "options": [
+        "Dynamic link",
+        "Static link",
+        "Array bound",
+        "Heap descriptor"
+      ],
+      "answer": [
+        "Dynamic link"
+      ],
+      "explanation": "The dynamic link records the caller’s frame and supports restoring the previous activation. The static link instead follows lexical scope."
+    },
+    {
+      "id": "compiler-runtime-052",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language uses dynamic scoping. Which environment determines the binding of a variable reference?",
+      "options": [
+        "The active call chain at the point of reference",
+        "The lexical nesting in source code only",
+        "The order of grammar productions",
+        "The symbol’s token length"
+      ],
+      "answer": [
+        "The active call chain at the point of reference"
+      ],
+      "explanation": "Dynamic scope searches runtime callers for the most recent binding. This can make results depend on the execution path and calling sequence."
+    },
+    {
+      "id": "compiler-runtime-053",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Under static scoping, can the same nonlocal identifier resolve to different declarations in different calls of the same function?",
+      "options": [
+        "Not solely because the caller differs; lexical structure determines it",
+        "Yes, always by dynamic caller",
+        "Only if the identifier is a keyword",
+        "No variable can be nonlocal"
+      ],
+      "answer": [
+        "Not solely because the caller differs; lexical structure determines it"
+      ],
+      "explanation": "Static scope fixes the binding based on source nesting. Different dynamic callers do not change which lexical declaration the reference denotes."
+    },
+    {
+      "id": "compiler-runtime-054",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the primary purpose of a stack overflow check?",
+      "options": [
+        "Detect that activation-record growth exceeds available stack space",
+        "Check grammar ambiguity",
+        "Prevent heap fragmentation",
+        "Validate function argument types"
+      ],
+      "answer": [
+        "Detect that activation-record growth exceeds available stack space"
+      ],
+      "explanation": "Deep recursion or large local allocations can exhaust stack capacity. A limit check can detect this before corrupting adjacent memory."
+    },
+    {
+      "id": "compiler-runtime-055",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which allocation strategy best supports objects that must survive after their creating function returns?",
+      "options": [
+        "Heap allocation or another extended-lifetime region",
+        "Ordinary automatic stack allocation only",
+        "A temporary register",
+        "The parser’s lookahead buffer"
+      ],
+      "answer": [
+        "Heap allocation or another extended-lifetime region"
+      ],
+      "explanation": "The object’s lifetime exceeds its creator’s activation, so storage must not be reclaimed with that frame. Heap or region allocation can provide a suitable lifetime."
+    },
+    {
+      "id": "compiler-runtime-056",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In call-by-reference, what happens if the callee assigns to its formal parameter?",
+      "options": [
+        "The caller’s actual storage can be modified",
+        "Only a private copy changes",
+        "The caller’s return address changes",
+        "The assignment is ignored"
+      ],
+      "answer": [
+        "The caller’s actual storage can be modified"
+      ],
+      "explanation": "The formal parameter aliases the actual location. A store through the formal therefore updates the caller-visible object."
+    },
+    {
+      "id": "compiler-runtime-057",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For call-by-value, if a callee assigns a new value to its scalar formal, what happens to the caller’s variable?",
+      "options": [
+        "It remains unchanged by that assignment",
+        "It always receives the final formal value",
+        "It becomes a reference",
+        "It is deallocated"
+      ],
+      "answer": [
+        "It remains unchanged by that assignment"
+      ],
+      "explanation": "The formal is a local copy. Updating it does not affect the original scalar actual unless the language has additional aliasing semantics."
+    },
+    {
+      "id": "compiler-runtime-058",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What problem can copy-out parameters face when two formals alias the same actual variable?",
+      "options": [
+        "The final value may depend on the order in which copy-outs occur",
+        "The call cannot return",
+        "The variable becomes a keyword",
+        "The compiler cannot build an activation record"
+      ],
+      "answer": [
+        "The final value may depend on the order in which copy-outs occur"
+      ],
+      "explanation": "If both copy-out formals correspond to one location, sequential copy-back can overwrite a value. The language must specify aliasing and copy-out order semantics."
+    },
+    {
+      "id": "compiler-runtime-059",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A procedure call passes a large array by value. What cost may result?",
+      "options": [
+        "Time and space proportional to copying the array contents",
+        "No cost beyond a register move",
+        "A change in lexical scope",
+        "A reduction in stack depth"
+      ],
+      "answer": [
+        "Time and space proportional to copying the array contents"
+      ],
+      "explanation": "Copying n elements requires O(n) data movement and temporary storage. Passing a descriptor or reference can avoid that cost but changes aliasing semantics."
+    },
+    {
+      "id": "compiler-runtime-060",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a thunk in implementations of call-by-name?",
+      "options": [
+        "A delayed computation packaged with its environment",
+        "A fixed-size stack frame",
+        "A parser reduction",
+        "A pointer to the end of the heap"
+      ],
+      "answer": [
+        "A delayed computation packaged with its environment"
+      ],
+      "explanation": "A thunk stores code or a closure plus the needed environment so the actual expression can be evaluated whenever the formal is referenced."
+    },
+    {
+      "id": "compiler-runtime-061",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a call-by-name parameter sometimes produce different values on repeated uses?",
+      "options": [
+        "Its actual expression may be reevaluated each time in a changing environment",
+        "It is copied back once",
+        "Its type changes each use",
+        "The parser re-tokenizes it"
+      ],
+      "answer": [
+        "Its actual expression may be reevaluated each time in a changing environment"
+      ],
+      "explanation": "Unlike call-by-value, call-by-name delays evaluation and can reevaluate after program state changes, so repeated references need not return the same value."
+    },
+    {
+      "id": "compiler-runtime-062",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a saved-register area in a frame?",
+      "options": [
+        "Preserve register values required by the calling convention across calls",
+        "Store all source tokens",
+        "Record FIRST and FOLLOW sets",
+        "Keep every heap object"
+      ],
+      "answer": [
+        "Preserve register values required by the calling convention across calls"
+      ],
+      "explanation": "Registers designated as callee-save or otherwise needed across a call are saved so their values can be restored before control returns."
+    },
+    {
+      "id": "compiler-runtime-063",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might a compiler omit a frame pointer in an optimized function?",
+      "options": [
+        "It can use the register for another purpose when stack accesses remain manageable",
+        "Frame pointers are illegal",
+        "The function has no instructions",
+        "It changes the source language’s scope"
+      ],
+      "answer": [
+        "It can use the register for another purpose when stack accesses remain manageable"
+      ],
+      "explanation": "Frame-pointer omission frees a register. The compiler can address locals relative to the stack pointer or use other metadata, though debugging and variable-sized frames may be affected."
+    },
+    {
+      "id": "compiler-runtime-064",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which storage is usually shared by all calls of a function?",
+      "options": [
+        "The function’s executable code",
+        "Its automatic local variables",
+        "Its return address",
+        "Its per-call parameter copies"
+      ],
+      "answer": [
+        "The function’s executable code"
+      ],
+      "explanation": "Machine instructions are normally shared, while invocation-specific state resides in separate activation records."
+    },
+    {
+      "id": "compiler-runtime-065",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is a recursive call’s return address different from its caller’s return address?",
+      "options": [
+        "Each activation records its own continuation point",
+        "They are always identical",
+        "Only the deepest call has a return address",
+        "Return addresses are stored in the heap only"
+      ],
+      "answer": [
+        "Each activation records its own continuation point"
+      ],
+      "explanation": "Each call may occur at a different call site and has a distinct continuation. Separate frame records preserve these return locations through recursion."
+    },
+    {
+      "id": "compiler-runtime-066",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A nonlocal variable is one declared in an enclosing procedure rather than the current one. Which mechanism can access it?",
+      "options": [
+        "Static chain or display",
+        "Token buffer sentinel",
+        "DFA accepting tag",
+        "Liveness GEN set"
+      ],
+      "answer": [
+        "Static chain or display"
+      ],
+      "explanation": "Static links or a display locate lexically enclosing activation records where nonlocal variables are stored."
+    },
+    {
+      "id": "compiler-runtime-067",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main difference between a static chain and a display?",
+      "options": [
+        "A chain follows links one level at a time; a display indexes a frame by lexical depth",
+        "A chain stores code; a display stores tokens",
+        "A display is used only for dynamic scoping",
+        "They are identical data structures"
+      ],
+      "answer": [
+        "A chain follows links one level at a time; a display indexes a frame by lexical depth"
+      ],
+      "explanation": "Static-chain access may require multiple pointer traversals; a display maintains direct pointers by nesting level, with update overhead on calls and returns."
+    },
+    {
+      "id": "compiler-runtime-068",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a stack discipline violation?",
+      "options": [
+        "Returning from a procedure while a newer activation remains active",
+        "Allocating a local variable on entry",
+        "Saving a return address",
+        "Passing an argument in a register"
+      ],
+      "answer": [
+        "Returning from a procedure while a newer activation remains active"
+      ],
+      "explanation": "Ordinary call nesting returns in last-in, first-out order. Nonlocal exits or coroutines may require special mechanisms because they do not follow simple stack order."
+    },
+    {
+      "id": "compiler-runtime-069",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might a language runtime use a heap rather than stack for coroutine state?",
+      "options": [
+        "Suspended coroutines can outlive and resume independently of normal call-return nesting",
+        "Coroutines cannot have local variables",
+        "The stack is always read-only",
+        "Heap objects have fixed addresses at compile time"
+      ],
+      "answer": [
+        "Suspended coroutines can outlive and resume independently of normal call-return nesting"
+      ],
+      "explanation": "Coroutine activations may be suspended while other computations continue, so their state cannot always be reclaimed in strict LIFO order. Heap-allocated frames support this lifetime."
+    },
+    {
+      "id": "compiler-runtime-070",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a guard or canary in a stack frame?",
+      "options": [
+        "Detect some stack corruption such as overwriting past a local buffer",
+        "Resolve nonlocal names",
+        "Choose an overloaded function",
+        "Compute the return type"
+      ],
+      "answer": [
+        "Detect some stack corruption such as overwriting past a local buffer"
+      ],
+      "explanation": "A canary value placed near sensitive frame data can be checked before return. If overwritten, the runtime detects likely buffer overrun corruption."
+    },
+    {
+      "id": "compiler-runtime-071",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a local variable is not live across any call and fits in a register, where might an optimizing compiler place it?",
+      "options": [
+        "A machine register instead of a memory slot in the activation record",
+        "The lexer’s token list",
+        "The code segment as writable data",
+        "The parser’s FOLLOW table"
+      ],
+      "answer": [
+        "A machine register instead of a memory slot in the activation record"
+      ],
+      "explanation": "Register allocation can keep frequently used locals in registers, avoiding frame loads and stores, provided calling convention and liveness constraints are respected."
+    },
+    {
+      "id": "compiler-runtime-072",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an activation record’s saved frame pointer used for?",
+      "options": [
+        "Restore the caller’s frame base when the current procedure returns",
+        "Find the next token",
+        "Store the callee’s source code",
+        "Compute array bounds"
+      ],
+      "answer": [
+        "Restore the caller’s frame base when the current procedure returns"
+      ],
+      "explanation": "The current procedure saves the caller’s frame pointer in its record, then restores it in the epilogue to reestablish the caller’s frame access base."
+    },
+    {
+      "id": "compiler-runtime-073",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can stack allocation be faster than general heap allocation?",
+      "options": [
+        "It often requires only a pointer adjustment rather than searching for a suitable free block",
+        "It never requires memory",
+        "It avoids all initialization",
+        "It can allocate objects in arbitrary lifetime order"
+      ],
+      "answer": [
+        "It often requires only a pointer adjustment rather than searching for a suitable free block"
+      ],
+      "explanation": "A stack allocator advances or retreats a pointer in constant time for nested lifetimes, while a general heap allocator may manage free lists, metadata, and fragmentation."
+    },
+    {
+      "id": "compiler-runtime-074",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is internal fragmentation?",
+      "options": [
+        "Unused space inside an allocated block due to size rounding or allocation granularity",
+        "Free space split between separate blocks",
+        "A missing return address",
+        "A cyclic attribute dependency"
+      ],
+      "answer": [
+        "Unused space inside an allocated block due to size rounding or allocation granularity"
+      ],
+      "explanation": "The allocator may provide more space than requested because of alignment or size classes. The excess within the allocated block is internal fragmentation."
+    },
+    {
+      "id": "compiler-runtime-075",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is external fragmentation?",
+      "options": [
+        "Free memory exists in separated holes that may not fit a contiguous request",
+        "Unused bytes within an allocated block",
+        "A corrupted activation record",
+        "A function with no caller"
+      ],
+      "answer": [
+        "Free memory exists in separated holes that may not fit a contiguous request"
+      ],
+      "explanation": "The total free space may be sufficient but split across nonadjacent regions, preventing a large contiguous allocation."
+    },
+    {
+      "id": "compiler-runtime-076",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which object is most suitable for static allocation?",
+      "options": [
+        "A global constant with a lifetime spanning the whole program",
+        "A recursively invoked local counter",
+        "A closure capturing a returned local",
+        "A variable-sized temporary per call"
+      ],
+      "answer": [
+        "A global constant with a lifetime spanning the whole program"
+      ],
+      "explanation": "A global constant has a known, program-long lifetime and can be assigned a fixed data-segment location before execution."
+    },
+    {
+      "id": "compiler-runtime-077",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does stack unwinding do after an exception propagates out of a function?",
+      "options": [
+        "Remove activation records until a matching handler is found, running cleanup actions",
+        "Delete all static data",
+        "Re-tokenize the source",
+        "Reverse the call graph"
+      ],
+      "answer": [
+        "Remove activation records until a matching handler is found, running cleanup actions"
+      ],
+      "explanation": "Exception propagation abandons nested calls. Runtime unwinding restores frames in reverse call order and performs required destructors or cleanup before entering a handler."
+    },
+    {
+      "id": "compiler-runtime-078",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may exception handling require metadata beyond ordinary return addresses?",
+      "options": [
+        "The runtime needs to locate handlers and cleanup actions for each program region",
+        "The lexer needs nested comments",
+        "The parser needs more lookahead",
+        "The heap must store all tokens"
+      ],
+      "answer": [
+        "The runtime needs to locate handlers and cleanup actions for each program region"
+      ],
+      "explanation": "Unwinding must identify which handler covers the current instruction and which cleanup operations to execute as frames are removed."
+    },
+    {
+      "id": "compiler-runtime-079",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What can happen if a function returns a pointer to a local stack array?",
+      "options": [
+        "The pointer becomes invalid after the activation returns",
+        "The array is automatically promoted in every language",
+        "The array becomes a global",
+        "The pointer is converted to a return address"
+      ],
+      "answer": [
+        "The pointer becomes invalid after the activation returns"
+      ],
+      "explanation": "The stack storage is reclaimed when the function returns. A language or compiler extension may promote it, but ordinary stack semantics make the pointer dangling."
+    },
+    {
+      "id": "compiler-runtime-080",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a runtime environment responsible for?",
+      "options": [
+        "Managing storage and mapping program names and calls to runtime locations",
+        "Recognizing token regular expressions only",
+        "Generating FIRST sets",
+        "Proving grammar unambiguity"
+      ],
+      "answer": [
+        "Managing storage and mapping program names and calls to runtime locations"
+      ],
+      "explanation": "Runtime organization supplies activation records, storage allocation, parameter access, return behavior, and related mechanisms during execution."
+    },
+    {
+      "id": "compiler-runtime-081",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a nested procedure call, when is its static link established?",
+      "options": [
+        "At call setup to reference the activation of its lexical parent",
+        "At lexical analysis time as a token",
+        "After the procedure returns",
+        "Only during garbage collection"
+      ],
+      "answer": [
+        "At call setup to reference the activation of its lexical parent"
+      ],
+      "explanation": "The calling sequence determines the appropriate lexically enclosing frame and places its address in the callee’s static-link field."
+    },
+    {
+      "id": "compiler-runtime-082",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which variable is most likely to require heap allocation in a closure-based language?",
+      "options": [
+        "A captured local used after its defining function returns",
+        "A loop index used only during one call",
+        "A global immutable constant",
+        "A compile-time literal"
+      ],
+      "answer": [
+        "A captured local used after its defining function returns"
+      ],
+      "explanation": "The captured binding must outlive the stack frame that originally contained it. Heap environment storage can maintain its value while the closure remains reachable."
+    },
+    {
+      "id": "compiler-runtime-083",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the difference between a caller and a callee?",
+      "options": [
+        "The caller initiates a procedure call; the callee is the invoked procedure",
+        "Caller is always the lexical parent",
+        "Callee always stores globals",
+        "They refer to the same activation record"
+      ],
+      "answer": [
+        "The caller initiates a procedure call; the callee is the invoked procedure"
+      ],
+      "explanation": "Calling conventions divide responsibilities between the invoking procedure and the invoked one, such as who saves registers or cleans stack arguments."
+    },
+    {
+      "id": "compiler-runtime-084",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why should a caller and callee agree on argument layout?",
+      "options": [
+        "They must access the same values at the same locations or registers",
+        "It determines lexical token priority",
+        "It makes the grammar LL(1)",
+        "It removes the need for a return value"
+      ],
+      "answer": [
+        "They must access the same values at the same locations or registers"
+      ],
+      "explanation": "The caller places arguments according to a convention; the callee reads them using that convention. A mismatch leads to incorrect values and corrupted execution."
+    },
+    {
+      "id": "compiler-runtime-085",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function has no local variables and makes no calls. Does its execution necessarily require an activation record?",
+      "options": [
+        "Not necessarily; optimization or a leaf-call convention may omit a full frame",
+        "Yes, every function uses every frame field",
+        "No function can return",
+        "It must allocate heap memory"
+      ],
+      "answer": [
+        "Not necessarily; optimization or a leaf-call convention may omit a full frame"
+      ],
+      "explanation": "A compiler can omit unused frame fields or even a frame pointer when no local storage or saved state is needed, while still preserving required call semantics."
+    },
+    {
+      "id": "compiler-runtime-086",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a leaf procedure?",
+      "options": [
+        "A procedure that makes no procedure calls",
+        "A procedure with no return statement",
+        "A function with one local variable",
+        "A grammar production with no children"
+      ],
+      "answer": [
+        "A procedure that makes no procedure calls"
+      ],
+      "explanation": "A leaf routine does not call other procedures. Calling conventions may exploit this to avoid saving some state or allocating a full frame."
+    },
+    {
+      "id": "compiler-runtime-087",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a return value often placed in a designated register?",
+      "options": [
+        "It provides a standard, efficient location for the caller to retrieve the result",
+        "It stores all parameters",
+        "It determines the lexical scope",
+        "It marks the end of a token"
+      ],
+      "answer": [
+        "It provides a standard, efficient location for the caller to retrieve the result"
+      ],
+      "explanation": "A shared calling convention specifies where results appear, reducing memory traffic for common scalar returns. Larger values may use a hidden result pointer."
+    },
+    {
+      "id": "compiler-runtime-088",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a runtime support variable-sized stack allocations while retaining fixed local offsets?",
+      "options": [
+        "Use a frame pointer as a stable base and adjust the stack pointer separately",
+        "Move all locals to the heap",
+        "Recompute every local’s type at each access",
+        "Use the lexer buffer"
+      ],
+      "answer": [
+        "Use a frame pointer as a stable base and adjust the stack pointer separately"
+      ],
+      "explanation": "Fixed-offset locals are addressed from the frame pointer, while dynamic allocations change the stack pointer. This separates stable locals from variable stack extent."
+    },
+    {
+      "id": "compiler-runtime-089",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which relationship between code and activation records is typical?",
+      "options": [
+        "One shared code body can serve many simultaneous activation records",
+        "Each call requires a distinct copy of machine code",
+        "Activation records are grammar productions",
+        "Code is allocated from the stack on every call"
+      ],
+      "answer": [
+        "One shared code body can serve many simultaneous activation records"
+      ],
+      "explanation": "Procedure instructions are generally reentrant and shared. Each call creates a separate record for invocation-specific state."
+    },
+    {
+      "id": "compiler-runtime-090",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a function’s activation count measure?",
+      "options": [
+        "How many invocations are currently active",
+        "How many tokens it has",
+        "How many grammar productions it uses",
+        "Its number of return values"
+      ],
+      "answer": [
+        "How many invocations are currently active"
+      ],
+      "explanation": "Recursive execution can have multiple active instances of one function. Each has a separate activation record until its return."
+    },
+    {
+      "id": "compiler-runtime-091",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may an implementation put a large local array on the heap even when its scope is one function call?",
+      "options": [
+        "The array may be too large for the stack or dynamically sized",
+        "The heap is always faster",
+        "Stack frames cannot contain arrays",
+        "The array must outlive the program"
+      ],
+      "answer": [
+        "The array may be too large for the stack or dynamically sized"
+      ],
+      "explanation": "Implementation limits or runtime-sized allocation can motivate heap storage. Scope and storage region are related but not identical concepts."
+    },
+    {
+      "id": "compiler-runtime-092",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the principal risk of using a single global location for a recursive function’s local variable?",
+      "options": [
+        "Nested invocations overwrite one another’s values",
+        "The value cannot be read",
+        "The function becomes statically scoped",
+        "The variable becomes a parameter"
+      ],
+      "answer": [
+        "Nested invocations overwrite one another’s values"
+      ],
+      "explanation": "A recursive call reuses the same global slot while the caller may still need its old value. Per-activation storage prevents this interference."
+    },
+    {
+      "id": "compiler-runtime-093",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might a stack frame include space for temporaries?",
+      "options": [
+        "Intermediate computation values may need storage across instructions or calls",
+        "Temporaries determine lexical scope",
+        "The parser stores its grammar there",
+        "Every temporary must be global"
+      ],
+      "answer": [
+        "Intermediate computation values may need storage across instructions or calls"
+      ],
+      "explanation": "Values not held in registers may be spilled to frame slots. Their liveness and call-crossing behavior determine whether storage is needed."
+    },
+    {
+      "id": "compiler-runtime-094",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an escape analysis help a compiler determine?",
+      "options": [
+        "Whether an object or reference may outlive its allocating scope",
+        "Whether a token matches a regex",
+        "Whether an LR state is complete",
+        "Whether a grammar is ambiguous"
+      ],
+      "answer": [
+        "Whether an object or reference may outlive its allocating scope"
+      ],
+      "explanation": "Escape analysis can justify stack allocation or scalar replacement when references do not escape, and heap allocation when lifetime extends beyond the scope."
+    },
+    {
+      "id": "compiler-runtime-095",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a language with nested lexical scopes, what is shadowing?",
+      "options": [
+        "An inner declaration hides an outer declaration with the same name within its scope",
+        "A token is hidden from the lexer",
+        "A return address is overwritten",
+        "A local variable becomes a constant"
+      ],
+      "answer": [
+        "An inner declaration hides an outer declaration with the same name within its scope"
+      ],
+      "explanation": "Name resolution typically selects the nearest visible declaration. Leaving the inner scope restores visibility of the outer binding."
+    },
+    {
+      "id": "compiler-runtime-096",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the stack discipline for nested calls?",
+      "options": [
+        "The most recently called active procedure returns first",
+        "The first call returns first",
+        "Calls return in alphabetical order",
+        "Return order is random"
+      ],
+      "answer": [
+        "The most recently called active procedure returns first"
+      ],
+      "explanation": "Ordinary synchronous calls are properly nested: a callee must finish before its caller resumes, yielding last-in, first-out frame lifetimes."
+    },
+    {
+      "id": "compiler-runtime-097",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A tail call is optimized by reusing the caller’s frame when possible. What property makes this safe?",
+      "options": [
+        "The caller has no work remaining after the callee returns",
+        "The caller is recursive only",
+        "The callee has no parameters",
+        "The return value must be void"
+      ],
+      "answer": [
+        "The caller has no work remaining after the callee returns"
+      ],
+      "explanation": "In a tail position, the caller simply returns the callee’s result. Reusing or replacing the frame avoids growing the stack while preserving behavior."
+    },
+    {
+      "id": "compiler-runtime-098",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the benefit of tail-call optimization for tail recursion?",
+      "options": [
+        "It can reduce stack use from proportional to recursion depth to constant space",
+        "It makes every call constant time",
+        "It eliminates argument passing",
+        "It changes static scope to dynamic scope"
+      ],
+      "answer": [
+        "It can reduce stack use from proportional to recursion depth to constant space"
+      ],
+      "explanation": "A tail-recursive call can reuse the current activation rather than retaining a frame for a later return, preventing stack growth with recursion depth."
+    },
+    {
+      "id": "compiler-runtime-099",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a runtime identify an object’s dynamic type in a common object-oriented implementation?",
+      "options": [
+        "A type descriptor or vtable pointer stored with the object",
+        "The source token’s line number",
+        "The activation record’s static link",
+        "The parser’s FOLLOW set"
+      ],
+      "answer": [
+        "A type descriptor or vtable pointer stored with the object"
+      ],
+      "explanation": "Runtime type metadata can support virtual dispatch, type tests, and object layout. It is separate from lexical scope links and call return information."
+    },
+    {
+      "id": "compiler-runtime-100",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which data is most likely stored in a function’s static data area rather than each activation?",
+      "options": [
+        "A static local that persists across calls",
+        "A parameter copy",
+        "A return address",
+        "A recursion-depth-specific temporary"
+      ],
+      "answer": [
+        "A static local that persists across calls"
+      ],
+      "explanation": "A static local has one persistent storage instance shared across invocations, unlike an automatic local allocated per activation."
+    },
+    {
+      "id": "compiler-runtime-101",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does call-by-reference create aliasing concerns for optimization?",
+      "options": [
+        "Two names may refer to the same memory location, so a store through one affects the other",
+        "It makes all variables constant",
+        "It prevents procedure calls",
+        "It changes tokenization"
+      ],
+      "answer": [
+        "Two names may refer to the same memory location, so a store through one affects the other"
+      ],
+      "explanation": "The compiler must account for possible aliases when reordering loads and stores; a write through one reference may change a value observed through another."
+    },
+    {
+      "id": "compiler-runtime-102",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a stack frame’s parameter area provide?",
+      "options": [
+        "Locations or references through which the callee accesses actual arguments",
+        "A list of all grammar terminals",
+        "Memory for the entire heap",
+        "The DFA accepting states"
+      ],
+      "answer": [
+        "Locations or references through which the callee accesses actual arguments"
+      ],
+      "explanation": "Depending on the calling convention, arguments may be placed in registers, stack slots, or a combination, with the callee using agreed offsets or registers."
+    },
+    {
+      "id": "compiler-runtime-103",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When may the caller allocate space for a return aggregate?",
+      "options": [
+        "Before the call and pass its address as a hidden argument",
+        "After the function has returned",
+        "Only in the lexer",
+        "Never; aggregates cannot be returned"
+      ],
+      "answer": [
+        "Before the call and pass its address as a hidden argument"
+      ],
+      "explanation": "The caller can reserve destination storage and pass a hidden result pointer; the callee writes the aggregate directly into that location."
+    },
+    {
+      "id": "compiler-runtime-104",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a return address not generally the same as a static link?",
+      "options": [
+        "One points to code continuation and the other to a lexical environment frame",
+        "Both contain the function’s type",
+        "Static links are used for return only",
+        "Return addresses identify variables"
+      ],
+      "answer": [
+        "One points to code continuation and the other to a lexical environment frame"
+      ],
+      "explanation": "The return address resumes execution, whereas the static link supports nonlocal name access. They can point to unrelated memory locations."
+    },
+    {
+      "id": "compiler-runtime-105",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a memory leak?",
+      "options": [
+        "Allocated heap storage becomes unreachable without being reclaimed",
+        "A local variable is copied by value",
+        "A stack frame has a static link",
+        "A grammar has an ε-production"
+      ],
+      "answer": [
+        "Allocated heap storage becomes unreachable without being reclaimed"
+      ],
+      "explanation": "If a program loses all references to allocated memory without freeing it, the allocator cannot reuse that storage unless a garbage collector reclaims it."
+    },
+    {
+      "id": "compiler-runtime-106",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a use-after-free error?",
+      "options": [
+        "Accessing an object after its heap storage has been deallocated",
+        "Reading a local variable during its lifetime",
+        "Calling a function twice",
+        "Using an inherited attribute"
+      ],
+      "answer": [
+        "Accessing an object after its heap storage has been deallocated"
+      ],
+      "explanation": "After deallocation, the memory may be reused for another object. A stale pointer can then read or corrupt unrelated data."
+    },
+    {
+      "id": "compiler-runtime-107",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the relation between lexical scope and activation-record lifetime?",
+      "options": [
+        "Lexical scope is determined by source nesting; lifetime is determined by execution and storage management",
+        "They are always identical",
+        "Scope depends on the heap allocator only",
+        "Lifetime is a token property"
+      ],
+      "answer": [
+        "Lexical scope is determined by source nesting; lifetime is determined by execution and storage management"
+      ],
+      "explanation": "A name’s visibility region is static, while a particular storage instance exists during runtime. Closures can extend a captured variable’s lifetime beyond its lexical block’s active call."
+    },
+    {
+      "id": "compiler-runtime-108",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a function has a variable number of arguments, what may the callee need in addition to argument values?",
+      "options": [
+        "A count or format/descriptor indicating how many arguments are present",
+        "The parser’s LR state",
+        "The first token’s DFA state",
+        "A static link to every argument"
+      ],
+      "answer": [
+        "A count or format/descriptor indicating how many arguments are present"
+      ],
+      "explanation": "The callee must know how to locate and interpret a variable-length argument list, often using a count, sentinel, or format string."
+    },
+    {
+      "id": "compiler-runtime-109",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a common reason to store a saved return register in the activation record?",
+      "options": [
+        "A nested call may overwrite the register before the current procedure returns",
+        "It stores all global variables",
+        "It is the only way to pass a token",
+        "It records the lexical parent’s name"
+      ],
+      "answer": [
+        "A nested call may overwrite the register before the current procedure returns"
+      ],
+      "explanation": "If the return continuation is kept in a link register and another call reuses it, the current procedure must save its return address before making that call."
+    },
+    {
+      "id": "compiler-runtime-110",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about a runtime stack and heap is correct?",
+      "options": [
+        "Stack frames usually follow nested call lifetimes; heap objects can have less structured lifetimes",
+        "The heap always grows downward",
+        "The stack stores only global data",
+        "Heap allocation cannot be dynamic"
+      ],
+      "answer": [
+        "Stack frames usually follow nested call lifetimes; heap objects can have less structured lifetimes"
+      ],
+      "explanation": "Stacks naturally model LIFO procedure activations. Heap allocation supports objects that may be created and reclaimed in orders not matching call nesting."
+    },
+    {
+      "id": "compiler-runtime-111",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a compiler support local variables declared in a block that reuses storage after the block ends?",
+      "options": [
+        "Assign storage whose lifetime ends at block exit and reuse it later when safe",
+        "Store every local forever in the heap",
+        "Give each local a unique token kind",
+        "Use the parser stack at runtime"
+      ],
+      "answer": [
+        "Assign storage whose lifetime ends at block exit and reuse it later when safe"
+      ],
+      "explanation": "Lifetime analysis can reuse stack slots for nonoverlapping locals, provided no pointer or closure keeps an earlier object live."
+    },
+    {
+      "id": "compiler-runtime-112",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of stack maps in managed runtimes?",
+      "options": [
+        "Identify which stack locations contain live object references at safe points",
+        "Record parser reductions",
+        "List all lexical token rules",
+        "Determine operator precedence"
+      ],
+      "answer": [
+        "Identify which stack locations contain live object references at safe points"
+      ],
+      "explanation": "Garbage collectors and debuggers need metadata describing pointer locations in frames. Stack maps support tracing live references accurately."
+    },
+    {
+      "id": "compiler-runtime-113",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a garbage collector need roots?",
+      "options": [
+        "Roots identify references from active stacks, registers, and globals that can reach live heap objects",
+        "Roots are grammar start symbols",
+        "Roots mark free blocks only",
+        "Roots hold return addresses exclusively"
+      ],
+      "answer": [
+        "Roots identify references from active stacks, registers, and globals that can reach live heap objects"
+      ],
+      "explanation": "Tracing begins from roots and follows object references. Any reachable heap object must be preserved; unreachable objects can be reclaimed."
+    },
+    {
+      "id": "compiler-runtime-114",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does escape analysis enable for an object proven not to escape its method?",
+      "options": [
+        "Potential stack allocation or scalar replacement instead of heap allocation",
+        "Dynamic scoping",
+        "Elimination of lexical analysis",
+        "Guarantee of no exceptions"
+      ],
+      "answer": [
+        "Potential stack allocation or scalar replacement instead of heap allocation"
+      ],
+      "explanation": "If no reference survives beyond the method, the compiler may safely keep the object in the frame or replace its fields with scalar values, reducing heap overhead."
+    },
+    {
+      "id": "compiler-runtime-115",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a scope stack in a symbol-table implementation?",
+      "options": [
+        "Support entering and leaving nested lexical scopes with correct name visibility",
+        "Store all runtime activation records",
+        "Calculate array row-major offsets",
+        "Track DFA states"
+      ],
+      "answer": [
+        "Support entering and leaving nested lexical scopes with correct name visibility"
+      ],
+      "explanation": "Pushing a scope on block entry and popping it on exit naturally handles shadowing and prevents inner declarations from leaking outward."
+    },
+    {
+      "id": "compiler-runtime-116",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an implementation with a static chain, what is the cost of accessing a variable k lexical levels outward?",
+      "options": [
+        "Typically O(k) link traversals, then a fixed-offset access",
+        "Always O(1) regardless of k",
+        "O(number of source tokens)",
+        "Impossible"
+      ],
+      "answer": [
+        "Typically O(k) link traversals, then a fixed-offset access"
+      ],
+      "explanation": "The runtime follows k static links to the target frame, then reads the variable at its compile-time offset. Displays can trade update cost for direct access."
+    },
+    {
+      "id": "compiler-runtime-117",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about a function’s local variable in a multithreaded program is correct?",
+      "options": [
+        "Separate thread activations usually have separate stack instances",
+        "All threads share one stack frame for the function",
+        "Locals are necessarily global",
+        "A local cannot be recursive"
+      ],
+      "answer": [
+        "Separate thread activations usually have separate stack instances"
+      ],
+      "explanation": "Each thread generally has its own stack, so calls in different threads have separate activation records and local variables, absent explicit shared storage."
+    },
+    {
+      "id": "compiler-runtime-118",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is thread-local storage?",
+      "options": [
+        "A distinct instance of a variable for each thread",
+        "A shared global variable protected by a lock",
+        "A parser stack per token",
+        "A heap block for each function call"
+      ],
+      "answer": [
+        "A distinct instance of a variable for each thread"
+      ],
+      "explanation": "Thread-local variables have static-like lifetime but separate storage per thread, allowing each thread to maintain independent state."
+    },
+    {
+      "id": "compiler-runtime-119",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may a compiler save the callee’s old frame pointer in the new frame?",
+      "options": [
+        "To restore the caller’s frame base on return",
+        "To locate the global symbol table",
+        "To point to the lexical parent always",
+        "To store the function result"
+      ],
+      "answer": [
+        "To restore the caller’s frame base on return"
+      ],
+      "explanation": "The saved frame pointer is part of the caller state. Restoring it reinstates the previous procedure’s stable addressing base."
+    },
+    {
+      "id": "compiler-runtime-120",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a procedure’s activation record represent?",
+      "options": [
+        "One active invocation of that procedure",
+        "The procedure’s grammar production",
+        "The function’s source file",
+        "All invocations combined"
+      ],
+      "answer": [
+        "One active invocation of that procedure"
+      ],
+      "explanation": "A new activation record is created for each call that is active, including recursive invocations of the same source function."
+    },
+    {
+      "id": "compiler-runtime-121",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a runtime support nonlocal exits such as `longjmp` that skip normal returns?",
+      "options": [
+        "Restore a saved execution context and unwind or invalidate intervening frames",
+        "Leave all frames active forever",
+        "Use FIRST sets",
+        "Convert every local to a token"
+      ],
+      "answer": [
+        "Restore a saved execution context and unwind or invalidate intervening frames"
+      ],
+      "explanation": "A nonlocal transfer restores registers and stack position from a saved context. Intervening resources may need cleanup, and skipped frames cease to be active."
+    },
+    {
+      "id": "compiler-runtime-122",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a closure environment use heap storage even when the function code is static?",
+      "options": [
+        "The captured variable values are dynamic per environment instance",
+        "Function code must be copied for each call",
+        "Static code cannot be called",
+        "The heap stores only instructions"
+      ],
+      "answer": [
+        "The captured variable values are dynamic per environment instance"
+      ],
+      "explanation": "The same function body can be shared, while multiple closure instances retain different captured values in separate heap environment records."
+    },
+    {
+      "id": "compiler-runtime-123",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a common representation for a closure?",
+      "options": [
+        "Code pointer plus environment pointer",
+        "Return address plus parser state",
+        "Token kind plus lexeme only",
+        "Static link plus FOLLOW set"
+      ],
+      "answer": [
+        "Code pointer plus environment pointer"
+      ],
+      "explanation": "Calling a closure requires both the function’s instructions and the environment containing its captured bindings."
+    },
+    {
+      "id": "compiler-runtime-124",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which storage allocation is most suitable for a temporary that is used only between two instructions in one basic block?",
+      "options": [
+        "A register, if one is available and the value remains live",
+        "Global storage always",
+        "Heap allocation",
+        "A separate activation record"
+      ],
+      "answer": [
+        "A register, if one is available and the value remains live"
+      ],
+      "explanation": "Short-lived temporaries can often be assigned registers. If register pressure or calls interfere, they may be spilled to frame slots."
+    },
+    {
+      "id": "compiler-runtime-125",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does the stack grow on a normal nested procedure call?",
+      "options": [
+        "A new activation record is pushed for the callee",
+        "The caller’s code is copied to the heap",
+        "The parser adds a production",
+        "The lexer consumes more input"
+      ],
+      "answer": [
+        "A new activation record is pushed for the callee"
+      ],
+      "explanation": "The callee needs a place for arguments, locals, saved state, and return information. The runtime reserves a new frame, increasing stack usage."
+    },
+    {
+      "id": "compiler-runtime-126",
+      "topicIndex": 3,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What happens to a callee’s ordinary automatic locals after it returns?",
+      "options": [
+        "Their stack storage is reclaimed and may be reused",
+        "They become global variables",
+        "They remain addressable forever",
+        "They are copied to the parser table"
+      ],
+      "answer": [
+        "Their stack storage is reclaimed and may be reused"
+      ],
+      "explanation": "The epilogue restores the stack pointer, making the frame region available for later calls. Any retained pointer to that region is invalid unless special lifetime handling applies."
+    }
+  ]
+}

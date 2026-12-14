@@ -1,0 +1,1705 @@
+{
+  "topicIndex": 0,
+  "questions": [
+    {
+      "id": "compiler-lex-001",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For the token rules if = if, id = [A-Za-z][A-Za-z0-9]*, and <= before <, what token sequence is produced by `ifx<=y` under maximal munch?",
+      "options": [
+        "id(ifx), <=, id(y)",
+        "if, id(x), <, =, id(y)",
+        "id(if), id(x), <, =, id(y)",
+        "ifx, <, =, y"
+      ],
+      "answer": [
+        "id(ifx), <=, id(y)"
+      ],
+      "explanation": "At the first position the identifier pattern matches `ifx`, which is longer than the keyword `if`; maximal munch selects it. The two-character relational operator is then selected before the one-character `<` rule."
+    },
+    {
+      "id": "compiler-lex-002",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner has rules for keyword `while` and identifier `[A-Za-z]+`, with equal-length ties resolved in favor of the earlier rule. What token is returned for `while`?",
+      "options": [
+        "WHILE keyword",
+        "IDENTIFIER",
+        "Two tokens: WHILE and IDENTIFIER",
+        "Lexical error"
+      ],
+      "answer": [
+        "WHILE keyword"
+      ],
+      "explanation": "Both patterns match five characters. Under the stated equal-length priority rule, the earlier keyword rule wins. A longer identifier such as `whilex` would instead win by maximal munch."
+    },
+    {
+      "id": "compiler-lex-003",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which language is matched by the regular expression `(a|b)*abb`?",
+      "options": [
+        "Strings over {a,b} ending in abb",
+        "Strings containing exactly one abb",
+        "Strings beginning with abb",
+        "Strings with exactly two b symbols"
+      ],
+      "answer": [
+        "Strings over {a,b} ending in abb"
+      ],
+      "explanation": "The starred prefix is arbitrary and the suffix is fixed as `abb`; therefore every generated string ends in that suffix, and every string with that suffix is generated."
+    },
+    {
+      "id": "compiler-lex-004",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A rule for unsigned integers is `[0-9]+`. With maximal munch, how is `0042` tokenized?",
+      "options": [
+        "One integer token with lexeme 0042",
+        "Four one-digit tokens",
+        "Integer 0 followed by integer 042",
+        "A lexical error because of the leading zero"
+      ],
+      "answer": [
+        "One integer token with lexeme 0042"
+      ],
+      "explanation": "The plus quantifier matches a nonempty sequence of digits, and maximal munch consumes the entire contiguous run. Whether leading zeros are semantically allowed is a separate language-design rule."
+    },
+    {
+      "id": "compiler-lex-005",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner recognizes `=` and `==` as separate tokens. Why must the `==` rule be selected for input `==` under maximal munch?",
+      "options": [
+        "It matches a longer lexeme than `=`",
+        "It has higher precedence in the grammar",
+        "It is always listed first regardless of length",
+        "The scanner combines any adjacent operators"
+      ],
+      "answer": [
+        "It matches a longer lexeme than `=`"
+      ],
+      "explanation": "Maximal munch selects the longest prefix matching any token pattern. Rule ordering generally resolves equal-length ties, not a shorter match against a longer one."
+    },
+    {
+      "id": "compiler-lex-006",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Let A be the set of identifiers and K the finite set of reserved words. How is a common scanner design for keywords expressed?",
+      "options": [
+        "Recognize an identifier, then consult a reserved-word table",
+        "Give each keyword a character-level priority over every identifier prefix",
+        "Recognize each keyword as a single character",
+        "Use the parser stack to split identifiers"
+      ],
+      "answer": [
+        "Recognize an identifier, then consult a reserved-word table"
+      ],
+      "explanation": "A scanner first consumes the maximal identifier lexeme, then checks whether the complete lexeme belongs to K. This prevents a keyword prefix from splitting a longer identifier."
+    },
+    {
+      "id": "compiler-lex-007",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For token patterns `a` and `ab`, what token is selected on input `ab` if maximal munch is used?",
+      "options": [
+        "The token matching ab",
+        "The token matching a, leaving b",
+        "Both tokens simultaneously",
+        "Neither, due to ambiguity"
+      ],
+      "answer": [
+        "The token matching ab"
+      ],
+      "explanation": "The pattern `ab` matches a longer prefix than `a`, so it is chosen regardless of their order in the rule list."
+    },
+    {
+      "id": "compiler-lex-008",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A regular expression for a nonempty binary string with an even number of 1s is which option?",
+      "options": [
+        "0*(10*10*)* with the all-zero strings included",
+        "0*10*",
+        "(0+1)*1",
+        "1(0+1)*1"
+      ],
+      "answer": [
+        "0*(10*10*)* with the all-zero strings included"
+      ],
+      "explanation": "Each repeated block contributes two 1s, with any number of 0s around them; the leading zero run and zero repetitions also include all-zero strings. The language contains ε as well, so this expression covers it."
+    },
+    {
+      "id": "compiler-lex-009",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression denotes identifiers that start with a letter and continue with letters or digits?",
+      "options": [
+        "[A-Za-z][A-Za-z0-9]*",
+        "[A-Za-z0-9]+",
+        "[0-9][A-Za-z]*",
+        "[A-Za-z]*[0-9]*"
+      ],
+      "answer": [
+        "[A-Za-z][A-Za-z0-9]*"
+      ],
+      "explanation": "The first character is constrained to a letter, while the Kleene-star suffix permits any sequence of letters or digits, including the empty sequence."
+    },
+    {
+      "id": "compiler-lex-010",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner uses a DFA with accepting states for `<` and `<=`. While scanning `<=x`, what must it remember after reading the first character?",
+      "options": [
+        "The last accepting position and token associated with it",
+        "Only the current state, never the input offset",
+        "The parse tree for the relation",
+        "The value of x"
+      ],
+      "answer": [
+        "The last accepting position and token associated with it"
+      ],
+      "explanation": "If later input extends the match, the scanner must continue; if no extension accepts, it backs up to the most recent accepting position and returns that token. This is the standard maximal-munch strategy."
+    },
+    {
+      "id": "compiler-lex-011",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a deterministic finite automaton implement a scanner for a finite collection of regular token patterns?",
+      "options": [
+        "Regular languages are closed under union, so the patterns can be combined in one DFA",
+        "Every token language is finite",
+        "A DFA can use an unbounded stack",
+        "The parser converts all tokens to characters"
+      ],
+      "answer": [
+        "Regular languages are closed under union, so the patterns can be combined in one DFA"
+      ],
+      "explanation": "Each token pattern denotes a regular language. Their finite union is regular, and subset construction or direct combination yields a DFA whose accepting states identify possible token classes."
+    },
+    {
+      "id": "compiler-lex-012",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When several token patterns accept the same longest lexeme, what resolves the scanner choice in a conventional lexer?",
+      "options": [
+        "Specified rule priority",
+        "The shortest token name",
+        "The parser’s final derivation count",
+        "Random selection"
+      ],
+      "answer": [
+        "Specified rule priority"
+      ],
+      "explanation": "Maximal munch determines the longest match. If multiple rules match that same length, a defined priority convention, often rule order, selects the token class."
+    },
+    {
+      "id": "compiler-lex-013",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is matched by the regular expression `ab*`?",
+      "options": [
+        "a",
+        "ba",
+        "ε",
+        "b"
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The expression requires one `a` followed by zero or more `b` symbols. Zero repetitions are allowed, so the one-character string `a` is included."
+    },
+    {
+      "id": "compiler-lex-014",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression matches one or more occurrences of the two-character block `01`?",
+      "options": [
+        "(01)(01)*",
+        "(0+1)+",
+        "0*1*",
+        "(01)*"
+      ],
+      "answer": [
+        "(01)(01)*"
+      ],
+      "explanation": "The initial `(01)` enforces at least one block, and the starred suffix adds any number of further blocks. `(01)*` would also include ε."
+    },
+    {
+      "id": "compiler-lex-015",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For rules `NUM = [0-9]+` and `DOT = .`, what does a conventional maximal-munch scanner do on `37.5`?",
+      "options": [
+        "NUM(37), DOT(.), NUM(5)",
+        "NUM(37.5)",
+        "NUM(3), NUM(7), DOT(.), NUM(5)",
+        "One DOT token"
+      ],
+      "answer": [
+        "NUM(37), DOT(.), NUM(5)"
+      ],
+      "explanation": "The NUM pattern accepts a digit run but not the decimal point. Thus the first maximal token is `37`, the next character is `.`, and the final digit forms another number token unless a decimal-number rule is added."
+    },
+    {
+      "id": "compiler-lex-016",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language of identifiers is `[A-Za-z][A-Za-z0-9]*`. Which candidate is not an identifier?",
+      "options": [
+        "9abc",
+        "a9",
+        "Z",
+        "compiler7"
+      ],
+      "answer": [
+        "9abc"
+      ],
+      "explanation": "An identifier must begin with a letter. The other strings start with letters and have only letters or digits thereafter."
+    },
+    {
+      "id": "compiler-lex-017",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a separate `<=` token usually preferable to tokenizing `<` followed by `=`?",
+      "options": [
+        "The grammar and parser can treat the compound operator as one terminal",
+        "It makes the token language nonregular",
+        "It avoids scanning the second character",
+        "It makes all operators have equal precedence"
+      ],
+      "answer": [
+        "The grammar and parser can treat the compound operator as one terminal"
+      ],
+      "explanation": "Compound operators are lexical units with their own terminal symbols. Maximal munch recognizes the intended operator and avoids requiring grammar productions to reconstruct character sequences."
+    },
+    {
+      "id": "compiler-lex-018",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose comments begin with `/*` and end with the next `*/`, without nesting. Which scanner state is needed after reading `/*`?",
+      "options": [
+        "A comment state that consumes input until the closing delimiter",
+        "An accepting identifier state",
+        "A parser reduction state",
+        "A state that immediately returns `/` and `*`"
+      ],
+      "answer": [
+        "A comment state that consumes input until the closing delimiter"
+      ],
+      "explanation": "The scanner must remember that it is inside a comment and search for the terminating delimiter. Since comments are nonnested, a finite-state mechanism suffices."
+    },
+    {
+      "id": "compiler-lex-019",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a sentinel accomplish in the two-buffer input scheme?",
+      "options": [
+        "It marks buffer boundaries so ordinary scanning can avoid a bounds check per character",
+        "It represents the end of every token",
+        "It stores the symbol table",
+        "It distinguishes keywords from identifiers"
+      ],
+      "answer": [
+        "It marks buffer boundaries so ordinary scanning can avoid a bounds check per character"
+      ],
+      "explanation": "A sentinel at the end of each half-buffer lets the scanner detect refill points through an input character check, simplifying the inner scanning loop."
+    },
+    {
+      "id": "compiler-lex-020",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A lexical analyzer sees an illegal character `@` where no token rule matches. Which response is a lexical error-recovery action?",
+      "options": [
+        "Report and skip the character, then resume scanning",
+        "Change the parse tree silently",
+        "Treat the whole remaining file as one identifier",
+        "Backtrack to the start of the program"
+      ],
+      "answer": [
+        "Report and skip the character, then resume scanning"
+      ],
+      "explanation": "A local recovery can report the offending position, discard a character or small region, and continue. The exact strategy depends on the language, but silently reclassifying unrelated input is unsafe."
+    },
+    {
+      "id": "compiler-lex-021",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A token attribute is most useful for which token?",
+      "options": [
+        "An identifier token carrying a pointer to its symbol-table entry",
+        "A fixed semicolon token with no associated value",
+        "Whitespace discarded by the scanner",
+        "An end-of-file marker"
+      ],
+      "answer": [
+        "An identifier token carrying a pointer to its symbol-table entry"
+      ],
+      "explanation": "Identifier occurrences refer to names whose attributes, such as type or scope information, are stored in a symbol table. Passing a table reference avoids copying the full name through every compiler phase."
+    },
+    {
+      "id": "compiler-lex-022",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If `letter = [A-Z]` and `digit = [0-9]`, which regular definition gives a letter followed by any number of letters or digits?",
+      "options": [
+        "letter(letter|digit)*",
+        "(letter|digit)*letter",
+        "letter+digit+",
+        "digit(letter|digit)*"
+      ],
+      "answer": [
+        "letter(letter|digit)*"
+      ],
+      "explanation": "The initial `letter` enforces the first-character requirement. The starred union then allows an arbitrary suffix of letters and digits, including no suffix."
+    },
+    {
+      "id": "compiler-lex-023",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which claim about regular expressions and finite automata is correct?",
+      "options": [
+        "They describe exactly the regular languages",
+        "A regular expression is strictly more powerful than a DFA",
+        "A DFA recognizes only finite languages",
+        "Every CFG can be converted to a regular expression"
+      ],
+      "answer": [
+        "They describe exactly the regular languages"
+      ],
+      "explanation": "Kleene’s theorem establishes equivalence between regular expressions and finite automata. Context-free languages are more general, so not every CFG language has a regular expression."
+    },
+    {
+      "id": "compiler-lex-024",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner uses longest match and then earliest rule for ties. Rule 1 is `ab`, rule 2 is `a`, rule 3 is `abc`. What token is selected on input `abc`?",
+      "options": [
+        "Rule 3",
+        "Rule 1",
+        "Rule 2",
+        "Rule 1 and rule 3 both"
+      ],
+      "answer": [
+        "Rule 3"
+      ],
+      "explanation": "Rule 3 matches three characters, longer than Rule 1’s two and Rule 2’s one. Tie priority is irrelevant because there is a unique longest match."
+    },
+    {
+      "id": "compiler-lex-025",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does maximal munch not by itself determine the meaning of an expression such as `x+++y`?",
+      "options": [
+        "Token boundaries are decided lexically, but the language’s grammar and operator rules determine its syntactic grouping",
+        "The scanner cannot read plus signs",
+        "Maximal munch applies only to identifiers",
+        "The expression is necessarily a lexical error"
+      ],
+      "answer": [
+        "Token boundaries are decided lexically, but the language’s grammar and operator rules determine its syntactic grouping"
+      ],
+      "explanation": "A lexer may produce tokens such as `x`, `++`, `+`, `y` depending on available patterns. Parsing then determines whether that token sequence is syntactically valid and how it groups."
+    },
+    {
+      "id": "compiler-lex-026",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many accepting states are needed in a combined DFA to distinguish n token classes in the simplest tagged construction?",
+      "options": [
+        "At least one accepting tag or state per distinguishable token class",
+        "Exactly one accepting state for every token class",
+        "No accepting states",
+        "One state per input character"
+      ],
+      "answer": [
+        "At least one accepting tag or state per distinguishable token class"
+      ],
+      "explanation": "A combined automaton can tag accepting states with the token rule or rules that accept there. Distinct token classes must remain distinguishable where the same prefix may end as different tokens."
+    },
+    {
+      "id": "compiler-lex-027",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression denotes strings over {0,1} that contain no two consecutive 1s?",
+      "options": [
+        "(0+10)*(ε+1)",
+        "(0+1)*11(0+1)*",
+        "1*0*",
+        "(01)*"
+      ],
+      "answer": [
+        "(0+10)*(ε+1)"
+      ],
+      "explanation": "Each repeated block is either `0` or `10`, so any 1 in the repeated portion is followed by 0. An optional final 1 is allowed, preventing adjacent 1s."
+    },
+    {
+      "id": "compiler-lex-028",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA for token recognition reaches an accepting state, then reads one more character and reaches a dead state. What should the scanner return?",
+      "options": [
+        "The token from the last accepting position and back up the extra character",
+        "A token including the dead-state character",
+        "No token, because dead states erase earlier acceptance",
+        "The shortest token seen"
+      ],
+      "answer": [
+        "The token from the last accepting position and back up the extra character"
+      ],
+      "explanation": "Maximal munch tracks the most recent accepting state and input position. A later dead state cannot invalidate a shorter accepted prefix; the scanner returns that prefix and reprocesses the lookahead."
+    },
+    {
+      "id": "compiler-lex-029",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must a lexer’s maximal-munch implementation sometimes use input backup?",
+      "options": [
+        "It may read beyond the last accepting state before learning no longer token matches",
+        "It must reverse every identifier",
+        "DFA transitions are nondeterministic",
+        "The parser requires the source characters again"
+      ],
+      "answer": [
+        "It may read beyond the last accepting state before learning no longer token matches"
+      ],
+      "explanation": "The scanner continues beyond an accepting prefix to see whether a longer token exists. If the path later fails, it restores the input position to the last accepted boundary."
+    },
+    {
+      "id": "compiler-lex-030",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the tokenization of `a==b` if identifier, `=`, and `==` rules are present?",
+      "options": [
+        "id(a), ==, id(b)",
+        "id(a), =, =, id(b)",
+        "id(a==b)",
+        "Lexical error"
+      ],
+      "answer": [
+        "id(a), ==, id(b)"
+      ],
+      "explanation": "The lexer recognizes `a` as an identifier, then chooses the longest operator `==`, and finally recognizes `b` as an identifier."
+    },
+    {
+      "id": "compiler-lex-031",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language allows identifiers to contain underscores after the first character. Which pattern matches that convention?",
+      "options": [
+        "[A-Za-z][A-Za-z0-9_]*",
+        "[A-Za-z0-9_]+",
+        "[_A-Za-z][0-9]*",
+        "[A-Za-z_]*[0-9]*"
+      ],
+      "answer": [
+        "[A-Za-z][A-Za-z0-9_]*"
+      ],
+      "explanation": "The first character is a letter; all later characters may be letters, digits, or underscores. The other patterns either permit invalid starts or omit valid continuations."
+    },
+    {
+      "id": "compiler-lex-032",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which lexical rule best captures a nonempty sequence of whitespace characters?",
+      "options": [
+        "[ \t\n]+",
+        "[ \t\n]*",
+        "[A-Za-z]+",
+        "[0-9]*"
+      ],
+      "answer": [
+        "[ \t\n]+"
+      ],
+      "explanation": "The plus quantifier requires at least one whitespace character, while star would also match the empty string and could cause a scanner to make no progress."
+    },
+    {
+      "id": "compiler-lex-033",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must token patterns avoid matching ε in an ordinary progress-making scanner?",
+      "options": [
+        "An empty token consumes no input and can cause an infinite scanning loop",
+        "ε is never a regular expression",
+        "Empty tokens are always syntax errors",
+        "A DFA cannot accept ε"
+      ],
+      "answer": [
+        "An empty token consumes no input and can cause an infinite scanning loop"
+      ],
+      "explanation": "If a token rule returns without advancing the input position, the scanner may repeatedly emit the same token at the same location. Lexical specifications normally prevent this or handle it specially."
+    },
+    {
+      "id": "compiler-lex-034",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A pattern for signed integers is `-?[0-9]+`. What does it match?",
+      "options": [
+        "An optional minus sign followed by at least one digit",
+        "A minus sign followed by zero or more digits",
+        "Only negative integers",
+        "A digit sequence optionally ending in minus"
+      ],
+      "answer": [
+        "An optional minus sign followed by at least one digit"
+      ],
+      "explanation": "The question mark makes the preceding minus optional; the plus requires one or more digits. Thus both positive digit strings and negative forms match, but a lone minus does not."
+    },
+    {
+      "id": "compiler-lex-035",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If signed numbers are lexed as one token, what potential ambiguity arises for `x-5`?",
+      "options": [
+        "The minus may be part of a signed-number token or a binary subtraction token",
+        "The identifier x becomes a keyword",
+        "The digit 5 cannot be recognized",
+        "Maximal munch always resolves unary versus binary meaning"
+      ],
+      "answer": [
+        "The minus may be part of a signed-number token or a binary subtraction token"
+      ],
+      "explanation": "Treating sign as part of a numeric token can make tokenization context-dependent around subtraction. Many language designs lex `-` separately and let the parser distinguish unary negation from binary subtraction."
+    },
+    {
+      "id": "compiler-lex-036",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which stage should normally decide whether `-` is unary negation or binary subtraction?",
+      "options": [
+        "Parsing or semantic analysis after tokenization",
+        "Character buffering",
+        "The DFA minimizer",
+        "The symbol-table hash function"
+      ],
+      "answer": [
+        "Parsing or semantic analysis after tokenization"
+      ],
+      "explanation": "A lexer typically emits a minus token independent of context. The parser uses surrounding syntax to determine whether it is unary or binary."
+    },
+    {
+      "id": "compiler-lex-037",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner emits the same identifier token kind for `count` and `total`. How are the distinct names preserved?",
+      "options": [
+        "As lexemes or symbol-table entries carried in token attributes",
+        "By making a new token kind for every name",
+        "By changing the DFA for each source file",
+        "They are intentionally discarded"
+      ],
+      "answer": [
+        "As lexemes or symbol-table entries carried in token attributes"
+      ],
+      "explanation": "The token category is shared, while its lexeme or symbol-table pointer identifies the particular spelling and associated declaration."
+    },
+    {
+      "id": "compiler-lex-038",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the union of token regular expressions represent in a combined lexical automaton?",
+      "options": [
+        "All prefixes that may form one of the token classes",
+        "The sequence of all tokens in a program",
+        "The grammar’s derivation language",
+        "The set of parse stacks"
+      ],
+      "answer": [
+        "All prefixes that may form one of the token classes"
+      ],
+      "explanation": "The combined recognizer recognizes strings belonging to any token language. Actual source programs are scanned by repeatedly applying this recognizer at successive input positions."
+    },
+    {
+      "id": "compiler-lex-039",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner needs two characters of lookahead for a token rule. What is the role of lookahead?",
+      "options": [
+        "To decide a token boundary based on upcoming input without necessarily consuming it",
+        "To build a parse tree",
+        "To store all previous tokens",
+        "To determine variable scope"
+      ],
+      "answer": [
+        "To decide a token boundary based on upcoming input without necessarily consuming it"
+      ],
+      "explanation": "Lookahead inspects upcoming characters to choose among token possibilities. The scanner may need to preserve or back up input so characters beyond the chosen token are processed later."
+    },
+    {
+      "id": "compiler-lex-040",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which option correctly describes token, lexeme, and pattern?",
+      "options": [
+        "Token is a category, lexeme is the matched text, pattern specifies the allowed texts",
+        "Token is the text, lexeme is a DFA, pattern is a parse tree",
+        "They are interchangeable names for a state",
+        "Pattern is the input position"
+      ],
+      "answer": [
+        "Token is a category, lexeme is the matched text, pattern specifies the allowed texts"
+      ],
+      "explanation": "For example, IDENTIFIER is a token category, `total7` is its lexeme, and a regular expression defines valid identifier spellings."
+    },
+    {
+      "id": "compiler-lex-041",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a lexical analyzer’s usual output for a source program?",
+      "options": [
+        "A stream of tokens, often with associated attributes",
+        "A complete machine-code program",
+        "A parse tree with type annotations",
+        "A set of grammar productions"
+      ],
+      "answer": [
+        "A stream of tokens, often with associated attributes"
+      ],
+      "explanation": "The scanner groups characters into tokens and supplies attributes such as lexemes, numeric values, or symbol-table references to the parser."
+    },
+    {
+      "id": "compiler-lex-042",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which operation is not generally performed by the lexical analyzer?",
+      "options": [
+        "Checking whether an expression obeys operator precedence",
+        "Skipping whitespace",
+        "Recognizing identifiers",
+        "Reporting an illegal character"
+      ],
+      "answer": [
+        "Checking whether an expression obeys operator precedence"
+      ],
+      "explanation": "Operator precedence is syntactic structure handled by the parser. The lexer identifies character-level token categories and may discard separators such as whitespace."
+    },
+    {
+      "id": "compiler-lex-043",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A line comment begins with `//` and ends at newline. Which property makes its recognition regular?",
+      "options": [
+        "Only a finite state is needed to remember whether scanning is inside the comment",
+        "The comment can contain nested arbitrary structure",
+        "Its length is bounded by the compiler",
+        "It requires matching balanced delimiters"
+      ],
+      "answer": [
+        "Only a finite state is needed to remember whether scanning is inside the comment"
+      ],
+      "explanation": "The scanner enters a comment state after `//` and consumes characters until newline or EOF. No unbounded nesting or matching count is required."
+    },
+    {
+      "id": "compiler-lex-044",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about lexical error recovery is sound?",
+      "options": [
+        "Recovery should make progress and preserve enough input to continue meaningfully",
+        "Recovery must always delete the whole file",
+        "A lexer should never report an error",
+        "Recovery can change a token into any type silently"
+      ],
+      "answer": [
+        "Recovery should make progress and preserve enough input to continue meaningfully"
+      ],
+      "explanation": "A useful recovery strategy reports location and advances past a small offending region or synchronizes at a delimiter. Progress prevents repeated errors at the same character."
+    },
+    {
+      "id": "compiler-lex-045",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A fixed keyword has length 4 and an identifier pattern matches a longer string beginning with that keyword. Which token wins under maximal munch?",
+      "options": [
+        "The longer identifier",
+        "The keyword prefix",
+        "Both tokens",
+        "The lexer must reject the input"
+      ],
+      "answer": [
+        "The longer identifier"
+      ],
+      "explanation": "Longest match takes precedence over rule priority. Keyword priority only resolves a tie when the entire matching lexeme has the same length."
+    },
+    {
+      "id": "compiler-lex-046",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the standard consequence of converting a token NFA to a DFA before scanning?",
+      "options": [
+        "Each input character drives one deterministic state transition",
+        "The token patterns cease to be regular",
+        "The DFA stores an unbounded stack",
+        "The scanner becomes a parser"
+      ],
+      "answer": [
+        "Each input character drives one deterministic state transition"
+      ],
+      "explanation": "Subset construction creates deterministic transitions that can be table-driven efficiently. The recognized token languages are unchanged."
+    },
+    {
+      "id": "compiler-lex-047",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If two token rules accept the same longest lexeme and have no specified priority, what is the lexical specification missing?",
+      "options": [
+        "A tie-breaking rule for token-class selection",
+        "A context-free grammar",
+        "A heap allocation strategy",
+        "A Turing-machine encoding"
+      ],
+      "answer": [
+        "A tie-breaking rule for token-class selection"
+      ],
+      "explanation": "The maximal length is known, but the token type remains ambiguous. A lexer specification must define a priority convention or otherwise ensure the rules do not overlap."
+    },
+    {
+      "id": "compiler-lex-048",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string does `0(0+1)*1` fail to match?",
+      "options": [
+        "01",
+        "001",
+        "011",
+        "101"
+      ],
+      "answer": [
+        "101"
+      ],
+      "explanation": "The expression requires the first symbol to be 0 and the last to be 1, with any binary middle. `101` begins with 1 and so cannot match."
+    },
+    {
+      "id": "compiler-lex-049",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner skips whitespace rather than returning whitespace tokens. What should happen to line and column positions?",
+      "options": [
+        "They should still be updated while skipped characters are consumed",
+        "They should remain at zero",
+        "They are computed by the parser only",
+        "They are irrelevant to lexical errors"
+      ],
+      "answer": [
+        "They should still be updated while skipped characters are consumed"
+      ],
+      "explanation": "Whitespace may be omitted from the token stream, but consuming newlines and characters must update source positions so later diagnostics identify correct locations."
+    },
+    {
+      "id": "compiler-lex-050",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression matches binary strings whose final two bits are equal?",
+      "options": [
+        "(0+1)*(00+11)",
+        "(00+11)*",
+        "0*1*",
+        "(0+1)*01"
+      ],
+      "answer": [
+        "(0+1)*(00+11)"
+      ],
+      "explanation": "An arbitrary binary prefix is followed by either `00` or `11`, exactly capturing strings whose last two bits agree. The expression requires length at least two."
+    },
+    {
+      "id": "compiler-lex-051",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For regular definitions, what does `a?` conventionally denote?",
+      "options": [
+        "ε or a",
+        "One or more a symbols",
+        "Zero or more a symbols",
+        "The literal question mark followed by a"
+      ],
+      "answer": [
+        "ε or a"
+      ],
+      "explanation": "The optional operator denotes zero or one occurrence of its operand. It is equivalent to ε+a in common regex notation."
+    },
+    {
+      "id": "compiler-lex-052",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner recognizes floating constants with `[0-9]+.[0-9]+`. Which input is not matched?",
+      "options": [
+        "12.",
+        "12.0",
+        "0.25",
+        "987.654"
+      ],
+      "answer": [
+        "12."
+      ],
+      "explanation": "The pattern requires at least one digit after the decimal point as well as before it. `12.` lacks the required fractional digit."
+    },
+    {
+      "id": "compiler-lex-053",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can the regular expression for decimal numbers be changed to allow an optional fractional part?",
+      "options": [
+        "[0-9]+(.[0-9]+)?",
+        "[0-9]+.[0-9]+",
+        "([0-9]+)?.",
+        ".[0-9]*"
+      ],
+      "answer": [
+        "[0-9]+(.[0-9]+)?"
+      ],
+      "explanation": "The integer digits are required, and the parenthesized dot-plus-digits group is optional. Escaping the dot makes it literal rather than a wildcard."
+    },
+    {
+      "id": "compiler-lex-054",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a token regex, what does an unescaped dot usually mean?",
+      "options": [
+        "Any single character",
+        "A literal period",
+        "The empty string",
+        "End of input"
+      ],
+      "answer": [
+        "Any single character"
+      ],
+      "explanation": "In common lexical regex syntax, dot is a wildcard matching one character; a literal period must be escaped or otherwise quoted."
+    },
+    {
+      "id": "compiler-lex-055",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a scanner recognize a string literal with escapes using finite-state control?",
+      "options": [
+        "It needs only finitely many modes such as ordinary, after-backslash, and closed",
+        "It must count arbitrarily many escapes",
+        "Strings are never regular",
+        "It uses the parser’s call stack"
+      ],
+      "answer": [
+        "It needs only finitely many modes such as ordinary, after-backslash, and closed"
+      ],
+      "explanation": "A finite automaton can track whether the previous character introduced an escape and whether the closing quote has appeared. Arbitrarily nested delimiters would require more, but ordinary escapes do not."
+    },
+    {
+      "id": "compiler-lex-056",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A pattern for identifiers is case-sensitive. What lexical change recognizes both uppercase and lowercase letters?",
+      "options": [
+        "Use a character class containing both cases",
+        "Add a stack to the DFA",
+        "Make every identifier a keyword",
+        "Use maximal munch twice"
+      ],
+      "answer": [
+        "Use a character class containing both cases"
+      ],
+      "explanation": "The regular expression’s letter class can include A–Z and a–z. Case folding may also be done before matching if the language defines case-insensitive identifiers."
+    },
+    {
+      "id": "compiler-lex-057",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A DFA scanner has states q0, q1, and qdead. What is the role of qdead?",
+      "options": [
+        "It represents that the consumed prefix cannot extend to a token match along that path",
+        "It is always an accepting state",
+        "It stores the last token value",
+        "It signals end of file unconditionally"
+      ],
+      "answer": [
+        "It represents that the consumed prefix cannot extend to a token match along that path"
+      ],
+      "explanation": "A dead or trap state has no path back to acceptance. In a maximal-munch scanner, reaching it causes the scanner to return the last earlier accepting prefix, if one exists."
+    },
+    {
+      "id": "compiler-lex-058",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression matches a nonempty sequence of lowercase letters followed by exactly two digits?",
+      "options": [
+        "[a-z]+[0-9][0-9]",
+        "[a-z]*[0-9]+",
+        "[a-z]+[0-9]*",
+        "[a-z][0-9][0-9]+"
+      ],
+      "answer": [
+        "[a-z]+[0-9][0-9]"
+      ],
+      "explanation": "The plus requires at least one lowercase letter, and the two explicit digit classes require exactly two trailing digits."
+    },
+    {
+      "id": "compiler-lex-059",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of the Kleene star on a language L?",
+      "options": [
+        "It forms zero or more concatenated strings from L",
+        "It forms exactly one string from L",
+        "It complements L",
+        "It reverses every string in L"
+      ],
+      "answer": [
+        "It forms zero or more concatenated strings from L"
+      ],
+      "explanation": "L* includes ε from zero repetitions and any finite concatenation of members of L. It is not complement or reversal."
+    },
+    {
+      "id": "compiler-lex-060",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If R denotes a language, which identity for regular expressions is valid?",
+      "options": [
+        "R* = ε + RR*",
+        "R* = R + ε only",
+        "R* = complement(R)",
+        "R* = RR without ε"
+      ],
+      "answer": [
+        "R* = ε + RR*"
+      ],
+      "explanation": "A string in R* is either the empty concatenation or one R-string followed by another string in R*. This recursive identity is useful in automata-to-regex reasoning."
+    },
+    {
+      "id": "compiler-lex-061",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For language L={ab}, what is L*?",
+      "options": [
+        "{ε, ab, abab, ababab, …}",
+        "{a,b}*",
+        "{ab}",
+        "{ε,a,b,ab}"
+      ],
+      "answer": [
+        "{ε, ab, abab, ababab, …}"
+      ],
+      "explanation": "Kleene star concatenates zero or more copies of the sole word `ab`. It includes ε and strings made of repeated `ab` blocks only."
+    },
+    {
+      "id": "compiler-lex-062",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A source contains `/* ... */` and an unterminated comment reaches EOF. What should the lexer typically report?",
+      "options": [
+        "An unterminated-comment lexical error at the opening or EOF location",
+        "A valid comment token",
+        "A syntax error in every preceding token",
+        "A parser shift-reduce conflict"
+      ],
+      "answer": [
+        "An unterminated-comment lexical error at the opening or EOF location"
+      ],
+      "explanation": "The comment state expects a closing delimiter. EOF before that delimiter is a lexical error, and diagnostics can point to the opening delimiter or end position."
+    },
+    {
+      "id": "compiler-lex-063",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are comments often removed by the lexical analyzer rather than the parser?",
+      "options": [
+        "They usually do not affect program syntax and can be skipped as character-level separators",
+        "Comments define operator precedence",
+        "A parser cannot read tokens",
+        "Comments are not strings"
+      ],
+      "answer": [
+        "They usually do not affect program syntax and can be skipped as character-level separators"
+      ],
+      "explanation": "If comments have no syntactic role, the lexer can discard them while preserving line locations. This keeps comment delimiters out of the grammar."
+    },
+    {
+      "id": "compiler-lex-064",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression represents identifiers that may include a single underscore between letter groups but not at either end?",
+      "options": [
+        "[A-Za-z]+(_[A-Za-z]+)*",
+        "_?[A-Za-z]+_?",
+        "[A-Za-z]*_[A-Za-z]*",
+        "[A-Za-z]+_*"
+      ],
+      "answer": [
+        "[A-Za-z]+(_[A-Za-z]+)*"
+      ],
+      "explanation": "The first letter group is nonempty, and every additional group is preceded by exactly one underscore and contains at least one letter. Thus no leading, trailing, or repeated underscore occurs."
+    },
+    {
+      "id": "compiler-lex-065",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main reason for using input buffering in lexical analysis?",
+      "options": [
+        "Reduce costly character-by-character input operations",
+        "Avoid constructing tokens",
+        "Make token languages context-free",
+        "Eliminate finite automata"
+      ],
+      "answer": [
+        "Reduce costly character-by-character input operations"
+      ],
+      "explanation": "Reading blocks of characters amortizes I/O overhead. A two-buffer scheme with sentinels supports efficient scanning across boundaries."
+    },
+    {
+      "id": "compiler-lex-066",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a two-buffer scheme, why are two pointers commonly used?",
+      "options": [
+        "One marks the beginning of the current lexeme and one advances during recognition",
+        "One stores keywords and one stores identifiers",
+        "They track parser and code generator states",
+        "They count nesting depth"
+      ],
+      "answer": [
+        "One marks the beginning of the current lexeme and one advances during recognition"
+      ],
+      "explanation": "The lexeme-start pointer remains at the token’s beginning while the forward pointer scans for its end. After recognition, the start pointer advances to the next token."
+    },
+    {
+      "id": "compiler-lex-067",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a lexical rule for `>` and another for `>=` are present, which implementation issue must be handled?",
+      "options": [
+        "After reading `>`, inspect whether `=` extends the match before returning the token",
+        "Always return `>` immediately",
+        "Always combine the next character with every operator",
+        "Ask the symbol table"
+      ],
+      "answer": [
+        "After reading `>`, inspect whether `=` extends the match before returning the token"
+      ],
+      "explanation": "The scanner must defer returning the shorter token while a longer candidate may match. Maximal munch chooses `>=` when the second character is `=`."
+    },
+    {
+      "id": "compiler-lex-068",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which option is true of lexical analyzers generated from regular-expression specifications?",
+      "options": [
+        "The generated scanner can use finite automata to recognize token patterns",
+        "The generated scanner needs a PDA for every token",
+        "It can only recognize fixed-length tokens",
+        "It performs global type checking"
+      ],
+      "answer": [
+        "The generated scanner can use finite automata to recognize token patterns"
+      ],
+      "explanation": "Regular expressions can be converted to NFAs and then DFAs. The scanner executes the resulting automaton while applying priority and longest-match policies."
+    },
+    {
+      "id": "compiler-lex-069",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A pattern uses `[A-Z]` and the language is ASCII-only. How many characters does this class contain?",
+      "options": [
+        "26",
+        "10",
+        "52",
+        "128"
+      ],
+      "answer": [
+        "26"
+      ],
+      "explanation": "The uppercase English alphabet contains 26 letters. The class excludes lowercase letters and digits."
+    },
+    {
+      "id": "compiler-lex-070",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A token regex `0|1*` matches which set?",
+      "options": [
+        "The single string 0 and every string of zero or more 1s",
+        "All binary strings",
+        "Strings ending in 0 or 1",
+        "Only 0 and 1"
+      ],
+      "answer": [
+        "The single string 0 and every string of zero or more 1s"
+      ],
+      "explanation": "Alternation has lower precedence than Kleene star in the usual notation, so this denotes `0` union `1*`, including ε."
+    },
+    {
+      "id": "compiler-lex-071",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the regular expression `(0|1)1` denote?",
+      "options": [
+        "01 and 11",
+        "All strings ending in 1",
+        "01 only",
+        "0 or 11"
+      ],
+      "answer": [
+        "01 and 11"
+      ],
+      "explanation": "The first position is either 0 or 1, and the second position is fixed as 1. Hence the two possible strings are 01 and 11."
+    },
+    {
+      "id": "compiler-lex-072",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a token language has a finite set of reserved words, why can each reserved word be represented by a literal pattern?",
+      "options": [
+        "A finite union of singleton strings is regular",
+        "Literal strings require a stack",
+        "Keywords are not tokens",
+        "Finite languages cannot be regular"
+      ],
+      "answer": [
+        "A finite union of singleton strings is regular"
+      ],
+      "explanation": "Each fixed word is a regular singleton language, and regular languages are closed under finite union. In practice, a keyword table often reduces repetitive rules."
+    },
+    {
+      "id": "compiler-lex-073",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A numeric token pattern accepts both `0` and nonzero-leading digit strings, but forbids leading zeros otherwise. Which pattern is appropriate?",
+      "options": [
+        "0|[1-9][0-9]*",
+        "[0-9]+",
+        "[1-9]*0",
+        "0*[1-9]*"
+      ],
+      "answer": [
+        "0|[1-9][0-9]*"
+      ],
+      "explanation": "The first alternative accepts exactly zero. The second begins with a nonzero digit and permits any further digits, excluding strings such as 00 and 012."
+    },
+    {
+      "id": "compiler-lex-074",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may a lexer need a special end-of-file token?",
+      "options": [
+        "It gives the parser an explicit marker that the token stream has ended",
+        "EOF is a regular character in every input",
+        "It is required to make identifiers regular",
+        "It closes every comment automatically"
+      ],
+      "answer": [
+        "It gives the parser an explicit marker that the token stream has ended"
+      ],
+      "explanation": "An explicit EOF token lets parser tables define accept or error behavior when no source tokens remain. It is a sentinel in the token stream, not an ordinary source lexeme."
+    },
+    {
+      "id": "compiler-lex-075",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which pattern matches exactly one lowercase vowel?",
+      "options": [
+        "[aeiou]",
+        "[aeiou]+",
+        "[a-z]",
+        "(a|e|i|o|u)*"
+      ],
+      "answer": [
+        "[aeiou]"
+      ],
+      "explanation": "A character class without a repetition operator matches exactly one character from the listed set. The plus and star alternatives allow multiple or zero occurrences."
+    },
+    {
+      "id": "compiler-lex-076",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the token boundary behavior for input `123abc` with NUM=`[0-9]+` and ID=`[A-Za-z][A-Za-z0-9]*`?",
+      "options": [
+        "NUM(123), ID(abc)",
+        "One identifier token",
+        "NUM(1), NUM(2), NUM(3), ID(abc)",
+        "Lexical error at 1"
+      ],
+      "answer": [
+        "NUM(123), ID(abc)"
+      ],
+      "explanation": "At the first character only NUM can begin and it consumes the maximal digit run `123`. The following `abc` begins an identifier and is consumed as its own token."
+    },
+    {
+      "id": "compiler-lex-077",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Suppose a language permits identifiers that start with `_` or a letter and continue with letters, digits, or `_`. Which pattern is correct?",
+      "options": [
+        "[A-Za-z_][A-Za-z0-9_]*",
+        "[A-Za-z][0-9_]*",
+        "[A-Za-z0-9_]+",
+        "[_][A-Za-z]*"
+      ],
+      "answer": [
+        "[A-Za-z_][A-Za-z0-9_]*"
+      ],
+      "explanation": "The first character class includes underscore and letters; the suffix class includes all allowed continuation characters and may repeat zero or more times."
+    },
+    {
+      "id": "compiler-lex-078",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a lexer normally return a token kind plus an attribute instead of a unique token kind for every integer value?",
+      "options": [
+        "The grammar needs a finite terminal alphabet while the attribute carries the particular value",
+        "Integers are never tokens",
+        "The parser cannot store values",
+        "Attributes are used only for whitespace"
+      ],
+      "answer": [
+        "The grammar needs a finite terminal alphabet while the attribute carries the particular value"
+      ],
+      "explanation": "The token category NUM is one terminal symbol in the grammar. Its attribute can hold the parsed numeric value, keeping the grammar finite and independent of literal values."
+    },
+    {
+      "id": "compiler-lex-079",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A regex `[^\n]*` is used for line contents. What does the negated character class exclude?",
+      "options": [
+        "The newline character",
+        "All whitespace",
+        "All digits",
+        "The empty string"
+      ],
+      "answer": [
+        "The newline character"
+      ],
+      "explanation": "The negated class matches any character except newline, and star allows any number of such characters, including none."
+    },
+    {
+      "id": "compiler-lex-080",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which string is generated by `(ab|ba)*`?",
+      "options": [
+        "abba",
+        "aabb",
+        "aba",
+        "baa"
+      ],
+      "answer": [
+        "abba"
+      ],
+      "explanation": "`abba` is the concatenation `ab` followed by `ba`, both permitted two-character blocks. The other options cannot be partitioned into only those blocks."
+    },
+    {
+      "id": "compiler-lex-081",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A language has nested comments of arbitrary depth. Why is a plain finite-state lexer insufficient in general?",
+      "options": [
+        "It must count unmatched opening delimiters to know when the outer comment ends",
+        "It needs a longer input buffer",
+        "The comment symbols are not characters",
+        "Maximal munch cannot recognize delimiters"
+      ],
+      "answer": [
+        "It must count unmatched opening delimiters to know when the outer comment ends"
+      ],
+      "explanation": "Arbitrary nesting requires unbounded depth tracking. A finite automaton has only finite control, whereas a stack or another unbounded mechanism can count nesting."
+    },
+    {
+      "id": "compiler-lex-082",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A generated DFA has two accepting token tags for the same input prefix. What should the scanner use to choose?",
+      "options": [
+        "The lexical specification’s tie priority",
+        "The longest parse tree",
+        "The most recently declared variable",
+        "The smaller DFA state number"
+      ],
+      "answer": [
+        "The lexical specification’s tie priority"
+      ],
+      "explanation": "When multiple token patterns accept the same longest lexeme, their priority must be specified, commonly by rule order. State numbering has no semantic meaning."
+    },
+    {
+      "id": "compiler-lex-083",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does escaping `+` accomplish in a regex where `+` normally means one-or-more?",
+      "options": [
+        "Matches a literal plus character",
+        "Matches ε",
+        "Matches any character",
+        "Repeats the preceding expression zero times"
+      ],
+      "answer": [
+        "Matches a literal plus character"
+      ],
+      "explanation": "Escaping a metacharacter removes its operator meaning and matches that character itself, subject to the regex notation being used."
+    },
+    {
+      "id": "compiler-lex-084",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which item is a lexical rather than syntactic error?",
+      "options": [
+        "An unrecognized character in the source alphabet",
+        "A missing right parenthesis in an expression",
+        "An operator between two operands where none is permitted",
+        "A statement in the wrong grammatical order"
+      ],
+      "answer": [
+        "An unrecognized character in the source alphabet"
+      ],
+      "explanation": "The lexer fails to classify an illegal character as any token. Parenthesis balance and token ordering are grammatical issues handled by parsing."
+    },
+    {
+      "id": "compiler-lex-085",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If identifiers are case-insensitive, what should happen to `Count` and `count`?",
+      "options": [
+        "They should be normalized or compared case-insensitively in name lookup",
+        "They must receive different token kinds",
+        "One is always a keyword",
+        "The scanner must reject uppercase letters"
+      ],
+      "answer": [
+        "They should be normalized or compared case-insensitively in name lookup"
+      ],
+      "explanation": "The language’s case-insensitivity rule applies to identifier spelling and symbol-table comparison. The scanner may normalize lexemes or preserve spelling while using case-folded keys."
+    },
+    {
+      "id": "compiler-lex-086",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is recognizing numeric literal syntax different from checking that its value fits a target integer type?",
+      "options": [
+        "Syntax identifies the digit pattern; range checking interprets its value and target representation",
+        "Both are always done by the DFA",
+        "A numeric token has no value",
+        "Range checking is parsing only"
+      ],
+      "answer": [
+        "Syntax identifies the digit pattern; range checking interprets its value and target representation"
+      ],
+      "explanation": "The lexer can recognize a sequence as an integer literal and convert it to a value. Whether that value overflows a chosen type is a semantic or representation check beyond regular token shape."
+    },
+    {
+      "id": "compiler-lex-087",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the empty string ε in lexical regular-expression notation?",
+      "options": [
+        "A string of length zero",
+        "A blank character",
+        "End of file",
+        "A wildcard"
+      ],
+      "answer": [
+        "A string of length zero"
+      ],
+      "explanation": "ε contains no characters. It differs from a space character and from EOF, which is a scanner condition rather than a member character."
+    },
+    {
+      "id": "compiler-lex-088",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A token specification uses `A|B*`. Under standard precedence, how is it grouped?",
+      "options": [
+        "A|(B*)",
+        "(A|B)*",
+        "(A|B)*B",
+        "A|(B)*A"
+      ],
+      "answer": [
+        "A|(B*)"
+      ],
+      "explanation": "Kleene star has higher precedence than alternation, so the expression means either one A-string or any number of B-strings. Parentheses can remove ambiguity."
+    },
+    {
+      "id": "compiler-lex-089",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression denotes one or more repetitions of either `xy` or `z`?",
+      "options": [
+        "(xy|z)+",
+        "xy|z+",
+        "(xy|z)*",
+        "x(y|z)+"
+      ],
+      "answer": [
+        "(xy|z)+"
+      ],
+      "explanation": "The grouped alternatives form one block choice, and plus repeats that choice at least once. Star would also permit zero repetitions."
+    },
+    {
+      "id": "compiler-lex-090",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What should a lexer do after skipping a comment that contains several newlines?",
+      "options": [
+        "Advance its source line counter for each newline",
+        "Reset the line counter",
+        "Emit one newline token per comment character",
+        "Ignore position tracking until parsing"
+      ],
+      "answer": [
+        "Advance its source line counter for each newline"
+      ],
+      "explanation": "Even discarded comments affect source coordinates. Correct line tracking is necessary for diagnostics on tokens that follow the comment."
+    },
+    {
+      "id": "compiler-lex-091",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are token patterns commonly specified with regular expressions instead of enumerating all lexemes?",
+      "options": [
+        "Patterns compactly describe potentially infinite regular sets such as identifiers and integers",
+        "Enumerating lexemes makes them context-free",
+        "Regular expressions guarantee semantic correctness",
+        "A lexer cannot store finite lists"
+      ],
+      "answer": [
+        "Patterns compactly describe potentially infinite regular sets such as identifiers and integers"
+      ],
+      "explanation": "Identifier and numeric token languages are infinite, but their structural patterns are concise and regular. A regex plus finite automaton recognizes all valid instances."
+    },
+    {
+      "id": "compiler-lex-092",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A scanner sees a Unicode letter but the identifier rule is `[A-Za-z]+`. What follows under that exact specification?",
+      "options": [
+        "The character does not match the stated identifier class",
+        "All Unicode letters match automatically",
+        "The lexer must convert it to ASCII",
+        "It is an identifier because it is alphabetic"
+      ],
+      "answer": [
+        "The character does not match the stated identifier class"
+      ],
+      "explanation": "The class explicitly includes only ASCII uppercase and lowercase letters. Supporting Unicode requires a broader specified character class or preprocessing policy."
+    },
+    {
+      "id": "compiler-lex-093",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a lexer typically do with a source-language separator such as whitespace?",
+      "options": [
+        "Consume it and omit it from the parser token stream unless significant",
+        "Treat it as a parser state",
+        "Convert every space to an identifier",
+        "Stop scanning"
+      ],
+      "answer": [
+        "Consume it and omit it from the parser token stream unless significant"
+      ],
+      "explanation": "In many languages whitespace separates tokens but is not itself syntactically meaningful. The lexer consumes it while maintaining position information."
+    },
+    {
+      "id": "compiler-lex-094",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "The regex `(0|1)*` denotes which language?",
+      "options": [
+        "All finite binary strings, including ε",
+        "Only nonempty binary strings",
+        "Only strings with equal zeros and ones",
+        "The two strings 0 and 1"
+      ],
+      "answer": [
+        "All finite binary strings, including ε"
+      ],
+      "explanation": "The union chooses either bit at each repetition, and star permits any finite number of repetitions, including zero."
+    },
+    {
+      "id": "compiler-lex-095",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are comments and whitespace often treated as separate lexer rules with no returned token?",
+      "options": [
+        "They affect source scanning but are intentionally ignored by the grammar",
+        "They are not part of the source text",
+        "They cannot be regular",
+        "They must be parsed before tokens"
+      ],
+      "answer": [
+        "They affect source scanning but are intentionally ignored by the grammar"
+      ],
+      "explanation": "Dedicated skip rules consume these character sequences and continue scanning. This keeps the parser interface focused on syntactically meaningful terminals."
+    },
+    {
+      "id": "compiler-lex-096",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A token pattern accepts a prefix of the input but cannot extend; a different pattern accepts a longer prefix. Which rule decides the winner?",
+      "options": [
+        "Longest-match policy chooses the longer prefix",
+        "Earliest declaration always wins",
+        "The shorter pattern always wins",
+        "The symbol table chooses"
+      ],
+      "answer": [
+        "Longest-match policy chooses the longer prefix"
+      ],
+      "explanation": "Maximal munch compares match lengths first. Rule order is consulted only among patterns tied for the same maximum length."
+    },
+    {
+      "id": "compiler-lex-097",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a token boundary?",
+      "options": [
+        "A position separating one recognized lexeme from the next",
+        "A DFA accepting state name",
+        "The end of the source file only",
+        "A parser reduction"
+      ],
+      "answer": [
+        "A position separating one recognized lexeme from the next"
+      ],
+      "explanation": "The scanner identifies a start and end position for each lexeme; successive boundaries partition the source into tokens and ignored separators."
+    },
+    {
+      "id": "compiler-lex-098",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which regular expression matches exactly the two strings `cat` and `car`?",
+      "options": [
+        "ca(t|r)",
+        "c(a|t)r",
+        "(cat)*",
+        "ca.*"
+      ],
+      "answer": [
+        "ca(t|r)"
+      ],
+      "explanation": "The shared prefix `ca` is followed by either t or r. The other patterns generate different or larger sets."
+    },
+    {
+      "id": "compiler-lex-099",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression denotes strings over {a,b} with exactly one occurrence of a?",
+      "options": [
+        "b*ab*",
+        "(a|b)*a(a|b)*",
+        "a*b*",
+        "ab*"
+      ],
+      "answer": [
+        "b*ab*"
+      ],
+      "explanation": "The single unstarred a is the only a in any generated string, and the b-only starred portions allow any number of b symbols on either side."
+    },
+    {
+      "id": "compiler-lex-100",
+      "topicIndex": 0,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which token pattern matches a hexadecimal integer beginning with `0x` followed by at least one hexadecimal digit?",
+      "options": [
+        "0[xX][0-9A-Fa-f]+",
+        "0[xX][0-9A-Fa-f]*",
+        "[0-9]+x",
+        "x[0-9A-Fa-f]+"
+      ],
+      "answer": [
+        "0[xX][0-9A-Fa-f]+"
+      ],
+      "explanation": "The prefix is zero followed by x or X, and plus requires one or more hexadecimal digits. Star would incorrectly allow the incomplete prefix alone."
+    }
+  ]
+}

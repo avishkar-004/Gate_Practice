@@ -1,0 +1,1841 @@
+{
+  "topicIndex": 2,
+  "questions": [
+    {
+      "id": "compiler-sdt-001",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a syntax-directed definition, what is a synthesized attribute?",
+      "options": [
+        "An attribute computed from attributes of a node’s children",
+        "An attribute passed only from parent to child",
+        "A lexer token kind",
+        "A parser stack state"
+      ],
+      "answer": [
+        "An attribute computed from attributes of a node’s children"
+      ],
+      "explanation": "Synthesized information flows upward in the parse tree from children to their parent. Expression values and types are common synthesized attributes."
+    },
+    {
+      "id": "compiler-sdt-002",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an inherited attribute?",
+      "options": [
+        "An attribute obtained from a parent or siblings in the parse tree",
+        "An attribute computed only from a node’s children",
+        "A terminal symbol",
+        "A machine-code instruction"
+      ],
+      "answer": [
+        "An attribute obtained from a parent or siblings in the parse tree"
+      ],
+      "explanation": "Inherited information flows downward or sideways, carrying context such as an enclosing type, environment, or parameter declaration."
+    },
+    {
+      "id": "compiler-sdt-003",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which attribute direction is used by an S-attributed definition?",
+      "options": [
+        "Synthesized attributes only",
+        "Inherited attributes only",
+        "Both directions necessarily",
+        "No attributes"
+      ],
+      "answer": [
+        "Synthesized attributes only"
+      ],
+      "explanation": "An S-attributed definition restricts semantic information to synthesized attributes, allowing evaluation naturally in a bottom-up traversal."
+    },
+    {
+      "id": "compiler-sdt-004",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An L-attributed definition permits an inherited attribute of a symbol in a production to depend on what?",
+      "options": [
+        "The head’s inherited attributes and attributes of symbols to its left",
+        "Attributes of symbols to its right only",
+        "Any future sibling regardless of order",
+        "Only synthesized attributes of the head"
+      ],
+      "answer": [
+        "The head’s inherited attributes and attributes of symbols to its left"
+      ],
+      "explanation": "The left-to-right restriction supports depth-first, left-to-right evaluation: a child can receive context from the parent and already processed left siblings."
+    },
+    {
+      "id": "compiler-sdt-005",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For production E→E1+T, how is a synthesized value attribute commonly defined?",
+      "options": [
+        "E.val = E1.val + T.val",
+        "E1.val = E.val + T.val",
+        "T.val = E.val",
+        "E.val = +"
+      ],
+      "answer": [
+        "E.val = E1.val + T.val"
+      ],
+      "explanation": "The parent expression’s value is computed from the values synthesized by its left expression and right term. This is a bottom-up semantic rule."
+    },
+    {
+      "id": "compiler-sdt-006",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A dependency graph for attributes contains an edge X→Y. What does it mean?",
+      "options": [
+        "Y’s value depends on X’s value",
+        "X is a terminal before Y",
+        "X and Y are equivalent nonterminals",
+        "Y is a lexer rule"
+      ],
+      "answer": [
+        "Y’s value depends on X’s value"
+      ],
+      "explanation": "Dependency edges point from an attribute needed as input to the attribute that uses it. A topological order gives a valid evaluation order if the graph is acyclic."
+    },
+    {
+      "id": "compiler-sdt-007",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a cycle in an attribute dependency graph imply?",
+      "options": [
+        "The attributes cannot be evaluated by a simple topological order",
+        "The grammar is necessarily ambiguous",
+        "The language is not context-free",
+        "All attributes are synthesized"
+      ],
+      "answer": [
+        "The attributes cannot be evaluated by a simple topological order"
+      ],
+      "explanation": "A cyclic dependency has no topological ordering. Some systems may use more sophisticated fixed-point evaluation, but ordinary one-pass evaluation is not available."
+    },
+    {
+      "id": "compiler-sdt-008",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which traversal naturally evaluates a purely synthesized attribute definition?",
+      "options": [
+        "Postorder traversal of the parse tree",
+        "Preorder only",
+        "Breadth-first traversal only",
+        "Lexical scan before parsing"
+      ],
+      "answer": [
+        "Postorder traversal of the parse tree"
+      ],
+      "explanation": "Children are visited before their parent, so their synthesized values are available when computing the parent attribute."
+    },
+    {
+      "id": "compiler-sdt-009",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a declaration production D→T L, how might the type of each identifier in L be conveyed?",
+      "options": [
+        "Pass T.type as an inherited attribute to L",
+        "Synthesize the type from the identifier spelling alone",
+        "Use FOLLOW(L)",
+        "Use the parser state number as the type"
+      ],
+      "answer": [
+        "Pass T.type as an inherited attribute to L"
+      ],
+      "explanation": "The declared type comes from the sibling T and must be propagated to the list of identifiers. An inherited attribute carries this context into L."
+    },
+    {
+      "id": "compiler-sdt-010",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main semantic purpose of a symbol table during compilation?",
+      "options": [
+        "Associate identifiers with properties such as type, scope, and storage location",
+        "Store every parser state",
+        "Replace the source program with tokens",
+        "Compute FIRST sets"
+      ],
+      "answer": [
+        "Associate identifiers with properties such as type, scope, and storage location"
+      ],
+      "explanation": "Semantic analysis and later phases query symbol-table entries to resolve names and retrieve declaration attributes. Lexical analysis may create or reference entries."
+    },
+    {
+      "id": "compiler-sdt-011",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An assignment `x = e` is type-correct under a simple type system when what condition holds?",
+      "options": [
+        "The type of e is compatible with the declared type of x",
+        "x and e have identical token lengths",
+        "x appears in FOLLOW(e)",
+        "The grammar has no recursion"
+      ],
+      "answer": [
+        "The type of e is compatible with the declared type of x"
+      ],
+      "explanation": "Type checking compares the expression type against the target variable type using the language’s compatibility and conversion rules."
+    },
+    {
+      "id": "compiler-sdt-012",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For expression `3 + 4.5` in a language that promotes integers to real, what conversion is typically inserted?",
+      "options": [
+        "Convert 3 to real before addition",
+        "Convert 4.5 to integer without a rule",
+        "Convert both operands to strings",
+        "No conversion is needed because tokens are numeric"
+      ],
+      "answer": [
+        "Convert 3 to real before addition"
+      ],
+      "explanation": "The common arithmetic type is real. An implicit widening conversion on the integer operand makes both inputs compatible for the real addition."
+    },
+    {
+      "id": "compiler-sdt-013",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are type attributes useful during syntax-directed translation?",
+      "options": [
+        "They guide type checking and selection of conversions or operation forms",
+        "They determine maximal munch",
+        "They eliminate the need for a parser",
+        "They store source line numbers only"
+      ],
+      "answer": [
+        "They guide type checking and selection of conversions or operation forms"
+      ],
+      "explanation": "Types determine whether operations are legal and whether conversions or specialized intermediate instructions are required."
+    },
+    {
+      "id": "compiler-sdt-014",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A syntax-directed translation scheme places semantic actions within production right sides. When are these actions executed?",
+      "options": [
+        "At the position they appear during parsing",
+        "Only after machine code is emitted",
+        "Before lexical analysis",
+        "In alphabetical order by action name"
+      ],
+      "answer": [
+        "At the position they appear during parsing"
+      ],
+      "explanation": "The action position relative to grammar symbols determines when the action runs, allowing values to be passed or code to be emitted at specific points."
+    },
+    {
+      "id": "compiler-sdt-015",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which form of syntax-directed definition is especially convenient for bottom-up parsing?",
+      "options": [
+        "S-attributed",
+        "L-attributed only",
+        "Inherited-only",
+        "Cyclic"
+      ],
+      "answer": [
+        "S-attributed"
+      ],
+      "explanation": "Bottom-up reductions naturally combine child values to compute a parent’s synthesized attributes when a production is reduced."
+    },
+    {
+      "id": "compiler-sdt-016",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which form can be evaluated in a left-to-right depth-first traversal under its defining restriction?",
+      "options": [
+        "L-attributed",
+        "Only circular definitions",
+        "Any unrestricted inherited definition",
+        "Lexer-attributed"
+      ],
+      "answer": [
+        "L-attributed"
+      ],
+      "explanation": "L-attributed definitions constrain inherited dependencies to information available from the parent and left siblings, supporting left-to-right evaluation."
+    },
+    {
+      "id": "compiler-sdt-017",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a production A→X1X2…Xn, what kind of dependency is disallowed for an L-attributed inherited attribute of Xi?",
+      "options": [
+        "Dependence on attributes of a right sibling Xj where j>i",
+        "Dependence on A’s inherited attributes",
+        "Dependence on a left sibling",
+        "Dependence on Xi’s own local input"
+      ],
+      "answer": [
+        "Dependence on attributes of a right sibling Xj where j>i"
+      ],
+      "explanation": "A right sibling has not yet been processed in a left-to-right evaluation. L-attributed restrictions prevent such forward dependencies."
+    },
+    {
+      "id": "compiler-sdt-018",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a declaration list, a type inherited from the declaration head is passed through comma-separated identifiers. What category of attribute is that type at each list node?",
+      "options": [
+        "Inherited",
+        "Synthesized",
+        "Lexical",
+        "Control-flow"
+      ],
+      "answer": [
+        "Inherited"
+      ],
+      "explanation": "The type originates in the surrounding declaration and flows down or across the list to each identifier. This is inherited context."
+    },
+    {
+      "id": "compiler-sdt-019",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an annotated parse tree?",
+      "options": [
+        "A parse tree with attribute values attached to its nodes",
+        "A parse table with comments",
+        "A DFA state diagram",
+        "A tree containing only terminals"
+      ],
+      "answer": [
+        "A parse tree with attribute values attached to its nodes"
+      ],
+      "explanation": "Attribute evaluation decorates grammar-symbol nodes with semantic information such as type, value, or generated code."
+    },
+    {
+      "id": "compiler-sdt-020",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For production F→(E), what is a natural synthesized type rule?",
+      "options": [
+        "F.type = E.type",
+        "E.type = F.type + 1",
+        "F.type = (",
+        "F.type is always integer"
+      ],
+      "answer": [
+        "F.type = E.type"
+      ],
+      "explanation": "Parentheses alter grouping but do not change the expression’s type, so the synthesized type is inherited from the enclosed expression as a semantic equation."
+    },
+    {
+      "id": "compiler-sdt-021",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a type checker’s environment Γ?",
+      "options": [
+        "Map identifiers to declared types and related context",
+        "Store the input buffer",
+        "Represent only parser states",
+        "List all machine instructions"
+      ],
+      "answer": [
+        "Map identifiers to declared types and related context"
+      ],
+      "explanation": "Typing judgments consult Γ to determine the type of identifiers and verify that expression and statement rules are satisfied."
+    },
+    {
+      "id": "compiler-sdt-022",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If Γ(x)=int and Γ(y)=real, what additional rule is needed to type `x+y`?",
+      "options": [
+        "A numeric promotion or common-type rule",
+        "A lexical longest-match rule",
+        "A FOLLOW-set rule",
+        "A stack-frame link"
+      ],
+      "answer": [
+        "A numeric promotion or common-type rule"
+      ],
+      "explanation": "The operands have different types. The language must define whether mixed arithmetic is permitted and, if so, which conversion produces a common operand type."
+    },
+    {
+      "id": "compiler-sdt-023",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which semantic error is detected by name resolution rather than lexical recognition?",
+      "options": [
+        "Use of an undeclared identifier",
+        "An illegal character `@`",
+        "An unterminated string literal",
+        "A missing digit in a numeric token"
+      ],
+      "answer": [
+        "Use of an undeclared identifier"
+      ],
+      "explanation": "The identifier is lexically valid, but semantic analysis cannot find a declaration in the active environment. Lexical analysis only classifies its spelling."
+    },
+    {
+      "id": "compiler-sdt-024",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function call f(a) has one actual argument but f is declared with two required parameters. Which phase typically reports the mismatch?",
+      "options": [
+        "Semantic analysis",
+        "Character buffering",
+        "DFA construction",
+        "Peephole optimization"
+      ],
+      "answer": [
+        "Semantic analysis"
+      ],
+      "explanation": "The parser may accept the call’s syntactic form, but semantic checking compares actual argument count and types with the function declaration."
+    },
+    {
+      "id": "compiler-sdt-025",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a syntax-directed definition of binary arithmetic, where should the generated temporary name usually be stored?",
+      "options": [
+        "As a synthesized attribute of the expression node",
+        "As an inherited attribute of the source file",
+        "In FOLLOW of the operator",
+        "In the lexer DFA state"
+      ],
+      "answer": [
+        "As a synthesized attribute of the expression node"
+      ],
+      "explanation": "The expression’s generated code and result location can be synthesized from its operands, so the temporary name is naturally returned upward."
+    },
+    {
+      "id": "compiler-sdt-026",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A production action emits `t = x + y` after recognizing x, +, and y. What does t represent?",
+      "options": [
+        "A temporary holding the computed expression value",
+        "A terminal token",
+        "A nonterminal in the source grammar",
+        "The parser’s lookahead"
+      ],
+      "answer": [
+        "A temporary holding the computed expression value"
+      ],
+      "explanation": "Three-address translation assigns the operation result to a temporary. Later enclosing expressions can use that temporary as an operand."
+    },
+    {
+      "id": "compiler-sdt-027",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must a syntax-directed definition’s dependency graph be acyclic for ordinary attribute evaluation?",
+      "options": [
+        "A topological order is needed to compute each attribute after its dependencies",
+        "Cycles make the grammar non-context-free",
+        "Acyclicity ensures the lexer is deterministic",
+        "Attributes are always constants"
+      ],
+      "answer": [
+        "A topological order is needed to compute each attribute after its dependencies"
+      ],
+      "explanation": "Each attribute equation requires its inputs first. An acyclic graph admits a topological evaluation order; cycles require a special fixed-point approach or indicate an invalid definition."
+    },
+    {
+      "id": "compiler-sdt-028",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a boolean expression translation, why might an inherited attribute `next` be passed to a subexpression?",
+      "options": [
+        "It supplies the target label for control flow after that subexpression",
+        "It stores the expression’s numeric type",
+        "It counts identifier characters",
+        "It specifies the DFA start state"
+      ],
+      "answer": [
+        "It supplies the target label for control flow after that subexpression"
+      ],
+      "explanation": "Control-flow translation often passes labels for true, false, or next destinations into child expressions, allowing short-circuit code to branch without materializing a Boolean value."
+    },
+    {
+      "id": "compiler-sdt-029",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is short-circuit evaluation of `A && B`?",
+      "options": [
+        "Evaluate B only if A is true",
+        "Always evaluate B before A",
+        "Evaluate both in parallel",
+        "Skip A when B is true"
+      ],
+      "answer": [
+        "Evaluate B only if A is true"
+      ],
+      "explanation": "Conjunction needs B only when A succeeds. The translation branches to false immediately when A is false, preserving short-circuit semantics and avoiding unnecessary side effects."
+    },
+    {
+      "id": "compiler-sdt-030",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For short-circuit `A || B`, under what condition is B evaluated?",
+      "options": [
+        "Only if A is false",
+        "Only if A is true",
+        "Always after A",
+        "Never"
+      ],
+      "answer": [
+        "Only if A is false"
+      ],
+      "explanation": "If A is true, the whole disjunction is already true. The generated control flow evaluates B only along the false path from A."
+    },
+    {
+      "id": "compiler-sdt-031",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a compiler not freely reorder two expression evaluations that have side effects?",
+      "options": [
+        "Reordering may change observable program behavior",
+        "Attributes cannot be synthesized",
+        "The parser is LL(1)",
+        "Temporary names are finite"
+      ],
+      "answer": [
+        "Reordering may change observable program behavior"
+      ],
+      "explanation": "A call or assignment may modify state, so execution order can affect results. Optimization and translation must preserve the source language’s sequencing rules."
+    },
+    {
+      "id": "compiler-sdt-032",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A type rule assigns `int` to an integer literal. Which attribute is most directly attached to that terminal?",
+      "options": [
+        "A synthesized type attribute",
+        "A FOLLOW attribute",
+        "A runtime return address",
+        "A control-flow predecessor"
+      ],
+      "answer": [
+        "A synthesized type attribute"
+      ],
+      "explanation": "The literal’s lexical value and type are known at the leaf. That information is synthesized upward to participate in expression type checking."
+    },
+    {
+      "id": "compiler-sdt-033",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of inserting an explicit coercion node in an abstract syntax tree?",
+      "options": [
+        "Represent a required type conversion in the translated computation",
+        "Record a lexer backup position",
+        "Encode a parse-table conflict",
+        "Mark an unreachable basic block"
+      ],
+      "answer": [
+        "Represent a required type conversion in the translated computation"
+      ],
+      "explanation": "An explicit conversion node makes implicit promotion visible to later code generation and optimization, preserving the semantics of the type rule."
+    },
+    {
+      "id": "compiler-sdt-034",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an attribute grammar for declarations, a scope environment is commonly passed to nested declarations as which kind of attribute?",
+      "options": [
+        "Inherited",
+        "Synthesized only",
+        "Lexical",
+        "A terminal"
+      ],
+      "answer": [
+        "Inherited"
+      ],
+      "explanation": "The enclosing scope supplies the context in which nested names are resolved. The environment flows downward to the declaration subtree."
+    },
+    {
+      "id": "compiler-sdt-035",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When a nested block declares a new variable x that shadows an outer x, what should name lookup return inside the block?",
+      "options": [
+        "The nearest visible declaration in the nested scope",
+        "The outer declaration always",
+        "Both declarations as one variable",
+        "A lexical error"
+      ],
+      "answer": [
+        "The nearest visible declaration in the nested scope"
+      ],
+      "explanation": "Typical lexical scoping searches the current scope first and then enclosing scopes. The inner declaration hides the outer one within its scope."
+    },
+    {
+      "id": "compiler-sdt-036",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are semantic actions often attached to productions rather than performed in a separate source scan?",
+      "options": [
+        "They use the syntactic structure and attributes established by parsing",
+        "They must run before tokenization",
+        "They replace all grammar productions",
+        "They only count characters"
+      ],
+      "answer": [
+        "They use the syntactic structure and attributes established by parsing"
+      ],
+      "explanation": "Parsing identifies constructs such as expressions, declarations, and statements. Semantic actions can then compute types, environments, or code from that structure."
+    },
+    {
+      "id": "compiler-sdt-037",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition makes a type rule for `E→E1*E2` reject the expression?",
+      "options": [
+        "One operand has a type not permitted for multiplication",
+        "The parse tree has two children",
+        "The operator is a terminal",
+        "E1 appears before E2"
+      ],
+      "answer": [
+        "One operand has a type not permitted for multiplication"
+      ],
+      "explanation": "Type checking applies the language’s operator rules to operand types. Structural properties such as child count or symbol order do not determine type validity."
+    },
+    {
+      "id": "compiler-sdt-038",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function’s return expression has type real while the declared result type is int. What must semantic analysis determine?",
+      "options": [
+        "Whether a permitted conversion exists or the return is a type error",
+        "Whether the lexer can recognize real",
+        "Whether the function is left recursive",
+        "Whether FOLLOW(int) contains real"
+      ],
+      "answer": [
+        "Whether a permitted conversion exists or the return is a type error"
+      ],
+      "explanation": "Return checking compares expression type with the declared function result type. The language may allow narrowing conversion, reject it, or require an explicit cast."
+    },
+    {
+      "id": "compiler-sdt-039",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a syntax-directed translation scheme’s action for a production A→BC likely to access?",
+      "options": [
+        "Attributes associated with A, B, and C",
+        "Only the source file name",
+        "The complete runtime stack",
+        "The DFA transition matrix"
+      ],
+      "answer": [
+        "Attributes associated with A, B, and C"
+      ],
+      "explanation": "An action can read or assign attributes on symbols in the production, subject to the scheme’s evaluation order and attribute dependencies."
+    },
+    {
+      "id": "compiler-sdt-040",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A declaration `int a,b;` is parsed as a type followed by a list. What inherited value should the list receive?",
+      "options": [
+        "The type int",
+        "The identifier count only",
+        "The current lookahead `$`",
+        "The code address of main"
+      ],
+      "answer": [
+        "The type int"
+      ],
+      "explanation": "The list’s identifiers inherit the declared type from the leading type nonterminal, allowing each declaration to enter the symbol table with type int."
+    },
+    {
+      "id": "compiler-sdt-041",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If an expression’s type is synthesized from its children, when can its parent use that type?",
+      "options": [
+        "After the child attributes have been evaluated",
+        "Before the expression is parsed",
+        "Only after runtime execution",
+        "Never"
+      ],
+      "answer": [
+        "After the child attributes have been evaluated"
+      ],
+      "explanation": "Synthesized attributes flow upward. A parent rule can compute using child types only once those child values are available."
+    },
+    {
+      "id": "compiler-sdt-042",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a type judgment Γ ⊢ e : τ state?",
+      "options": [
+        "Under environment Γ, expression e has type τ",
+        "Γ is a grammar and e is a token",
+        "The parser accepts τ after e",
+        "e is stored at address Γ"
+      ],
+      "answer": [
+        "Under environment Γ, expression e has type τ"
+      ],
+      "explanation": "The typing judgment formalizes static type checking: assuming the declarations in Γ, expression e is assigned type τ."
+    },
+    {
+      "id": "compiler-sdt-043",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If Γ(x)=int and Γ(y)=int, what is the usual type of `x+y` in a basic arithmetic type system?",
+      "options": [
+        "int",
+        "real",
+        "boolean",
+        "undefined"
+      ],
+      "answer": [
+        "int"
+      ],
+      "explanation": "With both operands integer and integer addition defined, the result is typically integer. A language’s detailed promotion rules may extend this case."
+    },
+    {
+      "id": "compiler-sdt-044",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main difference between a concrete parse tree and an abstract syntax tree?",
+      "options": [
+        "An AST omits grammar-only punctuation and intermediate nonterminals",
+        "A parse tree contains no terminals",
+        "An AST stores machine code only",
+        "They are always identical"
+      ],
+      "answer": [
+        "An AST omits grammar-only punctuation and intermediate nonterminals"
+      ],
+      "explanation": "A parse tree reflects every grammar production, while an AST keeps the essential program structure, often dropping parentheses and helper grammar nodes."
+    },
+    {
+      "id": "compiler-sdt-045",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may an AST node for parentheses omit the parentheses themselves?",
+      "options": [
+        "Parentheses determine grouping during parsing but do not need a separate operation in the AST",
+        "Parentheses are not tokens",
+        "They are always runtime values",
+        "The lexer deletes all operators too"
+      ],
+      "answer": [
+        "Parentheses determine grouping during parsing but do not need a separate operation in the AST"
+      ],
+      "explanation": "The parse tree already encodes the grouping. Once the tree structure is established, parentheses usually have no separate semantic operation and can be omitted."
+    },
+    {
+      "id": "compiler-sdt-046",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which attribute is appropriate for carrying generated intermediate code upward from an expression?",
+      "options": [
+        "A synthesized code sequence attribute",
+        "A FOLLOW set",
+        "A lexical state",
+        "An activation-record control link"
+      ],
+      "answer": [
+        "A synthesized code sequence attribute"
+      ],
+      "explanation": "Each expression subtree can synthesize the code that computes it, along with a place holding its result. Parent expressions concatenate child code and add an operation."
+    },
+    {
+      "id": "compiler-sdt-047",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a `place` attribute in expression translation?",
+      "options": [
+        "Name the variable or temporary that holds the expression’s computed value",
+        "Store the source line number only",
+        "Record the next token",
+        "Choose a parsing method"
+      ],
+      "answer": [
+        "Name the variable or temporary that holds the expression’s computed value"
+      ],
+      "explanation": "A place attribute identifies where the expression result resides in intermediate code, such as a source variable or compiler-generated temporary."
+    },
+    {
+      "id": "compiler-sdt-048",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "An S-attributed definition is evaluated during bottom-up parsing. At what point is a parent’s synthesized value computed?",
+      "options": [
+        "When the production for that parent is reduced",
+        "Before its children are shifted",
+        "At end of file only",
+        "During lexical analysis"
+      ],
+      "answer": [
+        "When the production for that parent is reduced"
+      ],
+      "explanation": "A reduction makes the right-side child values available, so the semantic action can compute the left-side nonterminal’s synthesized attributes."
+    },
+    {
+      "id": "compiler-sdt-049",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A translation uses inherited attributes that depend on a right sibling. What difficulty does this introduce?",
+      "options": [
+        "A left-to-right one-pass evaluation may need information not yet computed",
+        "It becomes automatically S-attributed",
+        "The lexer cannot return tokens",
+        "The parse tree becomes regular"
+      ],
+      "answer": [
+        "A left-to-right one-pass evaluation may need information not yet computed"
+      ],
+      "explanation": "Right-sibling information is unavailable when a left child is visited in a left-to-right traversal. The definition may need a different evaluation order or additional passes."
+    },
+    {
+      "id": "compiler-sdt-050",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a cyclic attribute grammar sometimes still be meaningful?",
+      "options": [
+        "A well-defined fixed point may exist even though simple topological evaluation fails",
+        "Cycles always mean the grammar is ambiguous",
+        "Attribute values are ignored",
+        "The cycle makes all attributes inherited"
+      ],
+      "answer": [
+        "A well-defined fixed point may exist even though simple topological evaluation fails"
+      ],
+      "explanation": "Some attribute systems define monotone equations whose least fixed point can be found iteratively. A cycle blocks ordinary one-pass order but does not alone prove inconsistency."
+    },
+    {
+      "id": "compiler-sdt-051",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the usual type of a relational comparison such as `x < y`?",
+      "options": [
+        "Boolean",
+        "The type of x",
+        "The type of y",
+        "A function type"
+      ],
+      "answer": [
+        "Boolean"
+      ],
+      "explanation": "A comparison evaluates to a truth value, even though its operands may be numeric or another comparable type."
+    },
+    {
+      "id": "compiler-sdt-052",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a Boolean operator `&&`, what static check is normally applied?",
+      "options": [
+        "Both operands must be Boolean or convertible to Boolean",
+        "Both operands must be identifiers",
+        "The result must be integer",
+        "The operands must have equal lexemes"
+      ],
+      "answer": [
+        "Both operands must be Boolean or convertible to Boolean"
+      ],
+      "explanation": "The operator’s typing rule constrains its operands to Boolean-compatible types and produces a Boolean result."
+    },
+    {
+      "id": "compiler-sdt-053",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What should semantic analysis do when an identifier is declared twice in the same scope, if redeclaration is forbidden?",
+      "options": [
+        "Report a duplicate-declaration error",
+        "Silently replace the first declaration",
+        "Treat the second as a keyword",
+        "Defer the issue to code generation"
+      ],
+      "answer": [
+        "Report a duplicate-declaration error"
+      ],
+      "explanation": "The symbol table detects that the name already exists in the current scope. This is a semantic error, distinct from legal shadowing in a nested scope."
+    },
+    {
+      "id": "compiler-sdt-054",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a compiler typically represent the type of an array with element type τ and length n?",
+      "options": [
+        "As a constructed type containing τ and n or its bounds",
+        "As a token name only",
+        "As a parser state",
+        "As a single character"
+      ],
+      "answer": [
+        "As a constructed type containing τ and n or its bounds"
+      ],
+      "explanation": "Array types carry element-type and bound information needed for type checking, layout, and address calculation."
+    },
+    {
+      "id": "compiler-sdt-055",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an array reference A[i], which semantic checks may be performed at compile time?",
+      "options": [
+        "Index type compatibility and, when statically known, bounds",
+        "Whether the runtime heap is empty",
+        "The exact input buffer position",
+        "The CPU cache tag"
+      ],
+      "answer": [
+        "Index type compatibility and, when statically known, bounds"
+      ],
+      "explanation": "The compiler can verify that the index has an allowed type and may check constant bounds. Dynamic indices generally require runtime checks if the language requires them."
+    },
+    {
+      "id": "compiler-sdt-056",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does overloading resolution use to select among functions with the same name?",
+      "options": [
+        "The argument types and applicable conversion rules",
+        "The source line number alone",
+        "The DFA state",
+        "The length of the function name"
+      ],
+      "answer": [
+        "The argument types and applicable conversion rules"
+      ],
+      "explanation": "Overload resolution compares actual argument types with candidate parameter lists and selects the best valid match under the language’s conversion ranking."
+    },
+    {
+      "id": "compiler-sdt-057",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are source locations attached to tokens and syntax-tree nodes?",
+      "options": [
+        "To report semantic and syntax diagnostics at useful source positions",
+        "To change operator precedence",
+        "To replace type attributes",
+        "To compute liveness"
+      ],
+      "answer": [
+        "To report semantic and syntax diagnostics at useful source positions"
+      ],
+      "explanation": "Location metadata follows program constructs through parsing so later phases can point to the relevant line and column when reporting errors."
+    },
+    {
+      "id": "compiler-sdt-058",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A semantic action inserts an identifier into the symbol table before its initializer is checked. What language rule might this support?",
+      "options": [
+        "The variable is in scope within its own initializer",
+        "All identifiers become keywords",
+        "The initializer is lexed twice",
+        "The variable has no type"
+      ],
+      "answer": [
+        "The variable is in scope within its own initializer"
+      ],
+      "explanation": "Whether insertion precedes or follows initializer checking encodes the language’s scope rule. Languages differ on self-reference, so action order must reflect the specification."
+    },
+    {
+      "id": "compiler-sdt-059",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a side effect of executing a semantic action during parsing?",
+      "options": [
+        "It may update tables or emit code as a consequence of recognizing syntax",
+        "It changes the input token sequence",
+        "It necessarily executes the source program",
+        "It eliminates the parse stack"
+      ],
+      "answer": [
+        "It may update tables or emit code as a consequence of recognizing syntax"
+      ],
+      "explanation": "Semantic actions can update symbol environments, construct AST nodes, perform type checks, or emit intermediate instructions; they do not run the source program itself."
+    },
+    {
+      "id": "compiler-sdt-060",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How should an implementation handle a type error in one subtree when continuing to check the rest of the program?",
+      "options": [
+        "Use an error or unknown type to suppress cascaded diagnostics while continuing",
+        "Abort all parsing without a message",
+        "Assign an arbitrary machine address",
+        "Rewrite the grammar"
+      ],
+      "answer": [
+        "Use an error or unknown type to suppress cascaded diagnostics while continuing"
+      ],
+      "explanation": "A distinguished error type allows later checks to proceed without generating many secondary errors caused solely by the original mismatch."
+    },
+    {
+      "id": "compiler-sdt-061",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A function’s parameter type list is needed when checking a call. Where is it commonly stored?",
+      "options": [
+        "In the function’s symbol-table entry or associated type descriptor",
+        "In the lexical DFA accepting state",
+        "In the token’s line number",
+        "In FOLLOW of the call production"
+      ],
+      "answer": [
+        "In the function’s symbol-table entry or associated type descriptor"
+      ],
+      "explanation": "The function declaration records parameter and result types in a symbol table or type structure. Call checking consults this descriptor."
+    },
+    {
+      "id": "compiler-sdt-062",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the semantic effect of a cast `(real)x` in a typed language?",
+      "options": [
+        "Request a conversion of x to real, subject to the language’s rules",
+        "Change x’s declared type globally",
+        "Reclassify x as a token",
+        "Create a new scope"
+      ],
+      "answer": [
+        "Request a conversion of x to real, subject to the language’s rules"
+      ],
+      "explanation": "A cast applies a conversion to the value of the expression at that point. It does not normally change the declared type of the variable x."
+    },
+    {
+      "id": "compiler-sdt-063",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which attribute can carry the declared type from a type-specifier subtree into a declarator subtree?",
+      "options": [
+        "An inherited type attribute",
+        "A synthesized line number",
+        "A lexical token ID",
+        "A reduce action count"
+      ],
+      "answer": [
+        "An inherited type attribute"
+      ],
+      "explanation": "The declarator’s interpretation depends on the type specifier in its surrounding declaration. Passing that information down is an inherited-attribute use."
+    },
+    {
+      "id": "compiler-sdt-064",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a production’s semantic action uses an attribute before its defining action has assigned it, what is wrong?",
+      "options": [
+        "The action ordering violates the attribute dependency order",
+        "The grammar is necessarily regular",
+        "The scanner has maximal munch",
+        "The attribute is synthesized"
+      ],
+      "answer": [
+        "The action ordering violates the attribute dependency order"
+      ],
+      "explanation": "A valid evaluation must compute dependencies before consumers. An action schedule that reads an uninitialized attribute is not a correct evaluation order."
+    },
+    {
+      "id": "compiler-sdt-065",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a translation scheme for `E→E1+T` likely to do after translating both operands?",
+      "options": [
+        "Emit an addition instruction into a fresh temporary and synthesize that temporary as E.place",
+        "Remove the plus token from the source",
+        "Create an activation record immediately",
+        "Compute the final numeric result at compile time always"
+      ],
+      "answer": [
+        "Emit an addition instruction into a fresh temporary and synthesize that temporary as E.place"
+      ],
+      "explanation": "The compiler emits `t = E1.place + T.place` and returns t as the location holding the expression value. Constant folding may later compute it if both operands are constants."
+    },
+    {
+      "id": "compiler-sdt-066",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a declaration’s environment attribute often synthesize after inserting its names?",
+      "options": [
+        "An updated symbol environment or declaration information",
+        "A DFA transition",
+        "A parser lookahead token",
+        "An instruction cache line"
+      ],
+      "answer": [
+        "An updated symbol environment or declaration information"
+      ],
+      "explanation": "A declaration can extend the current environment with new bindings. The resulting environment may be returned to enclosing constructs or used for subsequent declarations."
+    },
+    {
+      "id": "compiler-sdt-067",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is type checking called a static semantic analysis?",
+      "options": [
+        "It checks program meaning constraints before execution",
+        "It checks only character encodings",
+        "It occurs during runtime exclusively",
+        "It optimizes cache accesses"
+      ],
+      "answer": [
+        "It checks program meaning constraints before execution"
+      ],
+      "explanation": "Type rules and declaration constraints are generally verified at compile time, beyond the context-free syntax recognized by the parser."
+    },
+    {
+      "id": "compiler-sdt-068",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about the parser and type checker is correct?",
+      "options": [
+        "A syntactically valid program can still fail type checking",
+        "Parsing guarantees type correctness",
+        "The lexer checks assignment compatibility",
+        "Type checking is part of DFA minimization"
+      ],
+      "answer": [
+        "A syntactically valid program can still fail type checking"
+      ],
+      "explanation": "The grammar may accept an assignment such as an integer variable receiving a function value, while semantic type rules reject it. Syntax and static semantics are separate checks."
+    },
+    {
+      "id": "compiler-sdt-069",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A node’s synthesized `code` attribute concatenates child code in evaluation order. What must be considered when choosing that order?",
+      "options": [
+        "Side effects and language sequencing semantics",
+        "The order of alphabet characters",
+        "The number of DFA states",
+        "Whether the grammar is finite"
+      ],
+      "answer": [
+        "Side effects and language sequencing semantics"
+      ],
+      "explanation": "Reordering child computations is safe only when it preserves observable behavior. Calls and assignments can make evaluation order significant."
+    },
+    {
+      "id": "compiler-sdt-070",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a compiler represent a compile-time constant’s value in syntax-directed translation?",
+      "options": [
+        "As a synthesized value attribute on the expression node",
+        "As the node’s FOLLOW set",
+        "As an inherited stack pointer",
+        "As a lexer rule priority"
+      ],
+      "answer": [
+        "As a synthesized value attribute on the expression node"
+      ],
+      "explanation": "A literal can synthesize its numeric value, and constant expression rules can compute parent values when their operands are known constants."
+    },
+    {
+      "id": "compiler-sdt-071",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an expression grammar with left-associative `-`, why may a synthesized AST node be preferable to directly evaluating during parsing?",
+      "options": [
+        "It preserves structure for later type checking, optimization, and code generation",
+        "ASTs remove all semantic information",
+        "Evaluation during parsing is always incorrect",
+        "It avoids tokenization"
+      ],
+      "answer": [
+        "It preserves structure for later type checking, optimization, and code generation"
+      ],
+      "explanation": "An AST separates recognition from later semantic and translation passes. Direct evaluation would not preserve enough structure for compilation of general variables and control flow."
+    },
+    {
+      "id": "compiler-sdt-072",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the semantic role of an l-value attribute for an expression?",
+      "options": [
+        "Identify a storage location that can be assigned to",
+        "Store the expression’s final machine code",
+        "Record its FIRST set",
+        "Indicate that the expression is a keyword"
+      ],
+      "answer": [
+        "Identify a storage location that can be assigned to"
+      ],
+      "explanation": "An l-value denotes an assignable location, such as a variable or array element. An r-value denotes a computed value; not every expression is assignable."
+    },
+    {
+      "id": "compiler-sdt-073",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For assignment `A[i] = v`, what should semantic analysis verify about A and i?",
+      "options": [
+        "A is indexable and i has an allowed index type",
+        "A and i have identical names",
+        "i is a nonterminal",
+        "v is a parser state"
+      ],
+      "answer": [
+        "A is indexable and i has an allowed index type"
+      ],
+      "explanation": "The base expression must have an array or pointer-like type, and the index must satisfy the language’s index-type rules. Assignment compatibility of v is checked separately."
+    },
+    {
+      "id": "compiler-sdt-074",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a translation attribute `truelist` commonly contain?",
+      "options": [
+        "Unresolved jump instructions to be patched when the true target becomes known",
+        "All identifiers that are true",
+        "The parser’s accepted tokens",
+        "A list of type errors only"
+      ],
+      "answer": [
+        "Unresolved jump instructions to be patched when the true target becomes known"
+      ],
+      "explanation": "Backpatching records branch sites whose destination label is not yet available. The truelist is later patched with the true branch target."
+    },
+    {
+      "id": "compiler-sdt-075",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a Boolean translation, what does `falselist` represent?",
+      "options": [
+        "Branches that should jump to the false destination once it is known",
+        "The list of false constants in the source",
+        "All unreachable basic blocks",
+        "A type environment"
+      ],
+      "answer": [
+        "Branches that should jump to the false destination once it is known"
+      ],
+      "explanation": "False-list entries are pending conditional or unconditional jumps taken when the expression evaluates false. Backpatching assigns their final target label."
+    },
+    {
+      "id": "compiler-sdt-076",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why do syntax-directed definitions for short-circuit Boolean operators often use inherited labels?",
+      "options": [
+        "The destination of one operand depends on the enclosing control-flow context",
+        "Labels are always synthesized from the lexer",
+        "Boolean values cannot be synthesized",
+        "Inherited attributes represent only types"
+      ],
+      "answer": [
+        "The destination of one operand depends on the enclosing control-flow context"
+      ],
+      "explanation": "For `A && B`, A’s true branch leads to B while its false branch exits; these destinations come from the surrounding expression or statement context."
+    },
+    {
+      "id": "compiler-sdt-077",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an if-then-else translation, what does the condition’s true target point to?",
+      "options": [
+        "The beginning of the then-branch code",
+        "The end of the entire program",
+        "The lexer’s accepting state",
+        "The else-branch exit unconditionally"
+      ],
+      "answer": [
+        "The beginning of the then-branch code"
+      ],
+      "explanation": "The generated conditional branch transfers to the then block when the condition is true; the false path transfers to else or the continuation."
+    },
+    {
+      "id": "compiler-sdt-078",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a `next` attribute on a statement in syntax-directed translation?",
+      "options": [
+        "Specify the label of the code that executes after the statement",
+        "Store the next input character",
+        "Define the statement’s type",
+        "Name the function’s parameter"
+      ],
+      "answer": [
+        "Specify the label of the code that executes after the statement"
+      ],
+      "explanation": "A next label supports control-flow translation by providing the continuation target for branches, loops, and sequential statements."
+    },
+    {
+      "id": "compiler-sdt-079",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A variable is declared in an inner block and then the block ends. What should happen to its scope binding?",
+      "options": [
+        "It is removed or hidden when leaving the block",
+        "It replaces all outer bindings permanently",
+        "It remains globally visible",
+        "It becomes a terminal"
+      ],
+      "answer": [
+        "It is removed or hidden when leaving the block"
+      ],
+      "explanation": "Block scope limits visibility to the block. The compiler’s environment must restore the enclosing scope when leaving it."
+    },
+    {
+      "id": "compiler-sdt-080",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the key semantic difference between static and dynamic scoping?",
+      "options": [
+        "Static scope resolves names by lexical program nesting; dynamic scope follows the active call chain",
+        "Static scope uses the heap; dynamic uses the stack",
+        "Static scope is compile-time parsing only",
+        "They always resolve names identically"
+      ],
+      "answer": [
+        "Static scope resolves names by lexical program nesting; dynamic scope follows the active call chain"
+      ],
+      "explanation": "Lexical scoping determines visibility from source structure. Dynamic scoping searches callers at runtime, so the same name can resolve differently depending on the call sequence."
+    },
+    {
+      "id": "compiler-sdt-081",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a statically scoped language, what information is needed to resolve a nonlocal variable at runtime in a nested function?",
+      "options": [
+        "A static link or equivalent lexical-environment access path",
+        "The lexer’s last accepting state",
+        "The function’s FOLLOW set",
+        "The source file hash"
+      ],
+      "answer": [
+        "A static link or equivalent lexical-environment access path"
+      ],
+      "explanation": "A static link points toward the activation record of the lexically enclosing scope. Following the appropriate number of links locates a nonlocal binding."
+    },
+    {
+      "id": "compiler-sdt-082",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What can be computed from a parse tree using syntax-directed translation?",
+      "options": [
+        "Types, values, AST nodes, or intermediate code",
+        "Only lexical token lengths",
+        "Only hardware cache addresses",
+        "Only the source alphabet"
+      ],
+      "answer": [
+        "Types, values, AST nodes, or intermediate code"
+      ],
+      "explanation": "Attributes and semantic actions can compute a range of compile-time information and translation outputs from syntactic structure."
+    },
+    {
+      "id": "compiler-sdt-083",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A type conversion is widening from a smaller integer range to a larger integer range. Why is it often implicit?",
+      "options": [
+        "It can preserve every source value without loss under the type model",
+        "It changes the variable declaration",
+        "It always reduces precision",
+        "It is a syntax error"
+      ],
+      "answer": [
+        "It can preserve every source value without loss under the type model"
+      ],
+      "explanation": "Widening conversions are commonly safe because all source values fit in the target representation. Language rules still specify exactly which conversions are implicit."
+    },
+    {
+      "id": "compiler-sdt-084",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might narrowing conversion require an explicit cast?",
+      "options": [
+        "It can lose information or overflow the target representation",
+        "It always preserves all values",
+        "It changes the grammar to ambiguous",
+        "It is a lexical operation"
+      ],
+      "answer": [
+        "It can lose information or overflow the target representation"
+      ],
+      "explanation": "Converting a wider or real-valued type to a narrower type may truncate or overflow. Requiring a cast makes this potential loss explicit."
+    },
+    {
+      "id": "compiler-sdt-085",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of semantic checks on `break` statements?",
+      "options": [
+        "Verify that break occurs within an enclosing loop or switch-like construct",
+        "Check whether `break` is an identifier",
+        "Compute a variable’s type",
+        "Determine maximal token length"
+      ],
+      "answer": [
+        "Verify that break occurs within an enclosing loop or switch-like construct"
+      ],
+      "explanation": "The token is syntactically recognizable, but its use is only valid in an appropriate control context. Semantic analysis can track nesting context and reject invalid use."
+    },
+    {
+      "id": "compiler-sdt-086",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which attribute can track whether a return statement occurs inside a function?",
+      "options": [
+        "An inherited function-context attribute",
+        "A synthesized token length",
+        "A parse-table state only",
+        "A lexical regular expression"
+      ],
+      "answer": [
+        "An inherited function-context attribute"
+      ],
+      "explanation": "The enclosing function context flows down the syntax tree, allowing a return statement to verify that it is nested within a function and to check the expected result type."
+    },
+    {
+      "id": "compiler-sdt-087",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a synthesized `width` attribute for a type commonly represent?",
+      "options": [
+        "The number of storage units needed for values of that type",
+        "The number of tokens in its name",
+        "Its operator precedence",
+        "The number of parse states"
+      ],
+      "answer": [
+        "The number of storage units needed for values of that type"
+      ],
+      "explanation": "Type widths support storage layout and address calculations. Composite types can synthesize width from component widths and alignment rules."
+    },
+    {
+      "id": "compiler-sdt-088",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a record type with fields f1 and f2, what information may be synthesized for each field?",
+      "options": [
+        "Its offset within the record",
+        "The parser’s next token",
+        "Its FIRST set only",
+        "The number of calls at runtime"
+      ],
+      "answer": [
+        "Its offset within the record"
+      ],
+      "explanation": "Layout computation assigns field offsets based on preceding field sizes and alignment. These offsets later support member access code generation."
+    },
+    {
+      "id": "compiler-sdt-089",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can an attribute grammar detect use-before-declaration in a language that requires declarations first?",
+      "options": [
+        "Name lookup consults the environment built from declarations visible at that point",
+        "The lexer sees future declarations automatically",
+        "The parser stack stores all variable values",
+        "FIRST sets encode declaration order"
+      ],
+      "answer": [
+        "Name lookup consults the environment built from declarations visible at that point"
+      ],
+      "explanation": "The semantic environment is updated as declarations are processed. A use whose name is absent from the current environment is reported as undeclared."
+    },
+    {
+      "id": "compiler-sdt-090",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the role of a synthesized `type` attribute on an expression subtree with a function call?",
+      "options": [
+        "Use the callee’s declared return type after checking its arguments",
+        "Use the token length of the function name",
+        "Always assign void",
+        "Look up the current parser state"
+      ],
+      "answer": [
+        "Use the callee’s declared return type after checking its arguments"
+      ],
+      "explanation": "Call checking resolves the function symbol, validates argument count and types, and synthesizes the function result type for the enclosing expression."
+    },
+    {
+      "id": "compiler-sdt-091",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A grammar production represents a loop statement. Which semantic action is likely needed beyond type checking?",
+      "options": [
+        "Generate labels and branches for the loop test and exit",
+        "Add a lexical rule for every iteration",
+        "Compute a regular expression",
+        "Remove the loop from the AST unconditionally"
+      ],
+      "answer": [
+        "Generate labels and branches for the loop test and exit"
+      ],
+      "explanation": "Intermediate translation represents looping with a test label, conditional branch, body, back edge, and exit label. Syntax-directed actions can connect these targets."
+    },
+    {
+      "id": "compiler-sdt-092",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a compiler often separate AST construction from later type checking?",
+      "options": [
+        "It allows syntax structure to be built first and analyzed in dedicated passes",
+        "ASTs cannot contain types",
+        "Type checking must happen at runtime",
+        "Parsing cannot create nodes"
+      ],
+      "answer": [
+        "It allows syntax structure to be built first and analyzed in dedicated passes"
+      ],
+      "explanation": "A multi-pass design can build a clean tree during parsing, then perform name resolution and type analysis with the full structure. Integrated semantic actions are also possible."
+    },
+    {
+      "id": "compiler-sdt-093",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an attribute grammar, what is the significance of a well-defined evaluation order?",
+      "options": [
+        "It ensures each semantic value is computed after all values it depends on",
+        "It sets machine instruction latency",
+        "It makes all productions right recursive",
+        "It decides the input alphabet"
+      ],
+      "answer": [
+        "It ensures each semantic value is computed after all values it depends on"
+      ],
+      "explanation": "An evaluation order respecting dependency edges prevents reading undefined attributes and yields a consistent semantic result."
+    },
+    {
+      "id": "compiler-sdt-094",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about synthesized and inherited attributes is correct?",
+      "options": [
+        "A definition may use both, unless restricted to a class such as S-attributed",
+        "Every attribute is both at once",
+        "Inherited attributes only occur on terminals",
+        "Synthesized attributes flow from parent to child"
+      ],
+      "answer": [
+        "A definition may use both, unless restricted to a class such as S-attributed"
+      ],
+      "explanation": "General syntax-directed definitions may include both directions. S-attributed and L-attributed are important subclasses with useful evaluation properties."
+    },
+    {
+      "id": "compiler-sdt-095",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What can a compiler do when a type rule allows implicit integer-to-real conversion?",
+      "options": [
+        "Insert a conversion operation in the AST or intermediate code",
+        "Change the integer literal’s source spelling",
+        "Change the parser lookahead",
+        "Delete the real operand"
+      ],
+      "answer": [
+        "Insert a conversion operation in the AST or intermediate code"
+      ],
+      "explanation": "An explicit internal conversion node or instruction ensures generated code implements the type rule even though the source omitted a cast."
+    },
+    {
+      "id": "compiler-sdt-096",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are semantic actions that emit code before all type checks complete potentially risky?",
+      "options": [
+        "Later errors may invalidate emitted instructions or require rollback",
+        "Code generation makes types irrelevant",
+        "The lexer cannot continue",
+        "It guarantees incorrect output"
+      ],
+      "answer": [
+        "Later errors may invalidate emitted instructions or require rollback"
+      ],
+      "explanation": "A compiler may buffer or discard generated code when errors occur. Separating analysis from code emission can simplify recovery and ensure only valid constructs reach later stages."
+    },
+    {
+      "id": "compiler-sdt-097",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which situation is a semantic constraint rather than a CFG production constraint?",
+      "options": [
+        "A variable must be declared before use",
+        "An expression contains an operator between operands",
+        "A parenthesized expression has matching delimiters",
+        "A statement ends with a semicolon"
+      ],
+      "answer": [
+        "A variable must be declared before use"
+      ],
+      "explanation": "Declaration-before-use depends on symbol-table context across the program, not just local context-free shape. The other examples are naturally expressed in grammar syntax."
+    },
+    {
+      "id": "compiler-sdt-098",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a compiler represent an overloaded operator after semantic resolution?",
+      "options": [
+        "Annotate the AST with the selected operation/type or lower it to a specific operation",
+        "Keep all possible overloads until runtime in every language",
+        "Change the operator token’s spelling",
+        "Remove operand types"
+      ],
+      "answer": [
+        "Annotate the AST with the selected operation/type or lower it to a specific operation"
+      ],
+      "explanation": "Once operand types select a candidate, the compiler records that choice so intermediate code uses the correct typed operation or function."
+    },
+    {
+      "id": "compiler-sdt-099",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a semantic attribute `env.in` commonly denote?",
+      "options": [
+        "The environment available before processing a construct",
+        "The output machine code",
+        "A lexer buffer position",
+        "A parser conflict count"
+      ],
+      "answer": [
+        "The environment available before processing a construct"
+      ],
+      "explanation": "The input environment contains bindings visible when the construct begins. The construct may use it for lookup and synthesize an updated output environment."
+    },
+    {
+      "id": "compiler-sdt-100",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a language’s operator typing rule need to specify result type as well as operand constraints?",
+      "options": [
+        "Enclosing expressions and assignments depend on the operation’s result type",
+        "The lexer needs to identify the result token",
+        "The grammar cannot contain operators",
+        "It determines token priority"
+      ],
+      "answer": [
+        "Enclosing expressions and assignments depend on the operation’s result type"
+      ],
+      "explanation": "Type checking propagates the result type upward. An enclosing operation or assignment uses that type to decide compatibility and any required conversion."
+    },
+    {
+      "id": "compiler-sdt-101",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a static semantic rule for an array index expression likely to require?",
+      "options": [
+        "The index expression has an integer-like type",
+        "The index token is the longest token",
+        "The array is in FOLLOW(index)",
+        "The index is a nonterminal"
+      ],
+      "answer": [
+        "The index expression has an integer-like type"
+      ],
+      "explanation": "Many languages require an integer or integral index. The rule is checked from the index expression’s synthesized type."
+    },
+    {
+      "id": "compiler-sdt-102",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A compiler’s type checker encounters an undeclared function call. Which information is missing?",
+      "options": [
+        "A symbol-table entry containing the function signature",
+        "A lexical DFA for parentheses",
+        "A runtime stack frame already allocated",
+        "A reduction in the optimizer"
+      ],
+      "answer": [
+        "A symbol-table entry containing the function signature"
+      ],
+      "explanation": "Without a declaration, the compiler cannot resolve the callee or check its parameter and return types. This is a name-resolution error."
+    },
+    {
+      "id": "compiler-sdt-103",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a production’s semantic rule `A.type = B.type` express?",
+      "options": [
+        "A’s synthesized type is copied from child B",
+        "B inherits A’s type",
+        "A and B are terminals",
+        "A is a parser state"
+      ],
+      "answer": [
+        "A’s synthesized type is copied from child B"
+      ],
+      "explanation": "The equation defines A’s type attribute using B’s type. Since B is on the right-hand side and A is the head, this is a synthesized computation."
+    },
+    {
+      "id": "compiler-sdt-104",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why should a compiler preserve source-level type information into intermediate representation when useful?",
+      "options": [
+        "Later checks and instruction selection may depend on operation widths and signedness",
+        "Types are required for tokenization only",
+        "It makes every program regular",
+        "It eliminates runtime values"
+      ],
+      "answer": [
+        "Later checks and instruction selection may depend on operation widths and signedness"
+      ],
+      "explanation": "Typed IR can guide correct arithmetic operations, conversions, memory widths, and optimizations while maintaining source-language semantics."
+    },
+    {
+      "id": "compiler-sdt-105",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a conditional expression `c ? e1 : e2`, what type rule is commonly required?",
+      "options": [
+        "The branch expressions must have compatible types, and the result has their common type",
+        "The condition must be an identifier",
+        "Both branches must be parsed as statements",
+        "The result is always Boolean"
+      ],
+      "answer": [
+        "The branch expressions must have compatible types, and the result has their common type"
+      ],
+      "explanation": "The condition is checked as Boolean; the two value branches must agree or be convertible to a common type. The conditional expression then has that type."
+    },
+    {
+      "id": "compiler-sdt-106",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a semantic attribute associated with an identifier occurrence often used to store?",
+      "options": [
+        "A pointer or index to its resolved symbol-table entry",
+        "The entire source program",
+        "The LR item set",
+        "The token regex itself"
+      ],
+      "answer": [
+        "A pointer or index to its resolved symbol-table entry"
+      ],
+      "explanation": "Resolution connects a use occurrence to its declaration. Later phases can retrieve type, scope, and storage information through the symbol-table reference."
+    },
+    {
+      "id": "compiler-sdt-107",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can syntax-directed translation preserve left associativity when a grammar was transformed to remove left recursion?",
+      "options": [
+        "Use inherited or synthesized accumulators in semantic actions to build the left-associated structure",
+        "Reverse every token",
+        "Ignore the helper nonterminal",
+        "Use the rightmost derivation only"
+      ],
+      "answer": [
+        "Use inherited or synthesized accumulators in semantic actions to build the left-associated structure"
+      ],
+      "explanation": "The transformed grammar’s parse tree may be right recursive, but semantic actions can carry an accumulated expression node so each new operator combines with the prior result on the left."
+    },
+    {
+      "id": "compiler-sdt-108",
+      "topicIndex": 2,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the safest interpretation of a type conversion inserted by the compiler?",
+      "options": [
+        "It is an explicit IR operation implementing the language’s specified conversion semantics",
+        "It is merely a parser annotation with no runtime effect",
+        "It changes the source variable declaration",
+        "It always has zero cost"
+      ],
+      "answer": [
+        "It is an explicit IR operation implementing the language’s specified conversion semantics"
+      ],
+      "explanation": "Conversions may require instructions and can affect precision or overflow. Representing them explicitly makes semantics clear to later optimization and code generation."
+    }
+  ]
+}

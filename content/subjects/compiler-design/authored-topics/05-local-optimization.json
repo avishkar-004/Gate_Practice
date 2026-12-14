@@ -1,0 +1,1926 @@
+{
+  "topicIndex": 5,
+  "questions": [
+    {
+      "id": "compiler-local-001",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Within a basic block, when is `a+b` a common subexpression that may be reused?",
+      "options": [
+        "When a prior computation of a+b exists and neither operand was redefined since",
+        "Whenever the text a+b appears twice anywhere in the file",
+        "Only if a and b are constants",
+        "Only across a function call"
+      ],
+      "answer": [
+        "When a prior computation of a+b exists and neither operand was redefined since"
+      ],
+      "explanation": "The earlier value remains valid only while both operand values are unchanged. A redefinition of either operand invalidates reuse."
+    },
+    {
+      "id": "compiler-local-002",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Consider `t1=a+b; a=c; t2=a+b`. Can t1 replace the second addition?",
+      "options": [
+        "No, because a is redefined between the computations",
+        "Yes, because the expression text is identical",
+        "Yes, unless b is constant",
+        "No, because addition is not associative"
+      ],
+      "answer": [
+        "No, because a is redefined between the computations"
+      ],
+      "explanation": "The second `a+b` uses the new value of a, whereas t1 used the old value. The expressions are syntactically alike but not the same computation."
+    },
+    {
+      "id": "compiler-local-003",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a basic-block DAG, what does a leaf node commonly represent?",
+      "options": [
+        "An initial value or constant used by the block",
+        "A branch target only",
+        "A completed grammar production",
+        "An activation record"
+      ],
+      "answer": [
+        "An initial value or constant used by the block"
+      ],
+      "explanation": "Leaves represent values available at block entry or constants; internal nodes represent operations whose operands are child nodes."
+    },
+    {
+      "id": "compiler-local-004",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does sharing one DAG node for two identical expressions enable?",
+      "options": [
+        "Compute the expression once and reuse its value",
+        "Duplicate the operation twice",
+        "Remove all variable definitions",
+        "Change evaluation order arbitrarily"
+      ],
+      "answer": [
+        "Compute the expression once and reuse its value"
+      ],
+      "explanation": "A shared node represents one value with multiple uses. This is common-subexpression elimination within the block, subject to side effects and redefinitions."
+    },
+    {
+      "id": "compiler-local-005",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When can constant folding replace `3*4` with `12`?",
+      "options": [
+        "When the operation is compile-time evaluable under language semantics",
+        "Only after runtime profiling",
+        "Never for integer constants",
+        "Only if the result is assigned to a global"
+      ],
+      "answer": [
+        "When the operation is compile-time evaluable under language semantics"
+      ],
+      "explanation": "Both operands are constants, so the compiler can evaluate the operation at compile time, provided overflow, precision, and exception rules are respected."
+    },
+    {
+      "id": "compiler-local-006",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is constant propagation?",
+      "options": [
+        "Replace uses of a variable with a known constant value",
+        "Replace every constant with a variable",
+        "Move code across branches",
+        "Allocate constants on the heap"
+      ],
+      "answer": [
+        "Replace uses of a variable with a known constant value"
+      ],
+      "explanation": "If analysis proves a variable has a constant value at a use, substituting the literal can enable further folding and simplification."
+    },
+    {
+      "id": "compiler-local-007",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Given `x=5; y=x+2` with no intervening assignment to x, what can constant propagation and folding produce?",
+      "options": [
+        "y=7",
+        "y=x+5",
+        "x=7; y=2",
+        "No change is possible"
+      ],
+      "answer": [
+        "y=7"
+      ],
+      "explanation": "Propagate x=5 into the expression to get 5+2, then fold the constant addition to 7."
+    },
+    {
+      "id": "compiler-local-008",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is copy propagation?",
+      "options": [
+        "Replace uses of a copied variable with its source when the source remains unchanged",
+        "Replace every operation with a copy",
+        "Copy all code to another block",
+        "Propagate assignments backward in time"
+      ],
+      "answer": [
+        "Replace uses of a copied variable with its source when the source remains unchanged"
+      ],
+      "explanation": "After `x=y`, uses of x can often be rewritten as y until either name is redefined, reducing unnecessary copies."
+    },
+    {
+      "id": "compiler-local-009",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `x=y; z=x+1; y=4`, can the use of x in `z=x+1` be replaced by y?",
+      "options": [
+        "Yes, because y has not changed between the copy and the use",
+        "No, because y is later redefined",
+        "No, because x and y have different names",
+        "Only if x is constant"
+      ],
+      "answer": [
+        "Yes, because y has not changed between the copy and the use"
+      ],
+      "explanation": "The later assignment to y occurs after the use. At the point of `z=x+1`, x still equals the value copied from y."
+    },
+    {
+      "id": "compiler-local-010",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is dead-code elimination?",
+      "options": [
+        "Remove computations whose results cannot affect observable program behavior",
+        "Remove all branches",
+        "Delete every variable declaration",
+        "Remove code that executes frequently"
+      ],
+      "answer": [
+        "Remove computations whose results cannot affect observable program behavior"
+      ],
+      "explanation": "An assignment to a value that is never used and has no side effect can be removed. Side-effecting calls or stores cannot be discarded merely because their result is unused."
+    },
+    {
+      "id": "compiler-local-011",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which assignment is dead if y is never used afterward and the assignment has no side effect?",
+      "options": [
+        "y = a*b",
+        "print(y)",
+        "a = input()",
+        "x = f() where f modifies global state"
+      ],
+      "answer": [
+        "y = a*b"
+      ],
+      "explanation": "The multiplication result is stored only in y and never observed. The other options have observable I/O or side effects that make removal unsafe."
+    },
+    {
+      "id": "compiler-local-012",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can `x = x + 0` often be simplified to no operation?",
+      "options": [
+        "Adding zero preserves x under the language’s arithmetic semantics",
+        "It always changes x to zero",
+        "It eliminates a required side effect",
+        "It changes x’s type"
+      ],
+      "answer": [
+        "Adding zero preserves x under the language’s arithmetic semantics"
+      ],
+      "explanation": "The identity x+0=x permits algebraic simplification, assuming overflow, floating-point signed-zero, and exceptional semantics do not make the transformation observable."
+    },
+    {
+      "id": "compiler-local-013",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which transformation is strength reduction?",
+      "options": [
+        "Replace an expensive operation with a cheaper equivalent one",
+        "Increase the number of operations",
+        "Turn a variable into a keyword",
+        "Expand a basic block"
+      ],
+      "answer": [
+        "Replace an expensive operation with a cheaper equivalent one"
+      ],
+      "explanation": "Strength reduction substitutes operations such as multiplication by a power of two with a shift when the language and target semantics make them equivalent."
+    },
+    {
+      "id": "compiler-local-014",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a loop, how can `i*4` often be optimized when i increases by one each iteration?",
+      "options": [
+        "Maintain an induction value that increases by 4 each iteration",
+        "Recompute i from the parser stack",
+        "Replace it with i+4 once outside the loop",
+        "Delete all uses of i"
+      ],
+      "answer": [
+        "Maintain an induction value that increases by 4 each iteration"
+      ],
+      "explanation": "The product is a basic induction expression: its value changes by a constant stride as i increments. Updating a separate value by 4 can avoid repeated multiplication."
+    },
+    {
+      "id": "compiler-local-015",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a DAG-based local optimization’s limitation?",
+      "options": [
+        "It primarily reasons within one basic block and may miss opportunities across control-flow paths",
+        "It cannot represent arithmetic",
+        "It always changes program semantics",
+        "It requires a context-free grammar"
+      ],
+      "answer": [
+        "It primarily reasons within one basic block and may miss opportunities across control-flow paths"
+      ],
+      "explanation": "A local DAG captures straight-line dependencies. Global opportunities require data-flow information across blocks and careful handling of paths."
+    },
+    {
+      "id": "compiler-local-016",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can common-subexpression elimination be unsafe across a function call?",
+      "options": [
+        "The call may modify memory or variables used by the expression",
+        "Calls always return the same value",
+        "The expression becomes regular",
+        "The parser stack is cleared"
+      ],
+      "answer": [
+        "The call may modify memory or variables used by the expression"
+      ],
+      "explanation": "A call can have side effects or modify globals through aliases. The earlier expression’s value may no longer equal a recomputation after the call."
+    },
+    {
+      "id": "compiler-local-017",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression rewrite is generally algebraically valid over mathematical integers?",
+      "options": [
+        "x*1 → x",
+        "x/0 → 0",
+        "x−x → 1",
+        "x+1 → x"
+      ],
+      "answer": [
+        "x*1 → x"
+      ],
+      "explanation": "Multiplication by one preserves x. Division by zero is undefined, x−x is zero rather than one, and adding one changes the value."
+    },
+    {
+      "id": "compiler-local-018",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must algebraic identities be checked against the source language’s numeric semantics?",
+      "options": [
+        "Overflow, floating-point rounding, and exceptions can make an identity observably different",
+        "Identities never apply to variables",
+        "Optimization changes token kinds",
+        "The CFG prevents arithmetic"
+      ],
+      "answer": [
+        "Overflow, floating-point rounding, and exceptions can make an identity observably different"
+      ],
+      "explanation": "Finite-width integers can overflow and floating-point arithmetic is not associative. A transformation valid over mathematical reals may violate language-defined behavior."
+    },
+    {
+      "id": "compiler-local-019",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Under IEEE floating-point, why may `(x+y)+z` differ from `x+(y+z)`?",
+      "options": [
+        "Rounding occurs after each operation, so addition is not associative",
+        "Addition is not commutative",
+        "The parser changes identifiers",
+        "The operands must be integers"
+      ],
+      "answer": [
+        "Rounding occurs after each operation, so addition is not associative"
+      ],
+      "explanation": "Each floating-point addition rounds its result. Different parenthesization changes intermediate rounding and can produce a different final value."
+    },
+    {
+      "id": "compiler-local-020",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does peephole optimization inspect?",
+      "options": [
+        "A small window of adjacent target or intermediate instructions",
+        "The entire grammar only",
+        "All possible inputs by simulation",
+        "The symbol table’s hash function"
+      ],
+      "answer": [
+        "A small window of adjacent target or intermediate instructions"
+      ],
+      "explanation": "Peephole passes examine short instruction sequences for local patterns such as redundant moves, unnecessary jumps, or replaceable operations."
+    },
+    {
+      "id": "compiler-local-021",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a typical peephole optimization?",
+      "options": [
+        "Remove a jump to the immediately following instruction",
+        "Replace all calls with returns",
+        "Reorder all program blocks alphabetically",
+        "Convert every variable to a constant"
+      ],
+      "answer": [
+        "Remove a jump to the immediately following instruction"
+      ],
+      "explanation": "If execution falls through to the same instruction, an unconditional branch to that next instruction has no effect and can be removed."
+    },
+    {
+      "id": "compiler-local-022",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a redundant load-store pair that peephole optimization may remove?",
+      "options": [
+        "Store a register to memory and immediately reload it without intervening change",
+        "Load a value used by a later computation",
+        "Store an externally visible result",
+        "A conditional branch with two targets"
+      ],
+      "answer": [
+        "Store a register to memory and immediately reload it without intervening change"
+      ],
+      "explanation": "If the memory location is not observed or changed in between, the value may remain in the register, making the store and reload redundant."
+    },
+    {
+      "id": "compiler-local-023",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a basic-block DAG, what does it mean if an internal node has no variable label at block exit?",
+      "options": [
+        "Its computed value is not needed as a final live value in the block",
+        "The node is necessarily a branch",
+        "The expression has a syntax error",
+        "It represents a global variable"
+      ],
+      "answer": [
+        "Its computed value is not needed as a final live value in the block"
+      ],
+      "explanation": "Labels associate DAG nodes with variables whose current values they represent. An unlabeled node not used by another retained computation can often be eliminated."
+    },
+    {
+      "id": "compiler-local-024",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When building a DAG, how should a redefinition of variable x be represented?",
+      "options": [
+        "Associate x with a new value node and stop treating it as the old node’s current label",
+        "Keep x attached to every previous node",
+        "Delete all nodes that use x",
+        "Turn x into a constant"
+      ],
+      "answer": [
+        "Associate x with a new value node and stop treating it as the old node’s current label"
+      ],
+      "explanation": "A variable name denotes its latest value at each program point. Redefinition updates the current label so later expressions use the new definition."
+    },
+    {
+      "id": "compiler-local-025",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For block code `a=b+c; d=b+c`, which local optimization is valid if b and c are unchanged?",
+      "options": [
+        "Compute b+c once and assign the shared result to both a and d",
+        "Delete both assignments",
+        "Replace d with b-c",
+        "Move the computation after the block"
+      ],
+      "answer": [
+        "Compute b+c once and assign the shared result to both a and d"
+      ],
+      "explanation": "Both right sides use the same operand values and have no side effects. A shared DAG node or temporary can hold b+c for both assignments."
+    },
+    {
+      "id": "compiler-local-026",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `t=a+b; a=9; u=a+b`, why are two distinct DAG nodes needed for the additions?",
+      "options": [
+        "They use different versions of a",
+        "The operator + cannot be shared",
+        "DAGs forbid repeated nodes",
+        "b is a constant"
+      ],
+      "answer": [
+        "They use different versions of a"
+      ],
+      "explanation": "The first addition uses the old value of a; the second uses 9. Value identity depends on operand definitions, not just expression text."
+    },
+    {
+      "id": "compiler-local-027",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which operation is a candidate for constant folding?",
+      "options": [
+        "Evaluate 8*7 at compile time as 56",
+        "Replace an unknown x with 56",
+        "Move a branch across a call blindly",
+        "Turn a variable declaration into a label"
+      ],
+      "answer": [
+        "Evaluate 8*7 at compile time as 56"
+      ],
+      "explanation": "Both operands are known constants, so the result can be computed at compile time under the language’s integer semantics."
+    },
+    {
+      "id": "compiler-local-028",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is algebraic simplification of `x - 0`?",
+      "options": [
+        "Replace it with x when semantics permit",
+        "Replace it with 0",
+        "Replace it with −x",
+        "No transformation is valid"
+      ],
+      "answer": [
+        "Replace it with x when semantics permit"
+      ],
+      "explanation": "Subtracting zero leaves x unchanged. For floating point, signed-zero and NaN rules should be considered, but ordinary arithmetic semantics permit the rewrite."
+    },
+    {
+      "id": "compiler-local-029",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why cannot a compiler remove `x = read()` merely because x is never used later?",
+      "options": [
+        "The read operation has an input side effect",
+        "Assignments are never dead",
+        "x is always global",
+        "The statement changes the grammar"
+      ],
+      "answer": [
+        "The read operation has an input side effect"
+      ],
+      "explanation": "Reading input changes program-visible interaction even if the returned value is unused. Dead-code elimination must preserve side effects."
+    },
+    {
+      "id": "compiler-local-030",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can `x = f()` be eliminated when x is dead?",
+      "options": [
+        "Only if f is known to have no observable side effects and other relevant behavior is preserved",
+        "Always",
+        "Never, regardless of f",
+        "Only when x is global"
+      ],
+      "answer": [
+        "Only if f is known to have no observable side effects and other relevant behavior is preserved"
+      ],
+      "explanation": "The result assignment may be dead, but the call could modify state, perform I/O, or throw. Removing it requires proving those effects are absent or unobservable."
+    },
+    {
+      "id": "compiler-local-031",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is copy propagation’s effect on `a=b; c=a+d` when b is unchanged?",
+      "options": [
+        "Rewrite as `c=b+d` and potentially remove the copy if a is otherwise unused",
+        "Rewrite as `c=a+b+d`",
+        "Delete c’s assignment",
+        "Change d to a"
+      ],
+      "answer": [
+        "Rewrite as `c=b+d` and potentially remove the copy if a is otherwise unused"
+      ],
+      "explanation": "At the use, a equals b because the copy has not been invalidated. Replacing the use may make the copy assignment dead."
+    },
+    {
+      "id": "compiler-local-032",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of constant folding before constant propagation?",
+      "options": [
+        "It may create constants that propagation can use elsewhere",
+        "It prevents constants from being found",
+        "It changes all constants to variables",
+        "It is equivalent to parsing"
+      ],
+      "answer": [
+        "It may create constants that propagation can use elsewhere"
+      ],
+      "explanation": "Folding a constant expression produces a literal assignment. Propagation can then substitute that value at later uses."
+    },
+    {
+      "id": "compiler-local-033",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are optimization passes often applied repeatedly?",
+      "options": [
+        "One simplification can expose new opportunities for other passes",
+        "A single pass always removes all code",
+        "Repeated passes change the source language",
+        "The compiler must loop at runtime"
+      ],
+      "answer": [
+        "One simplification can expose new opportunities for other passes"
+      ],
+      "explanation": "For example, constant propagation may enable folding, which makes a branch constant, which removes unreachable code and exposes further simplification."
+    },
+    {
+      "id": "compiler-local-034",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is unreachable-code elimination based on?",
+      "options": [
+        "Control-flow reachability from the procedure entry",
+        "Whether a variable name is short",
+        "The number of grammar productions",
+        "Token priority"
+      ],
+      "answer": [
+        "Control-flow reachability from the procedure entry"
+      ],
+      "explanation": "A block that cannot be reached along any possible CFG path from entry cannot execute and may be removed, subject to language-specific initialization or metadata constraints."
+    },
+    {
+      "id": "compiler-local-035",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A constant conditional `if (false) S1 else S2` can often be optimized by what sequence?",
+      "options": [
+        "Select S2 and remove the unreachable S1 path",
+        "Execute both branches",
+        "Replace false with a call",
+        "Make the condition unknown"
+      ],
+      "answer": [
+        "Select S2 and remove the unreachable S1 path"
+      ],
+      "explanation": "Constant folding determines the condition, branch simplification retains only the selected arm, and unreachable-code elimination removes the other arm."
+    },
+    {
+      "id": "compiler-local-036",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does local value numbering identify?",
+      "options": [
+        "Equivalent computations within a basic block using operand value numbers",
+        "All equivalent programs in the language",
+        "Variables with the same spelling only",
+        "Every reachable block"
+      ],
+      "answer": [
+        "Equivalent computations within a basic block using operand value numbers"
+      ],
+      "explanation": "Value numbering assigns abstract numbers to values and operations. Equivalent operations with identical operand value numbers can share a result."
+    },
+    {
+      "id": "compiler-local-037",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is value numbering stronger than textual comparison of expressions?",
+      "options": [
+        "It can recognize equivalent computations through copies and prior simplifications",
+        "It ignores operand definitions",
+        "It requires identical variable names",
+        "It works only across functions"
+      ],
+      "answer": [
+        "It can recognize equivalent computations through copies and prior simplifications"
+      ],
+      "explanation": "If x=y, value numbering may assign them the same current value number, allowing expressions written with x or y to be recognized as equivalent."
+    },
+    {
+      "id": "compiler-local-038",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `x=a+b; y=b+a`, can the two additions be merged?",
+      "options": [
+        "Only if addition is commutative under the language’s semantics and no relevant effects intervene",
+        "Always in every numeric type",
+        "Never",
+        "Only if a=b"
+      ],
+      "answer": [
+        "Only if addition is commutative under the language’s semantics and no relevant effects intervene"
+      ],
+      "explanation": "Operand order can be canonicalized for commutative integer addition without overflow concerns. Floating-point or overloaded operators may make reordering observably different."
+    },
+    {
+      "id": "compiler-local-039",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a local common subexpression?",
+      "options": [
+        "An expression computed more than once in a basic block with unchanged operands",
+        "Any repeated source text in different functions",
+        "A shared variable name",
+        "A repeated grammar rule"
+      ],
+      "answer": [
+        "An expression computed more than once in a basic block with unchanged operands"
+      ],
+      "explanation": "Locality means the reuse opportunity is within one straight-line block, where operand redefinitions and side effects can be checked directly."
+    },
+    {
+      "id": "compiler-local-040",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which pair can be safely merged as a local common subexpression?",
+      "options": [
+        "t=a*b; u=a*b with no writes to a or b between",
+        "t=a*b; a=0; u=a*b",
+        "t=f(); u=f() where f writes a global",
+        "t=*p; *p=1; u=*p"
+      ],
+      "answer": [
+        "t=a*b; u=a*b with no writes to a or b between"
+      ],
+      "explanation": "The operands retain the same values and multiplication has no side effects. The other examples include redefinitions or memory effects that change the computed value."
+    },
+    {
+      "id": "compiler-local-041",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a loop-invariant computation?",
+      "options": [
+        "An expression inside a loop whose operands’ values do not change across iterations",
+        "A loop condition that is always false",
+        "A computation repeated only once",
+        "A value stored in the parser stack"
+      ],
+      "answer": [
+        "An expression inside a loop whose operands’ values do not change across iterations"
+      ],
+      "explanation": "If operands are invariant and the operation is safe, the expression can potentially be moved outside the loop to avoid repeated evaluation."
+    },
+    {
+      "id": "compiler-local-042",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is code motion in loop optimization?",
+      "options": [
+        "Move a loop-invariant computation to a place where it executes fewer times",
+        "Move every instruction into the loop",
+        "Reorder tokens in the source",
+        "Replace a loop with recursion"
+      ],
+      "answer": [
+        "Move a loop-invariant computation to a place where it executes fewer times"
+      ],
+      "explanation": "Hoisting an invariant expression to a preheader reduces execution count, provided it does not alter exceptions, side effects, or behavior on zero loop iterations."
+    },
+    {
+      "id": "compiler-local-043",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is hoisting `x = 1/y` out of a loop potentially unsafe if y is invariant?",
+      "options": [
+        "The loop may execute zero times, so hoisting could introduce division by zero that never occurred",
+        "Division is never invariant",
+        "The loop body is a token",
+        "The result type changes"
+      ],
+      "answer": [
+        "The loop may execute zero times, so hoisting could introduce division by zero that never occurred"
+      ],
+      "explanation": "Even with invariant operands, moving a potentially trapping operation before the loop changes behavior if the loop would otherwise not execute. Safety depends on exception semantics and control flow."
+    },
+    {
+      "id": "compiler-local-044",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an induction variable?",
+      "options": [
+        "A variable whose value changes by a fixed amount on each loop iteration",
+        "A constant inside a loop",
+        "A variable never assigned",
+        "A parser nonterminal"
+      ],
+      "answer": [
+        "A variable whose value changes by a fixed amount on each loop iteration"
+      ],
+      "explanation": "A basic induction variable follows a recurrence such as i=i+1. Derived induction expressions can often be updated incrementally."
+    },
+    {
+      "id": "compiler-local-045",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Given loop update `i=i+1`, how can repeated `4*i` be strength-reduced?",
+      "options": [
+        "Set t=4*i before the loop and update t=t+4 each iteration",
+        "Set t=i/4 each iteration",
+        "Replace t by 4 permanently",
+        "Remove the loop test"
+      ],
+      "answer": [
+        "Set t=4*i before the loop and update t=t+4 each iteration"
+      ],
+      "explanation": "Because i increases by one, 4*i increases by four. Incrementing t by four avoids repeated multiplication while maintaining the same sequence."
+    },
+    {
+      "id": "compiler-local-046",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a preheader in loop optimization?",
+      "options": [
+        "A single-entry block immediately before a loop where invariant code can be placed",
+        "The first token of the program",
+        "A block inside every iteration",
+        "The loop’s exit block"
+      ],
+      "answer": [
+        "A single-entry block immediately before a loop where invariant code can be placed"
+      ],
+      "explanation": "A preheader provides a well-defined location executed once before entering the loop, making safe hoisting and loop transformations easier."
+    },
+    {
+      "id": "compiler-local-047",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must a loop-invariant expression be available on every path to the loop before hoisting?",
+      "options": [
+        "The operands must have valid reaching values at the new location",
+        "The loop must be right recursive",
+        "The expression must be a keyword",
+        "The body must be empty"
+      ],
+      "answer": [
+        "The operands must have valid reaching values at the new location"
+      ],
+      "explanation": "Hoisted computation uses the values at its new location. If an operand is assigned differently along incoming paths or not initialized, the transformation may change behavior."
+    },
+    {
+      "id": "compiler-local-048",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `t=i*8` inside a loop where i increases by 1, what is the derived recurrence for t?",
+      "options": [
+        "t increases by 8 each iteration",
+        "t increases by 1 each iteration",
+        "t is constant",
+        "t decreases by 8"
+      ],
+      "answer": [
+        "t increases by 8 each iteration"
+      ],
+      "explanation": "Each iteration changes i to i+1, so 8(i+1)=8i+8. The derived value can be updated by adding eight."
+    },
+    {
+      "id": "compiler-local-049",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What must be true before replacing multiplication by a shift for signed integers?",
+      "options": [
+        "The target and language semantics must make the shift equivalent, including overflow behavior",
+        "The integer must be a floating-point value",
+        "The multiplier can be any odd number",
+        "The expression must be in a grammar rule"
+      ],
+      "answer": [
+        "The target and language semantics must make the shift equivalent, including overflow behavior"
+      ],
+      "explanation": "Left shift and multiplication can differ for signed overflow, negative operands, or language-defined behavior. The rewrite is valid only when those semantics align."
+    },
+    {
+      "id": "compiler-local-050",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which expression is a basic induction expression if i is a basic induction variable?",
+      "options": [
+        "3*i+2",
+        "f(i)",
+        "i*i",
+        "a/i where a changes each iteration"
+      ],
+      "answer": [
+        "3*i+2"
+      ],
+      "explanation": "An affine expression of a basic induction variable changes by a constant amount when i advances by a constant stride. Nonlinear or side-effecting forms need not."
+    },
+    {
+      "id": "compiler-local-051",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does dead-store elimination remove?",
+      "options": [
+        "A store whose written value is overwritten before any possible read",
+        "Every store to global memory",
+        "A load of a live variable",
+        "A function call with a return value"
+      ],
+      "answer": [
+        "A store whose written value is overwritten before any possible read"
+      ],
+      "explanation": "If no execution path observes the stored value before a later overwrite, the store is dead, provided it has no other observable effect such as volatile or memory-mapped I/O."
+    },
+    {
+      "id": "compiler-local-052",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Given `x=1; x=2; print(x)`, which assignment may be removed?",
+      "options": [
+        "x=1",
+        "x=2",
+        "print(x)",
+        "Neither assignment"
+      ],
+      "answer": [
+        "x=1"
+      ],
+      "explanation": "The value 1 is overwritten by x=2 before any use. The second assignment supplies the value observed by print and must remain."
+    },
+    {
+      "id": "compiler-local-053",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a write to a volatile variable not generally be removed as dead?",
+      "options": [
+        "The write itself is observable under the language or hardware interface",
+        "Volatile variables are always constants",
+        "Volatile disables parsing",
+        "It cannot be assigned"
+      ],
+      "answer": [
+        "The write itself is observable under the language or hardware interface"
+      ],
+      "explanation": "Volatile accesses may represent device registers or externally visible memory. The compiler must preserve the specified access even if ordinary program reads do not use the value."
+    },
+    {
+      "id": "compiler-local-054",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of simplifying `x*0` to 0?",
+      "options": [
+        "It may be valid only if evaluating x has no observable side effect or trap",
+        "It is always valid even if x is a call",
+        "It changes 0 to x",
+        "It is never valid for constants"
+      ],
+      "answer": [
+        "It may be valid only if evaluating x has no observable side effect or trap"
+      ],
+      "explanation": "If x is a pure variable value, multiplication by zero yields zero. If x is an expression with side effects or exceptions, deleting its evaluation can change behavior."
+    },
+    {
+      "id": "compiler-local-055",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can `0 * f()` be replaced by 0 when f has side effects?",
+      "options": [
+        "No, because f must still be evaluated if the source semantics evaluate it",
+        "Yes, zero annihilates every call",
+        "Only if f returns an integer",
+        "Yes, because calls are constants"
+      ],
+      "answer": [
+        "No, because f must still be evaluated if the source semantics evaluate it"
+      ],
+      "explanation": "The arithmetic result is zero, but evaluating f may modify state, perform I/O, or throw. The compiler may preserve the call and discard only its result."
+    },
+    {
+      "id": "compiler-local-056",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a valid local simplification under ordinary integer semantics?",
+      "options": [
+        "x+0 → x",
+        "x/0 → 0",
+        "x*0 → x",
+        "x−x → x"
+      ],
+      "answer": [
+        "x+0 → x"
+      ],
+      "explanation": "Adding zero is the additive identity. Division by zero is invalid, multiplication by zero yields zero, and x−x yields zero (subject to language-specific overflow details)."
+    },
+    {
+      "id": "compiler-local-057",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may replacing `x/x` with 1 be unsafe?",
+      "options": [
+        "x may be zero, and floating-point exceptional cases can also differ",
+        "Division always returns zero",
+        "x/x is not an expression",
+        "The lexer cannot recognize slash"
+      ],
+      "answer": [
+        "x may be zero, and floating-point exceptional cases can also differ"
+      ],
+      "explanation": "At x=0 integer division is undefined or traps, and floating-point NaN/zero behavior may not equal 1. The rewrite needs proof that the operation is safe and semantics permit it."
+    },
+    {
+      "id": "compiler-local-058",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which operation can be removed by local common-subexpression elimination?",
+      "options": [
+        "A repeated pure expression with unchanged operands",
+        "A repeated function call with unknown effects",
+        "A repeated volatile load",
+        "A store to an externally visible location"
+      ],
+      "answer": [
+        "A repeated pure expression with unchanged operands"
+      ],
+      "explanation": "CSE is safe when the expression is side-effect-free and its operands retain their values. Calls, volatile operations, and stores require effect-aware reasoning."
+    },
+    {
+      "id": "compiler-local-059",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does algebraic reassociation change in `a+(b+c)`?",
+      "options": [
+        "The grouping of operations, potentially changing floating-point rounding",
+        "The source variable declarations",
+        "The control-flow graph only",
+        "The token sequence always"
+      ],
+      "answer": [
+        "The grouping of operations, potentially changing floating-point rounding"
+      ],
+      "explanation": "Reassociation changes which intermediate sum is rounded first. For floating-point operations, this can alter the numerical result."
+    },
+    {
+      "id": "compiler-local-060",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is `x*2` to `x<<1` not universally safe for every source language?",
+      "options": [
+        "Shift behavior for signed values and overflow may differ from multiplication",
+        "Shifts cannot use constants",
+        "Multiplication has no semantics",
+        "The result becomes a label"
+      ],
+      "answer": [
+        "Shift behavior for signed values and overflow may differ from multiplication"
+      ],
+      "explanation": "Languages define signed left shift and overflow differently. The compiler must ensure target shift semantics match the original multiplication for all possible x."
+    },
+    {
+      "id": "compiler-local-061",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a DAG node’s label set used for in local optimization?",
+      "options": [
+        "Associate variables currently holding that node’s value",
+        "List source line numbers only",
+        "Store every possible successor block",
+        "Represent grammar terminals"
+      ],
+      "answer": [
+        "Associate variables currently holding that node’s value"
+      ],
+      "explanation": "If several variables have the same current value, they may label one DAG node. Assignments and redefinitions update these associations."
+    },
+    {
+      "id": "compiler-local-062",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When an assignment `x = y` occurs in DAG construction, what can happen if x and y already label the same node?",
+      "options": [
+        "No new value node is needed; x can be attached to y’s node",
+        "The node must be deleted",
+        "A multiplication node is created",
+        "The block ends"
+      ],
+      "answer": [
+        "No new value node is needed; x can be attached to y’s node"
+      ],
+      "explanation": "A copy does not compute a new value. The DAG can associate x with the existing value represented by y."
+    },
+    {
+      "id": "compiler-local-063",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a redefinition remove a variable’s old label from its DAG node?",
+      "options": [
+        "The variable no longer denotes the old value after the assignment",
+        "The value node ceases to exist automatically",
+        "All variables are constants",
+        "Labels are immutable"
+      ],
+      "answer": [
+        "The variable no longer denotes the old value after the assignment"
+      ],
+      "explanation": "DAG labels track the current value of each name. Once redefined, the old node may still be needed by other labels or computations, but not as x’s current value."
+    },
+    {
+      "id": "compiler-local-064",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a common-subexpression elimination hazard involving pointer loads?",
+      "options": [
+        "A store through an alias can change the loaded memory value",
+        "Pointers cannot be operands",
+        "Loads are always constants",
+        "The basic block has too few instructions"
+      ],
+      "answer": [
+        "A store through an alias can change the loaded memory value"
+      ],
+      "explanation": "A repeated `*p` load is reusable only if no intervening store may modify the location pointed to by p, including writes through aliases or calls."
+    },
+    {
+      "id": "compiler-local-065",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does alias analysis contribute to local optimization?",
+      "options": [
+        "Determine whether two memory references may denote the same location",
+        "Determine whether a grammar is ambiguous",
+        "Choose lexical rule order",
+        "Compute stack depth exactly"
+      ],
+      "answer": [
+        "Determine whether two memory references may denote the same location"
+      ],
+      "explanation": "Knowing whether pointers alias lets the compiler decide if a store invalidates a previously loaded value or if memory operations can be reordered."
+    },
+    {
+      "id": "compiler-local-066",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a safe reason to invalidate a remembered expression value?",
+      "options": [
+        "An operand is redefined",
+        "A comment is skipped",
+        "A label is renamed consistently",
+        "The expression appears in another source file"
+      ],
+      "answer": [
+        "An operand is redefined"
+      ],
+      "explanation": "A redefinition changes the value on which the prior computation depended. The old result cannot represent the new expression unless equivalence is separately proven."
+    },
+    {
+      "id": "compiler-local-067",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is local constant propagation’s limitation at a control-flow join?",
+      "options": [
+        "Different incoming paths may give a variable different values",
+        "Constants cannot appear in IR",
+        "Basic blocks have no predecessors",
+        "It works only on labels"
+      ],
+      "answer": [
+        "Different incoming paths may give a variable different values"
+      ],
+      "explanation": "Within one block, values are straightforward to track. Across joins, a variable may be constant on one path but not another, requiring global data-flow analysis."
+    },
+    {
+      "id": "compiler-local-068",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a compiler replace `if (x==x)` with true only under certain assumptions?",
+      "options": [
+        "NaN, volatile reads, or side effects can invalidate the simple identity",
+        "Equality is never reflexive",
+        "x must be a keyword",
+        "The branch must be backward"
+      ],
+      "answer": [
+        "NaN, volatile reads, or side effects can invalidate the simple identity"
+      ],
+      "explanation": "For ordinary stable integer values x equals itself, but IEEE NaN compares unequal to itself, and repeated volatile or side-effecting evaluations may differ."
+    },
+    {
+      "id": "compiler-local-069",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of local dead-code elimination after CSE?",
+      "options": [
+        "Remove computations whose results became unused after sharing",
+        "Restore duplicate computations",
+        "Rebuild the parse tree",
+        "Make all variables live"
+      ],
+      "answer": [
+        "Remove computations whose results became unused after sharing"
+      ],
+      "explanation": "CSE can make an earlier temporary or assignment unnecessary. Dead-code elimination removes the now-unused definition if it has no side effects."
+    },
+    {
+      "id": "compiler-local-070",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A basic block computes t1=a+b; t2=a+b; print(t2). Which simplification is possible?",
+      "options": [
+        "Use t1 for the print and remove t2’s duplicate computation",
+        "Remove both additions and print",
+        "Replace t2 with a−b",
+        "Move print before the assignments"
+      ],
+      "answer": [
+        "Use t1 for the print and remove t2’s duplicate computation"
+      ],
+      "explanation": "The operands are unchanged, so t2 can be replaced by t1. The first result remains live because print uses it."
+    },
+    {
+      "id": "compiler-local-071",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a branch instruction itself not usually removed by arithmetic CSE?",
+      "options": [
+        "It controls execution rather than computing a reusable arithmetic value",
+        "Branches are never optimized",
+        "A branch is a token",
+        "Branches have no semantics"
+      ],
+      "answer": [
+        "It controls execution rather than computing a reusable arithmetic value"
+      ],
+      "explanation": "CSE targets repeated value computations. Branches may be simplified or removed by control-flow optimizations, but not by reusing arithmetic results."
+    },
+    {
+      "id": "compiler-local-072",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which optimization is most directly enabled by simplifying `x=2+3` to `x=5`?",
+      "options": [
+        "Constant propagation",
+        "Lexical analysis",
+        "Stack unwinding",
+        "LR state merging"
+      ],
+      "answer": [
+        "Constant propagation"
+      ],
+      "explanation": "After folding the expression, x has a known constant value that can be substituted into later uses."
+    },
+    {
+      "id": "compiler-local-073",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does strength reduction replace in the loop expression `i*8`?",
+      "options": [
+        "Repeated multiplication with an incrementing recurrence such as t+=8",
+        "The loop with a grammar rule",
+        "All variables with constants",
+        "A branch with a function call"
+      ],
+      "answer": [
+        "Repeated multiplication with an incrementing recurrence such as t+=8"
+      ],
+      "explanation": "As i advances by one, i*8 advances by eight. Maintaining the derived value with addition reduces repeated multiplication cost."
+    },
+    {
+      "id": "compiler-local-074",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can an induction variable’s update be removed if it has no uses?",
+      "options": [
+        "Its value cannot affect observable behavior",
+        "All loop updates are dead by definition",
+        "It is a label",
+        "The loop must be infinite"
+      ],
+      "answer": [
+        "Its value cannot affect observable behavior"
+      ],
+      "explanation": "If no later computation or control condition uses the variable and it has no side effects, its update is dead. The loop itself may still have other effects."
+    },
+    {
+      "id": "compiler-local-075",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about peephole optimization is correct?",
+      "options": [
+        "It applies local instruction patterns after or during code generation",
+        "It proves program equivalence for arbitrary programs",
+        "It computes FOLLOW sets",
+        "It handles only source comments"
+      ],
+      "answer": [
+        "It applies local instruction patterns after or during code generation"
+      ],
+      "explanation": "Peephole optimization replaces short instruction sequences with equivalent, often cheaper sequences. It is a local technique rather than a general equivalence procedure."
+    },
+    {
+      "id": "compiler-local-076",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an example of eliminating a redundant jump?",
+      "options": [
+        "Remove `goto L` when L labels the immediately following instruction",
+        "Remove a conditional branch whose result is unknown",
+        "Delete a return instruction",
+        "Replace a jump with a token"
+      ],
+      "answer": [
+        "Remove `goto L` when L labels the immediately following instruction"
+      ],
+      "explanation": "Execution reaches L naturally by falling through, so the jump adds no behavior and can be removed."
+    },
+    {
+      "id": "compiler-local-077",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can local optimization be performed independently on basic blocks?",
+      "options": [
+        "There are no internal control-flow joins or branches in a basic block",
+        "Each block has no data dependencies",
+        "Blocks contain only constants",
+        "No values cross block boundaries"
+      ],
+      "answer": [
+        "There are no internal control-flow joins or branches in a basic block"
+      ],
+      "explanation": "A block executes as a straight-line sequence, so local transformations can reason about a single path. Values may still enter from or leave to other blocks."
+    },
+    {
+      "id": "compiler-local-078",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When may common-subexpression elimination increase register pressure?",
+      "options": [
+        "A shared result must remain live over a longer region",
+        "It always shortens every live range",
+        "It deletes all temporaries",
+        "It changes the source type"
+      ],
+      "answer": [
+        "A shared result must remain live over a longer region"
+      ],
+      "explanation": "Reusing one value can extend its lifetime until the last use, keeping a register occupied longer. A compiler may choose recomputation to reduce pressure."
+    },
+    {
+      "id": "compiler-local-079",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might recomputing a cheap expression be preferable to reusing a stored temporary?",
+      "options": [
+        "It can shorten live ranges and reduce register spills",
+        "It makes the expression constant",
+        "It avoids all execution",
+        "It removes control flow"
+      ],
+      "answer": [
+        "It can shorten live ranges and reduce register spills"
+      ],
+      "explanation": "An extra cheap operation may cost less than keeping a value live across many instructions or spilling it to memory. Optimization balances computation and storage."
+    },
+    {
+      "id": "compiler-local-080",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is copy folding in a DAG?",
+      "options": [
+        "Represent a copy by attaching another variable label to the same value node",
+        "Replace every copy with multiplication",
+        "Delete the source variable",
+        "Move copies to the heap"
+      ],
+      "answer": [
+        "Represent a copy by attaching another variable label to the same value node"
+      ],
+      "explanation": "A copy does not create a new computed value. The DAG can mark both source and destination as names for the same node."
+    },
+    {
+      "id": "compiler-local-081",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which condition makes `x-x` simplification potentially unsafe for floating-point values?",
+      "options": [
+        "If x is NaN, x−x is NaN rather than zero",
+        "Floating-point subtraction is not defined",
+        "x must be a string",
+        "The result is always x"
+      ],
+      "answer": [
+        "If x is NaN, x−x is NaN rather than zero"
+      ],
+      "explanation": "IEEE arithmetic propagates NaN, so replacing x−x by 0 changes behavior when x is NaN. Signed zero and exceptions may also matter in strict modes."
+    },
+    {
+      "id": "compiler-local-082",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might an optimizer avoid reassociating integer addition in a language with trapping overflow?",
+      "options": [
+        "The intermediate grouping can change whether an overflow trap occurs",
+        "Addition is nonassociative for all integers",
+        "Variables cannot be reordered",
+        "The grammar is left recursive"
+      ],
+      "answer": [
+        "The intermediate grouping can change whether an overflow trap occurs"
+      ],
+      "explanation": "Even if final mathematical sums agree, one grouping may overflow at an intermediate step while another does not. Trapping semantics make the difference observable."
+    },
+    {
+      "id": "compiler-local-083",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is local algebraic simplification of `x*1 + 0`?",
+      "options": [
+        "x",
+        "1",
+        "0",
+        "x+1"
+      ],
+      "answer": [
+        "x"
+      ],
+      "explanation": "Multiplication by one leaves x unchanged, and adding zero also leaves it unchanged, so the compound expression simplifies to x under the applicable arithmetic semantics."
+    },
+    {
+      "id": "compiler-local-084",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why should an optimizer preserve evaluation of an expression that can throw an exception?",
+      "options": [
+        "The exception is observable program behavior",
+        "Exceptions are lexical tokens",
+        "The expression is always dead",
+        "Control-flow graphs ignore exceptions"
+      ],
+      "answer": [
+        "The exception is observable program behavior"
+      ],
+      "explanation": "Removing or moving a potentially trapping operation can change whether and when an exception occurs. Safe transformations must respect exceptional control flow."
+    },
+    {
+      "id": "compiler-local-085",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What optimization can remove a branch when its condition is a compile-time constant?",
+      "options": [
+        "Conditional-branch simplification",
+        "Copy propagation only",
+        "Register allocation",
+        "Left factoring"
+      ],
+      "answer": [
+        "Conditional-branch simplification"
+      ],
+      "explanation": "A known condition selects one successor. The branch can become an unconditional transfer or fall-through, and the other path may become unreachable."
+    },
+    {
+      "id": "compiler-local-086",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a DAG represent repeated constants with shared leaves?",
+      "options": [
+        "Equal constants denote the same value and need not be duplicated as distinct computations",
+        "Constants are always variables",
+        "It forces common code across procedures",
+        "It changes their numeric type"
+      ],
+      "answer": [
+        "Equal constants denote the same value and need not be duplicated as distinct computations"
+      ],
+      "explanation": "A constant leaf can be shared by every operation using that literal value, keeping the local graph compact."
+    },
+    {
+      "id": "compiler-local-087",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the root-to-leaf structure of an expression DAG encode?",
+      "options": [
+        "Operation dependencies among computed values",
+        "The lexical scope chain",
+        "The order of parser states",
+        "The runtime heap layout"
+      ],
+      "answer": [
+        "Operation dependencies among computed values"
+      ],
+      "explanation": "An operation node points to operand nodes. The directed acyclic structure captures how intermediate values depend on earlier values and where sharing occurs."
+    },
+    {
+      "id": "compiler-local-088",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Can a local optimizer eliminate a computation whose result is used as an array store address?",
+      "options": [
+        "No, if that address affects the observable store",
+        "Yes, every address computation is dead",
+        "Only if the array is global",
+        "Only after parsing"
+      ],
+      "answer": [
+        "No, if that address affects the observable store"
+      ],
+      "explanation": "The address computation is necessary to determine where the store occurs. It can be simplified or reused but not removed while the store depends on it."
+    },
+    {
+      "id": "compiler-local-089",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which transformation is copy propagation followed by dead-code elimination?",
+      "options": [
+        "`t=x; y=t+1` becomes `y=x+1`, then remove t=x if t is unused",
+        "`x=y` becomes `x=y+1`",
+        "A branch becomes a call",
+        "A loop becomes a token"
+      ],
+      "answer": [
+        "`t=x; y=t+1` becomes `y=x+1`, then remove t=x if t is unused"
+      ],
+      "explanation": "Replacing t by its source x eliminates the use of t. The assignment to t can then be removed as dead if it has no side effect."
+    },
+    {
+      "id": "compiler-local-090",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a common subexpression be reused after an unrelated variable assignment?",
+      "options": [
+        "The assignment does not redefine its operands or affect the expression’s memory/side effects",
+        "Any assignment preserves every expression",
+        "The assigned variable is always constant",
+        "Assignments do not change values"
+      ],
+      "answer": [
+        "The assignment does not redefine its operands or affect the expression’s memory/side effects"
+      ],
+      "explanation": "An unrelated scalar assignment leaves the expression’s operands unchanged. For memory expressions, aliasing and calls still need consideration."
+    },
+    {
+      "id": "compiler-local-091",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the local optimizer’s treatment of an operation with undefined behavior in the source language?",
+      "options": [
+        "It may use the language’s defined optimization assumptions, but must preserve behavior on defined executions",
+        "It must always preserve a result for undefined cases",
+        "It cannot optimize any arithmetic",
+        "It converts the operation to a token"
+      ],
+      "answer": [
+        "It may use the language’s defined optimization assumptions, but must preserve behavior on defined executions"
+      ],
+      "explanation": "Compiler transformations are constrained by language semantics. Undefined behavior can permit aggressive transformations, while defined overflow or trapping semantics require stricter preservation."
+    },
+    {
+      "id": "compiler-local-092",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is one risk of moving a computation before a conditional branch?",
+      "options": [
+        "It may execute on paths where the source computation was not executed",
+        "It always lowers code size",
+        "It changes the variable’s lexical scope",
+        "It makes the expression regular"
+      ],
+      "answer": [
+        "It may execute on paths where the source computation was not executed"
+      ],
+      "explanation": "Speculation across a branch can introduce side effects, exceptions, or invalid operations on paths that previously skipped the computation."
+    },
+    {
+      "id": "compiler-local-093",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When is speculative execution of a pure expression more likely to be safe?",
+      "options": [
+        "When it has no side effects or traps and its operands are available",
+        "When it writes volatile memory",
+        "When it calls an unknown function",
+        "When it may divide by zero"
+      ],
+      "answer": [
+        "When it has no side effects or traps and its operands are available"
+      ],
+      "explanation": "Pure, nontrapping computation can often be evaluated on additional paths without observable change. Operations that may trap or affect state need stronger proof."
+    },
+    {
+      "id": "compiler-local-094",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does instruction combining do in local optimization?",
+      "options": [
+        "Replace a short sequence of operations with an equivalent single or cheaper operation",
+        "Combine grammar symbols into nonterminals",
+        "Merge all function frames",
+        "Union token languages"
+      ],
+      "answer": [
+        "Replace a short sequence of operations with an equivalent single or cheaper operation"
+      ],
+      "explanation": "A peephole or machine-specific pass may recognize a sequence such as multiply then add and use a fused instruction when semantics permit."
+    },
+    {
+      "id": "compiler-local-095",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can fused multiply-add produce a different floating-point result from separate multiply and add?",
+      "options": [
+        "FMA rounds once, while separate operations round twice",
+        "FMA uses integer arithmetic",
+        "Separate operations have no rounding",
+        "The operands are evaluated in a different language"
+      ],
+      "answer": [
+        "FMA rounds once, while separate operations round twice"
+      ],
+      "explanation": "A fused operation computes the product and sum with one final rounding. Separate operations round the product first, so the results can differ."
+    },
+    {
+      "id": "compiler-local-096",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which property must a local optimization preserve?",
+      "options": [
+        "Observable behavior for all executions defined by the source semantics",
+        "The exact number of source statements",
+        "The original variable names in machine code",
+        "The same intermediate temporaries"
+      ],
+      "answer": [
+        "Observable behavior for all executions defined by the source semantics"
+      ],
+      "explanation": "Optimization may change instruction count and representation, but it must preserve the program’s defined observable results, effects, and control behavior."
+    },
+    {
+      "id": "compiler-local-097",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a transformation that removes an unused pure temporary often safe?",
+      "options": [
+        "The temporary has no externally observable effect and its value is unused",
+        "Every temporary is a source variable",
+        "It changes only the lexer",
+        "The temporary is always global"
+      ],
+      "answer": [
+        "The temporary has no externally observable effect and its value is unused"
+      ],
+      "explanation": "If the producing computation is pure and the result has no uses, deleting it cannot affect program-visible behavior."
+    },
+    {
+      "id": "compiler-local-098",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of iterative local optimization until no changes occur?",
+      "options": [
+        "Reach a stable form where these local rules expose no further opportunities",
+        "Guarantee globally optimal code",
+        "Prove termination of the source program",
+        "Remove every branch"
+      ],
+      "answer": [
+        "Reach a stable form where these local rules expose no further opportunities"
+      ],
+      "explanation": "Applying simplifications repeatedly can expose new patterns. A fixed point means the selected local rewrite set has no further changes, not that global optimality is guaranteed."
+    },
+    {
+      "id": "compiler-local-099",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a compiler’s optimization level typically control?",
+      "options": [
+        "Which transformations and how aggressively they are applied",
+        "The source language grammar",
+        "The number of tokens in the input",
+        "Whether the program is syntactically valid"
+      ],
+      "answer": [
+        "Which transformations and how aggressively they are applied"
+      ],
+      "explanation": "Optimization settings select passes and trade compile time, code size, speed, and debugging behavior. They do not change the source grammar."
+    },
+    {
+      "id": "compiler-local-100",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may a compiler retain a seemingly redundant assignment for debugging?",
+      "options": [
+        "It can preserve source-variable locations and step-by-step correspondence",
+        "Assignments are never optimized",
+        "The parser requires it",
+        "It improves lexical recognition"
+      ],
+      "answer": [
+        "It can preserve source-variable locations and step-by-step correspondence"
+      ],
+      "explanation": "Debug-friendly compilation may limit transformations that make source variables difficult to track or cause execution to diverge from source-level stepping."
+    },
+    {
+      "id": "compiler-local-101",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which local transformation is value preserving but may increase code size?",
+      "options": [
+        "Inlining a small expression or function body at a call site",
+        "Deleting unreachable instructions",
+        "Removing a redundant jump",
+        "Folding constants"
+      ],
+      "answer": [
+        "Inlining a small expression or function body at a call site"
+      ],
+      "explanation": "Inlining can eliminate call overhead and expose optimization opportunities, but duplicates the callee body and can increase generated code size."
+    },
+    {
+      "id": "compiler-local-102",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is function inlining not strictly a local basic-block transformation?",
+      "options": [
+        "It replaces a call with code from another procedure and changes interprocedural structure",
+        "It only examines one instruction",
+        "It requires no code",
+        "It is lexical analysis"
+      ],
+      "answer": [
+        "It replaces a call with code from another procedure and changes interprocedural structure"
+      ],
+      "explanation": "Inlining crosses procedure boundaries and may require argument substitution, control-flow integration, and return handling, beyond local DAG optimization."
+    },
+    {
+      "id": "compiler-local-103",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a side-effect analysis tell a local optimizer?",
+      "options": [
+        "Whether an operation can modify state or observe externally visible effects",
+        "Whether a token is a keyword",
+        "Which grammar is LR(1)",
+        "How many stack frames exist"
+      ],
+      "answer": [
+        "Whether an operation can modify state or observe externally visible effects"
+      ],
+      "explanation": "Effect information determines whether calls, loads, stores, and expressions can be removed, reordered, or reused safely."
+    },
+    {
+      "id": "compiler-local-104",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If two expressions use the same operands but one is integer addition and the other floating addition, can they share a DAG node?",
+      "options": [
+        "Not unless their operation semantics and types are identical",
+        "Always because the symbol is +",
+        "Never if operands have names",
+        "Only when both are constants"
+      ],
+      "answer": [
+        "Not unless their operation semantics and types are identical"
+      ],
+      "explanation": "The operation node must include type and semantics. Integer and floating addition can have different width, overflow, rounding, and exception behavior."
+    },
+    {
+      "id": "compiler-local-105",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the result of folding `2^3` at compile time if exponentiation is a defined pure operator?",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "23"
+      ],
+      "answer": [
+        "8"
+      ],
+      "explanation": "Constant folding applies the operator to known literal operands according to its defined semantics: two raised to the third power is eight."
+    },
+    {
+      "id": "compiler-local-106",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is `x*0` simplification different for an integer expression and an expression with a function call operand?",
+      "options": [
+        "The call may have effects even though the product value is zero",
+        "Integers cannot be multiplied by zero",
+        "Functions are not expressions",
+        "The lexer treats them differently"
+      ],
+      "answer": [
+        "The call may have effects even though the product value is zero"
+      ],
+      "explanation": "The arithmetic result can be simplified, but evaluation of the call may be observable. A correct transformation must preserve that evaluation if the source semantics require it."
+    },
+    {
+      "id": "compiler-local-107",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A basic block ends with a branch. Why does local CSE stop at the block boundary?",
+      "options": [
+        "A different path may intervene and global value availability must be analyzed",
+        "Expressions cannot cross labels",
+        "Variables cease to exist at labels",
+        "The branch resets all registers"
+      ],
+      "answer": [
+        "A different path may intervene and global value availability must be analyzed"
+      ],
+      "explanation": "Across blocks, values may be redefined on some paths or unavailable on others. Global data-flow analysis is needed to establish safe availability."
+    },
+    {
+      "id": "compiler-local-108",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the role of a dominator in deciding whether a computation is available at a program point?",
+      "options": [
+        "A dominating computation executes on every path to that point",
+        "It marks a lexical token",
+        "It specifies variable type",
+        "It stores a call’s return value"
+      ],
+      "answer": [
+        "A dominating computation executes on every path to that point"
+      ],
+      "explanation": "If block D dominates block N, every path from entry to N passes through D. This property supports safe code placement and global CSE reasoning."
+    },
+    {
+      "id": "compiler-local-109",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can removing a redundant load be unsafe if memory is modified by an unknown call?",
+      "options": [
+        "The call may change the loaded location through an alias",
+        "Calls cannot access memory",
+        "Loads are always volatile",
+        "The variable name changes"
+      ],
+      "answer": [
+        "The call may change the loaded location through an alias"
+      ],
+      "explanation": "An unknown function can write through a pointer or modify globals. Unless effects or alias information rule this out, a later load may observe a different value."
+    },
+    {
+      "id": "compiler-local-110",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is the best criterion for replacing a repeated expression with a saved temporary?",
+      "options": [
+        "Same operator semantics, same operand values, and no intervening invalidating effects",
+        "Same printed text only",
+        "Same source line",
+        "Same variable names regardless of assignments"
+      ],
+      "answer": [
+        "Same operator semantics, same operand values, and no intervening invalidating effects"
+      ],
+      "explanation": "Correct reuse requires semantic equivalence at the two program points. Textual similarity alone ignores redefinitions, memory effects, and type-specific behavior."
+    },
+    {
+      "id": "compiler-local-111",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a local optimization’s effect on the source program’s parse tree?",
+      "options": [
+        "It generally operates on an intermediate representation after parsing, not by rewriting the parse tree directly",
+        "It always changes the grammar",
+        "It removes the lexer",
+        "It modifies the source tokenization"
+      ],
+      "answer": [
+        "It generally operates on an intermediate representation after parsing, not by rewriting the parse tree directly"
+      ],
+      "explanation": "Optimization typically works on AST, IR, or machine instructions. Parsing has already established program structure and is not rerun for each local rewrite."
+    },
+    {
+      "id": "compiler-local-112",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can dead-code elimination follow constant branch simplification?",
+      "options": [
+        "The untaken branch becomes unreachable and its computations have no effect",
+        "The branch creates a new symbol table",
+        "Constants are removed by the lexer",
+        "Dead code causes an LR conflict"
+      ],
+      "answer": [
+        "The untaken branch becomes unreachable and its computations have no effect"
+      ],
+      "explanation": "Once a constant condition selects one path, the other path cannot execute. Its instructions can be removed unless special metadata or initialization semantics require retaining them."
+    },
+    {
+      "id": "compiler-local-113",
+      "topicIndex": 5,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a local optimization’s fixed point?",
+      "options": [
+        "A representation to which none of the repeatedly applied selected local rewrites make further changes",
+        "A value that is always zero",
+        "A loop that runs forever",
+        "The first parser state"
+      ],
+      "answer": [
+        "A representation to which none of the repeatedly applied selected local rewrites make further changes"
+      ],
+      "explanation": "A fixed point indicates stabilization under a chosen pass set. It does not imply the generated code is globally optimal or that every possible optimization was applied."
+    }
+  ]
+}

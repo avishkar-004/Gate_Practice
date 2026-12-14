@@ -1,0 +1,1739 @@
+{
+  "topicIndex": 4,
+  "questions": [
+    {
+      "id": "compiler-ir-001",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Translate `x = a + b * c` to three-address code while respecting multiplication precedence.",
+      "options": [
+        "t1 = b * c; x = a + t1",
+        "t1 = a + b; x = t1 * c",
+        "x = a + b * c as one instruction only",
+        "t1 = a * b; x = t1 + c"
+      ],
+      "answer": [
+        "t1 = b * c; x = a + t1"
+      ],
+      "explanation": "Multiplication binds more tightly, so compute b*c first into a temporary, then add a and assign the result to x."
+    },
+    {
+      "id": "compiler-ir-002",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many three-address instructions are required to compute `x = (a+b)*(c-d)` using binary operations and temporaries?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": [
+        "3"
+      ],
+      "explanation": "Compute t1=a+b, t2=c-d, then x=t1*t2. Each binary operation uses at most two operands and one result."
+    },
+    {
+      "id": "compiler-ir-003",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a valid three-address instruction?",
+      "options": [
+        "t = x + y",
+        "t = x + y + z + w",
+        "x = y = z",
+        "if x then y + z"
+      ],
+      "answer": [
+        "t = x + y"
+      ],
+      "explanation": "A three-address instruction contains at most one operator on the right side, with a result destination. Longer expressions are decomposed into temporaries."
+    },
+    {
+      "id": "compiler-ir-004",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In quadruple representation, what are the usual fields?",
+      "options": [
+        "Operator, arg1, arg2, result",
+        "State, symbol, stack, input",
+        "Token, lexeme, line, column",
+        "GEN, KILL, IN, OUT"
+      ],
+      "answer": [
+        "Operator, arg1, arg2, result"
+      ],
+      "explanation": "A quadruple stores an operation and up to two operands plus a result location. Unary operations may leave arg2 unused."
+    },
+    {
+      "id": "compiler-ir-005",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an advantage of quadruples over triples?",
+      "options": [
+        "Results have explicit names, so moving instructions does not invalidate references by position",
+        "Quadruples use no temporaries",
+        "Triples support more operators",
+        "Quadruples are source-level grammar rules"
+      ],
+      "answer": [
+        "Results have explicit names, so moving instructions does not invalidate references by position"
+      ],
+      "explanation": "Quadruple result fields name temporaries explicitly. In triples, later instructions often refer to earlier instruction positions, making code movement more cumbersome."
+    },
+    {
+      "id": "compiler-ir-006",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a triple identify the result of an earlier operation?",
+      "options": [
+        "By the index or position of the triple that computed it",
+        "By a separate result variable in every triple",
+        "By the source line number only",
+        "By its operator precedence"
+      ],
+      "answer": [
+        "By the index or position of the triple that computed it"
+      ],
+      "explanation": "A triple omits an explicit result name; a later operand refers to the index of the producing triple. This compactness makes reordering require care."
+    },
+    {
+      "id": "compiler-ir-007",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an indirect triple add to a triple representation?",
+      "options": [
+        "A separate list of pointers that can be reordered without moving the triples",
+        "A second operand to every instruction",
+        "A parse tree per instruction",
+        "A heap frame"
+      ],
+      "answer": [
+        "A separate list of pointers that can be reordered without moving the triples"
+      ],
+      "explanation": "Indirect triples use an execution-order list of references to triple records. Reordering the pointer list avoids changing position-based references."
+    },
+    {
+      "id": "compiler-ir-008",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Translate `a = b + c * d` into quadruples. What is the first operation?",
+      "options": [
+        "(*, c, d, t1)",
+        "(+, b, c, t1)",
+        "(=, b, t1, a)",
+        "(*, b, c, t1)"
+      ],
+      "answer": [
+        "(*, c, d, t1)"
+      ],
+      "explanation": "Multiplication has higher precedence, so the first quadruple computes c*d into t1 before the addition and assignment."
+    },
+    {
+      "id": "compiler-ir-009",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In three-address code, how is unary minus on x commonly represented?",
+      "options": [
+        "t = minus x",
+        "t = x - x",
+        "x = 0",
+        "if x goto t"
+      ],
+      "answer": [
+        "t = minus x"
+      ],
+      "explanation": "A unary operation uses one operand. A distinct unary-minus opcode avoids conflating negation with binary subtraction."
+    },
+    {
+      "id": "compiler-ir-010",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which representation is most convenient for explicit control flow with labels?",
+      "options": [
+        "Three-address jumps such as `if x < y goto L` and `goto L`",
+        "A single infix source expression only",
+        "A symbol table alone",
+        "A regular expression"
+      ],
+      "answer": [
+        "Three-address jumps such as `if x < y goto L` and `goto L`"
+      ],
+      "explanation": "Labels and conditional/unconditional jumps make branch destinations explicit and are suitable for building a control-flow graph."
+    },
+    {
+      "id": "compiler-ir-011",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of backpatching?",
+      "options": [
+        "Fill in branch targets that are not known when a jump instruction is first emitted",
+        "Replace all variables with constants",
+        "Remove parse-table conflicts",
+        "Allocate heap objects"
+      ],
+      "answer": [
+        "Fill in branch targets that are not known when a jump instruction is first emitted"
+      ],
+      "explanation": "Forward branch destinations may depend on code emitted later. Backpatching records their instruction positions and assigns labels once known."
+    },
+    {
+      "id": "compiler-ir-012",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a `truelist` contain in backpatching-based Boolean translation?",
+      "options": [
+        "Unresolved jumps taken when the expression is true",
+        "All true constants",
+        "Instruction addresses that must be deleted",
+        "Variables live on the true branch"
+      ],
+      "answer": [
+        "Unresolved jumps taken when the expression is true"
+      ],
+      "explanation": "The list holds branch instruction indices whose target should be patched to the true continuation."
+    },
+    {
+      "id": "compiler-ir-013",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the merge operation used for in backpatching?",
+      "options": [
+        "Combine two lists of unresolved jump instructions",
+        "Merge two symbol tables by name",
+        "Combine two parse trees",
+        "Join two activation records"
+      ],
+      "answer": [
+        "Combine two lists of unresolved jump instructions"
+      ],
+      "explanation": "When control-flow alternatives share a later destination, their pending branch lists are concatenated so they can be patched together."
+    },
+    {
+      "id": "compiler-ir-014",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a Boolean expression `B1 && B2`, which pending branches of B1 should be patched to the start of B2?",
+      "options": [
+        "B1.truelist",
+        "B1.falselist",
+        "B2.truelist",
+        "B2.falselist"
+      ],
+      "answer": [
+        "B1.truelist"
+      ],
+      "explanation": "Short-circuit conjunction evaluates B2 only when B1 is true. Therefore B1’s true branches target B2’s code; false branches exit the whole conjunction."
+    },
+    {
+      "id": "compiler-ir-015",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `B1 || B2`, which branches of B1 should lead to evaluating B2?",
+      "options": [
+        "B1.falselist",
+        "B1.truelist",
+        "B2.truelist",
+        "B2.falselist"
+      ],
+      "answer": [
+        "B1.falselist"
+      ],
+      "explanation": "Disjunction can skip B2 when B1 is true. Only B1’s false path needs to continue to B2."
+    },
+    {
+      "id": "compiler-ir-016",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How many branch destinations are needed for a basic if-then statement without else?",
+      "options": [
+        "A true target for the body and a false/continuation target after it",
+        "Only one target, always the body",
+        "Three stack links",
+        "No target because it is sequential"
+      ],
+      "answer": [
+        "A true target for the body and a false/continuation target after it"
+      ],
+      "explanation": "The condition branches to the then-body when true and skips it when false. After the body, control continues to the statement’s successor."
+    },
+    {
+      "id": "compiler-ir-017",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In an if-then-else translation, why is an unconditional jump often emitted after the then-part?",
+      "options": [
+        "To skip over the else-part after executing the then-part",
+        "To repeat the condition forever",
+        "To return from the function",
+        "To re-enter lexical analysis"
+      ],
+      "answer": [
+        "To skip over the else-part after executing the then-part"
+      ],
+      "explanation": "Without the jump, execution would fall through from then code into else code. The branch skips to the common continuation."
+    },
+    {
+      "id": "compiler-ir-018",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Translate `if B then S1 else S2` conceptually. What does B’s false branch target?",
+      "options": [
+        "The beginning of S2",
+        "The beginning of S1",
+        "The function entry unconditionally",
+        "The previous instruction"
+      ],
+      "answer": [
+        "The beginning of S2"
+      ],
+      "explanation": "The condition selects S1 on true and S2 on false. Backpatching assigns those branch lists to the respective statement labels."
+    },
+    {
+      "id": "compiler-ir-019",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a `while B do S` loop, where does the normal completion of S branch?",
+      "options": [
+        "Back to the beginning of B’s test",
+        "To the beginning of the program",
+        "To the else-branch",
+        "To the return address of the caller"
+      ],
+      "answer": [
+        "Back to the beginning of B’s test"
+      ],
+      "explanation": "After the body completes, control reevaluates B. The condition’s false branch exits the loop."
+    },
+    {
+      "id": "compiler-ir-020",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the value of `nextinstr` in backpatching algorithms?",
+      "options": [
+        "The index of the next instruction to be emitted",
+        "The last token in the source",
+        "The number of nonterminals",
+        "The current heap address"
+      ],
+      "answer": [
+        "The index of the next instruction to be emitted"
+      ],
+      "explanation": "The marker captures the instruction position before generating a substatement, allowing labels and pending jumps to refer to the correct code location."
+    },
+    {
+      "id": "compiler-ir-021",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a row-major array A with dimensions m×n and element width w, what is the byte offset of A[i][j] from its base using zero-based indices?",
+      "options": [
+        "(i·n+j)w",
+        "(j·m+i)w",
+        "(i+j)mnw",
+        "i+j+w"
+      ],
+      "answer": [
+        "(i·n+j)w"
+      ],
+      "explanation": "Row-major order stores n elements per row. The linear element index is i*n+j, then multiplying by element width gives the byte offset."
+    },
+    {
+      "id": "compiler-ir-022",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a column-major array A with dimensions m×n and zero-based indices i,j, what is the element offset?",
+      "options": [
+        "j·m+i",
+        "i·n+j",
+        "i·m+j",
+        "j·n+i"
+      ],
+      "answer": [
+        "j·m+i"
+      ],
+      "explanation": "Column-major order stores m elements per column. The first j columns contribute j*m elements, followed by i within the current column."
+    },
+    {
+      "id": "compiler-ir-023",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What additional information is needed for address calculation of an array with nonzero lower bounds?",
+      "options": [
+        "The lower bounds or an adjusted base/offset",
+        "The grammar’s FOLLOW set",
+        "The parser’s shift history",
+        "The number of function calls"
+      ],
+      "answer": [
+        "The lower bounds or an adjusted base/offset"
+      ],
+      "explanation": "The element displacement must subtract each dimension’s lower bound before applying strides. Bounds or equivalent offset metadata are required."
+    },
+    {
+      "id": "compiler-ir-024",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A procedure call in three-address code may be represented by which sequence?",
+      "options": [
+        "param arguments; call f, n; result assignment if nonvoid",
+        "Only a grammar production",
+        "A DFA transition followed by reduce",
+        "A single source token"
+      ],
+      "answer": [
+        "param arguments; call f, n; result assignment if nonvoid"
+      ],
+      "explanation": "IR commonly emits parameter instructions followed by a call naming the function and argument count. A returned value may be assigned to a temporary."
+    },
+    {
+      "id": "compiler-ir-025",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a basic block in intermediate code?",
+      "options": [
+        "A maximal sequence with one entry and one exit, with no internal control-flow branches",
+        "Any sequence of three tokens",
+        "A group of grammar productions",
+        "A heap allocation region"
+      ],
+      "answer": [
+        "A maximal sequence with one entry and one exit, with no internal control-flow branches"
+      ],
+      "explanation": "Within a basic block, control flows sequentially from its first instruction to its last. Branches occur only at the end, which simplifies local analysis and optimization."
+    },
+    {
+      "id": "compiler-ir-026",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which instruction begins a basic block besides the first instruction of a procedure?",
+      "options": [
+        "A target of a jump",
+        "Any arithmetic operation",
+        "Every variable use",
+        "A comment"
+      ],
+      "answer": [
+        "A target of a jump"
+      ],
+      "explanation": "Leaders include the first instruction, every branch target, and the instruction immediately following a branch. A jump target begins a new block."
+    },
+    {
+      "id": "compiler-ir-027",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the instruction immediately after a conditional jump a leader?",
+      "options": [
+        "Control may fall through to it when the condition is false",
+        "It is always unreachable",
+        "It is a procedure call",
+        "It defines a new variable"
+      ],
+      "answer": [
+        "Control may fall through to it when the condition is false"
+      ],
+      "explanation": "A conditional branch has two possible successors: its target and the next sequential instruction. The fall-through instruction starts a separate basic block."
+    },
+    {
+      "id": "compiler-ir-028",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an edge in a control-flow graph represent?",
+      "options": [
+        "A possible transfer of control between basic blocks",
+        "A data type conversion",
+        "A token boundary",
+        "A symbol-table lookup"
+      ],
+      "answer": [
+        "A possible transfer of control between basic blocks"
+      ],
+      "explanation": "CFG edges encode branch targets and fall-through paths, describing which blocks may execute after another block."
+    },
+    {
+      "id": "compiler-ir-029",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `x = y`, what is a simple three-address assignment form?",
+      "options": [
+        "x = y",
+        "x + y = t",
+        "if x goto y",
+        "param x, y"
+      ],
+      "answer": [
+        "x = y"
+      ],
+      "explanation": "A copy assignment transfers the value in y to x. It can be represented as a single three-address instruction with no operator."
+    },
+    {
+      "id": "compiler-ir-030",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is a conditional branch `if a < b goto L` represented in a quadruple?",
+      "options": [
+        "(<, a, b, L)",
+        "(goto, a, b, <)",
+        "(=, a, b, L)",
+        "(L, <, a, b)"
+      ],
+      "answer": [
+        "(<, a, b, L)"
+      ],
+      "explanation": "The relational operator is the operation, a and b are operands, and L is the branch target/result field in a common quadruple convention."
+    },
+    {
+      "id": "compiler-ir-031",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a Boolean expression sometimes translated directly into branches instead of a temporary Boolean value?",
+      "options": [
+        "It supports short-circuit behavior and avoids unnecessary materialization",
+        "Boolean values cannot be represented",
+        "Branches are required for every arithmetic operation",
+        "It removes all control flow"
+      ],
+      "answer": [
+        "It supports short-circuit behavior and avoids unnecessary materialization"
+      ],
+      "explanation": "When a Boolean controls a branch, direct true/false jumps can preserve short-circuit semantics and avoid storing a 0/1 value only to test it immediately."
+    },
+    {
+      "id": "compiler-ir-032",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `x < y`, which direct-branch translation is semantically appropriate?",
+      "options": [
+        "if x < y goto Ltrue; goto Lfalse",
+        "x = y; goto Ltrue",
+        "param x; call y",
+        "Ltrue = x < y < Lfalse"
+      ],
+      "answer": [
+        "if x < y goto Ltrue; goto Lfalse"
+      ],
+      "explanation": "The comparison selects one of two destinations. An implementation may use a conditional branch plus fall-through rather than two explicit jumps."
+    },
+    {
+      "id": "compiler-ir-033",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an unconditional `goto L` do in intermediate code?",
+      "options": [
+        "Transfers control directly to label L",
+        "Compares two operands",
+        "Returns a value to the caller",
+        "Allocates a temporary"
+      ],
+      "answer": [
+        "Transfers control directly to label L"
+      ],
+      "explanation": "An unconditional jump has no condition; execution continues at the instruction associated with L."
+    },
+    {
+      "id": "compiler-ir-034",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In backpatching, what does `backpatch(L, t)` do?",
+      "options": [
+        "Set the target of every unresolved jump in list L to instruction t",
+        "Delete list L",
+        "Replace all variables with t",
+        "Compute the expression in L"
+      ],
+      "answer": [
+        "Set the target of every unresolved jump in list L to instruction t"
+      ],
+      "explanation": "The procedure fills in a target that was left blank during earlier code emission, connecting branches to the now-known label."
+    },
+    {
+      "id": "compiler-ir-035",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `B1 || B2`, how are the true and false lists combined?",
+      "options": [
+        "Truelist is merge(B1.truelist,B2.truelist); falselist is B2.falselist",
+        "Truelist is B2.truelist only; falselist is B1.falselist",
+        "Both lists are discarded",
+        "Truelist is B1.falselist"
+      ],
+      "answer": [
+        "Truelist is merge(B1.truelist,B2.truelist); falselist is B2.falselist"
+      ],
+      "explanation": "Either a true B1 or true B2 makes the disjunction true, so their true branches merge. It is false only when B1 and then B2 are both false."
+    },
+    {
+      "id": "compiler-ir-036",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `B1 && B2`, how are the true and false lists combined?",
+      "options": [
+        "Truelist is B2.truelist; falselist is merge(B1.falselist,B2.falselist)",
+        "Truelist is B1.truelist; falselist is B2.falselist",
+        "Both lists are B1.truelist",
+        "Truelist is merged from both operands"
+      ],
+      "answer": [
+        "Truelist is B2.truelist; falselist is merge(B1.falselist,B2.falselist)"
+      ],
+      "explanation": "The conjunction is true only if B1 and B2 are true, so B2’s true outcomes are final. Either operand can make it false, so false lists merge."
+    },
+    {
+      "id": "compiler-ir-037",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `!B`, how should the pending branch lists be assigned?",
+      "options": [
+        "Swap B.truelist and B.falselist",
+        "Merge both into truelist",
+        "Discard B.falselist",
+        "Invert every machine instruction"
+      ],
+      "answer": [
+        "Swap B.truelist and B.falselist"
+      ],
+      "explanation": "Negation exchanges truth outcomes. Any branch that was true for B is false for !B and vice versa."
+    },
+    {
+      "id": "compiler-ir-038",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is a `for` loop commonly lowered to three-address control flow?",
+      "options": [
+        "Initialization; test label and conditional exit; body; update; jump to test",
+        "Only a single assignment",
+        "A return followed by a label",
+        "A parser reduction sequence"
+      ],
+      "answer": [
+        "Initialization; test label and conditional exit; body; update; jump to test"
+      ],
+      "explanation": "The loop’s control structure is represented by explicit labels and branches. The update runs after the body and before the next test."
+    },
+    {
+      "id": "compiler-ir-039",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What target should a `continue` statement use inside a while loop?",
+      "options": [
+        "The loop’s test or iteration-continuation point",
+        "The loop exit label",
+        "The function entry",
+        "The previous statement’s label"
+      ],
+      "answer": [
+        "The loop’s test or iteration-continuation point"
+      ],
+      "explanation": "Continue skips the remainder of the current body and proceeds to the next iteration. For a while loop this means reevaluating the condition; for a for loop it may go to the update."
+    },
+    {
+      "id": "compiler-ir-040",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What target should a `break` statement use inside a loop?",
+      "options": [
+        "The loop exit label",
+        "The loop test label",
+        "The function’s first instruction",
+        "The current block entry"
+      ],
+      "answer": [
+        "The loop exit label"
+      ],
+      "explanation": "Break terminates the nearest enclosing loop, so it branches to the instruction immediately following that loop."
+    },
+    {
+      "id": "compiler-ir-041",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are temporary names in three-address code usually compiler-generated?",
+      "options": [
+        "They provide distinct locations for intermediate results without colliding with source identifiers",
+        "They are required by the lexer",
+        "They encode parser states",
+        "They are always global variables"
+      ],
+      "answer": [
+        "They provide distinct locations for intermediate results without colliding with source identifiers"
+      ],
+      "explanation": "Unique temporary names make data dependencies explicit and avoid accidental aliasing with user-declared names. Later register allocation can map them to physical locations."
+    },
+    {
+      "id": "compiler-ir-042",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the distinction between a label and a temporary in IR?",
+      "options": [
+        "A label names a control-flow location; a temporary names a data value",
+        "Both name only variables",
+        "A temporary marks a jump destination",
+        "A label stores arithmetic results"
+      ],
+      "answer": [
+        "A label names a control-flow location; a temporary names a data value"
+      ],
+      "explanation": "Labels identify instruction positions for branches, while temporaries hold values computed by operations."
+    },
+    {
+      "id": "compiler-ir-043",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a control-flow graph built from basic blocks rather than individual source statements?",
+      "options": [
+        "Blocks compress straight-line execution while preserving branch structure",
+        "Statements cannot be represented",
+        "CFGs require one node per token",
+        "It guarantees optimal code"
+      ],
+      "answer": [
+        "Blocks compress straight-line execution while preserving branch structure"
+      ],
+      "explanation": "A block is a unit with a single entry and exit, making analyses and optimization more efficient while edges retain possible control transfers."
+    },
+    {
+      "id": "compiler-ir-044",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A conditional branch is the final instruction in block B. Which successors may B have?",
+      "options": [
+        "The branch target block and the fall-through block",
+        "Only the target block",
+        "Only the previous block",
+        "Every block in the procedure"
+      ],
+      "answer": [
+        "The branch target block and the fall-through block"
+      ],
+      "explanation": "Unless the branch is structured as a branch-and-fallthrough instruction with an explicit target, both outcomes are possible successors."
+    },
+    {
+      "id": "compiler-ir-045",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a `param t` instruction represent in a common three-address calling convention?",
+      "options": [
+        "Pass temporary t as an argument to a subsequent call",
+        "Store t in the parser stack",
+        "Declare t as a nonterminal",
+        "Jump to label t"
+      ],
+      "answer": [
+        "Pass temporary t as an argument to a subsequent call"
+      ],
+      "explanation": "Parameter instructions establish actual arguments for a call instruction. Exact representation depends on the IR and calling convention."
+    },
+    {
+      "id": "compiler-ir-046",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a return statement with value v be represented in three-address code?",
+      "options": [
+        "return v",
+        "goto v unconditionally",
+        "param return, v",
+        "v = call return"
+      ],
+      "answer": [
+        "return v"
+      ],
+      "explanation": "A return instruction transfers control to the caller and supplies the computed value according to the calling convention."
+    },
+    {
+      "id": "compiler-ir-047",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of an explicit `label` instruction in IR?",
+      "options": [
+        "Mark a target position that branches can reference",
+        "Compute a Boolean value",
+        "Allocate a symbol-table entry",
+        "Reorder parameters"
+      ],
+      "answer": [
+        "Mark a target position that branches can reference"
+      ],
+      "explanation": "Labels provide symbolic names for instruction locations, making control transfers independent of final numeric addresses."
+    },
+    {
+      "id": "compiler-ir-048",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For array A[i] with base B and element width w, how can its address be computed in three-address code?",
+      "options": [
+        "t1 = i*w; t2 = B+t1",
+        "t1 = B+i; t2 = t1/w",
+        "t1 = i+B*w; t2 = w",
+        "t1 = B*w; t2 = i"
+      ],
+      "answer": [
+        "t1 = i*w; t2 = B+t1"
+      ],
+      "explanation": "The index is scaled by element width to get a byte offset, then added to the base address. Lower-bound adjustments can be incorporated if needed."
+    },
+    {
+      "id": "compiler-ir-049",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a two-dimensional row-major array with lower bounds L1,L2 and extents n1,n2, what is the element offset of A[i,j]?",
+      "options": [
+        "(i−L1)n2+(j−L2)",
+        "(j−L2)n1+(i−L1)",
+        "(i+j)n1n2",
+        "i−L1+j−L2"
+      ],
+      "answer": [
+        "(i−L1)n2+(j−L2)"
+      ],
+      "explanation": "Row-major indexing advances across the second dimension fastest. Subtract lower bounds, skip (i−L1) complete rows of n2 elements, then offset by j−L2."
+    },
+    {
+      "id": "compiler-ir-050",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is element width multiplied into a multidimensional array offset?",
+      "options": [
+        "The linear index counts elements, while addresses are measured in bytes",
+        "The index must be converted to a token",
+        "It computes the array’s number of rows",
+        "It changes row-major order to column-major"
+      ],
+      "answer": [
+        "The linear index counts elements, while addresses are measured in bytes"
+      ],
+      "explanation": "The flattened offset is in element units. Multiplying by the size of each element converts it to a byte displacement from the base address."
+    },
+    {
+      "id": "compiler-ir-051",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a procedure’s `call f, n` instruction commonly indicate?",
+      "options": [
+        "Invoke f with n arguments",
+        "Branch to line n unconditionally",
+        "Declare n as a function",
+        "Return n values"
+      ],
+      "answer": [
+        "Invoke f with n arguments"
+      ],
+      "explanation": "The call operation identifies the callee and often records the argument count; parameter passing may be represented by preceding param instructions."
+    },
+    {
+      "id": "compiler-ir-052",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When translating `x = f(a) + g(b)`, why must evaluation order be considered?",
+      "options": [
+        "Calls may have side effects, and the source language may specify or leave order constraints",
+        "The calls are always pure",
+        "IR cannot represent calls in expressions",
+        "The parser chooses randomly"
+      ],
+      "answer": [
+        "Calls may have side effects, and the source language may specify or leave order constraints"
+      ],
+      "explanation": "The order of f and g can affect state if either call has side effects. The compiler must preserve required sequencing semantics while computing the sum."
+    },
+    {
+      "id": "compiler-ir-053",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the advantage of translating Boolean conditions into control flow for `if (x<y)`?",
+      "options": [
+        "The comparison can branch directly without storing a separate Boolean temporary",
+        "It eliminates both branches",
+        "It makes the comparison constant",
+        "It removes the CFG edge"
+      ],
+      "answer": [
+        "The comparison can branch directly without storing a separate Boolean temporary"
+      ],
+      "explanation": "A conditional branch consumes the comparison result directly and transfers control. This avoids materializing a Boolean value used only to choose a path."
+    },
+    {
+      "id": "compiler-ir-054",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What code shape represents short-circuit `A && B` if A is false?",
+      "options": [
+        "Branch directly to the false destination without evaluating B",
+        "Evaluate B and then negate it",
+        "Call A and B as functions",
+        "Always set result to true"
+      ],
+      "answer": [
+        "Branch directly to the false destination without evaluating B"
+      ],
+      "explanation": "Conjunction short-circuits on false. The false branch of A exits the expression, preserving the fact that B may have side effects and must not run."
+    },
+    {
+      "id": "compiler-ir-055",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A `switch` statement is translated using a jump table. Which property makes this efficient?",
+      "options": [
+        "Case labels form a sufficiently dense range suitable for indexed dispatch",
+        "All cases are nested loops",
+        "The expression is a pointer",
+        "The source grammar is ambiguous"
+      ],
+      "answer": [
+        "Case labels form a sufficiently dense range suitable for indexed dispatch"
+      ],
+      "explanation": "A jump table maps a normalized case value directly to a target in near-constant time. Sparse cases may be better implemented as a decision tree or comparisons."
+    },
+    {
+      "id": "compiler-ir-056",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a backpatch list for a statement’s `nextlist`?",
+      "options": [
+        "Unresolved jumps that should go to the statement’s continuation",
+        "All instructions in the statement",
+        "The statement’s live variables",
+        "A list of grammar terminals"
+      ],
+      "answer": [
+        "Unresolved jumps that should go to the statement’s continuation"
+      ],
+      "explanation": "Nextlist records branch instructions whose destination is the code following the statement. The enclosing construct patches them once that continuation is known."
+    },
+    {
+      "id": "compiler-ir-057",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When translating a sequence `S1; S2`, where should S1’s nextlist be patched?",
+      "options": [
+        "To the beginning of S2",
+        "To the beginning of S1",
+        "To the function exit always",
+        "To the lexer’s end marker"
+      ],
+      "answer": [
+        "To the beginning of S2"
+      ],
+      "explanation": "Normal completion of S1 must continue into S2. Therefore pending branches from S1’s continuation list target S2’s first instruction."
+    },
+    {
+      "id": "compiler-ir-058",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a marker nonterminal in syntax-directed translation?",
+      "options": [
+        "Capture the current instruction index before translating a later construct",
+        "Represent a machine register",
+        "Store the source identifier",
+        "Resolve a shift-reduce conflict"
+      ],
+      "answer": [
+        "Capture the current instruction index before translating a later construct"
+      ],
+      "explanation": "A marker production can synthesize `nextinstr`, providing a label for the start of code generated by a following grammar symbol."
+    },
+    {
+      "id": "compiler-ir-059",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In the usual leader algorithm, why is the instruction following an unconditional jump a leader?",
+      "options": [
+        "It begins a new block even if it may be unreachable, preserving the linear instruction partition",
+        "It is the jump target automatically",
+        "It is always the procedure entry",
+        "It must be deleted"
+      ],
+      "answer": [
+        "It begins a new block even if it may be unreachable, preserving the linear instruction partition"
+      ],
+      "explanation": "The instruction after a branch is a boundary in the linear code. For an unconditional jump it may be unreachable by fall-through, but it can still be a target from elsewhere."
+    },
+    {
+      "id": "compiler-ir-060",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a basic block’s single-entry property mean?",
+      "options": [
+        "Control can enter only at its first instruction",
+        "Every instruction has one predecessor",
+        "The block contains one operation",
+        "No branch can leave it"
+      ],
+      "answer": [
+        "Control can enter only at its first instruction"
+      ],
+      "explanation": "Leader boundaries ensure no branch enters the middle of a block. This allows local sequential reasoning from the first instruction."
+    },
+    {
+      "id": "compiler-ir-061",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which instruction belongs at the end of a basic block if it transfers control to another block?",
+      "options": [
+        "A branch or return",
+        "A declaration only",
+        "A type annotation",
+        "A comment"
+      ],
+      "answer": [
+        "A branch or return"
+      ],
+      "explanation": "Basic blocks end at control transfers, after which successors are determined by the branch target, fall-through, return, or termination."
+    },
+    {
+      "id": "compiler-ir-062",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What can a CFG node represent in compiler intermediate representation?",
+      "options": [
+        "A basic block",
+        "One grammar terminal only",
+        "A symbol-table scope",
+        "One heap object"
+      ],
+      "answer": [
+        "A basic block"
+      ],
+      "explanation": "Control-flow graphs commonly model basic blocks as nodes and possible transfers between them as directed edges."
+    },
+    {
+      "id": "compiler-ir-063",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How are conditional expressions such as `c ? x : y` translated when a value is needed?",
+      "options": [
+        "Branch on c, assign x or y to a common result temporary, then join",
+        "Compute x and y unconditionally and add them",
+        "Return c as the value",
+        "Use a lexical token priority"
+      ],
+      "answer": [
+        "Branch on c, assign x or y to a common result temporary, then join"
+      ],
+      "explanation": "The condition selects one branch, each branch assigns its value to the result location, and control joins after the conditional."
+    },
+    {
+      "id": "compiler-ir-064",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of a join point in control-flow translation?",
+      "options": [
+        "Provide a common continuation where alternative paths meet",
+        "Merge two identifiers into one token",
+        "Allocate a stack frame",
+        "Compute an LR closure"
+      ],
+      "answer": [
+        "Provide a common continuation where alternative paths meet"
+      ],
+      "explanation": "Branches from if/else or other alternatives target a shared label after their distinct code paths complete."
+    },
+    {
+      "id": "compiler-ir-065",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How can a compiler represent an array store `A[i] = v` in low-level three-address form?",
+      "options": [
+        "t = base(A)+i*w; *t = v",
+        "A = i+v; base = w",
+        "param A; call i",
+        "if A goto v"
+      ],
+      "answer": [
+        "t = base(A)+i*w; *t = v"
+      ],
+      "explanation": "Compute the element address by scaling the index and adding the array base, then store v indirectly through the computed address."
+    },
+    {
+      "id": "compiler-ir-066",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does `*p = x` denote in three-address code?",
+      "options": [
+        "Store x into the memory location addressed by p",
+        "Set p equal to x’s name only",
+        "Load from p into x",
+        "Jump to address p"
+      ],
+      "answer": [
+        "Store x into the memory location addressed by p"
+      ],
+      "explanation": "The indirection on the left-hand side means p is an address and the value x is written to the pointed-to memory location."
+    },
+    {
+      "id": "compiler-ir-067",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does `x = *p` denote?",
+      "options": [
+        "Load the value from the address in p into x",
+        "Store x into p",
+        "Call function p",
+        "Jump if x is zero"
+      ],
+      "answer": [
+        "Load the value from the address in p into x"
+      ],
+      "explanation": "The right-side indirection reads memory at address p and assigns the loaded value to x."
+    },
+    {
+      "id": "compiler-ir-068",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why may an IR include explicit conversion instructions?",
+      "options": [
+        "To preserve type conversion semantics between differently represented values",
+        "To identify lexical errors",
+        "To mark comments",
+        "To eliminate procedure calls"
+      ],
+      "answer": [
+        "To preserve type conversion semantics between differently represented values"
+      ],
+      "explanation": "An explicit conversion tells later phases how to translate widening, narrowing, integer-to-real, or other language-defined conversions."
+    },
+    {
+      "id": "compiler-ir-069",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an SSA-like IR use to combine values from predecessor blocks at a join?",
+      "options": [
+        "A φ-function",
+        "A lexical token",
+        "A reduce action",
+        "A static link"
+      ],
+      "answer": [
+        "A φ-function"
+      ],
+      "explanation": "A phi function selects the value corresponding to the control-flow predecessor that executed. It represents a merge of reaching definitions."
+    },
+    {
+      "id": "compiler-ir-070",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are φ-functions not ordinary arithmetic operations?",
+      "options": [
+        "They select a value based on control-flow predecessor rather than compute from runtime operands in sequence",
+        "They multiply values",
+        "They are source-level grammar symbols",
+        "They call a function"
+      ],
+      "answer": [
+        "They select a value based on control-flow predecessor rather than compute from runtime operands in sequence"
+      ],
+      "explanation": "A phi node is a control-dependent merge in SSA form. It is typically lowered to copies on incoming edges rather than a normal instruction."
+    },
+    {
+      "id": "compiler-ir-071",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the role of a `switch` default target?",
+      "options": [
+        "Handle values that match none of the explicit case labels",
+        "Repeat the first case",
+        "Exit the compiler",
+        "Represent the parser’s EOF token"
+      ],
+      "answer": [
+        "Handle values that match none of the explicit case labels"
+      ],
+      "explanation": "The default branch provides the control path when no listed case matches, or may point to the continuation if no default body exists."
+    },
+    {
+      "id": "compiler-ir-072",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an advantage of symbolic labels during IR generation?",
+      "options": [
+        "Targets can be referred to before final machine addresses are assigned",
+        "They prevent all jumps",
+        "They encode operand types",
+        "They are faster than machine code at runtime"
+      ],
+      "answer": [
+        "Targets can be referred to before final machine addresses are assigned"
+      ],
+      "explanation": "Symbolic labels decouple control-flow construction from final layout. A later assembler or code generator resolves labels to addresses or offsets."
+    },
+    {
+      "id": "compiler-ir-073",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a loop with test at Ltest and body B, which edge represents a false test?",
+      "options": [
+        "Ltest to loop exit",
+        "Body end to Ltest",
+        "Loop exit to Ltest always",
+        "Entry to function return only"
+      ],
+      "answer": [
+        "Ltest to loop exit"
+      ],
+      "explanation": "The condition’s false outcome terminates iteration and transfers to the instruction after the loop. The body-completion edge returns to Ltest."
+    },
+    {
+      "id": "compiler-ir-074",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of a `return` instruction on CFG successors?",
+      "options": [
+        "It has no successor within the current procedure’s normal CFG",
+        "It falls through to the next basic block",
+        "It targets every caller block",
+        "It always loops to entry"
+      ],
+      "answer": [
+        "It has no successor within the current procedure’s normal CFG"
+      ],
+      "explanation": "A return exits the procedure, so it is a terminal control-flow instruction for that function’s graph. Interprocedural flow is modeled separately if needed."
+    },
+    {
+      "id": "compiler-ir-075",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a `begin` marker commonly record in a syntax-directed translation scheme?",
+      "options": [
+        "The current instruction index for a following statement or expression",
+        "The current heap size",
+        "The current token’s character class",
+        "The number of grammar terminals"
+      ],
+      "answer": [
+        "The current instruction index for a following statement or expression"
+      ],
+      "explanation": "The marker captures nextinstr at a precise point in production processing, enabling branches to target the start of subsequent generated code."
+    },
+    {
+      "id": "compiler-ir-076",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of `param` ordering when a function takes multiple arguments?",
+      "options": [
+        "Preserve the calling convention’s correspondence between actuals and formal parameters",
+        "Sort arguments alphabetically",
+        "Order tokens by length",
+        "Define grammar precedence"
+      ],
+      "answer": [
+        "Preserve the calling convention’s correspondence between actuals and formal parameters"
+      ],
+      "explanation": "The emitted argument sequence or explicit parameter index must match the callee’s expected parameter order and locations."
+    },
+    {
+      "id": "compiler-ir-077",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can three-address code represent a complex expression with a sequence of simple instructions?",
+      "options": [
+        "Each operation is isolated and intermediate values are named explicitly",
+        "Three-address code uses an infinite instruction set",
+        "It removes operator semantics",
+        "It is the same as source syntax"
+      ],
+      "answer": [
+        "Each operation is isolated and intermediate values are named explicitly"
+      ],
+      "explanation": "Breaking a tree into atomic operations exposes dependencies, supports data-flow analysis, and makes optimization and code generation easier."
+    },
+    {
+      "id": "compiler-ir-078",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which code sequence computes `x = (a-b)+(c-d)`?",
+      "options": [
+        "t1=a-b; t2=c-d; x=t1+t2",
+        "t1=a+b; t2=c+d; x=t1-t2",
+        "x=a-b+c; t1=d",
+        "t1=a-c; t2=b-d; x=t1+t2"
+      ],
+      "answer": [
+        "t1=a-b; t2=c-d; x=t1+t2"
+      ],
+      "explanation": "Compute each parenthesized difference into its own temporary, then add the two results and assign to x."
+    },
+    {
+      "id": "compiler-ir-079",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a relational conditional in IR usually produce when used as an expression value rather than branch condition?",
+      "options": [
+        "A Boolean result or equivalent 0/1 value",
+        "A label only",
+        "A procedure frame",
+        "A symbol-table entry"
+      ],
+      "answer": [
+        "A Boolean result or equivalent 0/1 value"
+      ],
+      "explanation": "If the context needs a value, control paths can assign true and false constants to a temporary, then join. In branch context, direct jumps are often simpler."
+    },
+    {
+      "id": "compiler-ir-080",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a leader in the basic-block partitioning algorithm?",
+      "options": [
+        "An instruction that begins a basic block",
+        "The last instruction of every procedure",
+        "Any instruction that assigns a variable",
+        "A function parameter"
+      ],
+      "answer": [
+        "An instruction that begins a basic block"
+      ],
+      "explanation": "Leaders are the first instruction, jump targets, and instructions following branches. Each leader starts a maximal straight-line block."
+    },
+    {
+      "id": "compiler-ir-081",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why should branch targets be leaders even when reached only by conditional jumps?",
+      "options": [
+        "Control may enter the target directly, so it must begin a block",
+        "The target is always unreachable",
+        "Targets cannot have labels",
+        "The jump is actually a reduction"
+      ],
+      "answer": [
+        "Control may enter the target directly, so it must begin a block"
+      ],
+      "explanation": "A block cannot have an entry into its middle. Every possible branch destination therefore starts a separate basic block."
+    },
+    {
+      "id": "compiler-ir-082",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the difference between an instruction index and a label?",
+      "options": [
+        "An index is a position in an instruction sequence; a label is a symbolic name for a position",
+        "They are unrelated to code",
+        "A label is always a temporary",
+        "An index stores a type"
+      ],
+      "answer": [
+        "An index is a position in an instruction sequence; a label is a symbolic name for a position"
+      ],
+      "explanation": "Backpatch lists may store instruction indices, while generated branches often refer to labels that are resolved to positions later."
+    },
+    {
+      "id": "compiler-ir-083",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why are array bounds sometimes carried in a runtime descriptor?",
+      "options": [
+        "Bounds may be determined dynamically and are needed for indexing or checks",
+        "The lexer needs them to tokenize brackets",
+        "Bounds define operator precedence",
+        "They replace the array base address"
+      ],
+      "answer": [
+        "Bounds may be determined dynamically and are needed for indexing or checks"
+      ],
+      "explanation": "For dynamically sized arrays, the runtime must know lower and upper bounds or extents to compute offsets and enforce bounds safety."
+    },
+    {
+      "id": "compiler-ir-084",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a computed-goto style IR instruction require?",
+      "options": [
+        "A runtime value interpreted as a branch target or jump-table index",
+        "A parse tree for every label",
+        "A static link to the caller",
+        "A lexical pattern for each destination"
+      ],
+      "answer": [
+        "A runtime value interpreted as a branch target or jump-table index"
+      ],
+      "explanation": "Indirect branches use a computed address or table index. They make control flow less explicit and can complicate static analysis."
+    },
+    {
+      "id": "compiler-ir-085",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the control-flow graph important for code generation and optimization?",
+      "options": [
+        "It captures possible execution paths between basic blocks",
+        "It stores only token categories",
+        "It is used only for lexical errors",
+        "It replaces intermediate instructions"
+      ],
+      "answer": [
+        "It captures possible execution paths between basic blocks"
+      ],
+      "explanation": "CFG structure supports reachability, data-flow equations, branch optimization, and reasoning about control dependence."
+    },
+    {
+      "id": "compiler-ir-086",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How is a function’s entry represented in a CFG?",
+      "options": [
+        "As the distinguished entry block where control begins",
+        "As every terminal in the grammar",
+        "As the heap root",
+        "As the final return instruction"
+      ],
+      "answer": [
+        "As the distinguished entry block where control begins"
+      ],
+      "explanation": "The entry block is the initial node for intraprocedural control-flow analysis. It may contain the first instructions or lead to the first nonempty block."
+    },
+    {
+      "id": "compiler-ir-087",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does fall-through mean in sequential IR?",
+      "options": [
+        "Execution proceeds to the next instruction or block without an explicit jump",
+        "A jump target is missing",
+        "The procedure returns",
+        "A variable has no definition"
+      ],
+      "answer": [
+        "Execution proceeds to the next instruction or block without an explicit jump"
+      ],
+      "explanation": "When no branch redirects control, the next sequential instruction executes. CFGs represent this as an edge to the following block."
+    },
+    {
+      "id": "compiler-ir-088",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might an IR use a separate `invoke` operation for a function call that can throw?",
+      "options": [
+        "It can represent both normal and exceptional control-flow successors",
+        "It changes the function’s lexical scope",
+        "It avoids a return address",
+        "It is a token category"
+      ],
+      "answer": [
+        "It can represent both normal and exceptional control-flow successors"
+      ],
+      "explanation": "An invoke-like instruction explicitly models the normal continuation and exception handler edge, allowing accurate control-flow and cleanup analysis."
+    },
+    {
+      "id": "compiler-ir-089",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of an IR `phi` node at a loop header?",
+      "options": [
+        "Merge the initial value and the value produced by the previous iteration",
+        "Test the loop condition",
+        "Allocate the loop frame",
+        "Return the induction variable"
+      ],
+      "answer": [
+        "Merge the initial value and the value produced by the previous iteration"
+      ],
+      "explanation": "In SSA form, a loop-carried variable has different definitions on entry and back edge. A phi node selects the definition corresponding to the incoming edge."
+    },
+    {
+      "id": "compiler-ir-090",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which concept links a control-flow graph with a collection of three-address instructions?",
+      "options": [
+        "Each CFG node is associated with a basic block containing instructions",
+        "Each edge is a token",
+        "Each variable is a block",
+        "Each parse tree is an instruction"
+      ],
+      "answer": [
+        "Each CFG node is associated with a basic block containing instructions"
+      ],
+      "explanation": "The CFG abstracts control transfer among blocks, while each block contains the straight-line IR sequence executed along that path."
+    },
+    {
+      "id": "compiler-ir-091",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a compiler preserve explicit array element width in address arithmetic?",
+      "options": [
+        "Different element types occupy different numbers of bytes",
+        "All elements are one byte",
+        "It determines lexical priority",
+        "It is needed for FIRST sets"
+      ],
+      "answer": [
+        "Different element types occupy different numbers of bytes"
+      ],
+      "explanation": "Index scaling must use the size of the element type. Without correct width, array accesses point to the wrong memory location."
+    },
+    {
+      "id": "compiler-ir-092",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A loop test’s false branch and a break statement both exit the loop. What may they share?",
+      "options": [
+        "The loop’s exit label",
+        "The loop test label",
+        "The function’s static link",
+        "The body entry label"
+      ],
+      "answer": [
+        "The loop’s exit label"
+      ],
+      "explanation": "Both normal termination and break transfer control to the instruction after the loop. Their pending branches can be patched to the same exit destination."
+    },
+    {
+      "id": "compiler-ir-093",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a critical edge in a CFG?",
+      "options": [
+        "An edge from a block with multiple successors to a block with multiple predecessors",
+        "Any edge in a loop",
+        "An edge containing a lexical error",
+        "An edge from entry to exit only"
+      ],
+      "answer": [
+        "An edge from a block with multiple successors to a block with multiple predecessors"
+      ],
+      "explanation": "Critical edges complicate insertion of edge-specific instructions. Splitting the edge by inserting a block creates a dedicated location for such code."
+    },
+    {
+      "id": "compiler-ir-094",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might a compiler split a critical edge before placing a copy for a phi node?",
+      "options": [
+        "The copy must execute only on that particular predecessor-to-successor path",
+        "The copy belongs in every block",
+        "It removes all phi nodes automatically",
+        "The edge represents a token boundary"
+      ],
+      "answer": [
+        "The copy must execute only on that particular predecessor-to-successor path"
+      ],
+      "explanation": "A dedicated intermediate block isolates the edge, so the copy executes only when control follows that path and does not affect other successors or predecessors."
+    },
+    {
+      "id": "compiler-ir-095",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which source construct most directly requires a conditional branch in IR?",
+      "options": [
+        "An if statement whose condition is not statically known",
+        "A literal assignment only",
+        "A declaration with fixed type",
+        "A comment"
+      ],
+      "answer": [
+        "An if statement whose condition is not statically known"
+      ],
+      "explanation": "At runtime, the condition determines which path executes, so generated IR needs a conditional transfer unless optimization proves the outcome constant."
+    },
+    {
+      "id": "compiler-ir-096",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a fall-through successor for a conditional branch?",
+      "options": [
+        "The next block executed when the branch condition is false or not taken",
+        "The branch target always",
+        "The function caller",
+        "A predecessor block"
+      ],
+      "answer": [
+        "The next block executed when the branch condition is false or not taken"
+      ],
+      "explanation": "A conditional branch usually has a taken target and a sequential fall-through path. The CFG records both possible successors."
+    },
+    {
+      "id": "compiler-ir-097",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does IR generation assign labels before final machine addresses are known?",
+      "options": [
+        "Later layout and code emission can resolve symbolic destinations to concrete offsets",
+        "The machine has no addresses",
+        "Labels are needed only for lexing",
+        "It prevents code motion"
+      ],
+      "answer": [
+        "Later layout and code emission can resolve symbolic destinations to concrete offsets"
+      ],
+      "explanation": "Symbolic labels preserve references through code organization. The assembler or code generator fixes numeric addresses after instruction layout."
+    },
+    {
+      "id": "compiler-ir-098",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an indirect load instruction `t = *p` require from the runtime representation?",
+      "options": [
+        "p contains an address to readable memory",
+        "p is a grammar nonterminal",
+        "t is a label",
+        "The parser stack is nonempty"
+      ],
+      "answer": [
+        "p contains an address to readable memory"
+      ],
+      "explanation": "Indirection interprets p as a memory address and loads the value at that location into t."
+    },
+    {
+      "id": "compiler-ir-099",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does an indirect store instruction `*p = t` require?",
+      "options": [
+        "p points to writable memory",
+        "t is a branch label",
+        "p is a type name",
+        "The source has no arrays"
+      ],
+      "answer": [
+        "p points to writable memory"
+      ],
+      "explanation": "The instruction writes t through the address held in p. A valid pointer and writable target are required for defined behavior."
+    },
+    {
+      "id": "compiler-ir-100",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is one reason to translate a source `switch` to a binary decision tree instead of a jump table?",
+      "options": [
+        "Case values are sparse, so a table would waste space",
+        "All cases are consecutive",
+        "A jump table cannot branch",
+        "The switch has no selector"
+      ],
+      "answer": [
+        "Case values are sparse, so a table would waste space"
+      ],
+      "explanation": "A dense jump table is efficient for compact ranges; widely spaced case values can make it large, so a comparison tree may be more space-efficient."
+    },
+    {
+      "id": "compiler-ir-101",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a return edge in an intraprocedural CFG usually represent?",
+      "options": [
+        "No ordinary successor within the function graph",
+        "An edge to every call site",
+        "An edge to the function entry",
+        "A loop back edge"
+      ],
+      "answer": [
+        "No ordinary successor within the function graph"
+      ],
+      "explanation": "The return exits the current function. Interprocedural control flow can connect it to callers, but a single-function CFG typically treats return as an exit."
+    },
+    {
+      "id": "compiler-ir-102",
+      "topicIndex": 4,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does three-address code make data dependencies easier to inspect than a nested expression?",
+      "options": [
+        "Each intermediate result has an explicit definition and uses",
+        "It removes all variables",
+        "It encodes values in grammar rules",
+        "It sorts operations alphabetically"
+      ],
+      "answer": [
+        "Each intermediate result has an explicit definition and uses"
+      ],
+      "explanation": "Temporaries expose producer-consumer relationships between operations, supporting reaching-definition, liveness, and optimization analyses."
+    }
+  ]
+}

@@ -1,0 +1,2555 @@
+{
+  "topicIndex": 6,
+  "questions": [
+    {
+      "id": "compiler-dataflow-001",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a basic block B, what does LIVEOUT[B] represent?",
+      "options": [
+        "Variables live immediately after B",
+        "Variables defined only in B",
+        "All variables declared in the procedure",
+        "Constants used inside B"
+      ],
+      "answer": [
+        "Variables live immediately after B"
+      ],
+      "explanation": "A variable is live at a point if its current value may be used along some path before being redefined. LIVEOUT describes this at the block exit."
+    },
+    {
+      "id": "compiler-dataflow-002",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For backward liveness analysis, which equation is standard?",
+      "options": [
+        "IN[B]=USE[B] ∪ (OUT[B]−DEF[B])",
+        "IN[B]=DEF[B] ∪ (OUT[B]−USE[B])",
+        "OUT[B]=GEN[B] ∩ IN[B]",
+        "IN[B]=OUT[B]∩DEF[B]"
+      ],
+      "answer": [
+        "IN[B]=USE[B] ∪ (OUT[B]−DEF[B])"
+      ],
+      "explanation": "A variable is live at block entry if used before any definition in B, or if live at exit and not killed by a definition in B."
+    },
+    {
+      "id": "compiler-dataflow-003",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For liveness, how is OUT[B] computed from successor blocks?",
+      "options": [
+        "The union of IN sets of all successors of B",
+        "The intersection of DEF sets of predecessors",
+        "The complement of USE[B]",
+        "The union of GEN sets only"
+      ],
+      "answer": [
+        "The union of IN sets of all successors of B"
+      ],
+      "explanation": "If a variable is live at entry to any successor, its value may be needed after B. Therefore OUT is the union over successor IN sets."
+    },
+    {
+      "id": "compiler-dataflow-004",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is liveness a backward data-flow analysis?",
+      "options": [
+        "Information about future uses propagates from successors toward predecessors",
+        "It follows source text in reverse lexicographic order",
+        "It analyzes only definitions",
+        "Its transfer function is always intersection"
+      ],
+      "answer": [
+        "Information about future uses propagates from successors toward predecessors"
+      ],
+      "explanation": "Whether a value is needed at a point depends on later uses. The equations therefore propagate information backward from block exits to entries."
+    },
+    {
+      "id": "compiler-dataflow-005",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For block B with USE={x}, DEF={y}, and OUT={y,z}, what is IN[B]?",
+      "options": [
+        "{x,z}",
+        "{x,y,z}",
+        "{y}",
+        "{x}"
+      ],
+      "answer": [
+        "{x,z}"
+      ],
+      "explanation": "IN=USE∪(OUT−DEF)={x}∪({y,z}−{y})={x,z}. The definition of y in B kills its prior value."
+    },
+    {
+      "id": "compiler-dataflow-006",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In liveness analysis, a definition of x in block B removes which value from propagated OUT information?",
+      "options": [
+        "The value of x that existed before the definition",
+        "Every variable in OUT",
+        "The newly defined value of x",
+        "All variables used in B"
+      ],
+      "answer": [
+        "The value of x that existed before the definition"
+      ],
+      "explanation": "DEF kills the incoming value of x because the block overwrites it. If x is used before that definition, x still appears through USE."
+    },
+    {
+      "id": "compiler-dataflow-007",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does USE[B] contain in standard liveness equations?",
+      "options": [
+        "Variables used in B before any definition of them in B",
+        "All variables assigned in B",
+        "Variables live only after B",
+        "All constants in the program"
+      ],
+      "answer": [
+        "Variables used in B before any definition of them in B"
+      ],
+      "explanation": "A use-before-def needs the incoming value from outside the block. Uses after a local definition do not require the incoming value."
+    },
+    {
+      "id": "compiler-dataflow-008",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For block code `x=1; y=x+z`, which variables are in USE[B]?",
+      "options": [
+        "{z}",
+        "{x,z}",
+        "{x,y,z}",
+        "{y}"
+      ],
+      "answer": [
+        "{z}"
+      ],
+      "explanation": "x is defined before its use in the block, so its incoming value is not needed. z is used without a prior block definition and belongs to USE."
+    },
+    {
+      "id": "compiler-dataflow-009",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For block code `x=y; y=3`, which variables are in DEF[B]?",
+      "options": [
+        "{x,y}",
+        "{y}",
+        "{x}",
+        "∅"
+      ],
+      "answer": [
+        "{x,y}"
+      ],
+      "explanation": "Both x and y are assigned in the block. DEF includes variables defined anywhere in the block, while USE separately tracks use-before-def."
+    },
+    {
+      "id": "compiler-dataflow-010",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a reaching definition of variable x at a program point?",
+      "options": [
+        "A definition of x that may reach the point along a path without another definition of x",
+        "Any declaration of x in the source",
+        "A use of x after the point",
+        "A constant assigned to any variable"
+      ],
+      "answer": [
+        "A definition of x that may reach the point along a path without another definition of x"
+      ],
+      "explanation": "A definition reaches a point if there exists a path from that definition to the point with no intervening redefinition of the same variable."
+    },
+    {
+      "id": "compiler-dataflow-011",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is reaching-definitions analysis forward or backward?",
+      "options": [
+        "Forward",
+        "Backward",
+        "Neither; it is lexical",
+        "It alternates direction by token"
+      ],
+      "answer": [
+        "Forward"
+      ],
+      "explanation": "Definitions flow from where they are generated toward later program points, so the analysis propagates information from predecessors to successors."
+    },
+    {
+      "id": "compiler-dataflow-012",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For reaching definitions, what is the usual block OUT equation?",
+      "options": [
+        "OUT[B]=GEN[B] ∪ (IN[B]−KILL[B])",
+        "OUT[B]=USE[B] ∪ (IN[B]−DEF[B])",
+        "OUT[B]=IN[B]∩KILL[B]",
+        "OUT[B]=GEN[B]−IN[B]"
+      ],
+      "answer": [
+        "OUT[B]=GEN[B] ∪ (IN[B]−KILL[B])"
+      ],
+      "explanation": "Definitions generated in B reach its exit, while incoming definitions killed by assignments in B are removed."
+    },
+    {
+      "id": "compiler-dataflow-013",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For reaching definitions, how is IN[B] usually computed?",
+      "options": [
+        "The union of OUT sets of predecessor blocks",
+        "The intersection of successor IN sets",
+        "The complement of GEN[B]",
+        "The union of USE sets"
+      ],
+      "answer": [
+        "The union of OUT sets of predecessor blocks"
+      ],
+      "explanation": "A definition reaches block B if it reaches along any incoming control-flow path, so the may-analysis combines predecessor OUT sets by union."
+    },
+    {
+      "id": "compiler-dataflow-014",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a reaching-definitions analysis use union at a join?",
+      "options": [
+        "A definition may reach along any predecessor path",
+        "A definition must reach along every path",
+        "Definitions are backward facts",
+        "Union removes all ambiguity"
+      ],
+      "answer": [
+        "A definition may reach along any predecessor path"
+      ],
+      "explanation": "Reaching definitions is a may analysis: if one path carries a definition to the join, it is included. The union represents all possible reaching definitions."
+    },
+    {
+      "id": "compiler-dataflow-015",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does KILL[B] contain for reaching definitions?",
+      "options": [
+        "Definitions of variables that are reassigned in B, generated elsewhere",
+        "Definitions generated in B only",
+        "Variables used before definition",
+        "All successor blocks"
+      ],
+      "answer": [
+        "Definitions of variables that are reassigned in B, generated elsewhere"
+      ],
+      "explanation": "An assignment to x kills previous definitions of x because they cannot reach past the assignment. GEN holds the new definitions made in B."
+    },
+    {
+      "id": "compiler-dataflow-016",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an available expression at a program point?",
+      "options": [
+        "An expression already computed on every path to the point and whose operands remain unchanged",
+        "An expression computed on at least one path",
+        "Any expression appearing in the grammar",
+        "A variable live at function exit"
+      ],
+      "answer": [
+        "An expression already computed on every path to the point and whose operands remain unchanged"
+      ],
+      "explanation": "Available expressions is a must analysis used for global CSE. The expression must have been evaluated on all paths and not invalidated by operand redefinitions."
+    },
+    {
+      "id": "compiler-dataflow-017",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Is available-expressions analysis a forward or backward analysis?",
+      "options": [
+        "Forward",
+        "Backward",
+        "Only intraprocedural lexical",
+        "Neither"
+      ],
+      "answer": [
+        "Forward"
+      ],
+      "explanation": "An expression becomes available after it is computed and remains available as control flows forward until an operand is redefined."
+    },
+    {
+      "id": "compiler-dataflow-018",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a CFG join, how are available-expression facts usually combined?",
+      "options": [
+        "By intersection of predecessor OUT sets",
+        "By union of predecessor OUT sets",
+        "By complement",
+        "By concatenating sets"
+      ],
+      "answer": [
+        "By intersection of predecessor OUT sets"
+      ],
+      "explanation": "An expression is available only if it is available along every incoming path, so the must analysis intersects predecessor facts."
+    },
+    {
+      "id": "compiler-dataflow-019",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What invalidates an available expression x+y?",
+      "options": [
+        "A definition of x or y",
+        "A use of z",
+        "A branch that preserves both operands",
+        "A comment"
+      ],
+      "answer": [
+        "A definition of x or y"
+      ],
+      "explanation": "The previous computed result no longer equals a recomputation if either operand changes. Assignments to unrelated variables do not kill it."
+    },
+    {
+      "id": "compiler-dataflow-020",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does constant propagation determine?",
+      "options": [
+        "Whether a variable has a known constant value at a program point",
+        "Whether every expression is available",
+        "Which variables are live at exit only",
+        "The number of activation records"
+      ],
+      "answer": [
+        "Whether a variable has a known constant value at a program point"
+      ],
+      "explanation": "The analysis tracks abstract values such as a specific constant, unknown, or not-yet-reached state and propagates them through assignments and control flow."
+    },
+    {
+      "id": "compiler-dataflow-021",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a join where x=1 on one predecessor and x=1 on another, what constant fact can be assigned to x?",
+      "options": [
+        "x is constant 1",
+        "x is unknown because paths differ",
+        "x is undefined",
+        "x is live only"
+      ],
+      "answer": [
+        "x is constant 1"
+      ],
+      "explanation": "Both paths provide the same constant, so the merge retains the fact x=1. Constant propagation loses precision only when incoming values disagree or are unknown."
+    },
+    {
+      "id": "compiler-dataflow-022",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a join where x=1 on one predecessor and x=2 on another, what is the merged value for x in a simple constant-propagation lattice?",
+      "options": [
+        "Not a constant / overdefined",
+        "Constant 1",
+        "Constant 2",
+        "Unreachable"
+      ],
+      "answer": [
+        "Not a constant / overdefined"
+      ],
+      "explanation": "The value depends on which path executed, so no single constant represents x after the join. The analysis marks it nonconstant or overdefined."
+    },
+    {
+      "id": "compiler-dataflow-023",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the lattice value “unreachable” or bottom often represent in constant propagation?",
+      "options": [
+        "No execution path has yet reached this program point",
+        "Every possible integer value",
+        "The constant zero",
+        "A live variable"
+      ],
+      "answer": [
+        "No execution path has yet reached this program point"
+      ],
+      "explanation": "Bottom represents lack of information because the point is not known to be reachable yet. It differs from overdefined, which means many values are possible."
+    },
+    {
+      "id": "compiler-dataflow-024",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why do data-flow analyses iterate equations to a fixed point?",
+      "options": [
+        "Facts circulate through loops and can require repeated propagation until stable",
+        "The CFG changes every iteration",
+        "Variables are re-tokenized",
+        "A fixed point means all values are constants"
+      ],
+      "answer": [
+        "Facts circulate through loops and can require repeated propagation until stable"
+      ],
+      "explanation": "A loop may carry facts back to earlier blocks. Repeated transfer and merge operations continue until no IN or OUT set changes."
+    },
+    {
+      "id": "compiler-dataflow-025",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a forward may analysis, what is a common merge operator at a join?",
+      "options": [
+        "Union",
+        "Intersection",
+        "Set difference only",
+        "Arithmetic addition"
+      ],
+      "answer": [
+        "Union"
+      ],
+      "explanation": "A may analysis records facts that can hold on at least one path. The union of predecessor facts preserves possibilities from every path."
+    },
+    {
+      "id": "compiler-dataflow-026",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a forward must analysis, what is a common merge operator at a join?",
+      "options": [
+        "Intersection",
+        "Union",
+        "Symmetric difference",
+        "Concatenation"
+      ],
+      "answer": [
+        "Intersection"
+      ],
+      "explanation": "A must fact must hold on every incoming path. Intersection retains only facts common to all predecessor sets."
+    },
+    {
+      "id": "compiler-dataflow-027",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is liveness a may analysis?",
+      "options": [
+        "A variable is live if it may be used along some future path before redefinition",
+        "It must be used on every future path",
+        "It concerns only constants",
+        "It flows forward from definitions"
+      ],
+      "answer": [
+        "A variable is live if it may be used along some future path before redefinition"
+      ],
+      "explanation": "If any possible path needs the current value, the value must be preserved. Therefore successor live sets combine by union."
+    },
+    {
+      "id": "compiler-dataflow-028",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is available-expressions analysis a must analysis?",
+      "options": [
+        "Reuse is safe only when the expression has been computed on every path",
+        "It is enough that one path computed it",
+        "Expressions flow backward",
+        "It tracks variable definitions only"
+      ],
+      "answer": [
+        "Reuse is safe only when the expression has been computed on every path"
+      ],
+      "explanation": "At a join, a value from only one path cannot safely replace recomputation on another. Intersection ensures availability on all paths."
+    },
+    {
+      "id": "compiler-dataflow-029",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a block B, if `USE[B]={a}`, `DEF[B]={b}`, and `OUT[B]={a,b,c}`, what is IN[B]?",
+      "options": [
+        "{a,c}",
+        "{a,b,c}",
+        "{b}",
+        "{c}"
+      ],
+      "answer": [
+        "{a,c}"
+      ],
+      "explanation": "IN=USE∪(OUT−DEF)={a}∪({a,b,c}−{b})={a,c}. b’s incoming value is overwritten in B."
+    },
+    {
+      "id": "compiler-dataflow-030",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A variable x is defined in B and also used earlier in B before that definition. Does x belong to USE[B]?",
+      "options": [
+        "Yes",
+        "No, because it is defined somewhere in B",
+        "Only if x is global",
+        "Only if B has a loop"
+      ],
+      "answer": [
+        "Yes"
+      ],
+      "explanation": "USE records a use that occurs before any definition in the block. A later definition does not erase the need for x’s incoming value at the earlier use."
+    },
+    {
+      "id": "compiler-dataflow-031",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `x=1; y=x; z=y`, what is USE[B]?",
+      "options": [
+        "∅",
+        "{x}",
+        "{y}",
+        "{x,y,z}"
+      ],
+      "answer": [
+        "∅"
+      ],
+      "explanation": "Every use of x and y follows a definition within the same block, and z is only defined. No incoming variable value is needed."
+    },
+    {
+      "id": "compiler-dataflow-032",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `y=x; x=1`, what is USE[B]?",
+      "options": [
+        "{x}",
+        "∅",
+        "{y}",
+        "{x,y}"
+      ],
+      "answer": [
+        "{x}"
+      ],
+      "explanation": "The first instruction uses x before the block defines it. y is defined, not used, so only x belongs to USE."
+    },
+    {
+      "id": "compiler-dataflow-033",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In backward liveness, what is the boundary condition at a procedure exit when no variables are live beyond it?",
+      "options": [
+        "OUT[exit]=∅",
+        "IN[exit]=all variables",
+        "OUT[exit]=all definitions",
+        "IN[exit]=∅ always"
+      ],
+      "answer": [
+        "OUT[exit]=∅"
+      ],
+      "explanation": "At a terminal exit, no later program point uses local values, so the live-out set is empty unless return values or externally observable state are modeled as uses."
+    },
+    {
+      "id": "compiler-dataflow-034",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a use after a block affect liveness before the block?",
+      "options": [
+        "It propagates backward through OUT and IN unless killed by a definition",
+        "It has no effect before the block",
+        "It adds the variable to every DEF set",
+        "It removes all predecessor edges"
+      ],
+      "answer": [
+        "It propagates backward through OUT and IN unless killed by a definition"
+      ],
+      "explanation": "A future use makes the current value live backward until an assignment overwrites it or the value becomes otherwise irrelevant."
+    },
+    {
+      "id": "compiler-dataflow-035",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of a definition of x before all uses of x in a block on incoming liveness of x?",
+      "options": [
+        "It kills the incoming value, so x need not be live-in solely for those later uses",
+        "It makes the old x live-in",
+        "It adds x to USE",
+        "It makes all variables live"
+      ],
+      "answer": [
+        "It kills the incoming value, so x need not be live-in solely for those later uses"
+      ],
+      "explanation": "The block supplies a new value before the uses. The previous value from before block entry is irrelevant unless used earlier in the block."
+    },
+    {
+      "id": "compiler-dataflow-036",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A variable is live at a point if what condition holds?",
+      "options": [
+        "Its current value may be read along some path before being redefined",
+        "It is declared in the current function",
+        "It has a constant value",
+        "It was assigned at least once"
+      ],
+      "answer": [
+        "Its current value may be read along some path before being redefined"
+      ],
+      "explanation": "Liveness is about whether the current definition can affect a future use. A declared or previously assigned variable may still be dead if overwritten before use."
+    },
+    {
+      "id": "compiler-dataflow-037",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is liveness useful for register allocation?",
+      "options": [
+        "Values with overlapping live ranges cannot share the same register",
+        "Live variables must be placed on the heap",
+        "It determines parser states",
+        "It removes all temporaries automatically"
+      ],
+      "answer": [
+        "Values with overlapping live ranges cannot share the same register"
+      ],
+      "explanation": "Liveness identifies when each value must remain available. Interfering live ranges constrain register sharing, while nonoverlapping values can reuse a register."
+    },
+    {
+      "id": "compiler-dataflow-038",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a program point, x and y are both live. What does that imply for simple register allocation?",
+      "options": [
+        "They generally cannot occupy the same register if both distinct values are needed",
+        "They must be constants",
+        "One is necessarily dead",
+        "They must be stored globally"
+      ],
+      "answer": [
+        "They generally cannot occupy the same register if both distinct values are needed"
+      ],
+      "explanation": "Simultaneously live distinct values interfere because overwriting one register would destroy a value needed later. Coalescing or value equality can alter this only with proof."
+    },
+    {
+      "id": "compiler-dataflow-039",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a live range?",
+      "options": [
+        "The set of program points where a particular value may be needed",
+        "The lexical length of a variable name",
+        "The lifetime of a source file",
+        "The range of DFA states"
+      ],
+      "answer": [
+        "The set of program points where a particular value may be needed"
+      ],
+      "explanation": "A value’s live range begins at its definition and extends through paths to its last use, accounting for control flow and redefinitions."
+    },
+    {
+      "id": "compiler-dataflow-040",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a reaching definition analysis used for?",
+      "options": [
+        "Determine which assignments may supply a variable’s value at a point",
+        "Find which variables are live after return only",
+        "Tokenize assignment statements",
+        "Determine heap fragmentation"
+      ],
+      "answer": [
+        "Determine which assignments may supply a variable’s value at a point"
+      ],
+      "explanation": "The analysis tracks definitions along CFG paths and supports constant propagation, use-definition chains, and other optimizations."
+    },
+    {
+      "id": "compiler-dataflow-041",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If block B assigns x and no later definition of x occurs before block C, can B’s definition reach C?",
+      "options": [
+        "Yes, if there is a CFG path from B to C with no intervening definition of x",
+        "No, definitions never cross blocks",
+        "Only if C is a predecessor of B",
+        "Only if x is constant"
+      ],
+      "answer": [
+        "Yes, if there is a CFG path from B to C with no intervening definition of x"
+      ],
+      "explanation": "Reaching definitions follows paths through the CFG. Any intervening assignment to x kills B’s definition along that path."
+    },
+    {
+      "id": "compiler-dataflow-042",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "In a reaching-definitions analysis, why is the entry IN set often empty?",
+      "options": [
+        "No program-local definitions reach the procedure before its entry",
+        "Every variable is undefined forever",
+        "The analysis is backward",
+        "All definitions are killed at entry"
+      ],
+      "answer": [
+        "No program-local definitions reach the procedure before its entry"
+      ],
+      "explanation": "The entry has no predecessor within the procedure, so its initial set is empty unless parameters or globals are modeled as initial definitions."
+    },
+    {
+      "id": "compiler-dataflow-043",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a reaching-definitions block with GEN={d3} and KILL={d1,d2}, IN={d1,d2,d4}, what is OUT?",
+      "options": [
+        "{d3,d4}",
+        "{d1,d2,d3,d4}",
+        "{d1,d2}",
+        "{d3}"
+      ],
+      "answer": [
+        "{d3,d4}"
+      ],
+      "explanation": "OUT=GEN∪(IN−KILL)={d3}∪({d1,d2,d4}−{d1,d2})={d3,d4}."
+    },
+    {
+      "id": "compiler-dataflow-044",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a reaching-definitions analysis need to include multiple definitions of the same variable at a join?",
+      "options": [
+        "Different control-flow paths may carry different last assignments",
+        "Variables can have no definitions",
+        "The analysis is a must analysis",
+        "All paths execute every block"
+      ],
+      "answer": [
+        "Different control-flow paths may carry different last assignments"
+      ],
+      "explanation": "At a branch join, one path may execute one assignment and another path a different assignment. Both can reach the join, so union retains both possibilities."
+    },
+    {
+      "id": "compiler-dataflow-045",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a use-definition chain associate?",
+      "options": [
+        "A variable use with definitions that may reach it",
+        "A token with its DFA state",
+        "A block with its successor labels only",
+        "A type with an activation record"
+      ],
+      "answer": [
+        "A variable use with definitions that may reach it"
+      ],
+      "explanation": "Use-def information links each use to potential source assignments, supporting optimization and debugging analyses."
+    },
+    {
+      "id": "compiler-dataflow-046",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an available expression’s GEN set for a block?",
+      "options": [
+        "Expressions computed in the block and not invalidated later within it",
+        "All expressions used before definition",
+        "All variables assigned in successors",
+        "Expressions killed by every predecessor"
+      ],
+      "answer": [
+        "Expressions computed in the block and not invalidated later within it"
+      ],
+      "explanation": "GEN contains expressions that are guaranteed to be available at block exit due to computation in the block, accounting for later operand redefinitions."
+    },
+    {
+      "id": "compiler-dataflow-047",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an available expression’s KILL set for a block?",
+      "options": [
+        "Expressions whose operands are redefined in the block",
+        "Expressions generated by the block",
+        "Variables live at exit",
+        "All constants"
+      ],
+      "answer": [
+        "Expressions whose operands are redefined in the block"
+      ],
+      "explanation": "If an operand changes, any previously computed expression containing it is no longer guaranteed to have its current value."
+    },
+    {
+      "id": "compiler-dataflow-048",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For available expressions, what is a typical IN equation?",
+      "options": [
+        "IN[B]=∩ OUT[P] over predecessors P",
+        "IN[B]=∪ OUT[S] over successors S",
+        "IN[B]=USE[B]−DEF[B]",
+        "IN[B]=GEN[B]∪KILL[B]"
+      ],
+      "answer": [
+        "IN[B]=∩ OUT[P] over predecessors P"
+      ],
+      "explanation": "An expression must be available on every incoming path, so predecessor OUT sets are intersected. The entry boundary is commonly initialized to the universe of expressions for a must analysis."
+    },
+    {
+      "id": "compiler-dataflow-049",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is the entry boundary for available expressions commonly initialized to the universe?",
+      "options": [
+        "It supports the greatest fixed point for a must analysis, with facts removed when not guaranteed",
+        "No expressions are available at any point",
+        "The analysis is a may analysis",
+        "The entry executes all expressions"
+      ],
+      "answer": [
+        "It supports the greatest fixed point for a must analysis, with facts removed when not guaranteed"
+      ],
+      "explanation": "Must analyses often begin optimistically with all candidate facts and iteratively remove those not supported by every path. The precise boundary is defined by the problem formulation."
+    },
+    {
+      "id": "compiler-dataflow-050",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What direction does reaching-definitions information flow?",
+      "options": [
+        "Forward from definitions toward later points",
+        "Backward from uses to definitions only",
+        "From exits to entry only",
+        "Across tokens only"
+      ],
+      "answer": [
+        "Forward from definitions toward later points"
+      ],
+      "explanation": "Definitions are generated at assignments and propagated along control-flow edges to successor blocks."
+    },
+    {
+      "id": "compiler-dataflow-051",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What direction does available-expressions information flow?",
+      "options": [
+        "Forward",
+        "Backward",
+        "Only from exits",
+        "It has no direction"
+      ],
+      "answer": [
+        "Forward"
+      ],
+      "explanation": "An expression becomes available after it is evaluated, then remains available forward until its operands are redefined."
+    },
+    {
+      "id": "compiler-dataflow-052",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What direction does liveness information flow?",
+      "options": [
+        "Backward from future uses",
+        "Forward from definitions only",
+        "Only from entry",
+        "Across lexical tokens in reverse"
+      ],
+      "answer": [
+        "Backward from future uses"
+      ],
+      "explanation": "A value is needed because of later uses, so live facts propagate from successors to predecessors."
+    },
+    {
+      "id": "compiler-dataflow-053",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a data-flow framework’s transfer function?",
+      "options": [
+        "A function mapping facts at one side of a block to facts at the other side",
+        "A parser transition on a terminal",
+        "A conversion from source to machine code",
+        "A register calling convention"
+      ],
+      "answer": [
+        "A function mapping facts at one side of a block to facts at the other side"
+      ],
+      "explanation": "The transfer function describes how executing a block changes the analysis facts, often using GEN/KILL sets or statement-level equations."
+    },
+    {
+      "id": "compiler-dataflow-054",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a monotone data-flow framework property useful for?",
+      "options": [
+        "Ensuring iterative solution converges over a finite-height lattice under standard conditions",
+        "Guaranteeing the program terminates",
+        "Making every analysis exact for all paths",
+        "Removing the need for a CFG"
+      ],
+      "answer": [
+        "Ensuring iterative solution converges over a finite-height lattice under standard conditions"
+      ],
+      "explanation": "Monotone transfer and meet operations over a finite-height lattice ensure iterative fixed-point algorithms stabilize, though the result is an abstraction of program behavior."
+    },
+    {
+      "id": "compiler-dataflow-055",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the difference between a may analysis and a must analysis?",
+      "options": [
+        "May records facts true on some path; must records facts true on every path",
+        "May is backward and must is forward always",
+        "May uses intersection; must uses union",
+        "There is no difference"
+      ],
+      "answer": [
+        "May records facts true on some path; must records facts true on every path"
+      ],
+      "explanation": "The distinction determines how information merges at control-flow joins: union for many may analyses and intersection for many must analyses."
+    },
+    {
+      "id": "compiler-dataflow-056",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which data-flow fact is typically a may property?",
+      "options": [
+        "A definition may reach a point",
+        "An expression is available on every path",
+        "A variable is constant on every path",
+        "A value is initialized on all paths"
+      ],
+      "answer": [
+        "A definition may reach a point"
+      ],
+      "explanation": "Reaching definitions asks whether there exists a path on which a definition survives, so it is a may analysis and uses union at joins."
+    },
+    {
+      "id": "compiler-dataflow-057",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which data-flow fact is typically a must property?",
+      "options": [
+        "An expression is available on all paths to a point",
+        "A definition reaches on some path",
+        "A variable may be live on some path",
+        "A call may modify memory"
+      ],
+      "answer": [
+        "An expression is available on all paths to a point"
+      ],
+      "explanation": "Safe reuse requires the expression to have been computed along every possible path. Thus availability is a must fact."
+    },
+    {
+      "id": "compiler-dataflow-058",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is constant propagation’s abstract value when a variable can hold different constants on different paths?",
+      "options": [
+        "Overdefined or nonconstant",
+        "One arbitrary constant",
+        "Unreachable",
+        "Always zero"
+      ],
+      "answer": [
+        "Overdefined or nonconstant"
+      ],
+      "explanation": "At a join, differing constants cannot be represented as one constant. The analysis marks the value as nonconstant or overdefined."
+    },
+    {
+      "id": "compiler-dataflow-059",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If a block is unreachable, what constant-propagation state may be assigned to its variables?",
+      "options": [
+        "Unreachable/bottom state",
+        "Overdefined for every variable",
+        "Constant zero",
+        "Live"
+      ],
+      "answer": [
+        "Unreachable/bottom state"
+      ],
+      "explanation": "No execution reaches the block, so its variable values do not constrain reachable successors. A bottom state distinguishes this from reachable but unknown values."
+    },
+    {
+      "id": "compiler-dataflow-060",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For constant propagation, what is the join of constant 4 and constant 4?",
+      "options": [
+        "Constant 4",
+        "Overdefined",
+        "Unreachable",
+        "Constant 8"
+      ],
+      "answer": [
+        "Constant 4"
+      ],
+      "explanation": "Both incoming paths agree on the same constant, so the merged abstract value remains that constant."
+    },
+    {
+      "id": "compiler-dataflow-061",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When two incoming paths provide different literal values for x, what is the constant-propagation merge?",
+      "options": [
+        "Overdefined",
+        "Constant 4",
+        "Constant 5",
+        "Unreachable"
+      ],
+      "answer": [
+        "Overdefined"
+      ],
+      "explanation": "The variable can have either value depending on the path, so no single constant is valid after the join."
+    },
+    {
+      "id": "compiler-dataflow-062",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a constant-propagation transfer do for assignment `x=7`?",
+      "options": [
+        "Set the abstract value of x to constant 7",
+        "Set x to overdefined necessarily",
+        "Kill every variable’s value",
+        "Set x to unreachable"
+      ],
+      "answer": [
+        "Set the abstract value of x to constant 7"
+      ],
+      "explanation": "A literal assignment establishes a known constant for x, regardless of its previous abstract value."
+    },
+    {
+      "id": "compiler-dataflow-063",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does constant propagation do for `x=y+2` when y is known constant 3?",
+      "options": [
+        "Set x to constant 5",
+        "Set x to 3",
+        "Set x to overdefined always",
+        "Set y to 5"
+      ],
+      "answer": [
+        "Set x to constant 5"
+      ],
+      "explanation": "The transfer evaluates the expression abstractly: y=3 makes y+2 equal to 5, so x receives that constant if arithmetic semantics permit folding."
+    },
+    {
+      "id": "compiler-dataflow-064",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What happens to x’s constant fact after assignment `x=input()`?",
+      "options": [
+        "x becomes overdefined or unknown unless input is constrained",
+        "x remains its old constant",
+        "x becomes zero",
+        "The block becomes unreachable"
+      ],
+      "answer": [
+        "x becomes overdefined or unknown unless input is constrained"
+      ],
+      "explanation": "The input value is not known statically, so the prior constant fact is killed and x is treated as nonconstant."
+    },
+    {
+      "id": "compiler-dataflow-065",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is common-subexpression elimination across basic blocks based on?",
+      "options": [
+        "Available-expression information and control-flow paths",
+        "Token priority only",
+        "The number of parser states",
+        "Stack allocation"
+      ],
+      "answer": [
+        "Available-expression information and control-flow paths"
+      ],
+      "explanation": "An expression can be reused globally when it is available at the use along every incoming path and its operands remain unchanged."
+    },
+    {
+      "id": "compiler-dataflow-066",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a join, an expression computed on only one predecessor is not available globally because what?",
+      "options": [
+        "The other path reaches the join without computing it",
+        "The expression is necessarily invalid",
+        "A CFG cannot have joins",
+        "Expressions are backward facts"
+      ],
+      "answer": [
+        "The other path reaches the join without computing it"
+      ],
+      "explanation": "A global replacement must be valid on all executions reaching the point. One path lacking the computation means the expression is not available on every path."
+    },
+    {
+      "id": "compiler-dataflow-067",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does a definition of operand x affect available expression `x+y`?",
+      "options": [
+        "It kills the availability of x+y",
+        "It generates x+y",
+        "It makes y dead",
+        "It does not affect any expression"
+      ],
+      "answer": [
+        "It kills the availability of x+y"
+      ],
+      "explanation": "After x changes, the previously computed sum corresponds to an old value and cannot stand for the current x+y."
+    },
+    {
+      "id": "compiler-dataflow-068",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the main purpose of liveness equations in dead-code elimination?",
+      "options": [
+        "Determine whether an assigned value is used in the future",
+        "Find all constants",
+        "Compute lexical scope",
+        "Choose grammar productions"
+      ],
+      "answer": [
+        "Determine whether an assigned value is used in the future"
+      ],
+      "explanation": "An assignment whose result is not live afterward can be removed if its operation has no side effects or traps."
+    },
+    {
+      "id": "compiler-dataflow-069",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For statement `x=y+z`, what are the statement-level USE and DEF sets?",
+      "options": [
+        "USE={y,z}, DEF={x}",
+        "USE={x}, DEF={y,z}",
+        "USE={x,y,z}, DEF=∅",
+        "USE=∅, DEF={y,z}"
+      ],
+      "answer": [
+        "USE={y,z}, DEF={x}"
+      ],
+      "explanation": "The right-hand side reads y and z, while the assignment defines x. These sets feed block-level liveness transfer."
+    },
+    {
+      "id": "compiler-dataflow-070",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For statement `x=x+1`, does x belong to USE and DEF?",
+      "options": [
+        "Yes, it is both used and defined",
+        "Only USE",
+        "Only DEF",
+        "Neither"
+      ],
+      "answer": [
+        "Yes, it is both used and defined"
+      ],
+      "explanation": "The old value of x is read in the right-hand side and a new value is assigned on the left. Statement-level analysis therefore includes x in both sets."
+    },
+    {
+      "id": "compiler-dataflow-071",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "When scanning a block backward to compute USE and DEF, how should `x=...` affect prior uses?",
+      "options": [
+        "The assignment kills later need for the incoming x unless x was used earlier before this definition",
+        "It makes every variable dead",
+        "It adds x to USE unconditionally",
+        "It removes x from all future OUT sets"
+      ],
+      "answer": [
+        "The assignment kills later need for the incoming x unless x was used earlier before this definition"
+      ],
+      "explanation": "A definition satisfies uses after it within the block. If x is used before the definition, however, that earlier use still makes x live-in."
+    },
+    {
+      "id": "compiler-dataflow-072",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a fixed point of data-flow equations?",
+      "options": [
+        "A set of IN/OUT facts unchanged by another application of all transfer and merge functions",
+        "A CFG node with no successors",
+        "A constant variable",
+        "A grammar start symbol"
+      ],
+      "answer": [
+        "A set of IN/OUT facts unchanged by another application of all transfer and merge functions"
+      ],
+      "explanation": "At a fixed point, equations are simultaneously satisfied. Further iteration cannot add or remove facts under the chosen analysis."
+    },
+    {
+      "id": "compiler-dataflow-073",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can worklist algorithms speed up data-flow analysis?",
+      "options": [
+        "They revisit only blocks affected by changed predecessor or successor facts",
+        "They remove all equations",
+        "They calculate exact runtime paths",
+        "They avoid building a CFG"
+      ],
+      "answer": [
+        "They revisit only blocks affected by changed predecessor or successor facts"
+      ],
+      "explanation": "A worklist schedules blocks whose inputs may have changed, avoiding repeated evaluation of unaffected blocks while still converging to the fixed point."
+    },
+    {
+      "id": "compiler-dataflow-074",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For a backward analysis, when should predecessors be revisited after a block’s IN fact changes?",
+      "options": [
+        "When the changed fact can affect their OUT equations",
+        "Never",
+        "Only at end of compilation",
+        "Only when a token is reclassified"
+      ],
+      "answer": [
+        "When the changed fact can affect their OUT equations"
+      ],
+      "explanation": "Backward transfer uses successor information. A change in a block’s entry/exit facts may propagate to predecessor blocks, which are then reprocessed."
+    },
+    {
+      "id": "compiler-dataflow-075",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a control-flow predecessor set contain?",
+      "options": [
+        "Blocks with edges entering the current block",
+        "Blocks reached from the current block",
+        "Variables used in the block",
+        "Definitions killed by the block"
+      ],
+      "answer": [
+        "Blocks with edges entering the current block"
+      ],
+      "explanation": "Predecessors are incoming neighbors in the CFG. Forward analyses commonly merge their OUT facts to form a block’s IN facts."
+    },
+    {
+      "id": "compiler-dataflow-076",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a control-flow successor set contain?",
+      "options": [
+        "Blocks reachable by one outgoing edge from the current block",
+        "Blocks that always execute before it",
+        "All variables defined later",
+        "The function’s callers"
+      ],
+      "answer": [
+        "Blocks reachable by one outgoing edge from the current block"
+      ],
+      "explanation": "Successors are outgoing neighbors. Backward analyses commonly merge successor IN facts to form a block’s OUT facts."
+    },
+    {
+      "id": "compiler-dataflow-077",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a loop require multiple liveness iterations?",
+      "options": [
+        "A use near the loop header can make a value live backward through the loop back edge",
+        "Liveness ignores back edges",
+        "Every loop defines every variable",
+        "The equations are nonlinear"
+      ],
+      "answer": [
+        "A use near the loop header can make a value live backward through the loop back edge"
+      ],
+      "explanation": "Information propagates around cycles. Repeated updates continue until the loop-carried live facts stabilize."
+    },
+    {
+      "id": "compiler-dataflow-078",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a GEN set represent in a forward data-flow analysis?",
+      "options": [
+        "Facts created by executing the block",
+        "Facts that are always removed",
+        "Variables used only before definition",
+        "All facts at procedure exit"
+      ],
+      "answer": [
+        "Facts created by executing the block"
+      ],
+      "explanation": "GEN summarizes facts introduced within a block, such as new reaching definitions or expressions computed and still available at block exit."
+    },
+    {
+      "id": "compiler-dataflow-079",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a KILL set represent?",
+      "options": [
+        "Facts invalidated by executing the block",
+        "Facts generated by every predecessor",
+        "The variables returned from a function",
+        "All unreachable blocks"
+      ],
+      "answer": [
+        "Facts invalidated by executing the block"
+      ],
+      "explanation": "KILL captures incoming facts that no longer hold after the block, such as earlier definitions of a variable that is reassigned."
+    },
+    {
+      "id": "compiler-dataflow-080",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For reaching definitions, if a block assigns x twice, which definition belongs to GEN at block exit?",
+      "options": [
+        "The last assignment to x in the block",
+        "Both assignments always",
+        "The first assignment only",
+        "Neither definition"
+      ],
+      "answer": [
+        "The last assignment to x in the block"
+      ],
+      "explanation": "The first assignment is killed by the second before block exit. Only the final definition can reach successors from this block."
+    },
+    {
+      "id": "compiler-dataflow-081",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For reaching definitions, what does an assignment to x kill?",
+      "options": [
+        "All other definitions of x that may enter the block",
+        "All definitions of every variable",
+        "Uses of x in successors",
+        "The new definition it generates"
+      ],
+      "answer": [
+        "All other definitions of x that may enter the block"
+      ],
+      "explanation": "After the assignment, prior definitions of x cannot reach past that point. Definitions of unrelated variables remain unaffected."
+    },
+    {
+      "id": "compiler-dataflow-082",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the role of an initial/boundary condition in data-flow analysis?",
+      "options": [
+        "Specify facts at entry or exit where the CFG has no ordinary predecessor/successor",
+        "Define the source grammar",
+        "Choose token patterns",
+        "Determine register names"
+      ],
+      "answer": [
+        "Specify facts at entry or exit where the CFG has no ordinary predecessor/successor"
+      ],
+      "explanation": "Boundary values seed the iterative equations. For example, reaching definitions often starts with no definitions at entry, while liveness uses an empty exit set."
+    },
+    {
+      "id": "compiler-dataflow-083",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can data-flow results be conservative rather than exact?",
+      "options": [
+        "The analysis merges paths and abstracts values to remain computable",
+        "The compiler lacks a parser",
+        "Every CFG is acyclic",
+        "All variables are constants"
+      ],
+      "answer": [
+        "The analysis merges paths and abstracts values to remain computable"
+      ],
+      "explanation": "Static analyses approximate potentially many executions. Conservative results preserve soundness, sometimes retaining extra values or refusing an optimization that would be safe on actual runs."
+    },
+    {
+      "id": "compiler-dataflow-084",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does soundness mean for a liveness analysis used in register allocation?",
+      "options": [
+        "It must not incorrectly declare a value dead if a future use can observe it",
+        "It must mark every variable live forever",
+        "It must compute source types",
+        "It guarantees optimal register assignment"
+      ],
+      "answer": [
+        "It must not incorrectly declare a value dead if a future use can observe it"
+      ],
+      "explanation": "A sound analysis may overapproximate liveness, causing extra register pressure, but must avoid losing values that the program can use."
+    },
+    {
+      "id": "compiler-dataflow-085",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the consequence of an overly conservative liveness result?",
+      "options": [
+        "Fewer optimization opportunities or more register spills, but correctness is retained",
+        "Incorrect program results necessarily",
+        "Every variable is deleted",
+        "The CFG becomes ambiguous"
+      ],
+      "answer": [
+        "Fewer optimization opportunities or more register spills, but correctness is retained"
+      ],
+      "explanation": "Overestimating live values uses more registers than necessary and may cause spills. It is safe but less efficient."
+    },
+    {
+      "id": "compiler-dataflow-086",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a data-flow fact at a block boundary summarize?",
+      "options": [
+        "An abstract property of program states at that control-flow point",
+        "The full concrete state for every possible execution",
+        "Only the lexical token stream",
+        "The parse tree shape"
+      ],
+      "answer": [
+        "An abstract property of program states at that control-flow point"
+      ],
+      "explanation": "Data-flow sets summarize properties such as possible definitions, live values, or available expressions rather than enumerating all runtime states."
+    },
+    {
+      "id": "compiler-dataflow-087",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which use of live-variable information is most direct?",
+      "options": [
+        "Decide whether an assignment’s destination value is used later",
+        "Resolve an overloaded identifier",
+        "Calculate a regular expression",
+        "Choose a grammar production"
+      ],
+      "answer": [
+        "Decide whether an assignment’s destination value is used later"
+      ],
+      "explanation": "If the destination is not live after an assignment and the operation has no side effects, the assignment can be eliminated."
+    },
+    {
+      "id": "compiler-dataflow-088",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a branch join, x is live on one successor but not the other. Is x live-out of the branch block?",
+      "options": [
+        "Yes, because liveness uses the union of successor IN sets",
+        "No, because it is not live on every successor",
+        "Only if x is constant",
+        "The result is undefined"
+      ],
+      "answer": [
+        "Yes, because liveness uses the union of successor IN sets"
+      ],
+      "explanation": "A value must be preserved if any possible path uses it. Union includes x when at least one successor requires it."
+    },
+    {
+      "id": "compiler-dataflow-089",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a branch join, expression e is available on one predecessor but not the other. Is e available at the join?",
+      "options": [
+        "No, because availability requires intersection across predecessors",
+        "Yes, because one path computed it",
+        "Only if both paths are loops",
+        "Always"
+      ],
+      "answer": [
+        "No, because availability requires intersection across predecessors"
+      ],
+      "explanation": "Safe global reuse requires e to have been computed on every path. One predecessor lacking e removes it from the intersection."
+    },
+    {
+      "id": "compiler-dataflow-090",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of an assignment `x=y` on liveness when processing backward?",
+      "options": [
+        "Add y as a use and kill x as a prior value",
+        "Add x and y to DEF",
+        "Kill y and add x",
+        "No change"
+      ],
+      "answer": [
+        "Add y as a use and kill x as a prior value"
+      ],
+      "explanation": "The right side reads y, making its incoming value live; the left side defines x, so the old x value is overwritten."
+    },
+    {
+      "id": "compiler-dataflow-091",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For statement `x=y+z`, what is the backward transfer on a live set L after the statement?",
+      "options": [
+        "(L−{x})∪{y,z}",
+        "(L−{y,z})∪{x}",
+        "L∪{x,y,z}",
+        "L−{x,y,z}"
+      ],
+      "answer": [
+        "(L−{x})∪{y,z}"
+      ],
+      "explanation": "The assignment kills the old value of x and generates uses of y and z. Thus live-before equals live-after without x, plus y and z."
+    },
+    {
+      "id": "compiler-dataflow-092",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a branch condition contribute variables to USE of its block?",
+      "options": [
+        "The condition reads those values to choose a successor",
+        "Branches define every variable",
+        "The condition is a constant by syntax",
+        "CFG edges contain no variables"
+      ],
+      "answer": [
+        "The condition reads those values to choose a successor"
+      ],
+      "explanation": "Variables tested in a conditional branch affect control flow. Their values are needed at the branch, so they are uses in liveness analysis."
+    },
+    {
+      "id": "compiler-dataflow-093",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a reaching-definition kill set for an assignment to x?",
+      "options": [
+        "All definitions of x except the current one that may reach the block",
+        "Every use of x",
+        "All definitions of y for y≠x",
+        "The current generated assignment"
+      ],
+      "answer": [
+        "All definitions of x except the current one that may reach the block"
+      ],
+      "explanation": "The assignment supersedes earlier x definitions. It generates its own definition while killing competing prior definitions of x."
+    },
+    {
+      "id": "compiler-dataflow-094",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A block contains `x=1; if c goto L`. What reaching definition of x leaves the block?",
+      "options": [
+        "The definition from x=1",
+        "Any earlier definition of x only",
+        "No definition because of the branch",
+        "A definition from L"
+      ],
+      "answer": [
+        "The definition from x=1"
+      ],
+      "explanation": "The assignment generates a new x definition, and the conditional branch does not redefine x. That definition reaches either successor unless a later assignment intervenes."
+    },
+    {
+      "id": "compiler-dataflow-095",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can reaching definitions be used to identify a constant assignment at a use?",
+      "options": [
+        "If all reaching definitions assign the same constant, the value is known",
+        "Any reaching definition makes the value constant",
+        "Definitions are irrelevant to values",
+        "It only tracks live ranges"
+      ],
+      "answer": [
+        "If all reaching definitions assign the same constant, the value is known"
+      ],
+      "explanation": "If every possible last assignment to the variable gives the same literal, the compiler can conclude the variable has that constant at the use."
+    },
+    {
+      "id": "compiler-dataflow-096",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the relation between constant propagation and reaching definitions?",
+      "options": [
+        "Constant propagation can use definition/value information to determine constants at uses",
+        "They are identical analyses in every formulation",
+        "Reaching definitions flows backward",
+        "Constant propagation ignores assignments"
+      ],
+      "answer": [
+        "Constant propagation can use definition/value information to determine constants at uses"
+      ],
+      "explanation": "Reaching definitions records candidate assignments; constant propagation tracks abstract values directly. Both reason about how assignments affect values across control flow."
+    },
+    {
+      "id": "compiler-dataflow-097",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is a loop’s constant-propagation result often initially unknown and later overdefined?",
+      "options": [
+        "The loop-carried value may change each iteration and the fixed point reflects multiple values",
+        "Loops contain no assignments",
+        "The entry block is unreachable",
+        "Constants cannot flow through CFGs"
+      ],
+      "answer": [
+        "The loop-carried value may change each iteration and the fixed point reflects multiple values"
+      ],
+      "explanation": "An induction variable updated in the loop takes multiple values. Iteration propagates this fact around the back edge until the analysis marks it nonconstant."
+    },
+    {
+      "id": "compiler-dataflow-098",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the value of x after a reachable block executes `x=6` regardless of predecessor values?",
+      "options": [
+        "Constant 6",
+        "The predecessor’s value",
+        "Overdefined by definition",
+        "Unreachable"
+      ],
+      "answer": [
+        "Constant 6"
+      ],
+      "explanation": "The assignment overwrites x with a literal, so the outgoing abstract value is constant six regardless of incoming x."
+    },
+    {
+      "id": "compiler-dataflow-099",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might a compiler use a topological order for a forward data-flow analysis on an acyclic CFG?",
+      "options": [
+        "Each block can be processed after its predecessors, often avoiding repeated iteration",
+        "It makes every CFG cyclic",
+        "It computes liveness backward",
+        "It removes boundary conditions"
+      ],
+      "answer": [
+        "Each block can be processed after its predecessors, often avoiding repeated iteration"
+      ],
+      "explanation": "In a DAG-shaped CFG, predecessor facts are final once processed in topological order. Cycles require iteration or a strongly connected component strategy."
+    },
+    {
+      "id": "compiler-dataflow-100",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a strongly connected component in a CFG useful for?",
+      "options": [
+        "Identify cyclic regions where data-flow facts may need iterative propagation",
+        "Store function parameters",
+        "Group tokens by regex",
+        "Compute operator precedence"
+      ],
+      "answer": [
+        "Identify cyclic regions where data-flow facts may need iterative propagation"
+      ],
+      "explanation": "Nodes in a strongly connected component can reach one another, commonly forming loops. Solving components in graph order can organize fixed-point iteration."
+    },
+    {
+      "id": "compiler-dataflow-101",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a data-flow analysis transfer function do for a statement-level assignment?",
+      "options": [
+        "Update abstract facts according to the read and write effects of the statement",
+        "Generate machine code immediately",
+        "Select a parser reduction",
+        "Change lexical scope"
+      ],
+      "answer": [
+        "Update abstract facts according to the read and write effects of the statement"
+      ],
+      "explanation": "For liveness it adds uses and removes killed values; for reaching definitions it generates the new assignment and kills prior definitions."
+    },
+    {
+      "id": "compiler-dataflow-102",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can data-flow analyses be formulated over sets?",
+      "options": [
+        "Many useful facts are finite properties such as definitions, variables, or expressions",
+        "Programs contain no values",
+        "Sets eliminate all control flow",
+        "The parser only accepts sets"
+      ],
+      "answer": [
+        "Many useful facts are finite properties such as definitions, variables, or expressions"
+      ],
+      "explanation": "A finite universe of facts supports lattice operations such as union and intersection and guarantees finite-height iterative convergence."
+    },
+    {
+      "id": "compiler-dataflow-103",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does “meet-over-all-paths” mean conceptually?",
+      "options": [
+        "Combine the analysis result from every possible CFG path using the analysis meet operator",
+        "Select one arbitrary path",
+        "Take the shortest source path",
+        "Merge all grammar productions"
+      ],
+      "answer": [
+        "Combine the analysis result from every possible CFG path using the analysis meet operator"
+      ],
+      "explanation": "The ideal result aggregates facts over all execution paths. Practical iterative analyses compute a fixed-point approximation over CFG nodes."
+    },
+    {
+      "id": "compiler-dataflow-104",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can loops make exact path enumeration impractical?",
+      "options": [
+        "A loop permits infinitely many paths with different iteration counts",
+        "A CFG cannot have a loop",
+        "Every loop is unbounded in memory",
+        "Tokens repeat forever"
+      ],
+      "answer": [
+        "A loop permits infinitely many paths with different iteration counts"
+      ],
+      "explanation": "A loop can execute zero, one, or arbitrarily many times, creating infinitely many path instances. Data-flow equations summarize them without explicit enumeration."
+    },
+    {
+      "id": "compiler-dataflow-105",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which property is needed for a liveness-based dead assignment removal?",
+      "options": [
+        "The assigned value is not live afterward and the assignment has no observable side effect",
+        "The variable is declared globally",
+        "The assignment is in a loop",
+        "The source is syntactically ambiguous"
+      ],
+      "answer": [
+        "The assigned value is not live afterward and the assignment has no observable side effect"
+      ],
+      "explanation": "Liveness shows the result is unused, but side effects or traps in the right-hand computation may still require execution. Both conditions matter."
+    },
+    {
+      "id": "compiler-dataflow-106",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A call may modify global variable g. How should this affect liveness and available-expression analysis?",
+      "options": [
+        "Treat g or expressions depending on g as potentially affected unless call effects prove otherwise",
+        "Assume g is unchanged always",
+        "Remove all call edges",
+        "Mark every local variable constant"
+      ],
+      "answer": [
+        "Treat g or expressions depending on g as potentially affected unless call effects prove otherwise"
+      ],
+      "explanation": "Unknown call side effects may redefine globals and aliased memory. Conservative analyses invalidate affected facts unless interprocedural summaries prove preservation."
+    },
+    {
+      "id": "compiler-dataflow-107",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a call summary provide to data-flow analysis?",
+      "options": [
+        "Information about values or memory the call may read, define, or preserve",
+        "The function’s parse tree only",
+        "The scanner’s token patterns",
+        "The stack frame’s exact address"
+      ],
+      "answer": [
+        "Information about values or memory the call may read, define, or preserve"
+      ],
+      "explanation": "Interprocedural summaries describe side effects and data dependencies, improving precision around calls without inlining every callee."
+    },
+    {
+      "id": "compiler-dataflow-108",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does liveness of a variable at a block exit depend on successor blocks?",
+      "options": [
+        "A successor may use the value before redefining it",
+        "A successor defines the current block",
+        "Successors determine the variable’s type",
+        "Variables are live only within blocks"
+      ],
+      "answer": [
+        "A successor may use the value before redefining it"
+      ],
+      "explanation": "If any successor needs the incoming value, the value must be preserved at the current block’s exit. The OUT set is the union of successor IN sets."
+    },
+    {
+      "id": "compiler-dataflow-109",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a definition kill in liveness but generate in reaching-definitions analysis?",
+      "options": [
+        "The old value’s need in liveness and prior assignment facts in reaching definitions",
+        "All control-flow edges",
+        "The variable’s type",
+        "The function return address"
+      ],
+      "answer": [
+        "The old value’s need in liveness and prior assignment facts in reaching definitions"
+      ],
+      "explanation": "An assignment overwrites the old value, so it kills that incoming value’s liveness, while simultaneously generating a new reaching definition."
+    },
+    {
+      "id": "compiler-dataflow-110",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "At a loop exit, why can a variable be live-out even if it is not used inside the loop body?",
+      "options": [
+        "It may be used after the loop along the exit successor",
+        "Loops make all variables live",
+        "The variable is always a constant",
+        "The CFG has no exit edge"
+      ],
+      "answer": [
+        "It may be used after the loop along the exit successor"
+      ],
+      "explanation": "Liveness follows successor paths beyond the loop. A later use can make the value live through the loop even if the body itself does not read it."
+    },
+    {
+      "id": "compiler-dataflow-111",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For an available-expression must analysis, what does the empty set mean at a join?",
+      "options": [
+        "No candidate expression is guaranteed available on all incoming paths",
+        "Every expression is available",
+        "The block is unreachable",
+        "All variables are dead"
+      ],
+      "answer": [
+        "No candidate expression is guaranteed available on all incoming paths"
+      ],
+      "explanation": "Intersection can be empty when predecessors have no common available expression. This differs from reachability and from liveness."
+    },
+    {
+      "id": "compiler-dataflow-112",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why must the universe of expressions for available-expression analysis exclude expressions with side effects?",
+      "options": [
+        "Repeated evaluation may not be equivalent when an expression changes state or observes state",
+        "Side effects are always constants",
+        "The CFG cannot represent calls",
+        "Expressions with side effects are regular"
+      ],
+      "answer": [
+        "Repeated evaluation may not be equivalent when an expression changes state or observes state"
+      ],
+      "explanation": "A call or volatile read may produce a different result or observable action each time. Such computations cannot safely be treated as reusable pure expressions."
+    },
+    {
+      "id": "compiler-dataflow-113",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does transfer for an assignment `x=y+z` do to available expressions containing x?",
+      "options": [
+        "Kill them because x is redefined",
+        "Generate every expression containing x",
+        "Leave them all available",
+        "Kill expressions containing y or z only"
+      ],
+      "answer": [
+        "Kill them because x is redefined"
+      ],
+      "explanation": "Any available expression whose operand x is redefined may now have a different value. The assignment may generate y+z if the expression is eligible and remains valid."
+    },
+    {
+      "id": "compiler-dataflow-114",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of an assignment `x=y+z` on the available expression y+z at block exit?",
+      "options": [
+        "It can generate y+z if neither y nor z is redefined afterward",
+        "It always kills y+z because x is assigned",
+        "It has no effect",
+        "It makes y and z unavailable"
+      ],
+      "answer": [
+        "It can generate y+z if neither y nor z is redefined afterward"
+      ],
+      "explanation": "The operation computes y+z, so it becomes available. A later redefinition of y or z in the same block would kill it before exit."
+    },
+    {
+      "id": "compiler-dataflow-115",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is `x=y+y` not a common-subexpression computation for `y+y` unless that expression is actually evaluated?",
+      "options": [
+        "Availability requires prior evaluation, not merely matching operands in an assignment",
+        "All assignments compute every expression",
+        "The expression is a token",
+        "y is necessarily constant"
+      ],
+      "answer": [
+        "Availability requires prior evaluation, not merely matching operands in an assignment"
+      ],
+      "explanation": "An expression is available only after its value has been computed along the path. Similar variable occurrences alone do not establish a stored result."
+    },
+    {
+      "id": "compiler-dataflow-116",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the purpose of solving data-flow equations to the least or greatest fixed point as appropriate?",
+      "options": [
+        "Select the intended conservative solution consistent with boundary facts and lattice ordering",
+        "Guarantee machine code is minimal",
+        "Make variables globally scoped",
+        "Avoid all iteration"
+      ],
+      "answer": [
+        "Select the intended conservative solution consistent with boundary facts and lattice ordering"
+      ],
+      "explanation": "May and must analyses use lattice order and boundary conditions to choose a sound fixed point. Monotone iteration from the appropriate extremal element reaches that solution."
+    },
+    {
+      "id": "compiler-dataflow-117",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A may analysis initialized at the empty set typically grows facts through iteration. What fixed point is sought?",
+      "options": [
+        "The least fixed point above the bottom boundary",
+        "The greatest fixed point below the universe",
+        "A random fixed point",
+        "No fixed point"
+      ],
+      "answer": [
+        "The least fixed point above the bottom boundary"
+      ],
+      "explanation": "For a forward may analysis with union, starting from empty sets and applying monotone transfer grows reachable facts toward the least solution satisfying the equations."
+    },
+    {
+      "id": "compiler-dataflow-118",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "A must analysis initialized at the universe commonly removes unsupported facts. What fixed point is sought?",
+      "options": [
+        "The greatest fixed point below the top boundary",
+        "The least fixed point from empty only",
+        "A maximal number of variables",
+        "An unreachable state"
+      ],
+      "answer": [
+        "The greatest fixed point below the top boundary"
+      ],
+      "explanation": "Must analyses often start optimistically at the universe and intersect/kill facts until only those guaranteed by all paths remain."
+    },
+    {
+      "id": "compiler-dataflow-119",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does it mean if a variable is not live after an assignment but is live before it?",
+      "options": [
+        "The right-hand side uses its incoming value, or another earlier use requires it",
+        "The assignment has no destination",
+        "The variable is constant",
+        "The CFG is disconnected"
+      ],
+      "answer": [
+        "The right-hand side uses its incoming value, or another earlier use requires it"
+      ],
+      "explanation": "An assignment may kill the old destination value but also read the same variable or other operands. Thus a variable can be needed before the statement even if its new value is not needed after."
+    },
+    {
+      "id": "compiler-dataflow-120",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "For `x=x+1`, if x is dead after the statement, is the statement necessarily removable?",
+      "options": [
+        "It depends on whether evaluating the operation can have observable effects or traps",
+        "Yes, liveness alone always permits removal",
+        "No assignment is ever removable",
+        "Only if x is global"
+      ],
+      "answer": [
+        "It depends on whether evaluating the operation can have observable effects or traps"
+      ],
+      "explanation": "The result is dead, but arithmetic may trap or have language-specific effects. If it is a pure nontrapping operation, the assignment can be removed; otherwise its evaluation may need preservation."
+    },
+    {
+      "id": "compiler-dataflow-121",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How does liveness help decide whether a value can be spilled and later reloaded?",
+      "options": [
+        "It identifies the interval over which the value must remain available",
+        "It provides the variable’s type only",
+        "It determines the branch target",
+        "It computes the source lexeme"
+      ],
+      "answer": [
+        "It identifies the interval over which the value must remain available"
+      ],
+      "explanation": "A live value must be preserved across points where it may be used. Register allocation can spill it to memory and reload before its next use."
+    },
+    {
+      "id": "compiler-dataflow-122",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an interference graph in register allocation?",
+      "options": [
+        "A graph connecting values whose live ranges overlap",
+        "The CFG with tokens as nodes",
+        "A graph of grammar productions",
+        "A heap free-list graph"
+      ],
+      "answer": [
+        "A graph connecting values whose live ranges overlap"
+      ],
+      "explanation": "Each node represents a value or temporary; an edge means the two values cannot share a register because they are simultaneously live."
+    },
+    {
+      "id": "compiler-dataflow-123",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If two variables never overlap in liveness, what register-allocation option is possible?",
+      "options": [
+        "They may share one register",
+        "They must use different registers",
+        "They must go on the heap",
+        "They must be constants"
+      ],
+      "answer": [
+        "They may share one register"
+      ],
+      "explanation": "Nonoverlapping live ranges do not interfere, so the same physical register can hold each value at different program points."
+    },
+    {
+      "id": "compiler-dataflow-124",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why does a definition of x kill previous reaching definitions of x but not definitions of y?",
+      "options": [
+        "Assignments affect the value of their destination variable only",
+        "All variables share one value",
+        "Data-flow sets ignore variable names",
+        "The CFG has one block"
+      ],
+      "answer": [
+        "Assignments affect the value of their destination variable only"
+      ],
+      "explanation": "An assignment to x supersedes earlier x values. Definitions of an unrelated variable y can still reach the point."
+    },
+    {
+      "id": "compiler-dataflow-125",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the effect of a loop back edge on reaching-definitions sets?",
+      "options": [
+        "Definitions from earlier iterations may reach the loop header, requiring fixed-point iteration",
+        "It erases all definitions",
+        "It makes the analysis backward",
+        "It guarantees every variable is constant"
+      ],
+      "answer": [
+        "Definitions from earlier iterations may reach the loop header, requiring fixed-point iteration"
+      ],
+      "explanation": "A definition inside the loop can flow back to the header and influence later iterations. The IN/OUT equations must iterate until these cyclic facts stabilize."
+    },
+    {
+      "id": "compiler-dataflow-126",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why might a constant be lost at a loop header even if it is constant before the loop?",
+      "options": [
+        "The loop body may assign a different value on a back edge",
+        "Loops always erase constants",
+        "The variable is live",
+        "The CFG cannot have a header"
+      ],
+      "answer": [
+        "The loop body may assign a different value on a back edge"
+      ],
+      "explanation": "At the header, the value merges the initial path and repeated-iteration paths. If any path changes it, the joined value may no longer be constant."
+    },
+    {
+      "id": "compiler-dataflow-127",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the meaning of `OUT[B]` for a forward reaching-definitions analysis?",
+      "options": [
+        "Definitions that may reach immediately after block B",
+        "Definitions used before B",
+        "Variables live at B entry",
+        "Expressions available only at exit"
+      ],
+      "answer": [
+        "Definitions that may reach immediately after block B"
+      ],
+      "explanation": "OUT is the result of applying B’s transfer function to IN, summarizing possible last definitions at the block exit."
+    },
+    {
+      "id": "compiler-dataflow-128",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the meaning of `IN[B]` for a forward analysis?",
+      "options": [
+        "Facts immediately before block B",
+        "Facts after every successor",
+        "Variables used only in B",
+        "All facts killed by B"
+      ],
+      "answer": [
+        "Facts immediately before block B"
+      ],
+      "explanation": "IN summarizes the analysis information arriving at the block entry, typically merged from predecessor OUT sets."
+    },
+    {
+      "id": "compiler-dataflow-129",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a valid block transfer for reaching definitions if B generates d and kills k?",
+      "options": [
+        "OUT=(IN−k)∪d",
+        "OUT=(IN∪k)−d",
+        "OUT=IN∩k",
+        "OUT=d−IN"
+      ],
+      "answer": [
+        "OUT=(IN−k)∪d"
+      ],
+      "explanation": "The transfer removes incoming definitions invalidated by B, then adds definitions generated by B."
+    },
+    {
+      "id": "compiler-dataflow-130",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which is a valid backward liveness transfer for a block?",
+      "options": [
+        "IN=USE∪(OUT−DEF)",
+        "IN=DEF∪(OUT−USE)",
+        "IN=GEN∩OUT",
+        "IN=KILL−OUT"
+      ],
+      "answer": [
+        "IN=USE∪(OUT−DEF)"
+      ],
+      "explanation": "Uses before definitions require incoming values, and live-out values survive backward unless defined within the block."
+    },
+    {
+      "id": "compiler-dataflow-131",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How should successor liveness be combined if a block has three outgoing edges?",
+      "options": [
+        "Union the three successors’ IN sets",
+        "Intersect only the first two",
+        "Use the predecessor sets",
+        "Choose the smallest set"
+      ],
+      "answer": [
+        "Union the three successors’ IN sets"
+      ],
+      "explanation": "A value is live-out if any possible successor path needs it. Therefore take the union of all successor live-in sets."
+    },
+    {
+      "id": "compiler-dataflow-132",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "How should predecessor available-expression facts be combined at a block with three incoming edges?",
+      "options": [
+        "Intersect the three predecessor OUT sets",
+        "Union only the first two",
+        "Use successor sets",
+        "Choose the largest set"
+      ],
+      "answer": [
+        "Intersect the three predecessor OUT sets"
+      ],
+      "explanation": "An expression must be available on every incoming path. Intersecting all predecessor OUT sets retains only common facts."
+    },
+    {
+      "id": "compiler-dataflow-133",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is an available expression potentially useful for global common-subexpression elimination?",
+      "options": [
+        "A previously computed value can replace recomputation at a later block",
+        "It proves a variable is dead",
+        "It determines stack depth",
+        "It changes the expression’s type"
+      ],
+      "answer": [
+        "A previously computed value can replace recomputation at a later block"
+      ],
+      "explanation": "If the expression is available at a use and a stored result can be identified, the compiler can reuse that value instead of recomputing."
+    },
+    {
+      "id": "compiler-dataflow-134",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What extra condition is needed beyond expression availability to replace a computation with a prior temporary?",
+      "options": [
+        "The prior result must still be accessible and represent the expression value",
+        "The temporary must be named t1",
+        "The prior block must be adjacent",
+        "The expression must be a constant"
+      ],
+      "answer": [
+        "The prior result must still be accessible and represent the expression value"
+      ],
+      "explanation": "The expression may be available semantically, but the computed result may have been overwritten or not carried through a suitable variable/SSA value. The replacement must reference a valid value."
+    },
+    {
+      "id": "compiler-dataflow-135",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does “constant propagation” mean when used as a compiler optimization?",
+      "options": [
+        "Use a statically proven constant value at later computations or branches",
+        "Replace all variables with zero",
+        "Propagate runtime values between processes",
+        "Convert constants into identifiers"
+      ],
+      "answer": [
+        "Use a statically proven constant value at later computations or branches"
+      ],
+      "explanation": "Once a value is known at compile time, the compiler can substitute it, fold operations, and simplify branches while preserving semantics."
+    },
+    {
+      "id": "compiler-dataflow-136",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "If `x=3` on entry to a block and the block contains `y=x+2`, what value is propagated to y?",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "Unknown necessarily"
+      ],
+      "answer": [
+        "5"
+      ],
+      "explanation": "The constant x=3 is substituted into the addition and folded: 3+2=5, assuming ordinary integer arithmetic without an exceptional issue."
+    },
+    {
+      "id": "compiler-dataflow-137",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can constant propagation expose dead code?",
+      "options": [
+        "A branch condition may become constant, making one successor unreachable",
+        "It deletes all variable declarations",
+        "It changes the function’s calling convention",
+        "Constants create new CFG edges"
+      ],
+      "answer": [
+        "A branch condition may become constant, making one successor unreachable"
+      ],
+      "explanation": "Substitution and folding can resolve a conditional test. The untaken branch can then be removed by reachability-based dead-code elimination."
+    },
+    {
+      "id": "compiler-dataflow-138",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the central correctness requirement for a data-flow-based optimization?",
+      "options": [
+        "The analysis facts used to justify the transformation must conservatively hold on every relevant execution path",
+        "The optimization must reduce code size",
+        "The analysis must use union always",
+        "The source grammar must be LL(1)"
+      ],
+      "answer": [
+        "The analysis facts used to justify the transformation must conservatively hold on every relevant execution path"
+      ],
+      "explanation": "An optimization is sound only if its assumptions cover all paths where the transformed code executes. May/must merge choices are designed to preserve this guarantee."
+    },
+    {
+      "id": "compiler-dataflow-139",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does a data-flow solution at a fixed point not necessarily guarantee?",
+      "options": [
+        "That the generated program is globally optimal",
+        "That all equations are satisfied",
+        "That the iteration stabilized",
+        "That facts were propagated"
+      ],
+      "answer": [
+        "That the generated program is globally optimal"
+      ],
+      "explanation": "A fixed point solves a particular analysis, not the global code-optimization problem. Other transformations, cost models, or more precise analyses may find further improvements."
+    },
+    {
+      "id": "compiler-dataflow-140",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can constant propagation be represented with a lattice rather than plain sets?",
+      "options": [
+        "Values include constants, unknown/unreachable, and conflicting or nonconstant states with ordered joins",
+        "Lattices store source text only",
+        "Sets cannot represent variables",
+        "A CFG requires a lattice grammar"
+      ],
+      "answer": [
+        "Values include constants, unknown/unreachable, and conflicting or nonconstant states with ordered joins"
+      ],
+      "explanation": "The abstract domain has multiple kinds of information and a join operation to merge control-flow paths. A lattice formalizes that ordering and convergence."
+    },
+    {
+      "id": "compiler-dataflow-141",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is the meet/join operation for constant facts at a control-flow merge expected to do?",
+      "options": [
+        "Retain a constant only when incoming facts agree; otherwise mark nonconstant",
+        "Always choose the first predecessor",
+        "Add constants numerically",
+        "Intersect variable names only"
+      ],
+      "answer": [
+        "Retain a constant only when incoming facts agree; otherwise mark nonconstant"
+      ],
+      "explanation": "A sound merge cannot claim a single constant when paths disagree. Equal constants remain precise; conflicting values become overdefined."
+    },
+    {
+      "id": "compiler-dataflow-142",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What effect can an unknown function call have on reaching definitions of globals?",
+      "options": [
+        "It may generate new definitions for globals it modifies",
+        "It always kills every local definition",
+        "It has no effect on data flow",
+        "It makes all globals constant"
+      ],
+      "answer": [
+        "It may generate new definitions for globals it modifies"
+      ],
+      "explanation": "A call summary or conservative assumption must account for global assignments and pointer-mediated writes that can alter values across the call."
+    },
+    {
+      "id": "compiler-dataflow-143",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a use-before-def in block-level liveness?",
+      "options": [
+        "A read of a variable before the block assigns it",
+        "A variable defined after all uses",
+        "An assignment with no right side",
+        "A use of a constant literal"
+      ],
+      "answer": [
+        "A read of a variable before the block assigns it"
+      ],
+      "explanation": "Such a read requires the value from before block entry and therefore places the variable in USE[B]."
+    },
+    {
+      "id": "compiler-dataflow-144",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why is `DEF[B]` not enough by itself to compute live-in variables?",
+      "options": [
+        "Uses before definitions and live-out values must also be considered",
+        "DEF contains all uses",
+        "Liveness is a forward analysis only",
+        "DEF is always empty"
+      ],
+      "answer": [
+        "Uses before definitions and live-out values must also be considered"
+      ],
+      "explanation": "Live-in includes variables read before being defined in B, plus values needed after B that are not overwritten in B. DEF alone omits both distinctions."
+    },
+    {
+      "id": "compiler-dataflow-145",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What does the KILL set do to incoming reaching-definition facts at a block?",
+      "options": [
+        "Remove definitions made obsolete by assignments in the block",
+        "Add every new definition",
+        "Remove all uses",
+        "Reverse the CFG"
+      ],
+      "answer": [
+        "Remove definitions made obsolete by assignments in the block"
+      ],
+      "explanation": "A reassignment invalidates previous definitions of the same variable. The block’s own new definition is included in GEN."
+    },
+    {
+      "id": "compiler-dataflow-146",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Which statement about data-flow analysis and runtime execution is correct?",
+      "options": [
+        "It statically approximates possible facts without enumerating every execution",
+        "It executes every path on the target machine",
+        "It replaces the source program with a test suite",
+        "It is performed by the lexer"
+      ],
+      "answer": [
+        "It statically approximates possible facts without enumerating every execution"
+      ],
+      "explanation": "The compiler solves equations over a CFG to conservatively summarize many possible runs. It does not need to execute the program on all inputs."
+    },
+    {
+      "id": "compiler-dataflow-147",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "Why can a control-flow graph contain a back edge?",
+      "options": [
+        "A loop body can transfer control to an earlier test or header block",
+        "The parser reads tokens backward",
+        "A function returned to its caller",
+        "A definition was killed"
+      ],
+      "answer": [
+        "A loop body can transfer control to an earlier test or header block"
+      ],
+      "explanation": "Loop iteration creates a directed edge from a later block back to an earlier block. This cycle drives fixed-point iteration in data-flow analysis."
+    },
+    {
+      "id": "compiler-dataflow-148",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a reaching definition’s path condition?",
+      "options": [
+        "There exists a path from definition to point with no intervening redefinition of that variable",
+        "Every path must pass through the definition",
+        "The variable must be constant",
+        "The path must be acyclic"
+      ],
+      "answer": [
+        "There exists a path from definition to point with no intervening redefinition of that variable"
+      ],
+      "explanation": "Reaching definitions is a may property: one unobstructed path is sufficient for a definition to be included at the point."
+    },
+    {
+      "id": "compiler-dataflow-149",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is a live variable’s path condition?",
+      "options": [
+        "There exists a future path with a use before redefinition",
+        "Every path uses it immediately",
+        "The variable has no definition",
+        "It was declared globally"
+      ],
+      "answer": [
+        "There exists a future path with a use before redefinition"
+      ],
+      "explanation": "A variable is live if its current value could matter along at least one possible continuation before a new definition overwrites it."
+    },
+    {
+      "id": "compiler-dataflow-150",
+      "topicIndex": 6,
+      "type": "MCQ",
+      "difficulty": "MODERATE",
+      "prompt": "What is an available expression’s path condition?",
+      "options": [
+        "Every path to the point has evaluated it since the operands’ last definitions",
+        "Some path computed it once",
+        "It is in the source grammar",
+        "All variables are live"
+      ],
+      "answer": [
+        "Every path to the point has evaluated it since the operands’ last definitions"
+      ],
+      "explanation": "Availability is a must property: all paths reaching the point must contain a valid computation that has not been invalidated."
+    }
+  ]
+}
