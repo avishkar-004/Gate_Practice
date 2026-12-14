@@ -15,11 +15,11 @@
       "id": "dl-seq-002",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many distinct states does a modulo-3 counter visit?",
+      "prompt": "How many distinct states does a modulo-3 counter visit before repeating?",
       "answer": [
         "3"
       ],
-      "explanation": "The counter advances modulo 3: state=(1+2) mod 3=0. Requested quantity=3.",
+      "explanation": "A modulo-3 counter cycles through three distinct states, conventionally 0, 1, and 2.",
       "options": [
         "3",
         "2",
@@ -31,11 +31,11 @@
       "id": "dl-seq-003",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the initial state in this modulo-4 sequence?",
+      "prompt": "A modulo-4 counter starts in state 3. What state follows after three active clock edges?",
       "answer": [
-        "3"
+        "2"
       ],
-      "explanation": "The counter advances modulo 4: state=(3+3) mod 4=2. Requested quantity=3.",
+      "explanation": "The state advances by one modulo 4 on each edge: (3+3) mod 4 = 2.",
       "options": [
         "3",
         "2",
@@ -47,11 +47,11 @@
       "id": "dl-seq-004",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many edges are applied to the counter?",
+      "prompt": "A modulo-5 counter starts at 0 and advances once per active edge. What state follows four active edges?",
       "answer": [
         "4"
       ],
-      "explanation": "The counter advances modulo 5: state=(0+4) mod 5=4. Requested quantity=4.",
+      "explanation": "The state is (0+4) mod 5 = 4. The counter has not wrapped because four increments are fewer than its modulus of five.",
       "options": [
         "4",
         "5",
@@ -115,11 +115,11 @@
       "id": "dl-seq-009",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Which state immediately precedes 0 in the cycle?",
+      "prompt": "In a modulo-2 up-counter with states 0 and 1, which state immediately precedes state 0?",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "The counter advances modulo 2: state=(1+9) mod 2=0. Requested quantity=0."
+      "explanation": "The cycle is 0?1?0, so state 1 immediately precedes state 0."
     },
     {
       "id": "dl-seq-010",
@@ -183,7 +183,7 @@
       "id": "dl-seq-014",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many states are valid in this counter?",
+      "prompt": "A modulo-6 counter has how many valid states?",
       "options": [
         "6",
         "7",
@@ -193,7 +193,7 @@
       "answer": [
         "6"
       ],
-      "explanation": "b=ceil(log2 6)=3; this encoding provides 8 codes, uses 6, and leaves 2 unused. Requested value=6."
+      "explanation": "A modulo-M counter visits M distinct states; here M=6."
     },
     {
       "id": "dl-seq-015",
@@ -235,7 +235,7 @@
       "id": "dl-seq-018",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Number of patterns in the lower 2 bits?",
+      "prompt": "How many distinct bit patterns can a 2-bit field represent?",
       "options": [
         "4",
         "5",
@@ -245,7 +245,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused. Requested value=4."
+      "explanation": "A field of k bits represents 2^k patterns. For k=2, this is 4."
     },
     {
       "id": "dl-seq-019",
@@ -365,7 +365,7 @@
       "id": "dl-seq-028",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Increments from next state 3 to wraparound?",
+      "prompt": "A modulo-16 counter is currently at state 3. How many increments are needed to reach the next wraparound to state 0?",
       "options": [
         "13",
         "12",
@@ -375,7 +375,7 @@
       "answer": [
         "13"
       ],
-      "explanation": "The counter increments modulo 16: 2+1 gives 3, encoded as 0011. Requested derived value=13."
+      "explanation": "It takes 16?3=13 increments to move from state 3 through state 15 and wrap to 0."
     },
     {
       "id": "dl-seq-029",
@@ -521,11 +521,11 @@
       "id": "dl-seq-040",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Distance from state 10 to the maximum state?",
+      "prompt": "A 6-bit unsigned counter is at state 10. How many increments reach its maximum state?",
       "answer": [
         "53"
       ],
-      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 10 edges is 10. Requested derived value=53.",
+      "explanation": "The maximum 6-bit unsigned state is 2^6?1=63. The distance from 10 to 63 is 63?10=53 increments.",
       "options": [
         "53",
         "52",
@@ -547,7 +547,7 @@
       "id": "dl-seq-042",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many codes exist with the minimum state width?",
+      "prompt": "A finite-state machine has three states. How many codes are available with the minimum-width binary encoding?",
       "options": [
         "4",
         "5",
@@ -557,7 +557,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused; requested value=4."
+      "explanation": "Three states require ceil(log?3)=2 bits. Two bits provide 2?=4 codes."
     },
     {
       "id": "dl-seq-043",
@@ -573,7 +573,7 @@
       "id": "dl-seq-044",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many distinct states must this FSM represent?",
+      "prompt": "An FSM has five distinct states. How many states must its encoding represent?",
       "options": [
         "5",
         "4",
@@ -583,7 +583,7 @@
       "answer": [
         "5"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused; requested value=5."
+      "explanation": "The encoding must distinguish all five specified FSM states."
     },
     {
       "id": "dl-seq-045",
@@ -599,7 +599,7 @@
       "id": "dl-seq-046",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Bits needed if one extra state is added to the FSM?",
+      "prompt": "An FSM currently has five states. How many bits are required after adding one more distinct state, using minimum-width binary encoding?",
       "options": [
         "3",
         "2",
@@ -609,7 +609,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 7)=3 bits, for 8 codes. 7 are used and 1 remain unused; requested value=3."
+      "explanation": "Six states require ceil(log2(6)) = 3 bits. Two bits encode only four states, so three bits are necessary."
     },
     {
       "id": "dl-seq-047",
@@ -771,11 +771,11 @@
       "id": "dl-seq-059",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Gray code of the left-rotated word?",
+      "prompt": "A 5-bit register contains 01011. Rotate it left by one position, then convert the resulting binary word to reflected Gray code. Give the Gray word in decimal.",
       "answer": [
         "29"
       ],
-      "explanation": "Rotating 01011 left gives 10110; rotating right gives 10101. Requested derived value=29.",
+      "explanation": "A left rotation gives 10110? (22). Its reflected Gray code is 22 XOR floor(22/2)=22 XOR 11=29.",
       "options": [
         "29",
         "28",
@@ -829,17 +829,17 @@
       "id": "dl-seq-063",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many n-bit patterns are not part of its standard cycle?",
+      "prompt": "A 4-stage Johnson counter has its standard cycle. How many of the 4-bit patterns are absent from that cycle?",
       "options": [
-        "22",
-        "23",
-        "24",
-        "20"
+        "8",
+        "9",
+        "10",
+        "6"
       ],
       "answer": [
-        "22"
+        "8"
       ],
-      "explanation": "A standard n-stage Johnson counter cycles through 2n=10 states using n=5 flip-flops. Its code space has 32 patterns, so 22 are unused; requested=22."
+      "explanation": "An n-stage Johnson counter has a standard cycle of 2n states. For n=4, it visits 8 of the 2?=16 possible patterns, leaving 16?8=8 unused."
     },
     {
       "id": "dl-seq-064",
@@ -855,7 +855,7 @@
       "id": "dl-seq-065",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "One less than the Johnson cycle length?",
+      "prompt": "A 7-stage Johnson counter has its standard cycle. What is one less than the cycle length?",
       "options": [
         "13",
         "12",
@@ -865,7 +865,7 @@
       "answer": [
         "13"
       ],
-      "explanation": "A standard n-stage Johnson counter cycles through 2n=14 states using n=7 flip-flops. Its code space has 128 patterns, so 114 are unused; requested=13."
+      "explanation": "A 7-stage Johnson counter has cycle length 2?7=14. One less than 14 is 13."
     },
     {
       "id": "dl-seq-066",
@@ -903,7 +903,7 @@
       "id": "dl-seq-068",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Maximum zero-based state number in its cycle?",
+      "prompt": "A 5-stage Johnson counter has a 10-state cycle numbered from 0. What is the largest zero-based state number in the cycle?",
       "options": [
         "9",
         "8",
@@ -913,7 +913,7 @@
       "answer": [
         "9"
       ],
-      "explanation": "A standard n-stage Johnson counter cycles through 2n=10 states using n=5 flip-flops. Its code space has 32 patterns, so 22 are unused; requested=9."
+      "explanation": "The cycle contains states numbered 0 through 9, so the largest zero-based state number is 9."
     },
     {
       "id": "dl-seq-069",
@@ -955,97 +955,97 @@
       "id": "dl-seq-072",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Can this output react to an input change between edges? Answer 1 for yes and 0 for no.",
+      "prompt": "In a Moore machine, can a change in input alone change the output before the machine changes state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+      "explanation": "A Moore output depends only on the current state. An input change alone does not change the output before a state transition."
     },
     {
       "id": "dl-seq-073",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this output a function of state alone? Answer 1 for yes and 0 for no.",
+      "prompt": "For a Mealy machine, is the output function solely of the current state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
+      "explanation": "A Mealy output is a function of the current state and current input, so it is not solely a function of state."
     },
     {
       "id": "dl-seq-074",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the output logic use the current input? Answer 1 for yes and 0 for no.",
+      "prompt": "For a Moore machine, does the output function include the current input directly? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+      "explanation": "A Moore output is a function of state only; the current input is not a direct argument of the output function."
     },
     {
       "id": "dl-seq-075",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this output independent of current input? Answer 1 for yes and 0 for no.",
+      "prompt": "For a Mealy machine, is the output independent of the current input? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
+      "explanation": "A Mealy output depends on both the current state and current input."
     },
     {
       "id": "dl-seq-076",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Can an input affect this output without a state transition? Answer 1 for yes and 0 for no.",
+      "prompt": "In a Moore machine, can an input affect the output without a state transition? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+      "explanation": "The output changes only when the state changes because a Moore output depends only on state."
     },
     {
       "id": "dl-seq-077",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the output determined only by current state? Answer 1 for yes and 0 for no.",
+      "prompt": "For a Mealy machine, is the output determined only by the current state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
+      "explanation": "A Mealy output depends on both state and input, so state alone does not determine it."
     },
     {
       "id": "dl-seq-078",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the output function include input variables? Answer 1 for yes and 0 for no.",
+      "prompt": "For a Moore machine, does the output function include the current input as an argument? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+      "explanation": "A Moore output function uses the current state only."
     },
     {
       "id": "dl-seq-079",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this a Mealy machine? Answer 1 for yes and 0 for no.",
+      "prompt": "A finite-state machine whose output depends on both current state and current input is a Mealy machine. Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=1."
+      "explanation": "This is the defining output dependence of a Mealy machine."
     },
     {
       "id": "dl-seq-080",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is this a Moore machine? Answer 1 for yes and 0 for no.",
+      "prompt": "A finite-state machine whose output depends only on current state is a Moore machine. Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=1."
+      "explanation": "This is the defining output dependence of a Moore machine."
     },
     {
       "id": "dl-seq-081",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the modulus of an n=3 bit counter?",
+      "prompt": "What is the modulus of a 3-bit binary up-counter?",
       "options": [
         "8",
         "9",
@@ -1055,13 +1055,13 @@
       "answer": [
         "8"
       ],
-      "explanation": "An n-bit counter has modulus 8. From zero, after 1 edges it holds 1; requested property=8."
+      "explanation": "A 3-bit binary counter has 2?=8 states, so its modulus is 8."
     },
     {
       "id": "dl-seq-082",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "State after 2 clocks from zero for n=4?",
+      "prompt": "A 4-bit binary counter starts at zero. What state does it reach after two active clock edges?",
       "options": [
         "2",
         "3",
@@ -1071,13 +1071,13 @@
       "answer": [
         "2"
       ],
-      "explanation": "An n-bit counter has modulus 16. From zero, after 2 edges it holds 2; requested property=2."
+      "explanation": "The counter increments once per edge: state 0 becomes 1 after the first edge, then 2 after the second edge."
     },
     {
       "id": "dl-seq-083",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many flip-flops implement this binary counter?",
+      "prompt": "How many flip-flops are used in a 5-bit binary counter?",
       "options": [
         "5",
         "4",
@@ -1087,13 +1087,13 @@
       "answer": [
         "5"
       ],
-      "explanation": "An n-bit counter has modulus 32. From zero, after 3 edges it holds 3; requested property=5."
+      "explanation": "A 5-bit counter stores its state in five flip-flops."
     },
     {
       "id": "dl-seq-084",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many bits represent the width n=6?",
+      "prompt": "What is the minimum number of bits needed to encode six distinct states?",
       "options": [
         "3",
         "2",
@@ -1103,33 +1103,33 @@
       "answer": [
         "3"
       ],
-      "explanation": "An n-bit counter has modulus 64. From zero, after 4 edges it holds 4; requested property=3."
+      "explanation": "Two bits encode only four states. Three bits encode eight, so the minimum is ceil(log?6)=3."
     },
     {
       "id": "dl-seq-085",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the counter at zero after 5 clocks? Answer 1 for yes and 0 for no.",
+      "prompt": "A 3-bit binary counter starts at zero. Is its state zero after five active clock edges? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "An n-bit counter has modulus 128. From zero, after 5 edges it holds 5; requested property=0."
+      "explanation": "After five increments the state is 5, not 0; wraparound occurs after eight increments."
     },
     {
       "id": "dl-seq-086",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many complete wraps occur in 6 clocks?",
+      "prompt": "A 3-bit binary counter starts at zero. How many complete wraparounds occur during six active clock edges?",
       "answer": [
         "0"
       ],
-      "explanation": "An n-bit counter has modulus 8. From zero, after 6 edges it holds 6; requested property=0."
+      "explanation": "The modulus is 8, and six increments are fewer than one full 8-count cycle."
     },
     {
       "id": "dl-seq-087",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many ones are in the state after 7 clocks?",
+      "prompt": "A 4-bit binary counter starts at zero. How many 1s are in its state after seven active clock edges?",
       "options": [
         "3",
         "2",
@@ -1139,33 +1139,33 @@
       "answer": [
         "3"
       ],
-      "explanation": "An n-bit counter has modulus 16. From zero, after 7 edges it holds 7; requested property=3."
+      "explanation": "After seven edges the state is 0111?, which contains three 1s."
     },
     {
       "id": "dl-seq-088",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the LSB after 8 counter edges? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4-bit binary counter starts at zero. What is the least-significant bit after eight active clock edges?",
       "answer": [
         "0"
       ],
-      "explanation": "An n-bit counter has modulus 32. From zero, after 8 edges it holds 8; requested property=0."
+      "explanation": "After eight edges the state is 1000?, whose least-significant bit is 0."
     },
     {
       "id": "dl-seq-089",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is bit one after 9 counter edges? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4-bit binary counter starts at zero. What is bit 1 (weight 2) after nine active clock edges?",
       "answer": [
         "0"
       ],
-      "explanation": "An n-bit counter has modulus 64. From zero, after 9 edges it holds 9; requested property=0."
+      "explanation": "After nine edges the state is 1001?. Its bit of weight 2 is 0."
     },
     {
       "id": "dl-seq-090",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Distance from resulting state 10 to the maximum state?",
+      "prompt": "A 7-bit unsigned binary counter is at state 10. What is the distance in increments from this state to its maximum state?",
       "options": [
         "117",
         "116",
@@ -1175,7 +1175,7 @@
       "answer": [
         "117"
       ],
-      "explanation": "An n-bit counter has modulus 128. From zero, after 10 edges it holds 10; requested property=117."
+      "explanation": "The maximum 7-bit state is 127, so the distance from 10 is 127?10=117."
     },
     {
       "id": "dl-seq-091",

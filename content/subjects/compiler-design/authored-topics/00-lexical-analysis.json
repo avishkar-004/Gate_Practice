@@ -125,17 +125,17 @@
       "topicIndex": 0,
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "A regular expression for a nonempty binary string with an even number of 1s is which option?",
+      "prompt": "A regular expression for nonempty binary strings with an even number of 1s is which option?",
       "options": [
-        "0*(10*10*)* with the all-zero strings included",
+        "0+ + 0*(10*10*)+",
         "0*10*",
         "(0+1)*1",
         "1(0+1)*1"
       ],
       "answer": [
-        "0*(10*10*)* with the all-zero strings included"
+        "0+ + 0*(10*10*)+"
       ],
-      "explanation": "Each repeated block contributes two 1s, with any number of 0s around them; the leading zero run and zero repetitions also include all-zero strings. The language contains ε as well, so this expression covers it."
+      "explanation": "The first alternative covers nonempty all-zero strings. The second has a positive number of paired-1 blocks, with arbitrary zeros between and around them, so it covers every remaining nonempty string with an even number of 1s but excludes ε."
     },
     {
       "id": "compiler-lex-009",

@@ -57,17 +57,17 @@
       "id": "dl-comp-005",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "For an 8:1 MUX with selected data value 1, what is the complemented output Y-bar?",
+      "prompt": "An 8:1 MUX selects a data input whose value is 1. What is the complemented output Y??",
       "options": [
-        "-3",
-        "-4",
+        "0",
+        "1",
         "-1",
-        "-5"
+        "-2"
       ],
       "answer": [
-        "-3"
+        "0"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to -3."
+      "explanation": "The selected data bit is Y=1. Therefore the complemented output is Y?=NOT(1)=0."
     },
     {
       "id": "dl-comp-006",
@@ -145,11 +145,11 @@
       "id": "dl-comp-012",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the decimal value of the 16:1 MUX select word 0001? Answer 1 for yes and 0 for no.",
+      "prompt": "Interpret the 16:1 MUX select word 0001 as an unsigned decimal index.",
       "answer": [
         "1"
       ],
-      "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 1."
+      "explanation": "The binary word 0001 has unsigned decimal value 1."
     },
     {
       "id": "dl-comp-013",
@@ -171,11 +171,11 @@
       "id": "dl-comp-014",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the high two-bit selector value in 0011? Answer 1 for yes and 0 for no.",
+      "prompt": "For the 4-bit selector 0011, what is the value of its two most-significant bits interpreted as an unsigned binary number?",
       "answer": [
         "0"
       ],
-      "explanation": "Decode 0011 as 3 and evaluate the requested selector property; it is 0."
+      "explanation": "The two most-significant bits are 00, which is 0 in decimal."
     },
     {
       "id": "dl-comp-015",
@@ -221,7 +221,7 @@
       "id": "dl-comp-019",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many selector counts remain from 0 up to the next multiple of four?",
+      "prompt": "Starting at selector count 0, how many increments are needed to reach the next positive multiple of four?",
       "options": [
         "4",
         "5",
@@ -231,7 +231,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "Decode 0000 as 0 and evaluate the requested selector property; it is 4."
+      "explanation": "The successive counts are 1, 2, 3, and 4; four increments reach the next positive multiple of four."
     },
     {
       "id": "dl-comp-020",
@@ -305,16 +305,16 @@
       "id": "dl-comp-025",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the number of address bits required by this 3-to-8 decoder?",
+      "prompt": "How many address bits are required to select one of the eight outputs of a 3-to-8 decoder?",
       "answer": [
-        "-4"
+        "3"
       ],
-      "explanation": "Address 111 is decimal 7. A decoder asserts only Y7; the requested address/output property is -4.",
+      "explanation": "A decoder with 8 outputs needs log?(8)=3 address bits.",
       "options": [
-        "-4",
-        "-3",
-        "-2",
-        "-6"
+        "3",
+        "4",
+        "2",
+        "6"
       ]
     },
     {
@@ -517,11 +517,11 @@
       "id": "dl-comp-042",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What four-bit intersection mask is formed by A AND B for masks 0000 and 0000? Answer 1 for yes and 0 for no.",
+      "prompt": "Compute the bitwise intersection A AND B for the 4-bit masks A=0000 and B=0000.",
       "answer": [
-        "0"
+        "0000"
       ],
-      "explanation": "Convert the masks to values 0 and 0; the requested bitwise/count operation gives 0."
+      "explanation": "A bitwise AND is 1 only where both corresponding input bits are 1. Both masks are all zeros, so the result is 0000."
     },
     {
       "id": "dl-comp-043",
@@ -947,7 +947,7 @@
       "id": "dl-comp-079",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many data inputs of this mux are tied high?",
+      "prompt": "A 4:1 MUX has data inputs D3D2D1D0=0110. How many of its data inputs are tied high?",
       "options": [
         "2",
         "3",
@@ -957,17 +957,17 @@
       "answer": [
         "2"
       ],
-      "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 2."
+      "explanation": "The data bits are 0, 1, 1, and 0. Exactly two inputs are tied high."
     },
     {
       "id": "dl-comp-080",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Are the selected and next cyclic data inputs equal for select 0? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4:1 MUX has D3D2D1D0=0110. For select 0, are the selected input D0 and the next cyclic input D1 equal? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+      "explanation": "Select 0 chooses D0=0. The next cyclic input is D1=1, so the values are unequal and the answer is 0."
     },
     {
       "id": "dl-comp-081",

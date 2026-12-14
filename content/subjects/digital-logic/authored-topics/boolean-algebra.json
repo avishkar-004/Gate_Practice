@@ -53,15 +53,15 @@
       "id": "dl-bool-004",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "What is the complement of AB + C?",
+      "prompt": "What is the complement of AB + C'",
       "options": [
-        "(A'+B')C?",
-        "A'B'+C?",
-        "(A+B)C?",
-        "A'B'C?"
+        "(A'+B')C'",
+        "A'B'+C'",
+        "(A+B)C'",
+        "A'B'C'"
       ],
       "answer": [
-        "(A'+B')C?"
+        "(A'+B')C'"
       ],
       "explanation": "By De Morgan's law, (AB+C)'=(AB)'C'=(A'+B')C'."
     },
@@ -103,13 +103,13 @@
       "difficulty": "MODERATE",
       "prompt": "Which expression is equivalent to (A+B)'?",
       "options": [
-        "A'B?",
-        "A'+B?",
+        "A'B'",
+        "A'+B'",
         "AB",
         "A+B"
       ],
       "answer": [
-        "A'B?"
+        "A'B'"
       ],
       "explanation": "De Morgan's law states that complementing an OR gives the AND of the complemented inputs."
     },
@@ -119,13 +119,13 @@
       "difficulty": "MODERATE",
       "prompt": "Which expression is equivalent to (AB)'?",
       "options": [
-        "A'+B?",
-        "A'B?",
+        "A'+B'",
+        "A'B'",
         "A+B",
         "AB"
       ],
       "answer": [
-        "A'+B?"
+        "A'+B'"
       ],
       "explanation": "De Morgan's law converts complement of a product to the sum of the individual complements."
     },
@@ -133,12 +133,12 @@
       "id": "dl-bool-009",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is A XOR A?",
+      "prompt": "What is A XOR A'",
       "options": [
         "0",
         "1",
         "A",
-        "A?"
+        "A'"
       ],
       "answer": [
         "0"
@@ -149,12 +149,12 @@
       "id": "dl-bool-010",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "What is A XNOR A, where XNOR is the complement of XOR?",
+      "prompt": "What is A XNOR A, where XNOR is the complement of XOR'",
       "options": [
         "1",
         "0",
         "A",
-        "A?"
+        "A'"
       ],
       "answer": [
         "1"
@@ -309,7 +309,7 @@
       "id": "dl-bool-020",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "A function is F = A XOR B. For A=1 and B=0, what is F?",
+      "prompt": "A function is F = A XOR B. For A=1 and B=0, what is F'",
       "options": [
         "1",
         "0",
@@ -325,7 +325,7 @@
       "id": "dl-bool-021",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expression describes XNOR of A and B?",
+      "prompt": "Which expression describes XNOR of A and B'",
       "options": [
         "AB + A'B'",
         "AB' + A'B",
@@ -360,9 +360,9 @@
       "prompt": "Simplify F = (A+B)(A'+B').",
       "options": [
         "AB' + A'B",
-        "AB + A'B?",
+        "AB + A'B'",
         "A+B",
-        "A'+B?"
+        "A'+B'"
       ],
       "answer": [
         "AB' + A'B"
@@ -377,7 +377,7 @@
       "options": [
         "A+B+C",
         "ABC",
-        "A'B'C?",
+        "A'B'C'",
         "A'B'C"
       ],
       "answer": [
@@ -421,7 +421,7 @@
       "id": "dl-bool-027",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "Which expression is the complement of A XOR B?",
+      "prompt": "Which expression is the complement of A XOR B'",
       "options": [
         "A'B' + AB",
         "A'B + AB'",
@@ -485,7 +485,7 @@
       "id": "dl-bool-031",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "Which NAND-only expression implements A OR B?",
+      "prompt": "Which NAND-only expression implements A OR B'",
       "options": [
         "(A NAND A) NAND (B NAND B)",
         "A NAND B",
@@ -501,7 +501,7 @@
       "id": "dl-bool-032",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which NOR-only expression implements A AND B?",
+      "prompt": "Which NOR-only expression implements A AND B'",
       "options": [
         "(A NOR A) NOR (B NOR B)",
         "A NOR B",
@@ -599,13 +599,13 @@
       "difficulty": "MODERATE",
       "prompt": "Simplify F = (A+B')(A'+B').",
       "options": [
-        "B?",
+        "B'",
         "A",
         "A'+B",
-        "AB?"
+        "AB'"
       ],
       "answer": [
-        "B?"
+        "B'"
       ],
       "explanation": "Apply (X+Y)(Z+Y)=(X+Z)Y to get (A+A')B'=1*B'=B'."
     },
@@ -666,7 +666,7 @@
         "1",
         "0",
         "A",
-        "C?"
+        "C'"
       ],
       "answer": [
         "1"
@@ -725,7 +725,7 @@
       "id": "dl-bool-046",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "Which expression is equivalent to A XOR B?",
+      "prompt": "Which expression is equivalent to A XOR B'",
       "options": [
         "A'B + AB'",
         "A'B + AB",
@@ -741,7 +741,7 @@
       "id": "dl-bool-047",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "Which expression is equivalent to A XNOR B?",
+      "prompt": "Which expression is equivalent to A XNOR B'",
       "options": [
         "AB + A'B'",
         "A'B + AB'",
@@ -837,7 +837,7 @@
       "id": "dl-bool-053",
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "Which form is the complement of A XOR B?",
+      "prompt": "Which form is the complement of A XOR B'",
       "options": [
         "A'B' + AB",
         "A'B + AB'",
@@ -1199,7 +1199,7 @@
       "id": "dl-bool-084",
       "type": "MSQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which are equivalent to A+B?",
+      "prompt": "Which are equivalent to A+B'",
       "options": [
         "(A'B')'",
         "A NAND B",
@@ -1217,7 +1217,7 @@
       "id": "dl-bool-085",
       "type": "MSQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which are equivalent to AB?",
+      "prompt": "Which are equivalent to AB'",
       "options": [
         "(A'+B')'",
         "A NOR B",
@@ -1290,17 +1290,17 @@
       "id": "dl-bool-089",
       "type": "MSQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expressions simplify to A?",
+      "prompt": "Which expressions simplify to A'",
       "options": [
         "A+AB",
         "A(A+B)",
-        "A+AB?",
+        "A+AB'",
         "A(A+B')"
       ],
       "answer": [
         "A+AB",
         "A(A+B)",
-        "A+AB?",
+        "A+AB'",
         "A(A+B')"
       ],
       "explanation": "Each expression contains A as an absorbing term; expansion and absorption reduce all four to A."
@@ -1346,7 +1346,7 @@
       "id": "dl-bool-092",
       "type": "MSQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which functions are symmetric in inputs A and B?",
+      "prompt": "Which functions are symmetric in inputs A and B'",
       "options": [
         "A+B",
         "AB",
@@ -1436,7 +1436,7 @@
       "id": "dl-bool-097",
       "type": "MSQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expressions are equivalent to A'+B?",
+      "prompt": "Which expressions are equivalent to A'+B'",
       "options": [
         "(AB')'",
         "A NAND B'",
@@ -1491,7 +1491,7 @@
       "id": "dl-bool-100",
       "type": "MSQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Which expressions are constants independent of A?",
+      "prompt": "Which expressions are constants independent of A'",
       "options": [
         "A+A'",
         "A*A'",

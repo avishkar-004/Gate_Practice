@@ -81850,17 +81850,17 @@
           "position": 7,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "A regular expression for a nonempty binary string with an even number of 1s is which option?",
+          "prompt": "A regular expression for nonempty binary strings with an even number of 1s is which option?",
           "options": [
-            "0*(10*10*)* with the all-zero strings included",
+            "0+ + 0*(10*10*)+",
             "0*10*",
             "(0+1)*1",
             "1(0+1)*1"
           ],
           "answer": [
-            "0*(10*10*)* with the all-zero strings included"
+            "0+ + 0*(10*10*)+"
           ],
-          "explanation": "Each repeated block contributes two 1s, with any number of 0s around them; the leading zero run and zero repetitions also include all-zero strings. The language contains ε as well, so this expression covers it."
+          "explanation": "The first alternative covers nonempty all-zero strings. The second has a positive number of paired-1 blocks, with arbitrary zeros between and around them, so it covers every remaining nonempty string with an even number of 1s but excludes ε."
         },
         {
           "id": "compiler-lex-009",
@@ -124972,15 +124972,15 @@
           "position": 3,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "What is the complement of AB + C?",
+          "prompt": "What is the complement of AB + C'",
           "options": [
-            "(A'+B')C?",
-            "A'B'+C?",
-            "(A+B)C?",
-            "A'B'C?"
+            "(A'+B')C'",
+            "A'B'+C'",
+            "(A+B)C'",
+            "A'B'C'"
           ],
           "answer": [
-            "(A'+B')C?"
+            "(A'+B')C'"
           ],
           "explanation": "By De Morgan's law, (AB+C)'=(AB)'C'=(A'+B')C'."
         },
@@ -125028,13 +125028,13 @@
           "difficulty": "MODERATE",
           "prompt": "Which expression is equivalent to (A+B)'?",
           "options": [
-            "A'B?",
-            "A'+B?",
+            "A'B'",
+            "A'+B'",
             "AB",
             "A+B"
           ],
           "answer": [
-            "A'B?"
+            "A'B'"
           ],
           "explanation": "De Morgan's law states that complementing an OR gives the AND of the complemented inputs."
         },
@@ -125046,13 +125046,13 @@
           "difficulty": "MODERATE",
           "prompt": "Which expression is equivalent to (AB)'?",
           "options": [
-            "A'+B?",
-            "A'B?",
+            "A'+B'",
+            "A'B'",
             "A+B",
             "AB"
           ],
           "answer": [
-            "A'+B?"
+            "A'+B'"
           ],
           "explanation": "De Morgan's law converts complement of a product to the sum of the individual complements."
         },
@@ -125062,12 +125062,12 @@
           "position": 8,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is A XOR A?",
+          "prompt": "What is A XOR A'",
           "options": [
             "0",
             "1",
             "A",
-            "A?"
+            "A'"
           ],
           "answer": [
             "0"
@@ -125080,12 +125080,12 @@
           "position": 9,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "What is A XNOR A, where XNOR is the complement of XOR?",
+          "prompt": "What is A XNOR A, where XNOR is the complement of XOR'",
           "options": [
             "1",
             "0",
             "A",
-            "A?"
+            "A'"
           ],
           "answer": [
             "1"
@@ -125260,7 +125260,7 @@
           "position": 19,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "A function is F = A XOR B. For A=1 and B=0, what is F?",
+          "prompt": "A function is F = A XOR B. For A=1 and B=0, what is F'",
           "options": [
             "1",
             "0",
@@ -125278,7 +125278,7 @@
           "position": 20,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which expression describes XNOR of A and B?",
+          "prompt": "Which expression describes XNOR of A and B'",
           "options": [
             "AB + A'B'",
             "AB' + A'B",
@@ -125317,9 +125317,9 @@
           "prompt": "Simplify F = (A+B)(A'+B').",
           "options": [
             "AB' + A'B",
-            "AB + A'B?",
+            "AB + A'B'",
             "A+B",
-            "A'+B?"
+            "A'+B'"
           ],
           "answer": [
             "AB' + A'B"
@@ -125336,7 +125336,7 @@
           "options": [
             "A+B+C",
             "ABC",
-            "A'B'C?",
+            "A'B'C'",
             "A'B'C"
           ],
           "answer": [
@@ -125386,7 +125386,7 @@
           "position": 26,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "Which expression is the complement of A XOR B?",
+          "prompt": "Which expression is the complement of A XOR B'",
           "options": [
             "A'B' + AB",
             "A'B + AB'",
@@ -125458,7 +125458,7 @@
           "position": 30,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "Which NAND-only expression implements A OR B?",
+          "prompt": "Which NAND-only expression implements A OR B'",
           "options": [
             "(A NAND A) NAND (B NAND B)",
             "A NAND B",
@@ -125476,7 +125476,7 @@
           "position": 31,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which NOR-only expression implements A AND B?",
+          "prompt": "Which NOR-only expression implements A AND B'",
           "options": [
             "(A NOR A) NOR (B NOR B)",
             "A NOR B",
@@ -125586,13 +125586,13 @@
           "difficulty": "MODERATE",
           "prompt": "Simplify F = (A+B')(A'+B').",
           "options": [
-            "B?",
+            "B'",
             "A",
             "A'+B",
-            "AB?"
+            "AB'"
           ],
           "answer": [
-            "B?"
+            "B'"
           ],
           "explanation": "Apply (X+Y)(Z+Y)=(X+Z)Y to get (A+A')B'=1*B'=B'."
         },
@@ -125661,7 +125661,7 @@
             "1",
             "0",
             "A",
-            "C?"
+            "C'"
           ],
           "answer": [
             "1"
@@ -125728,7 +125728,7 @@
           "position": 45,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "Which expression is equivalent to A XOR B?",
+          "prompt": "Which expression is equivalent to A XOR B'",
           "options": [
             "A'B + AB'",
             "A'B + AB",
@@ -125746,7 +125746,7 @@
           "position": 46,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "Which expression is equivalent to A XNOR B?",
+          "prompt": "Which expression is equivalent to A XNOR B'",
           "options": [
             "AB + A'B'",
             "A'B + AB'",
@@ -125854,7 +125854,7 @@
           "position": 52,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "Which form is the complement of A XOR B?",
+          "prompt": "Which form is the complement of A XOR B'",
           "options": [
             "A'B' + AB",
             "A'B + AB'",
@@ -126278,7 +126278,7 @@
           "position": 83,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which are equivalent to A+B?",
+          "prompt": "Which are equivalent to A+B'",
           "options": [
             "(A'B')'",
             "A NAND B",
@@ -126298,7 +126298,7 @@
           "position": 84,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which are equivalent to AB?",
+          "prompt": "Which are equivalent to AB'",
           "options": [
             "(A'+B')'",
             "A NOR B",
@@ -126379,17 +126379,17 @@
           "position": 88,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which expressions simplify to A?",
+          "prompt": "Which expressions simplify to A'",
           "options": [
             "A+AB",
             "A(A+B)",
-            "A+AB?",
+            "A+AB'",
             "A(A+B')"
           ],
           "answer": [
             "A+AB",
             "A(A+B)",
-            "A+AB?",
+            "A+AB'",
             "A(A+B')"
           ],
           "explanation": "Each expression contains A as an absorbing term; expansion and absorption reduce all four to A."
@@ -126441,7 +126441,7 @@
           "position": 91,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which functions are symmetric in inputs A and B?",
+          "prompt": "Which functions are symmetric in inputs A and B'",
           "options": [
             "A+B",
             "AB",
@@ -126541,7 +126541,7 @@
           "position": 96,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which expressions are equivalent to A'+B?",
+          "prompt": "Which expressions are equivalent to A'+B'",
           "options": [
             "(AB')'",
             "A NAND B'",
@@ -126602,7 +126602,7 @@
           "position": 99,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which expressions are constants independent of A?",
+          "prompt": "Which expressions are constants independent of A'",
           "options": [
             "A+A'",
             "A*A'",
@@ -129905,17 +129905,17 @@
           "position": 304,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "For an 8:1 MUX with selected data value 1, what is the complemented output Y-bar?",
+          "prompt": "An 8:1 MUX selects a data input whose value is 1. What is the complemented output Y??",
           "options": [
-            "-3",
-            "-4",
+            "0",
+            "1",
             "-1",
-            "-5"
+            "-2"
           ],
           "answer": [
-            "-3"
+            "0"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to -3."
+          "explanation": "The selected data bit is Y=1. Therefore the complemented output is Y?=NOT(1)=0."
         },
         {
           "id": "dl-comp-006",
@@ -130011,12 +130011,12 @@
           "position": 311,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the decimal value of the 16:1 MUX select word 0001? Answer 1 for yes and 0 for no.",
+          "prompt": "Interpret the 16:1 MUX select word 0001 as an unsigned decimal index.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 1."
+          "explanation": "The binary word 0001 has unsigned decimal value 1."
         },
         {
           "id": "dl-comp-013",
@@ -130042,12 +130042,12 @@
           "position": 313,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the high two-bit selector value in 0011? Answer 1 for yes and 0 for no.",
+          "prompt": "For the 4-bit selector 0011, what is the value of its two most-significant bits interpreted as an unsigned binary number?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Decode 0011 as 3 and evaluate the requested selector property; it is 0."
+          "explanation": "The two most-significant bits are 00, which is 0 in decimal."
         },
         {
           "id": "dl-comp-015",
@@ -130107,7 +130107,7 @@
           "position": 318,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many selector counts remain from 0 up to the next multiple of four?",
+          "prompt": "Starting at selector count 0, how many increments are needed to reach the next positive multiple of four?",
           "options": [
             "4",
             "5",
@@ -130117,7 +130117,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Decode 0000 as 0 and evaluate the requested selector property; it is 4."
+          "explanation": "The successive counts are 1, 2, 3, and 4; four increments reach the next positive multiple of four."
         },
         {
           "id": "dl-comp-020",
@@ -130205,17 +130205,17 @@
           "position": 324,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the number of address bits required by this 3-to-8 decoder?",
+          "prompt": "How many address bits are required to select one of the eight outputs of a 3-to-8 decoder?",
           "options": [
-            "-4",
-            "-3",
-            "-2",
-            "-6"
+            "3",
+            "4",
+            "2",
+            "6"
           ],
           "answer": [
-            "-4"
+            "3"
           ],
-          "explanation": "Address 111 is decimal 7. A decoder asserts only Y7; the requested address/output property is -4."
+          "explanation": "A decoder with 8 outputs needs log?(8)=3 address bits."
         },
         {
           "id": "dl-comp-026",
@@ -130461,12 +130461,12 @@
           "position": 341,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What four-bit intersection mask is formed by A AND B for masks 0000 and 0000? Answer 1 for yes and 0 for no.",
+          "prompt": "Compute the bitwise intersection A AND B for the 4-bit masks A=0000 and B=0000.",
           "options": [],
           "answer": [
-            "0"
+            "0000"
           ],
-          "explanation": "Convert the masks to values 0 and 0; the requested bitwise/count operation gives 0."
+          "explanation": "A bitwise AND is 1 only where both corresponding input bits are 1. Both masks are all zeros, so the result is 0000."
         },
         {
           "id": "dl-comp-043",
@@ -130992,7 +130992,7 @@
           "position": 378,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many data inputs of this mux are tied high?",
+          "prompt": "A 4:1 MUX has data inputs D3D2D1D0=0110. How many of its data inputs are tied high?",
           "options": [
             "2",
             "3",
@@ -131002,7 +131002,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 2."
+          "explanation": "The data bits are 0, 1, 1, and 0. Exactly two inputs are tied high."
         },
         {
           "id": "dl-comp-080",
@@ -131010,12 +131010,12 @@
           "position": 379,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Are the selected and next cyclic data inputs equal for select 0? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4:1 MUX has D3D2D1D0=0110. For select 0, are the selected input D0 and the next cyclic input D1 equal? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+          "explanation": "Select 0 chooses D0=0. The next cyclic input is D1=1, so the values are unequal and the answer is 0."
         },
         {
           "id": "dl-comp-081",
@@ -131919,12 +131919,12 @@
           "position": 437,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the represented value negative? Give 1 for yes.",
+          "prompt": "Interpret the 6-bit two?s-complement word 110100 as a signed fixed-point number with 3 fractional bits. Is its represented value negative? Give 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The signed six-bit integer is -12; dividing by 2^3 gives -1.5. Raw word=52; requested property=1."
+          "explanation": "The 6-bit two?s-complement word 110100 represents the signed integer ?12. With 3 fractional bits, its value is ?12/2?=?1.5, which is negative, so the answer is 1."
         },
         {
           "id": "dl-fixed-039",
@@ -137711,7 +137711,7 @@
           "position": 801,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many distinct states does a modulo-3 counter visit?",
+          "prompt": "How many distinct states does a modulo-3 counter visit before repeating?",
           "options": [
             "3",
             "2",
@@ -137721,7 +137721,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "The counter advances modulo 3: state=(1+2) mod 3=0. Requested quantity=3."
+          "explanation": "A modulo-3 counter cycles through three distinct states, conventionally 0, 1, and 2."
         },
         {
           "id": "dl-seq-003",
@@ -137729,7 +137729,7 @@
           "position": 802,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the initial state in this modulo-4 sequence?",
+          "prompt": "A modulo-4 counter starts in state 3. What state follows after three active clock edges?",
           "options": [
             "3",
             "2",
@@ -137737,9 +137737,9 @@
             "1"
           ],
           "answer": [
-            "3"
+            "2"
           ],
-          "explanation": "The counter advances modulo 4: state=(3+3) mod 4=2. Requested quantity=3."
+          "explanation": "The state advances by one modulo 4 on each edge: (3+3) mod 4 = 2."
         },
         {
           "id": "dl-seq-004",
@@ -137747,7 +137747,7 @@
           "position": 803,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many edges are applied to the counter?",
+          "prompt": "A modulo-5 counter starts at 0 and advances once per active edge. What state follows four active edges?",
           "options": [
             "4",
             "5",
@@ -137757,7 +137757,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "The counter advances modulo 5: state=(0+4) mod 5=4. Requested quantity=4."
+          "explanation": "The state is (0+4) mod 5 = 4. The counter has not wrapped because four increments are fewer than its modulus of five."
         },
         {
           "id": "dl-seq-005",
@@ -137827,12 +137827,12 @@
           "position": 808,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Which state immediately precedes 0 in the cycle?",
+          "prompt": "In a modulo-2 up-counter with states 0 and 1, which state immediately precedes state 0?",
           "options": [],
           "answer": [
-            "0"
+            "1"
           ],
-          "explanation": "The counter advances modulo 2: state=(1+9) mod 2=0. Requested quantity=0."
+          "explanation": "The cycle is 0?1?0, so state 1 immediately precedes state 0."
         },
         {
           "id": "dl-seq-010",
@@ -137907,7 +137907,7 @@
           "position": 813,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many states are valid in this counter?",
+          "prompt": "A modulo-6 counter has how many valid states?",
           "options": [
             "6",
             "7",
@@ -137917,7 +137917,7 @@
           "answer": [
             "6"
           ],
-          "explanation": "b=ceil(log2 6)=3; this encoding provides 8 codes, uses 6, and leaves 2 unused. Requested value=6."
+          "explanation": "A modulo-M counter visits M distinct states; here M=6."
         },
         {
           "id": "dl-seq-015",
@@ -137969,7 +137969,7 @@
           "position": 817,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Number of patterns in the lower 2 bits?",
+          "prompt": "How many distinct bit patterns can a 2-bit field represent?",
           "options": [
             "4",
             "5",
@@ -137979,7 +137979,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused. Requested value=4."
+          "explanation": "A field of k bits represents 2^k patterns. For k=2, this is 4."
         },
         {
           "id": "dl-seq-019",
@@ -138124,7 +138124,7 @@
           "position": 827,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Increments from next state 3 to wraparound?",
+          "prompt": "A modulo-16 counter is currently at state 3. How many increments are needed to reach the next wraparound to state 0?",
           "options": [
             "13",
             "12",
@@ -138134,7 +138134,7 @@
           "answer": [
             "13"
           ],
-          "explanation": "The counter increments modulo 16: 2+1 gives 3, encoded as 0011. Requested derived value=13."
+          "explanation": "It takes 16?3=13 increments to move from state 3 through state 15 and wrap to 0."
         },
         {
           "id": "dl-seq-029",
@@ -138310,7 +138310,7 @@
           "position": 839,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Distance from state 10 to the maximum state?",
+          "prompt": "A 6-bit unsigned counter is at state 10. How many increments reach its maximum state?",
           "options": [
             "53",
             "52",
@@ -138320,7 +138320,7 @@
           "answer": [
             "53"
           ],
-          "explanation": "An 6-bit counter advances modulo 64; from zero, state after 10 edges is 10. Requested derived value=53."
+          "explanation": "The maximum 6-bit unsigned state is 2^6?1=63. The distance from 10 to 63 is 63?10=53 increments."
         },
         {
           "id": "dl-seq-041",
@@ -138341,7 +138341,7 @@
           "position": 841,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many codes exist with the minimum state width?",
+          "prompt": "A finite-state machine has three states. How many codes are available with the minimum-width binary encoding?",
           "options": [
             "4",
             "5",
@@ -138351,7 +138351,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused; requested value=4."
+          "explanation": "Three states require ceil(log?3)=2 bits. Two bits provide 2?=4 codes."
         },
         {
           "id": "dl-seq-043",
@@ -138372,7 +138372,7 @@
           "position": 843,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many distinct states must this FSM represent?",
+          "prompt": "An FSM has five distinct states. How many states must its encoding represent?",
           "options": [
             "5",
             "4",
@@ -138382,7 +138382,7 @@
           "answer": [
             "5"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused; requested value=5."
+          "explanation": "The encoding must distinguish all five specified FSM states."
         },
         {
           "id": "dl-seq-045",
@@ -138403,7 +138403,7 @@
           "position": 845,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Bits needed if one extra state is added to the FSM?",
+          "prompt": "An FSM currently has five states. How many bits are required after adding one more distinct state, using minimum-width binary encoding?",
           "options": [
             "3",
             "2",
@@ -138413,7 +138413,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 7)=3 bits, for 8 codes. 7 are used and 1 remain unused; requested value=3."
+          "explanation": "Six states require ceil(log2(6)) = 3 bits. Two bits encode only four states, so three bits are necessary."
         },
         {
           "id": "dl-seq-047",
@@ -138607,7 +138607,7 @@
           "position": 858,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Gray code of the left-rotated word?",
+          "prompt": "A 5-bit register contains 01011. Rotate it left by one position, then convert the resulting binary word to reflected Gray code. Give the Gray word in decimal.",
           "options": [
             "29",
             "28",
@@ -138617,7 +138617,7 @@
           "answer": [
             "29"
           ],
-          "explanation": "Rotating 01011 left gives 10110; rotating right gives 10101. Requested derived value=29."
+          "explanation": "A left rotation gives 10110? (22). Its reflected Gray code is 22 XOR floor(22/2)=22 XOR 11=29."
         },
         {
           "id": "dl-seq-060",
@@ -138674,17 +138674,17 @@
           "position": 862,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many n-bit patterns are not part of its standard cycle?",
+          "prompt": "A 4-stage Johnson counter has its standard cycle. How many of the 4-bit patterns are absent from that cycle?",
           "options": [
-            "22",
-            "23",
-            "24",
-            "20"
+            "8",
+            "9",
+            "10",
+            "6"
           ],
           "answer": [
-            "22"
+            "8"
           ],
-          "explanation": "A standard n-stage Johnson counter cycles through 2n=10 states using n=5 flip-flops. Its code space has 32 patterns, so 22 are unused; requested=22."
+          "explanation": "An n-stage Johnson counter has a standard cycle of 2n states. For n=4, it visits 8 of the 2?=16 possible patterns, leaving 16?8=8 unused."
         },
         {
           "id": "dl-seq-064",
@@ -138705,7 +138705,7 @@
           "position": 864,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "One less than the Johnson cycle length?",
+          "prompt": "A 7-stage Johnson counter has its standard cycle. What is one less than the cycle length?",
           "options": [
             "13",
             "12",
@@ -138715,7 +138715,7 @@
           "answer": [
             "13"
           ],
-          "explanation": "A standard n-stage Johnson counter cycles through 2n=14 states using n=7 flip-flops. Its code space has 128 patterns, so 114 are unused; requested=13."
+          "explanation": "A 7-stage Johnson counter has cycle length 2?7=14. One less than 14 is 13."
         },
         {
           "id": "dl-seq-066",
@@ -138759,7 +138759,7 @@
           "position": 867,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Maximum zero-based state number in its cycle?",
+          "prompt": "A 5-stage Johnson counter has a 10-state cycle numbered from 0. What is the largest zero-based state number in the cycle?",
           "options": [
             "9",
             "8",
@@ -138769,7 +138769,7 @@
           "answer": [
             "9"
           ],
-          "explanation": "A standard n-stage Johnson counter cycles through 2n=10 states using n=5 flip-flops. Its code space has 32 patterns, so 22 are unused; requested=9."
+          "explanation": "The cycle contains states numbered 0 through 9, so the largest zero-based state number is 9."
         },
         {
           "id": "dl-seq-069",
@@ -138821,12 +138821,12 @@
           "position": 871,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Can this output react to an input change between edges? Answer 1 for yes and 0 for no.",
+          "prompt": "In a Moore machine, can a change in input alone change the output before the machine changes state? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+          "explanation": "A Moore output depends only on the current state. An input change alone does not change the output before a state transition."
         },
         {
           "id": "dl-seq-073",
@@ -138834,12 +138834,12 @@
           "position": 872,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is this output a function of state alone? Answer 1 for yes and 0 for no.",
+          "prompt": "For a Mealy machine, is the output function solely of the current state? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
+          "explanation": "A Mealy output is a function of the current state and current input, so it is not solely a function of state."
         },
         {
           "id": "dl-seq-074",
@@ -138847,12 +138847,12 @@
           "position": 873,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does the output logic use the current input? Answer 1 for yes and 0 for no.",
+          "prompt": "For a Moore machine, does the output function include the current input directly? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+          "explanation": "A Moore output is a function of state only; the current input is not a direct argument of the output function."
         },
         {
           "id": "dl-seq-075",
@@ -138860,12 +138860,12 @@
           "position": 874,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is this output independent of current input? Answer 1 for yes and 0 for no.",
+          "prompt": "For a Mealy machine, is the output independent of the current input? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
+          "explanation": "A Mealy output depends on both the current state and current input."
         },
         {
           "id": "dl-seq-076",
@@ -138873,12 +138873,12 @@
           "position": 875,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Can an input affect this output without a state transition? Answer 1 for yes and 0 for no.",
+          "prompt": "In a Moore machine, can an input affect the output without a state transition? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+          "explanation": "The output changes only when the state changes because a Moore output depends only on state."
         },
         {
           "id": "dl-seq-077",
@@ -138886,12 +138886,12 @@
           "position": 876,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the output determined only by current state? Answer 1 for yes and 0 for no.",
+          "prompt": "For a Mealy machine, is the output determined only by the current state? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=0."
+          "explanation": "A Mealy output depends on both state and input, so state alone does not determine it."
         },
         {
           "id": "dl-seq-078",
@@ -138899,12 +138899,12 @@
           "position": 877,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does the output function include input variables? Answer 1 for yes and 0 for no.",
+          "prompt": "For a Moore machine, does the output function include the current input as an argument? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=0."
+          "explanation": "A Moore output function uses the current state only."
         },
         {
           "id": "dl-seq-079",
@@ -138912,12 +138912,12 @@
           "position": 878,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is this a Mealy machine? Answer 1 for yes and 0 for no.",
+          "prompt": "A finite-state machine whose output depends on both current state and current input is a Mealy machine. Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=1."
+          "explanation": "This is the defining output dependence of a Mealy machine."
         },
         {
           "id": "dl-seq-080",
@@ -138925,12 +138925,12 @@
           "position": 879,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is this a Moore machine? Answer 1 for yes and 0 for no.",
+          "prompt": "A finite-state machine whose output depends only on current state is a Moore machine. Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Moore, so requested property=1."
+          "explanation": "This is the defining output dependence of a Moore machine."
         },
         {
           "id": "dl-seq-081",
@@ -138938,7 +138938,7 @@
           "position": 880,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the modulus of an n=3 bit counter?",
+          "prompt": "What is the modulus of a 3-bit binary up-counter?",
           "options": [
             "8",
             "9",
@@ -138948,7 +138948,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "An n-bit counter has modulus 8. From zero, after 1 edges it holds 1; requested property=8."
+          "explanation": "A 3-bit binary counter has 2?=8 states, so its modulus is 8."
         },
         {
           "id": "dl-seq-082",
@@ -138956,7 +138956,7 @@
           "position": 881,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "State after 2 clocks from zero for n=4?",
+          "prompt": "A 4-bit binary counter starts at zero. What state does it reach after two active clock edges?",
           "options": [
             "2",
             "3",
@@ -138966,7 +138966,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "An n-bit counter has modulus 16. From zero, after 2 edges it holds 2; requested property=2."
+          "explanation": "The counter increments once per edge: state 0 becomes 1 after the first edge, then 2 after the second edge."
         },
         {
           "id": "dl-seq-083",
@@ -138974,7 +138974,7 @@
           "position": 882,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many flip-flops implement this binary counter?",
+          "prompt": "How many flip-flops are used in a 5-bit binary counter?",
           "options": [
             "5",
             "4",
@@ -138984,7 +138984,7 @@
           "answer": [
             "5"
           ],
-          "explanation": "An n-bit counter has modulus 32. From zero, after 3 edges it holds 3; requested property=5."
+          "explanation": "A 5-bit counter stores its state in five flip-flops."
         },
         {
           "id": "dl-seq-084",
@@ -138992,7 +138992,7 @@
           "position": 883,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many bits represent the width n=6?",
+          "prompt": "What is the minimum number of bits needed to encode six distinct states?",
           "options": [
             "3",
             "2",
@@ -139002,7 +139002,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "An n-bit counter has modulus 64. From zero, after 4 edges it holds 4; requested property=3."
+          "explanation": "Two bits encode only four states. Three bits encode eight, so the minimum is ceil(log?6)=3."
         },
         {
           "id": "dl-seq-085",
@@ -139010,12 +139010,12 @@
           "position": 884,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the counter at zero after 5 clocks? Answer 1 for yes and 0 for no.",
+          "prompt": "A 3-bit binary counter starts at zero. Is its state zero after five active clock edges? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "An n-bit counter has modulus 128. From zero, after 5 edges it holds 5; requested property=0."
+          "explanation": "After five increments the state is 5, not 0; wraparound occurs after eight increments."
         },
         {
           "id": "dl-seq-086",
@@ -139023,12 +139023,12 @@
           "position": 885,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "How many complete wraps occur in 6 clocks?",
+          "prompt": "A 3-bit binary counter starts at zero. How many complete wraparounds occur during six active clock edges?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "An n-bit counter has modulus 8. From zero, after 6 edges it holds 6; requested property=0."
+          "explanation": "The modulus is 8, and six increments are fewer than one full 8-count cycle."
         },
         {
           "id": "dl-seq-087",
@@ -139036,7 +139036,7 @@
           "position": 886,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many ones are in the state after 7 clocks?",
+          "prompt": "A 4-bit binary counter starts at zero. How many 1s are in its state after seven active clock edges?",
           "options": [
             "3",
             "2",
@@ -139046,7 +139046,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "An n-bit counter has modulus 16. From zero, after 7 edges it holds 7; requested property=3."
+          "explanation": "After seven edges the state is 0111?, which contains three 1s."
         },
         {
           "id": "dl-seq-088",
@@ -139054,12 +139054,12 @@
           "position": 887,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the LSB after 8 counter edges? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4-bit binary counter starts at zero. What is the least-significant bit after eight active clock edges?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "An n-bit counter has modulus 32. From zero, after 8 edges it holds 8; requested property=0."
+          "explanation": "After eight edges the state is 1000?, whose least-significant bit is 0."
         },
         {
           "id": "dl-seq-089",
@@ -139067,12 +139067,12 @@
           "position": 888,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is bit one after 9 counter edges? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4-bit binary counter starts at zero. What is bit 1 (weight 2) after nine active clock edges?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "An n-bit counter has modulus 64. From zero, after 9 edges it holds 9; requested property=0."
+          "explanation": "After nine edges the state is 1001?. Its bit of weight 2 is 0."
         },
         {
           "id": "dl-seq-090",
@@ -139080,7 +139080,7 @@
           "position": 889,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Distance from resulting state 10 to the maximum state?",
+          "prompt": "A 7-bit unsigned binary counter is at state 10. What is the distance in increments from this state to its maximum state?",
           "options": [
             "117",
             "116",
@@ -139090,7 +139090,7 @@
           "answer": [
             "117"
           ],
-          "explanation": "An n-bit counter has modulus 128. From zero, after 10 edges it holds 10; requested property=117."
+          "explanation": "The maximum 7-bit state is 127, so the distance from 10 is 127?10=117."
         },
         {
           "id": "dl-seq-091",

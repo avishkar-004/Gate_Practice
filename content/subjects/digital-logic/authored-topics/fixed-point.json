@@ -543,11 +543,11 @@
       "id": "dl-fixed-038",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the represented value negative? Give 1 for yes.",
+      "prompt": "Interpret the 6-bit two?s-complement word 110100 as a signed fixed-point number with 3 fractional bits. Is its represented value negative? Give 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "The signed six-bit integer is -12; dividing by 2^3 gives -1.5. Raw word=52; requested property=1."
+      "explanation": "The 6-bit two?s-complement word 110100 represents the signed integer ?12. With 3 fractional bits, its value is ?12/2?=?1.5, which is negative, so the answer is 1."
     },
     {
       "id": "dl-fixed-039",

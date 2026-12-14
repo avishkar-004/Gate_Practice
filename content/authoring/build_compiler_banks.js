@@ -31,9 +31,9 @@ q(0, 'Let A be the set of identifiers and K the finite set of reserved words. Ho
 q(0, 'For token patterns `a` and `ab`, what token is selected on input `ab` if maximal munch is used?',
   ['The token matching ab', 'The token matching a, leaving b', 'Both tokens simultaneously', 'Neither, due to ambiguity'], 'The token matching ab',
   'The pattern `ab` matches a longer prefix than `a`, so it is chosen regardless of their order in the rule list.');
-q(0, 'A regular expression for a nonempty binary string with an even number of 1s is which option?',
-  ['0*(10*10*)* with the all-zero strings included', '0*10*', '(0+1)*1', '1(0+1)*1'], '0*(10*10*)* with the all-zero strings included',
-  'Each repeated block contributes two 1s, with any number of 0s around them; the leading zero run and zero repetitions also include all-zero strings. The language contains ε as well, so this expression covers it.');
+q(0, 'A regular expression for nonempty binary strings with an even number of 1s is which option?',
+  ['0+ + 0*(10*10*)+', '0*10*', '(0+1)*1', '1(0+1)*1'], '0+ + 0*(10*10*)+',
+  'The first alternative covers nonempty all-zero strings. The second has a positive number of paired-1 blocks, with arbitrary zeros between and around them, so it covers every remaining nonempty string with an even number of 1s but excludes ε.');
 q(0, 'Which regular expression denotes identifiers that start with a letter and continue with letters or digits?',
   ['[A-Za-z][A-Za-z0-9]*', '[A-Za-z0-9]+', '[0-9][A-Za-z]*', '[A-Za-z]*[0-9]*'], '[A-Za-z][A-Za-z0-9]*',
   'The first character is constrained to a letter, while the Kleene-star suffix permits any sequence of letters or digits, including the empty sequence.');
