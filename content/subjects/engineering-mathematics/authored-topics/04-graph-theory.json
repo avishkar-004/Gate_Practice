@@ -125,17 +125,17 @@
       "topicIndex": 4,
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "A forest has n vertices and c connected components. How many edges does it have?",
+      "prompt": "A forest has 12 vertices and 4 connected tree components. How many edges does it contain?",
       "options": [
-        "n-c",
-        "n-1",
-        "n+c",
-        "c-1"
+        "8",
+        "11",
+        "16",
+        "4"
       ],
       "answer": [
-        "n-c"
+        "8"
       ],
-      "explanation": "Each tree component with ni vertices has ni-1 edges; summing gives total vertices minus number of components."
+      "explanation": "Each tree component with vi vertices has vi-1 edges. Across c components the total is n-c, so here it is 12-4=8."
     },
     {
       "id": "em-graph-009",

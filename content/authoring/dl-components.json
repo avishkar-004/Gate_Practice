@@ -9,7 +9,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 1."
+      "explanation": "In an 8:1 MUX, select index 0 chooses D0. The word D7..D0=00000011 has D0=1, so Y=1."
     },
     {
       "id": "dl-comp-002",
@@ -25,7 +25,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 3."
+      "explanation": "Data input D3 has decimal index 3. Its 3-bit select code is 011."
     },
     {
       "id": "dl-comp-003",
@@ -41,7 +41,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 3."
+      "explanation": "The word 00001101 contains three 1 bits, so three data inputs are asserted."
     },
     {
       "id": "dl-comp-004",
@@ -51,13 +51,13 @@
       "answer": [
         "0"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+      "explanation": "The word 00010010 contains two 1 bits, an even count. It is not odd parity, so the indicator is 0."
     },
     {
       "id": "dl-comp-005",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "An 8:1 MUX selects a data input whose value is 1. What is the complemented output Y??",
+      "prompt": "An 8:1 MUX selects a data input whose value is 1. What is the complemented output (NOT Y)?",
       "options": [
         "0",
         "1",
@@ -67,27 +67,27 @@
       "answer": [
         "0"
       ],
-      "explanation": "The selected data bit is Y=1. Therefore the complemented output is Y?=NOT(1)=0."
+      "explanation": "The selected data bit gives Y=1. Complementing it gives NOT Y=0."
     },
     {
       "id": "dl-comp-006",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In data word 00011100, what value is on the input immediately above selected D7 (wrap D7 to D0)? Answer 1 for yes and 0 for no.",
+      "prompt": "For D7..D0=00011100, the select index is 7. What value is on the next cyclic input D0?",
       "answer": [
         "0"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+      "explanation": "The word assigns D0=0. Wrapping from D7 to D0 therefore gives a value of 0."
     },
     {
       "id": "dl-comp-007",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "In data word 00100001, what value is on the input immediately below selected D2 (wrap D0 to D7)? Answer 1 for yes and 0 for no.",
+      "prompt": "For D7..D0=00100001 and select index 2, what value is on the preceding cyclic input D1?",
       "answer": [
         "0"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+      "explanation": "The word assigns D1=0. The input immediately preceding D2 is D1, so its value is 0."
     },
     {
       "id": "dl-comp-008",
@@ -97,7 +97,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+      "explanation": "Reading D7..D0=00100110 gives D5=1 and D7=0. They are unequal, so the answer is 0."
     },
     {
       "id": "dl-comp-009",
@@ -107,7 +107,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+      "explanation": "The 3-bit code for index 0 is 000, which has zero 1 bits. Its parity is even, not odd, so the answer is 0."
     },
     {
       "id": "dl-comp-010",
@@ -123,7 +123,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 2."
+      "explanation": "Reading D7..D0=00110000, the inputs D7 through D3 are 0,0,1,1,0. Two of them are high."
     },
     {
       "id": "dl-comp-011",
@@ -237,11 +237,11 @@
       "id": "dl-comp-020",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many 1-bits are in the selector word 0001? Answer 1 for yes and 0 for no.",
+      "prompt": "Does the 4-bit selector word 0001 contain exactly one 1 bit? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 1."
+      "explanation": "The selector word 0001 contains one asserted bit, so the answer is 1."
     },
     {
       "id": "dl-comp-021",
@@ -263,11 +263,11 @@
       "id": "dl-comp-022",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many outputs are asserted by an enabled active-high 3-to-8 decoder at address 010? Answer 1 for yes and 0 for no.",
+      "prompt": "At address 010, does an enabled active-high 3-to-8 decoder assert exactly one output? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "Address 010 is decimal 2. A decoder asserts only Y2; the requested address/output property is 1."
+      "explanation": "An enabled decoder asserts only the output selected by its address. At 010, exactly Y2 is high, so the answer is 1."
     },
     {
       "id": "dl-comp-023",
@@ -309,7 +309,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "A decoder with 8 outputs needs log?(8)=3 address bits.",
+      "explanation": "A decoder with 8 outputs needs log2(8)=3 address bits.",
       "options": [
         "3",
         "4",
@@ -365,9 +365,9 @@
       "difficulty": "CHALLENGING",
       "prompt": "What is the high-order address bit for address 011? Answer 1 for yes and 0 for no.",
       "answer": [
-        "1"
+        "0"
       ],
-      "explanation": "Address 011 is decimal 3. A decoder asserts only Y3; the requested address/output property is 1."
+      "explanation": "Address 011 has most-significant bit 0. Therefore its high-order address bit is 0."
     },
     {
       "id": "dl-comp-030",
@@ -393,7 +393,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "The input word is 00010001. Its highest active request is I4, and it contains 2 active lines; the requested property is 4."
+      "explanation": "The highest asserted request in I7..I0=00010001 is I4, so the encoder outputs index 4."
     },
     {
       "id": "dl-comp-032",
@@ -409,7 +409,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "The input word is 00101110. Its highest active request is I5, and it contains 4 active lines; the requested property is 4."
+      "explanation": "The bitmap 00101110 contains four asserted request lines. Its highest-priority asserted line is I5."
     },
     {
       "id": "dl-comp-033",
@@ -419,7 +419,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The input word is 01001011. Its highest active request is I6, and it contains 4 active lines; the requested property is 1."
+      "explanation": "The bitmap 01001011 contains asserted requests, including I6, so at least one request is active. The answer is 1."
     },
     {
       "id": "dl-comp-034",
@@ -429,7 +429,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The input word is 01101000. Its highest active request is I6, and it contains 3 active lines; the requested property is 0."
+      "explanation": "In 01101000, the I7 bit is 0. Therefore the highest-priority input I7 is not asserted."
     },
     {
       "id": "dl-comp-035",
@@ -439,7 +439,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The input word is 10000101. Its highest active request is I7, and it contains 3 active lines; the requested property is 1."
+      "explanation": "In 10000101, the least-significant bit I0 is 1, so the lowest-priority request is asserted."
     },
     {
       "id": "dl-comp-036",
@@ -455,7 +455,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "The input word is 10100010. Its highest active request is I7, and it contains 3 active lines; the requested property is 3."
+      "explanation": "The highest asserted request in 10100010 is I7. Encoding an index from 0 to 7 requires 3 bits."
     },
     {
       "id": "dl-comp-037",
@@ -465,7 +465,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The input word is 10111111. Its highest active request is I7, and it contains 7 active lines; the requested property is 0."
+      "explanation": "I7 is the highest index in an 8-input encoder. There are no input positions above I7, so the count is 0."
     },
     {
       "id": "dl-comp-038",
@@ -475,17 +475,17 @@
       "answer": [
         "1"
       ],
-      "explanation": "The input word is 11011100. Its highest active request is I7, and it contains 5 active lines; the requested property is 1."
+      "explanation": "The bitmap 11011100 contains five asserted request lines, so multiple requests are active."
     },
     {
       "id": "dl-comp-039",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the encoded request among I4 through I7? Answer 1 for yes and 0 for no.",
+      "prompt": "A priority encoder receives I7..I0=11111001, with I7 highest priority. Is the encoded request among I4 through I7? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "The input word is 11111001. Its highest active request is I7, and it contains 6 active lines; the requested property is 1."
+      "explanation": "The highest asserted request in 11111001 is I7. Since 7 lies in the range 4 through 7, the answer is 1."
     },
     {
       "id": "dl-comp-040",
@@ -501,7 +501,7 @@
       "answer": [
         "22"
       ],
-      "explanation": "The input word is 00010110. Its highest active request is I4, and it contains 3 active lines; the requested property is 22."
+      "explanation": "The bitmap value is 16+4+2=22 in decimal."
     },
     {
       "id": "dl-comp-041",
@@ -585,21 +585,21 @@
       "id": "dl-comp-047",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Are the two PLA masks disjoint? Answer 1 if they share no connected row.",
+      "prompt": "For PLA row masks A=0001 and B=0011, are the masks disjoint? Answer 1 if they share no connected row.",
       "answer": [
         "0"
       ],
-      "explanation": "Convert the masks to values 1 and 3; the requested bitwise/count operation gives 0."
+      "explanation": "The bitwise intersection is 0001 AND 0011 = 0001, so they share a connected row and are not disjoint. The answer is 0."
     },
     {
       "id": "dl-comp-048",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Do both masks connect all four product rows? Answer 1 for yes and 0 for no.",
+      "prompt": "For PLA masks A=1110 and B=1010, do both masks connect all four product rows? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Convert the masks to values 14 and 10; the requested bitwise/count operation gives 0."
+      "explanation": "Mask A=1110 omits one row and mask B=1010 omits two rows. Neither connects all four rows, so the answer is 0."
     },
     {
       "id": "dl-comp-049",
@@ -801,11 +801,11 @@
       "id": "dl-comp-065",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many output indices are greater than the selected index 6? Answer 1 for yes and 0 for no.",
+      "prompt": "Among decoder output indices 0 through 7, how many are greater than the selected index 6?",
       "answer": [
         "1"
       ],
-      "explanation": "The address 110 is decimal 6. It selects the one-hot line Y6; the requested address/decoder quantity is 1."
+      "explanation": "Only output index 7 is greater than 6, so exactly one output index meets the condition."
     },
     {
       "id": "dl-comp-066",
@@ -871,47 +871,47 @@
       "answer": [
         "1"
       ],
-      "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+      "explanation": "Select word 01 is decimal 1, so the MUX chooses D1. Since D1=1, the output Y is 1."
     },
     {
       "id": "dl-comp-072",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Which decimal data index is addressed by select word 00? Answer 1 for yes and 0 for no.",
+      "prompt": "Which decimal data index is addressed by the 4:1 MUX select word 00?",
       "answer": [
         "0"
       ],
-      "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+      "explanation": "The binary select word 00 is decimal 0, so it addresses data input D0."
     },
     {
       "id": "dl-comp-073",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For the stated mux, what is the complemented output Y-bar at select 3? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0. What is the complemented output (NOT Y) for select 3?",
       "answer": [
         "1"
       ],
-      "explanation": "Select 3 routes D3 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+      "explanation": "Select 3 chooses D3=0. Its complement is NOT Y=1."
     },
     {
       "id": "dl-comp-074",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the value on the next cyclic data input after selected D2? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0. What value is on the next cyclic input D3 after selected D2?",
       "answer": [
         "0"
       ],
-      "explanation": "Select 2 routes D2 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+      "explanation": "With cyclic ordering D0,D1,D2,D3, the input after D2 is D3. The stated value D3=0."
     },
     {
       "id": "dl-comp-075",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is on the preceding cyclic data input before selected D1? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4:1 MUX has D0..D3=0,1,1,0. What value is on the preceding cyclic input D0 before selected D1?",
       "answer": [
         "0"
       ],
-      "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+      "explanation": "The input immediately before D1 is D0, whose stated value is 0."
     },
     {
       "id": "dl-comp-076",
@@ -921,7 +921,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+      "explanation": "A binary MUX select value of 0 addresses data input D0 by definition."
     },
     {
       "id": "dl-comp-077",
@@ -931,7 +931,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Select 3 routes D3 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+      "explanation": "A binary MUX select value of 3 addresses data input D3 by definition."
     },
     {
       "id": "dl-comp-078",
@@ -941,7 +941,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Select 2 routes D2 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+      "explanation": "Select 2 is binary 10. Its least-significant bit is 0."
     },
     {
       "id": "dl-comp-079",
@@ -983,7 +983,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "The word 0011 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+      "explanation": "The word 0011 contains two 1 bits. Even parity already holds, so the parity generator appends 0; the count requested is 2."
     },
     {
       "id": "dl-comp-082",
@@ -993,7 +993,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 1100 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+      "explanation": "The data 1100 has two 1 bits, so it already has even parity. The appended parity bit is 0."
     },
     {
       "id": "dl-comp-083",
@@ -1003,7 +1003,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 0101 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+      "explanation": "The XOR reduction is 0 XOR 1 XOR 0 XOR 1 = 0, because the word contains an even number of 1 bits."
     },
     {
       "id": "dl-comp-084",
@@ -1013,7 +1013,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 1110 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
+      "explanation": "The data 1110 has three 1 bits, so its even-parity bit must be 1. It is not zero; the answer is 0."
     },
     {
       "id": "dl-comp-085",
@@ -1023,7 +1023,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 0111 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
+      "explanation": "The rightmost bit of 0111 is 1, so the least-significant data bit is 1."
     },
     {
       "id": "dl-comp-086",
@@ -1033,7 +1033,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 0000 contains 0 ones. The XOR reduction is 0; appending that bit makes the total count even."
+      "explanation": "The most-significant bit is the leftmost bit of 0000, which is 0."
     },
     {
       "id": "dl-comp-087",
@@ -1049,7 +1049,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "The word 1001 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+      "explanation": "The word 1001 has two 1 bits out of four. The remaining two bits are zero."
     },
     {
       "id": "dl-comp-088",
@@ -1059,7 +1059,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 0010 contains 1 ones. The XOR reduction is 1; appending that bit makes the total count even."
+      "explanation": "The word 0010 contains a 1 in the second bit position, so it is not an all-zero word. The answer is 0."
     },
     {
       "id": "dl-comp-089",
@@ -1069,7 +1069,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 1011 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
+      "explanation": "The word 1011 contains a zero in its second bit from the left, so it is not all ones. The answer is 0."
     },
     {
       "id": "dl-comp-090",
@@ -1079,7 +1079,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 0100 contains 1 ones. The XOR reduction is 1; appending that bit makes the total count even."
+      "explanation": "The word 0100 has one 1 bit, so an even-parity generator appends 1 to make the total count even."
     },
     {
       "id": "dl-comp-091",
@@ -1089,17 +1089,17 @@
       "answer": [
         "0"
       ],
-      "explanation": "The word 0010 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 0."
+      "explanation": "For D3..D0=0010, D0=0. Select 00 chooses index 0 and routes D0, so Y=0."
     },
     {
       "id": "dl-comp-092",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What decimal data index does select 01 choose? Answer 1 for yes and 0 for no.",
+      "prompt": "What decimal data index does the 4:1 MUX select word 01 choose?",
       "answer": [
         "1"
       ],
-      "explanation": "The word 1001 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 1."
+      "explanation": "The binary select word 01 represents decimal 1, so it chooses data input D1."
     },
     {
       "id": "dl-comp-093",
@@ -1109,7 +1109,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 0000 assigns the stated bit values to D3..D0. Selector 2 chooses D2=0; the requested field/output is 1."
+      "explanation": "For D3..D0=0000, the selected D2 is 0. Its complemented output is NOT Y=1."
     },
     {
       "id": "dl-comp-094",
@@ -1119,7 +1119,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 0111 assigns the stated bit values to D3..D0. Selector 3 chooses D3=0; the requested field/output is 1."
+      "explanation": "In D3..D0=0111, D0=1. The next cyclic input after D3 is D0, so the value is 1."
     },
     {
       "id": "dl-comp-095",
@@ -1129,7 +1129,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 1110 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 1."
+      "explanation": "In D3..D0=1110, D3=1. The previous cyclic input before D0 is D3, so the value is 1."
     },
     {
       "id": "dl-comp-096",
@@ -1139,7 +1139,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "The word 0101 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 2.",
+      "explanation": "The data word 0101 has 1 bits in the 2 and 0 positions, for a total of two.",
       "options": [
         "2",
         "3",
@@ -1151,11 +1151,11 @@
       "id": "dl-comp-097",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the selected mux output high for selector 2? Answer 1 for yes and 0 for no.",
+      "prompt": "A 4:1 MUX has D3..D0=1100. Is the selected output high for selector 2? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "The word 1100 assigns the stated bit values to D3..D0. Selector 2 chooses D2=1; the requested field/output is 1."
+      "explanation": "Selector 2 chooses D2. In D3..D0=1100, D2=1, so the selected output is high and the answer is 1."
     },
     {
       "id": "dl-comp-098",
@@ -1165,7 +1165,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 0011 assigns the stated bit values to D3..D0. Selector 3 chooses D3=0; the requested field/output is 1."
+      "explanation": "The integer 3 is odd because it is not divisible by 2. Therefore the answer is 1."
     },
     {
       "id": "dl-comp-099",
@@ -1175,7 +1175,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 1010 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 1."
+      "explanation": "Reading D3..D0=1010 from left to right gives D3=1, so the requested bit is 1."
     },
     {
       "id": "dl-comp-100",
@@ -1185,7 +1185,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The word 0001 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 1."
+      "explanation": "Reading D3..D0=0001 from left to right gives D0=1, so the requested bit is 1."
     }
   ]
 }

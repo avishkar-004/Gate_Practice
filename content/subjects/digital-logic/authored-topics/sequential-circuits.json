@@ -9,7 +9,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0. Requested quantity=0."
+      "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0"
     },
     {
       "id": "dl-seq-002",
@@ -63,11 +63,11 @@
       "id": "dl-seq-005",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many increments from state 0 reach wraparound?",
+      "prompt": "How many increments does a modulo-2 counter need to move from state 0 through wraparound back to state 0?",
       "answer": [
         "2"
       ],
-      "explanation": "The counter advances modulo 2: state=(1+5) mod 2=0. Requested quantity=2.",
+      "explanation": "A modulo-2 counter has states 0 and 1. Two increments take it from 0 to 1 and then wrap to 0.",
       "options": [
         "2",
         "3",
@@ -79,21 +79,21 @@
       "id": "dl-seq-006",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the counter at zero after 6 edges? Answer 1 for yes and 0 for no.",
+      "prompt": "A modulo-3 counter starts at state 1. Is it at state 0 after six increments? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 3: state=(1+6) mod 3=1. Requested quantity=0."
+      "explanation": "The state is (1+6) mod 3=1. It is not zero, so the answer is 0."
     },
     {
       "id": "dl-seq-007",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is state 2 the maximum valid modulo-4 state? Answer 1 for yes and 0 for no.",
+      "prompt": "A modulo-4 counter has valid states 0 through 3. Is state 2 its maximum valid state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "The counter advances modulo 4: state=(3+7) mod 4=2. Requested quantity=0."
+      "explanation": "The maximum valid modulo-4 state is 3. State 2 is not the maximum, so the answer is 0."
     },
     {
       "id": "dl-seq-008",
@@ -103,7 +103,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "The counter advances modulo 5: state=(2+8) mod 5=0. Requested quantity=2.",
+      "explanation": "The counter advances modulo 5: state=(2+8) mod 5=0",
       "options": [
         "2",
         "3",
@@ -119,7 +119,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The cycle is 0?1?0, so state 1 immediately precedes state 0."
+      "explanation": "The modulo-2 cycle is 0, then 1, then 0. Therefore state 1 immediately precedes state 0."
     },
     {
       "id": "dl-seq-010",
@@ -129,7 +129,7 @@
       "answer": [
         "11"
       ],
-      "explanation": "The counter advances modulo 3: state=(1+10) mod 3=2. Requested quantity=11.",
+      "explanation": "The counter advances modulo 3: state=(1+10) mod 3=2",
       "options": [
         "11",
         "10",
@@ -151,7 +151,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused. Requested value=2."
+      "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused"
     },
     {
       "id": "dl-seq-012",
@@ -161,7 +161,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused. Requested value=0."
+      "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused"
     },
     {
       "id": "dl-seq-013",
@@ -177,7 +177,7 @@
       "answer": [
         "8"
       ],
-      "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused. Requested value=8."
+      "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused"
     },
     {
       "id": "dl-seq-014",
@@ -203,13 +203,13 @@
       "answer": [
         "0"
       ],
-      "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused. Requested value=0."
+      "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused"
     },
     {
       "id": "dl-seq-016",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Bits required if one extra state is added to modulo-3?",
+      "prompt": "A modulo-3 counter is expanded to include one additional state. What is the minimum number of bits required to encode all four states?",
       "options": [
         "2",
         "3",
@@ -219,7 +219,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused. Requested value=2."
+      "explanation": "Adding one state gives four states total. Two bits provide 2^2=4 encodings, so two bits are sufficient."
     },
     {
       "id": "dl-seq-017",
@@ -229,7 +229,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused. Requested value=1."
+      "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused"
     },
     {
       "id": "dl-seq-018",
@@ -251,7 +251,7 @@
       "id": "dl-seq-019",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Maximum code with 3 bits?",
+      "prompt": "What is the maximum unsigned value representable by a 3-bit code?",
       "options": [
         "7",
         "6",
@@ -261,7 +261,7 @@
       "answer": [
         "7"
       ],
-      "explanation": "b=ceil(log2 6)=3; this encoding provides 8 codes, uses 6, and leaves 2 unused. Requested value=7."
+      "explanation": "A 3-bit unsigned code ranges from 0 through 2^3-1=7."
     },
     {
       "id": "dl-seq-020",
@@ -277,7 +277,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused. Requested value=2."
+      "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused"
     },
     {
       "id": "dl-seq-021",
@@ -293,7 +293,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "The counter increments modulo 4: 1+1 gives 2, encoded as 10. Requested derived value=2."
+      "explanation": "The counter increments modulo 4: 1+1 gives 2, encoded as 10"
     },
     {
       "id": "dl-seq-022",
@@ -303,7 +303,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The counter increments modulo 8: 0+1 gives 1, encoded as 001. Requested derived value=0."
+      "explanation": "The counter increments modulo 8: 0+1 gives 1, encoded as 001"
     },
     {
       "id": "dl-seq-023",
@@ -313,7 +313,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The counter increments modulo 16: 15+1 gives 0, encoded as 0000. Requested derived value=0."
+      "explanation": "The counter increments modulo 16: 15+1 gives 0, encoded as 0000"
     },
     {
       "id": "dl-seq-024",
@@ -323,7 +323,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The counter increments modulo 32: 22+1 gives 23, encoded as 10111. Requested derived value=1."
+      "explanation": "The counter increments modulo 32: 22+1 gives 23, encoded as 10111"
     },
     {
       "id": "dl-seq-025",
@@ -333,7 +333,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The counter increments modulo 64: 29+1 gives 30, encoded as 011110. Requested derived value=0."
+      "explanation": "The counter increments modulo 64: 29+1 gives 30, encoded as 011110"
     },
     {
       "id": "dl-seq-026",
@@ -343,13 +343,13 @@
       "answer": [
         "1"
       ],
-      "explanation": "The counter increments modulo 4: 0+1 gives 1, encoded as 01. Requested derived value=1."
+      "explanation": "The counter increments modulo 4: 0+1 gives 1, encoded as 01"
     },
     {
       "id": "dl-seq-027",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "Population count of present state 011?",
+      "prompt": "What is the population count (number of 1 bits) in the binary word 011?",
       "options": [
         "2",
         "3",
@@ -359,7 +359,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "The counter increments modulo 8: 3+1 gives 4, encoded as 100. Requested derived value=2."
+      "explanation": "The word 011 contains two 1 bits, so its population count is 2."
     },
     {
       "id": "dl-seq-028",
@@ -375,7 +375,7 @@
       "answer": [
         "13"
       ],
-      "explanation": "It takes 16?3=13 increments to move from state 3 through state 15 and wrap to 0."
+      "explanation": "It takes 16-3=13 increments to move from state 3 through state 15 and wrap to state 0."
     },
     {
       "id": "dl-seq-029",
@@ -391,7 +391,7 @@
       "answer": [
         "25"
       ],
-      "explanation": "The counter increments modulo 32: 25+1 gives 26, encoded as 11010. Requested derived value=25."
+      "explanation": "The counter increments modulo 32: 25+1 gives 26, encoded as 11010"
     },
     {
       "id": "dl-seq-030",
@@ -401,7 +401,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The counter increments modulo 64: 0+1 gives 1, encoded as 000001. Requested derived value=0."
+      "explanation": "The counter increments modulo 64: 0+1 gives 1, encoded as 000001"
     },
     {
       "id": "dl-seq-031",
@@ -411,7 +411,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1. Requested derived value=1."
+      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1"
     },
     {
       "id": "dl-seq-032",
@@ -421,7 +421,7 @@
       "answer": [
         "8"
       ],
-      "explanation": "An 3-bit counter advances modulo 8; from zero, state after 2 edges is 2. Requested derived value=8.",
+      "explanation": "An 3-bit counter advances modulo 8; from zero, state after 2 edges is 2",
       "options": [
         "8",
         "9",
@@ -437,7 +437,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 3 edges is 3. Requested derived value=4.",
+      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 3 edges is 3",
       "options": [
         "4",
         "5",
@@ -449,11 +449,11 @@
       "id": "dl-seq-034",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many bits encode the integer width 5?",
+      "prompt": "What is the minimum number of bits needed to represent the unsigned integer 5?",
       "answer": [
         "3"
       ],
-      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 4 edges is 4. Requested derived value=3.",
+      "explanation": "Two unsigned bits represent only 0 through 3. Three bits represent 0 through 7, so the minimum width for 5 is 3.",
       "options": [
         "3",
         "2",
@@ -469,7 +469,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5. Requested derived value=0."
+      "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5"
     },
     {
       "id": "dl-seq-036",
@@ -479,7 +479,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2. Requested derived value=1."
+      "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2"
     },
     {
       "id": "dl-seq-037",
@@ -489,7 +489,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "An 3-bit counter advances modulo 8; from zero, state after 7 edges is 7. Requested derived value=3.",
+      "explanation": "An 3-bit counter advances modulo 8; from zero, state after 7 edges is 7",
       "options": [
         "3",
         "2",
@@ -505,7 +505,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8. Requested derived value=0."
+      "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8"
     },
     {
       "id": "dl-seq-039",
@@ -515,7 +515,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9. Requested derived value=1."
+      "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9"
     },
     {
       "id": "dl-seq-040",
@@ -525,7 +525,7 @@
       "answer": [
         "53"
       ],
-      "explanation": "The maximum 6-bit unsigned state is 2^6?1=63. The distance from 10 to 63 is 63?10=53 increments.",
+      "explanation": "The maximum 6-bit unsigned state is 2^6-1=63. The distance from 10 to 63 is 63-10=53 increments.",
       "options": [
         "53",
         "52",
@@ -541,7 +541,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused; requested value=1."
+      "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused"
     },
     {
       "id": "dl-seq-042",
@@ -557,7 +557,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "Three states require ceil(log?3)=2 bits. Two bits provide 2?=4 codes."
+      "explanation": "Three states require ceil(log2(3))=2 bits. Two bits provide 2^2=4 distinct codes."
     },
     {
       "id": "dl-seq-043",
@@ -567,7 +567,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused; requested value=0."
+      "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused"
     },
     {
       "id": "dl-seq-044",
@@ -593,7 +593,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 6)=3 bits, for 8 codes. 6 are used and 2 remain unused; requested value=0."
+      "explanation": "Binary state encoding needs b=ceil(log2 6)=3 bits, for 8 codes. 6 are used and 2 remain unused"
     },
     {
       "id": "dl-seq-046",
@@ -615,11 +615,11 @@
       "id": "dl-seq-047",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "One less than the minimum state width?",
+      "prompt": "What is the minimum number of bits needed to encode two distinct states?",
       "answer": [
-        "0"
+        "1"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused; requested value=0."
+      "explanation": "One bit has two distinct codewords, 0 and 1, so it is sufficient and minimal for two states."
     },
     {
       "id": "dl-seq-048",
@@ -635,13 +635,13 @@
       "answer": [
         "3"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused; requested value=3."
+      "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused"
     },
     {
       "id": "dl-seq-049",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "What is floor(log2 4)?",
+      "prompt": "What is the minimum number of bits needed to encode four distinct states?",
       "options": [
         "2",
         "3",
@@ -651,7 +651,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused; requested value=2."
+      "explanation": "Four distinct states require ceil(log2(4))=2 binary bits."
     },
     {
       "id": "dl-seq-050",
@@ -667,7 +667,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused; requested value=4."
+      "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused"
     },
     {
       "id": "dl-seq-051",
@@ -677,7 +677,7 @@
       "answer": [
         "6"
       ],
-      "explanation": "Rotating 011 left gives 110; rotating right gives 101. Requested derived value=6.",
+      "explanation": "Rotating 011 left gives 110; rotating right gives 101",
       "options": [
         "6",
         "7",
@@ -693,7 +693,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100. Requested derived value=0."
+      "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100"
     },
     {
       "id": "dl-seq-053",
@@ -703,17 +703,17 @@
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110. Requested derived value=0."
+      "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110"
     },
     {
       "id": "dl-seq-054",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "How many bits are high in current register word 010? Answer 1 for yes and 0 for no.",
+      "prompt": "How many 1 bits are present in the register word 010?",
       "answer": [
         "1"
       ],
-      "explanation": "Rotating 010 left gives 100; rotating right gives 001. Requested derived value=1."
+      "explanation": "Only the middle bit of 010 is 1, so the word contains one high bit."
     },
     {
       "id": "dl-seq-055",
@@ -723,7 +723,7 @@
       "answer": [
         "11"
       ],
-      "explanation": "Rotating 0111 left gives 1110; rotating right gives 1011. Requested derived value=11.",
+      "explanation": "Rotating 0111 left gives 1110; rotating right gives 1011",
       "options": [
         "11",
         "10",
@@ -739,7 +739,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Rotating 11100 left gives 11001; rotating right gives 01110. Requested derived value=2.",
+      "explanation": "Rotating 11100 left gives 11001; rotating right gives 01110",
       "options": [
         "2",
         "3",
@@ -755,7 +755,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 001 left gives 010; rotating right gives 100. Requested derived value=0."
+      "explanation": "Rotating 001 left gives 010; rotating right gives 100"
     },
     {
       "id": "dl-seq-058",
@@ -765,7 +765,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011. Requested derived value=0."
+      "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011"
     },
     {
       "id": "dl-seq-059",
@@ -775,7 +775,7 @@
       "answer": [
         "29"
       ],
-      "explanation": "A left rotation gives 10110? (22). Its reflected Gray code is 22 XOR floor(22/2)=22 XOR 11=29.",
+      "explanation": "A left rotation gives 10110 (decimal 22). Its reflected Gray code is 22 XOR floor(22/2)=22 XOR 11=29.",
       "options": [
         "29",
         "28",
@@ -787,11 +787,11 @@
       "id": "dl-seq-060",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What unsigned value does the present shift-register word 000 represent? Answer 1 for yes and 0 for no.",
+      "prompt": "What unsigned decimal value is represented by the binary word 000?",
       "answer": [
         "0"
       ],
-      "explanation": "Binary word 000 contains no asserted bits, so its unsigned value is 0. A circular shift does not change the stored word?s numerical interpretation."
+      "explanation": "The unsigned binary value is 0*4+0*2+0*1=0."
     },
     {
       "id": "dl-seq-061",
@@ -839,7 +839,7 @@
       "answer": [
         "8"
       ],
-      "explanation": "An n-stage Johnson counter has a standard cycle of 2n states. For n=4, it visits 8 of the 2?=16 possible patterns, leaving 16?8=8 unused."
+      "explanation": "A 4-stage Johnson counter visits 2*4=8 states in its standard cycle. There are 2^4=16 possible patterns, so 16-8=8 are unused."
     },
     {
       "id": "dl-seq-064",
@@ -865,7 +865,7 @@
       "answer": [
         "13"
       ],
-      "explanation": "A 7-stage Johnson counter has cycle length 2?7=14. One less than 14 is 13."
+      "explanation": "A 7-stage Johnson counter has cycle length 2*7=14. One less than 14 is 13."
     },
     {
       "id": "dl-seq-066",
@@ -949,7 +949,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=1."
+      "explanation": "A Mealy output depends on both the current state and current input. Because the input is one of its arguments, the answer is 1."
     },
     {
       "id": "dl-seq-072",
@@ -1055,7 +1055,7 @@
       "answer": [
         "8"
       ],
-      "explanation": "A 3-bit binary counter has 2?=8 states, so its modulus is 8."
+      "explanation": "A 3-bit binary counter has 2^3=8 states, so its modulus is 8."
     },
     {
       "id": "dl-seq-082",
@@ -1103,7 +1103,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "Two bits encode only four states. Three bits encode eight, so the minimum is ceil(log?6)=3."
+      "explanation": "Two bits encode only four states. Three bits encode eight, so the minimum is ceil(log2(6))=3."
     },
     {
       "id": "dl-seq-085",
@@ -1139,7 +1139,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "After seven edges the state is 0111?, which contains three 1s."
+      "explanation": "After seven edges the state is 0111, which contains three 1s."
     },
     {
       "id": "dl-seq-088",
@@ -1149,7 +1149,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "After eight edges the state is 1000?, whose least-significant bit is 0."
+      "explanation": "After eight edges the state is 1000, whose least-significant bit is 0."
     },
     {
       "id": "dl-seq-089",
@@ -1159,7 +1159,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "After nine edges the state is 1001?. Its bit of weight 2 is 0."
+      "explanation": "After nine edges the state is 1001. Its bit of weight 2 is 0."
     },
     {
       "id": "dl-seq-090",
@@ -1175,7 +1175,7 @@
       "answer": [
         "117"
       ],
-      "explanation": "The maximum 7-bit state is 127, so the distance from 10 is 127?10=117."
+      "explanation": "The maximum 7-bit state is 127, so the distance from 10 is 127-10=117."
     },
     {
       "id": "dl-seq-091",
@@ -1185,7 +1185,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=1."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01)"
     },
     {
       "id": "dl-seq-092",
@@ -1195,7 +1195,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110); requested value=1."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110)"
     },
     {
       "id": "dl-seq-093",
@@ -1205,13 +1205,13 @@
       "answer": [
         "0"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=7, g=4 (0100); requested value=0."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=7, g=4 (0100)"
     },
     {
       "id": "dl-seq-094",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many ones are in binary state 01010?",
+      "prompt": "How many 1 bits are present in the binary word 01010?",
       "options": [
         "2",
         "3",
@@ -1221,7 +1221,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=10, g=15 (01111); requested value=2."
+      "explanation": "The word 01010 has 1s in the 2 and 8 positions, for a population count of 2."
     },
     {
       "id": "dl-seq-095",
@@ -1231,27 +1231,27 @@
       "answer": [
         "1"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=1."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01)"
     },
     {
       "id": "dl-seq-096",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What decimal value does binary word 000 represent? Answer 1 for yes and 0 for no.",
+      "prompt": "What unsigned decimal value does the binary word 000 represent?",
       "answer": [
         "0"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=0, g=0 (000); requested value=0."
+      "explanation": "All three bits are zero, so the unsigned value is 0."
     },
     {
       "id": "dl-seq-097",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the numerical difference between binary index 3 and Gray value 2? Answer 1 for yes and 0 for no.",
+      "prompt": "What is the absolute numerical difference between the unsigned binary value 3 and the Gray-code value 2?",
       "answer": [
         "1"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=3, g=2 (0010); requested value=1."
+      "explanation": "The absolute numerical difference is |3-2|=1."
     },
     {
       "id": "dl-seq-098",
@@ -1267,13 +1267,13 @@
       "answer": [
         "4"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=22, g=29 (11101); requested value=4."
+      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=22, g=29 (11101)"
     },
     {
       "id": "dl-seq-099",
       "type": "MCQ",
       "difficulty": "CHALLENGING",
-      "prompt": "How many codes exist in a 2-bit Gray assignment?",
+      "prompt": "How many distinct codewords are available in a 2-bit Gray-code assignment?",
       "options": [
         "4",
         "5",
@@ -1283,17 +1283,17 @@
       "answer": [
         "4"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=4."
+      "explanation": "A 2-bit code has 2^2=4 distinct patterns; Gray coding changes their order, not their count."
     },
     {
       "id": "dl-seq-100",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is binary state 100 zero? Answer 1 for yes and 0 for no.",
+      "prompt": "Is the unsigned binary word 100 equal to zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110); requested value=0."
+      "explanation": "The word 100 has unsigned value 4, so it is not zero. The answer is 0."
     }
   ]
 }

@@ -65,41 +65,41 @@
       "id": "dl-ff-007",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is Q+ high after this NOR SR latch event? Answer 1 for yes and 0 for no.",
+      "prompt": "A NOR SR latch starts with Q=1. S=0 and R=1 are applied. Is the next Q high? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is reset; the requested indicator/state is 0."
+      "explanation": "For a NOR SR latch, S=0 and R=1 select reset, so the next Q is 0. It is not high; therefore the answer is 0."
     },
     {
       "id": "dl-ff-008",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For the NOR SR latch inputs in this case, is the input combination forbidden? Answer 1 for yes and 0 for no.",
+      "prompt": "For a NOR SR latch, S=1 and R=1 are applied. Is this the forbidden input combination? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A NOR SR latch forbids simultaneous assertion of S and R. This input pair is S=1 and R=1, so the condition is invalid and no defined next state exists."
+      "explanation": "A NOR SR latch forbids simultaneous assertion of S and R. Since both inputs are 1, the combination is forbidden and the answer is 1."
     },
     {
       "id": "dl-ff-009",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the set input S asserted in this SR latch case? Answer 1 for yes and 0 for no.",
+      "prompt": "For a NOR SR latch with S=0 and R=0, is the set input asserted? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is hold; the requested indicator/state is 0."
+      "explanation": "The set input is S, and its stated value is 0. Therefore it is not asserted and the answer is 0."
     },
     {
       "id": "dl-ff-010",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the reset input R asserted in this SR latch case? Answer 1 for yes and 0 for no.",
+      "prompt": "For a NOR SR latch with S=1 and R=0, is the reset input asserted? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is set; the requested indicator/state is 0."
+      "explanation": "The reset input is R, and its stated value is 0. Therefore reset is not asserted and the answer is 0."
     },
     {
       "id": "dl-ff-011",
@@ -109,77 +109,77 @@
       "answer": [
         "0"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=0."
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0"
     },
     {
       "id": "dl-ff-012",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "With E=1, does the latch retain its prior state? Answer 1 for yes and 0 for no.",
+      "prompt": "For a level-sensitive D latch, when E=1, is the prior Q value guaranteed to be retained for every possible D input? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=0."
+      "explanation": "When E=1, the latch is transparent and Q follows D. Since D may differ from the prior Q, retention is not guaranteed; the answer is 0."
     },
     {
       "id": "dl-ff-013",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is presented at D=1, independent of the enable? Answer 1 for yes and 0 for no.",
+      "prompt": "A level-sensitive D latch has E=1 and D=1. What is Q after it settles?",
       "answer": [
         "1"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=1, so next Q=1; requested value=1."
+      "explanation": "With enable E=1, a D latch is transparent and follows D. Since D=1, the settled output Q is 1."
     },
     {
       "id": "dl-ff-014",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What was Q before this latch interval?",
+      "prompt": "A D latch has prior state Q=1, E=1, and D=0 during an interval. What was Q before the interval?",
       "answer": [
         "1"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=1, so next Q=0; requested value=1."
+      "explanation": "The question asks for the prior state, which is explicitly given as Q=1. The later transparent interval changes Q to 0, but not its earlier value."
     },
     {
       "id": "dl-ff-015",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the post-interval Q high? Answer 1 for yes and 0 for no.",
+      "prompt": "A D latch has E=0, D=1, and prior Q=0. Is Q high after the interval? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=0."
+      "explanation": "With E=0 the latch holds its prior state Q=0, regardless of D. Therefore Q is not high and the answer is 0."
     },
     {
       "id": "dl-ff-016",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the latch state change during this interval? Answer 1 for yes and 0 for no.",
+      "prompt": "A D latch has E=1, D=0, and prior Q=0. Does its state change during the interval? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=0."
+      "explanation": "With E=1 the latch follows D. Since both D and prior Q are 0, its state remains 0 and does not change."
     },
     {
       "id": "dl-ff-017",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the enable level for this D latch case? Answer 1 for yes and 0 for no.",
+      "prompt": "For a D latch with E=0, D=1, and prior Q=1, what is the enable level?",
       "answer": [
         "0"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=1, so next Q=1; requested value=0."
+      "explanation": "The enable is explicitly specified as E=0. With E low the latch holds its prior state, but the requested enable value is 0."
     },
     {
       "id": "dl-ff-018",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the complement of E=1? Answer 1 for yes and 0 for no.",
+      "prompt": "What is the complement of the Boolean value E=1?",
       "answer": [
         "0"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=1, so next Q=0; requested value=0."
+      "explanation": "Boolean complementation reverses the bit: NOT 1 = 0."
     },
     {
       "id": "dl-ff-019",
@@ -189,17 +189,17 @@
       "answer": [
         "1"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=1."
+      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0"
     },
     {
       "id": "dl-ff-020",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the post-interval Q low? Answer 1 for yes and 0 for no.",
+      "prompt": "A D latch has E=1, D=0, and prior Q=0. Is Q low after settling? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=1."
+      "explanation": "With E=1 the latch follows D. Thus Q settles to 0, which is low, so the answer is 1."
     },
     {
       "id": "dl-ff-021",
@@ -209,7 +209,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0; requested value=0."
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0"
     },
     {
       "id": "dl-ff-022",
@@ -219,7 +219,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1; requested value=0."
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1"
     },
     {
       "id": "dl-ff-023",
@@ -229,7 +229,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=0, operation=reset, Q+=0; requested value=0."
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=0, operation=reset, Q+=0"
     },
     {
       "id": "dl-ff-024",
@@ -239,7 +239,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=0, operation=toggle, Q+=1; requested value=0."
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=0, operation=toggle, Q+=1"
     },
     {
       "id": "dl-ff-025",
@@ -249,57 +249,57 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=1, operation=hold, Q+=1; requested value=0."
+      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=1, operation=hold, Q+=1"
     },
     {
       "id": "dl-ff-026",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the resulting Q+ high for the current state 1? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=1, K=0, and current Q=1. Is the next state Q+ high? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=1, operation=set, Q+=1; requested value=1."
+      "explanation": "JK inputs 10 select the set operation, so Q+=1 regardless of the prior state. The next state is high and the answer is 1."
     },
     {
       "id": "dl-ff-027",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Will the state transition from 1 to a different value?",
+      "prompt": "A JK flip-flop has J=0, K=1, and current Q=1. Does the state change at the active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=1, operation=reset, Q+=0; requested value=1."
+      "explanation": "JK inputs 01 select reset, so Q+ becomes 0. The state changes from 1 to 0; the answer is 1."
     },
     {
       "id": "dl-ff-028",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is applied to J in this case? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=1, K=1, and current Q=1. What is the J input value?",
       "answer": [
         "1"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=1, operation=toggle, Q+=0; requested value=1."
+      "explanation": "The stated input pair is J=1 and K=1. The requested J input value is therefore 1."
     },
     {
       "id": "dl-ff-029",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What value is applied to K in this case? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=0, K=0, and current Q=0. What is the K input value?",
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0; requested value=0."
+      "explanation": "The stated input pair is J=0 and K=0. The requested K input value is therefore 0."
     },
     {
       "id": "dl-ff-030",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the state sampled before the active edge? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=1, K=0, and current Q=0 before the active edge. What is the present state?",
       "answer": [
         "0"
       ],
-      "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1; requested value=0."
+      "explanation": "The present state before the edge is explicitly Q=0. The set command affects only the next state."
     },
     {
       "id": "dl-ff-031",
@@ -309,77 +309,77 @@
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0"
     },
     {
       "id": "dl-ff-032",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What control value T is supplied to this flip-flop? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has T=1 and Q=0. What value is supplied to T?",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1."
+      "explanation": "The T input is explicitly given as 1. With Q=0 this would toggle the next state to 1."
     },
     {
       "id": "dl-ff-033",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the T input a hold command in this case? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has T=0 and Q=1. Does it hold its state at the active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1."
+      "explanation": "For a T flip-flop, T=0 selects hold. The next state remains Q+=1, so the answer is 1."
     },
     {
       "id": "dl-ff-034",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the T input a toggle command in this case? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has T=1 and Q=1. Does it toggle at the active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=1."
+      "explanation": "For a T flip-flop, T=1 selects toggle. Thus Q changes from 1 to 0 and the answer is 1."
     },
     {
       "id": "dl-ff-035",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the next state high after this clock edge? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has T=0 and Q=0. Is the next state high? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
+      "explanation": "The T flip-flop holds when T=0, so Q+=Q=0. The next state is not high; the answer is 0."
     },
     {
       "id": "dl-ff-036",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does this clock edge change Q? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has T=1 and Q=0. Does Q change at the active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1."
+      "explanation": "T=1 toggles the state. Q changes from 0 to 1, so the answer is 1."
     },
     {
       "id": "dl-ff-037",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the present state before the edge? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has Q=1 before the edge and T=0. What is its present state?",
       "answer": [
         "1"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1."
+      "explanation": "The present state before the edge is explicitly Q=1. T=0 holds that value for the next state."
     },
     {
       "id": "dl-ff-038",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the complement of Q=1? Answer 1 for yes and 0 for no.",
+      "prompt": "What is the Boolean complement of Q=1?",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=0."
+      "explanation": "Boolean complementation maps 1 to 0. Therefore the complement of Q=1 is Q-bar=0."
     },
     {
       "id": "dl-ff-039",
@@ -389,17 +389,17 @@
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
+      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0"
     },
     {
       "id": "dl-ff-040",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the next state low? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop has T=1 and Q=0. Is its next state low? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=0."
+      "explanation": "T=1 toggles Q=0 to Q+=1. The next state is high, not low, so the answer is 0."
     },
     {
       "id": "dl-ff-041",
@@ -409,7 +409,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0; requested value=0."
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0"
     },
     {
       "id": "dl-ff-042",
@@ -419,7 +419,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1; requested value=0."
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1"
     },
     {
       "id": "dl-ff-043",
@@ -429,7 +429,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=0, operation=reset and Q+=0; requested value=1."
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=0, operation=reset and Q+=0"
     },
     {
       "id": "dl-ff-044",
@@ -439,7 +439,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=0, operation=toggle and Q+=1; requested value=0."
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=0, operation=toggle and Q+=1"
     },
     {
       "id": "dl-ff-045",
@@ -449,7 +449,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=1, operation=hold and Q+=1; requested value=0."
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=1, operation=hold and Q+=1"
     },
     {
       "id": "dl-ff-046",
@@ -459,47 +459,47 @@
       "answer": [
         "1"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=1, operation=set and Q+=1; requested value=1."
+      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=1, operation=set and Q+=1"
     },
     {
       "id": "dl-ff-047",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the state change after this JK edge? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=0, K=1, and Q=1. Does its state change at the active edge? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=1, operation=reset and Q+=0; requested value=1."
+      "explanation": "JK inputs 01 reset the flip-flop, making Q+=0. Since the prior Q was 1, the state changes and the answer is 1."
     },
     {
       "id": "dl-ff-048",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the J input in the stated transition? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=1, K=1, and Q=1. What is the J input value?",
       "answer": [
         "1"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=1, operation=toggle and Q+=0; requested value=1."
+      "explanation": "The stated input pair gives J=1 directly. With K=1 the flip-flop toggles, but the requested J value remains 1."
     },
     {
       "id": "dl-ff-049",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the K input in the stated transition? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=0, K=0, and Q=0. What is the K input value?",
       "answer": [
         "0"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0; requested value=0."
+      "explanation": "The stated JK inputs are J=0 and K=0. Therefore the requested K input value is 0."
     },
     {
       "id": "dl-ff-050",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the current state before this edge? Answer 1 for yes and 0 for no.",
+      "prompt": "A JK flip-flop has J=1, K=0, and Q=0 before the active edge. What is its current state?",
       "answer": [
         "0"
       ],
-      "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1; requested value=0."
+      "explanation": "The current state before the edge is explicitly Q=0. The JK set operation determines the following state."
     },
     {
       "id": "dl-ff-051",
@@ -509,47 +509,47 @@
       "answer": [
         "1"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=1."
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1"
     },
     {
       "id": "dl-ff-052",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the requested transition retain the same state? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop is to transition from Q=0 to Q+=0. Does this transition retain the same state? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+      "explanation": "The initial and next states are both 0, so the transition retains the state. From Q+=Q XOR T, it uses T=0."
     },
     {
       "id": "dl-ff-053",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does the requested transition change the state? Answer 1 for yes and 0 for no.",
+      "prompt": "A T flip-flop is to transition from Q=1 to Q+=1. Does this transition change the state? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 1=0. Requested transition property=0."
+      "explanation": "The initial and next states are both 1, so the state does not change. The required T input is 1 XOR 1 = 0."
     },
     {
       "id": "dl-ff-054",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the target next state for 1 to 0? Answer 1 for yes and 0 for no.",
+      "prompt": "For a T flip-flop transition from Q=1 to Q+=0, what is the target next-state value Q+?",
       "answer": [
         "0"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 0=1. Requested transition property=0."
+      "explanation": "The target next state is specified as Q+=0. This transition requires T=Q XOR Q+=1 XOR 0=1."
     },
     {
       "id": "dl-ff-055",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the present state in transition 0 to 1? Answer 1 for yes and 0 for no.",
+      "prompt": "For a T flip-flop transition from Q=0 to Q+=1, what is the present-state value Q?",
       "answer": [
         "0"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=0."
+      "explanation": "The present state is specified as Q=0. The required T input is Q XOR Q+=0 XOR 1=1."
     },
     {
       "id": "dl-ff-056",
@@ -559,57 +559,57 @@
       "answer": [
         "1"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0"
     },
     {
       "id": "dl-ff-057",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Does this transition require toggling T=1? Answer 1 for yes and 0 for no.",
+      "prompt": "For a T flip-flop transition from Q=1 to Q+=1, is toggling with T=1 required? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 1=0. Requested transition property=0."
+      "explanation": "The state is unchanged, so T=Q XOR Q+=1 XOR 1=0. Toggling with T=1 is not required; the answer is 0."
     },
     {
       "id": "dl-ff-058",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is Q XOR Q+ for transition 1 to 0? Answer 1 for yes and 0 for no.",
+      "prompt": "For a T flip-flop transition from Q=1 to Q+=0, what is Q XOR Q+?",
       "answer": [
         "1"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 0=1. Requested transition property=1."
+      "explanation": "Substituting the two states gives Q XOR Q+=1 XOR 0=1. This is also the required T input for the transition."
     },
     {
       "id": "dl-ff-059",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the target state zero? Answer 1 for yes and 0 for no.",
+      "prompt": "For a T flip-flop transition from Q=0 to Q+=1, is the target state zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=0."
+      "explanation": "The target state is Q+=1, so it is not zero. The required T input is 0 XOR 1=1."
     },
     {
       "id": "dl-ff-060",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is T zero for the requested transition? Answer 1 for yes and 0 for no.",
+      "prompt": "For a T flip-flop transition from Q=0 to Q+=0, is the required T input zero? Answer 1 for yes and 0 for no.",
       "answer": [
         "1"
       ],
-      "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+      "explanation": "For a T flip-flop, T=Q XOR Q+. Here T=0 XOR 0=0, so the required input is zero and the answer is 1."
     },
     {
       "id": "dl-ff-061",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "For a positive-edge D flip-flop, D=1; what is Q+? Answer 1 for yes and 0 for no.",
+      "prompt": "A positive-edge D flip-flop has D=1 at the active edge. What next-state value Q+ is loaded?",
       "answer": [
         "1"
       ],
-      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 1."
+      "explanation": "At the active edge a D flip-flop loads its D input. Since D=1, the next state Q+ is 1."
     },
     {
       "id": "dl-ff-062",
@@ -635,11 +635,11 @@
       "id": "dl-ff-064",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the present Q before this active edge? Answer 1 for yes and 0 for no.",
+      "prompt": "A positive-edge D flip-flop has D=0 and present Q=0 before the active edge. What is the present Q value?",
       "answer": [
         "0"
       ],
-      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+      "explanation": "The present state before the active edge is explicitly Q=0. The D input determines the next state, not the present state."
     },
     {
       "id": "dl-ff-065",
@@ -655,21 +655,21 @@
       "id": "dl-ff-066",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is D high for this clock event? Answer 1 for yes and 0 for no.",
+      "prompt": "A positive-edge D flip-flop has D=0 at the stated clock event. Is D high? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+      "explanation": "The stated D input is 0, so it is not high. The answer is 0."
     },
     {
       "id": "dl-ff-067",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is D low for this clock event? Answer 1 for yes and 0 for no.",
+      "prompt": "A positive-edge D flip-flop has D=1 at the stated clock event. Is D low? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 0."
+      "explanation": "The stated D input is 1, so it is not low. The answer is 0."
     },
     {
       "id": "dl-ff-068",
@@ -695,11 +695,11 @@
       "id": "dl-ff-070",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "Is the present state Q high? Answer 1 for yes and 0 for no.",
+      "prompt": "A positive-edge D flip-flop has present state Q=0 before the active edge. Is its present state high? Answer 1 for yes and 0 for no.",
       "answer": [
         "0"
       ],
-      "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+      "explanation": "The present state is Q=0, which is low. Therefore it is not high and the answer is 0."
     },
     {
       "id": "dl-ff-071",
@@ -709,7 +709,7 @@
       "answer": [
         "6"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+3+1+0=6 ns. Requested timing value=6.",
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+3+1+0=6 ns",
       "options": [
         "6",
         "7",
@@ -725,7 +725,7 @@
       "answer": [
         "8"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+5+2+1=11 ns. Requested timing value=8.",
+      "explanation": "The requested sum is clock-to-Q plus logic delay: 3+5=8 ns.",
       "options": [
         "8",
         "9",
@@ -741,7 +741,7 @@
       "answer": [
         "10"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+7+3+0=14 ns. Requested timing value=10.",
+      "explanation": "The requested sum is logic delay plus setup time: 7+3=10 ns.",
       "options": [
         "10",
         "11",
@@ -757,7 +757,7 @@
       "answer": [
         "6"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+4+1+1=11 ns. Requested timing value=6.",
+      "explanation": "The requested sum is clock-to-Q plus setup time: 5+1=6 ns.",
       "options": [
         "6",
         "7",
@@ -769,11 +769,11 @@
       "id": "dl-ff-075",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What adverse skew is included in this timing path? Answer 1 for yes and 0 for no.",
+      "prompt": "For the stated timing path, the adverse clock skew is 0 ns. What is the skew value in ns?",
       "answer": [
         "0"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+6+2+0=10 ns. Requested timing value=0."
+      "explanation": "The adverse skew is explicitly given as 0 ns, so the requested numeric value is 0."
     },
     {
       "id": "dl-ff-076",
@@ -783,7 +783,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns. Requested timing value=1."
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns"
     },
     {
       "id": "dl-ff-077",
@@ -793,7 +793,7 @@
       "answer": [
         "11"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+5+1+0=10 ns. Requested timing value=11.",
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+5+1+0=10 ns",
       "options": [
         "11",
         "10",
@@ -809,7 +809,7 @@
       "answer": [
         "14"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+7+2+1=15 ns. Requested timing value=14.",
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+7+2+1=15 ns",
       "options": [
         "14",
         "15",
@@ -825,7 +825,7 @@
       "answer": [
         "111.11111111111111"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+4+3+0=9 ns. Requested timing value=111.11111111111111.",
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+4+3+0=9 ns",
       "options": [
         "111.11111111111111",
         "222.22222222222223",
@@ -841,7 +841,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+6+1+1=11 ns. Requested timing value=3.",
+      "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+6+1+1=11 ns",
       "options": [
         "3",
         "2",
@@ -863,7 +863,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Arrival=2+1=3 ns; requirement=1+0=1 ns. Slack=arrival-requirement=2 ns; requested value=2."
+      "explanation": "Arrival=2+1=3 ns; requirement=1+0=1 ns. Slack=arrival-requirement=2 ns"
     },
     {
       "id": "dl-ff-082",
@@ -879,7 +879,7 @@
       "answer": [
         "7"
       ],
-      "explanation": "Arrival=3+4=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns; requested value=7."
+      "explanation": "Arrival=3+4=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns"
     },
     {
       "id": "dl-ff-083",
@@ -889,7 +889,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Arrival=4+2=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=1."
+      "explanation": "Arrival=4+2=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns"
     },
     {
       "id": "dl-ff-084",
@@ -899,7 +899,7 @@
       "answer": [
         "1"
       ],
-      "explanation": "Arrival=2+5=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns; requested value=1."
+      "explanation": "Arrival=2+5=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns"
     },
     {
       "id": "dl-ff-085",
@@ -909,7 +909,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Arrival=3+3=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=0."
+      "explanation": "Arrival=3+3=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns"
     },
     {
       "id": "dl-ff-086",
@@ -925,7 +925,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "Arrival=4+1=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=4."
+      "explanation": "Arrival=4+1=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns"
     },
     {
       "id": "dl-ff-087",
@@ -941,7 +941,7 @@
       "answer": [
         "4"
       ],
-      "explanation": "Arrival=2+4=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=4."
+      "explanation": "Arrival=2+4=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns"
     },
     {
       "id": "dl-ff-088",
@@ -957,7 +957,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Arrival=3+2=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=2."
+      "explanation": "Arrival=3+2=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns"
     },
     {
       "id": "dl-ff-089",
@@ -967,7 +967,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Arrival=4+5=9 ns; requirement=1+0=1 ns. Slack=arrival-requirement=8 ns; requested value=0."
+      "explanation": "Arrival=4+5=9 ns; requirement=1+0=1 ns. Slack=arrival-requirement=8 ns"
     },
     {
       "id": "dl-ff-090",
@@ -981,9 +981,9 @@
         "3"
       ],
       "answer": [
-        "5"
+        "3"
       ],
-      "explanation": "Arrival=2+3=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=5."
+      "explanation": "Zero hold slack requires arrival delay to equal the hold requirement. The requirement is tHold+captureSkew=2+1=3 ns, so the arrival delay must be 3 ns."
     },
     {
       "id": "dl-ff-091",
@@ -999,7 +999,7 @@
       "answer": [
         "250"
       ],
-      "explanation": "Tmin=1+2+1=4 ns; fmax=1000/4=250.0000 MHz. Requested timing quantity=250."
+      "explanation": "Tmin=1+2+1=4 ns; fmax=1000/4=250.0000 MHz"
     },
     {
       "id": "dl-ff-092",
@@ -1015,7 +1015,7 @@
       "answer": [
         "8"
       ],
-      "explanation": "Tmin=2+4+2=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=8."
+      "explanation": "Tmin=2+4+2=8 ns; fmax=1000/8=125.0000 MHz"
     },
     {
       "id": "dl-ff-093",
@@ -1031,7 +1031,7 @@
       "answer": [
         "9"
       ],
-      "explanation": "Tmin=3+6+1=10 ns; fmax=1000/10=100.0000 MHz. Requested timing quantity=9."
+      "explanation": "Tmin=3+6+1=10 ns; fmax=1000/10=100.0000 MHz"
     },
     {
       "id": "dl-ff-094",
@@ -1047,7 +1047,7 @@
       "answer": [
         "5"
       ],
-      "explanation": "Tmin=1+3+2=6 ns; fmax=1000/6=166.6667 MHz. Requested timing quantity=5."
+      "explanation": "Tmin=1+3+2=6 ns; fmax=1000/6=166.6667 MHz"
     },
     {
       "id": "dl-ff-095",
@@ -1063,7 +1063,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "Tmin=2+5+1=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=3."
+      "explanation": "Tmin=2+5+1=8 ns; fmax=1000/8=125.0000 MHz"
     },
     {
       "id": "dl-ff-096",
@@ -1073,7 +1073,7 @@
       "answer": [
         "0"
       ],
-      "explanation": "Tmin=3+2+2=7 ns; fmax=1000/7=142.8571 MHz. Requested timing quantity=0."
+      "explanation": "Tmin=3+2+2=7 ns; fmax=1000/7=142.8571 MHz"
     },
     {
       "id": "dl-ff-097",
@@ -1089,7 +1089,7 @@
       "answer": [
         "142.85714285714286"
       ],
-      "explanation": "Tmin=1+4+1=6 ns; fmax=1000/6=166.6667 MHz. Requested timing quantity=142.85714285714286."
+      "explanation": "The setup minimum is 1+4+1=6 ns. One ns longer is 7 ns, whose frequency is 1000/7=142.857 MHz."
     },
     {
       "id": "dl-ff-098",
@@ -1105,7 +1105,7 @@
       "answer": [
         "111.11111111111111"
       ],
-      "explanation": "Tmin=2+6+2=10 ns; fmax=1000/10=100.0000 MHz. Requested timing quantity=111.11111111111111."
+      "explanation": "The setup minimum is 2+6+2=10 ns. One ns shorter is 9 ns, whose reciprocal frequency is 1000/9=111.111 MHz."
     },
     {
       "id": "dl-ff-099",
@@ -1121,7 +1121,7 @@
       "answer": [
         "3"
       ],
-      "explanation": "Tmin=3+3+1=7 ns; fmax=1000/7=142.8571 MHz. Requested timing quantity=3."
+      "explanation": "The register clock-to-Q delay is explicitly given as 3 ns. The other path delays do not change the requested tCQ value."
     },
     {
       "id": "dl-ff-100",
@@ -1137,7 +1137,7 @@
       "answer": [
         "2"
       ],
-      "explanation": "Tmin=1+5+2=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=2."
+      "explanation": "The register setup time is explicitly given as 2 ns. It is the setup term in the timing path."
     }
   ]
 }

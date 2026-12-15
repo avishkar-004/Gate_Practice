@@ -1312,13 +1312,13 @@
         "B'",
         "A'C' + AC",
         "A'C + AC'",
-        "A=0 or B=0"
+        "A'B'C' + A'B'C + AB'C' + AB'C"
       ],
       "answer": [
         "B'",
-        "A=0 or B=0"
+        "A'B'C' + A'B'C + AB'C' + AB'C"
       ],
-      "explanation": "Indices 000,001,100,101 share B=0 while A and C vary, so the function is B'. The expression ?A=0 or B=0? is not equivalent."
+      "explanation": "The listed minterms are 000, 001, 100, and 101, so B=0 while A and C take every value. Thus the function is B prime. Its canonical SOP is A prime B prime C prime + A prime B prime C + A B prime C prime + A B prime C."
     },
     {
       "id": "dl-min-092",

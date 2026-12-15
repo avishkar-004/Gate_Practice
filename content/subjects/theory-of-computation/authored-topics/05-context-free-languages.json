@@ -941,17 +941,17 @@
       "topicIndex": 5,
       "type": "MCQ",
       "difficulty": "MODERATE",
-      "prompt": "In a pumping proof for {a^n b^n}, why is the region bound useful for z=a^p b^p?",
+      "prompt": "In the CFL pumping-lemma proof that L={a^n b^n c^n:n>=0} is not context-free, choose z=a^p b^p c^p. What does the bound |vwx|<=p guarantee?",
       "options": [
-        "It can prevent the window from reaching both symbol blocks when p is chosen suitably",
-        "It guarantees v and x have equal counts",
-        "It forces the string to become regular",
-        "It means |z|≤p"
+        "vwx cannot contain symbols from both the a-block and the c-block",
+        "v and x must each have length p",
+        "vwx must lie entirely inside the b-block",
+        "|vx| must equal p"
       ],
       "answer": [
-        "It can prevent the window from reaching both symbol blocks when p is chosen suitably"
+        "vwx cannot contain symbols from both the a-block and the c-block"
       ],
-      "explanation": "The a-block and b-block each have length p. A substring of length at most p cannot include symbols from both blocks with a nonempty span crossing the entire boundary in a way that pumps balanced counts; the case split exposes imbalance or order violation."
+      "explanation": "To contain a symbol from both outer blocks, the contiguous substring vwx would have to include all p symbols of the middle b-block plus at least one a and one c, giving length at least p+2. That contradicts |vwx|<=p."
     },
     {
       "id": "toc-cfl-057",

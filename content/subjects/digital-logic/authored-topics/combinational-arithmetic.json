@@ -801,11 +801,11 @@
       "id": "dl-add-065",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What decimal value does the corrected ones digit have for 4+7? Answer 1 for yes and 0 for no.",
+      "prompt": "What is the corrected BCD ones digit for 4+7?",
       "answer": [
         "1"
       ],
-      "explanation": "The corrected BCD ones digit is 1; its 4-bit representation is 0001."
+      "explanation": "The decimal sum is 11. The tens carry is 1 and the corrected ones digit is 11 mod 10 = 1."
     },
     {
       "id": "dl-add-066",
@@ -869,11 +869,11 @@
       "id": "dl-add-070",
       "type": "NAT",
       "difficulty": "CHALLENGING",
-      "prompt": "What is the 4-bit sum nibble after BCD correction for 9+2? Answer 1 for yes and 0 for no.",
+      "prompt": "What is the 4-bit corrected BCD ones nibble for 9+2?",
       "answer": [
-        "1"
+        "0001"
       ],
-      "explanation": "Correction, when needed, leaves the corrected ones digit 1, encoded as 0001."
+      "explanation": "The digit sum is 11, so add 0110 to the raw binary sum 1011. This produces 1 0001: carry 1 to the tens digit and corrected ones nibble 0001."
     },
     {
       "id": "dl-add-071",

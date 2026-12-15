@@ -45149,7 +45149,7 @@
           "position": 326,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about minimum spanning trees are correct?",
+          "prompt": "Which statements distinguish the structure and objective of an MST in a connected undirected weighted graph?",
           "options": [
             "An MST is defined for a connected undirected weighted graph",
             "It minimizes the sum of selected edge weights",
@@ -45198,7 +45198,7 @@
           "position": 329,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about Dijkstra's algorithm are correct?",
+          "prompt": "Which conditions and capabilities apply to Dijkstra's shortest-path algorithm?",
           "options": [
             "It works with nonnegative edge weights",
             "It can be implemented with a priority queue",
@@ -46774,7 +46774,7 @@
           "position": 425,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about minimum spanning trees are correct?",
+          "prompt": "For a connected weighted graph, select all properties guaranteed for a minimum spanning tree.",
           "options": [
             "An MST minimizes total edge weight among all spanning trees",
             "Every MST has exactly V−1 edges for a connected graph",
@@ -46823,7 +46823,7 @@
           "position": 428,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about Dijkstra's algorithm are correct?",
+          "prompt": "For Dijkstra single-source search with a binary heap, which algorithmic statements are correct?",
           "options": [
             "It repeatedly finalizes the vertex with minimum tentative distance",
             "It relaxes outgoing edges from a finalized vertex",
@@ -60331,7 +60331,7 @@
           "position": 448,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about packet switching are correct?",
+          "prompt": "Which statements explain how packet switching shares link capacity among flows?",
           "options": [
             "Resources can be statistically shared among flows",
             "Packets from different users can interleave on a link",
@@ -63274,7 +63274,7 @@
           "position": 628,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about packet switching are correct?",
+          "prompt": "In a packet-switched network, which statements describe queueing, statistical multiplexing, and route variation?",
           "options": [
             "Packets may be queued when aggregate arrival rate exceeds service rate",
             "Statistical multiplexing can exploit bursty traffic",
@@ -77200,17 +77200,17 @@
           "position": 614,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "In a pumping proof for {a^n b^n}, why is the region bound useful for z=a^p b^p?",
+          "prompt": "In the CFL pumping-lemma proof that L={a^n b^n c^n:n>=0} is not context-free, choose z=a^p b^p c^p. What does the bound |vwx|<=p guarantee?",
           "options": [
-            "It can prevent the window from reaching both symbol blocks when p is chosen suitably",
-            "It guarantees v and x have equal counts",
-            "It forces the string to become regular",
-            "It means |z|≤p"
+            "vwx cannot contain symbols from both the a-block and the c-block",
+            "v and x must each have length p",
+            "vwx must lie entirely inside the b-block",
+            "|vx| must equal p"
           ],
           "answer": [
-            "It can prevent the window from reaching both symbol blocks when p is chosen suitably"
+            "vwx cannot contain symbols from both the a-block and the c-block"
           ],
-          "explanation": "The a-block and b-block each have length p. A substring of length at most p cannot include symbols from both blocks with a nonempty span crossing the entire boundary in a way that pumps balanced counts; the case split exposes imbalance or order violation."
+          "explanation": "To contain a symbol from both outer blocks, the contiguous substring vwx would have to include all p symbols of the middle b-block plus at least one a and one c, giving length at least p+2. That contradicts |vwx|<=p."
         },
         {
           "id": "toc-cfl-057",
@@ -107260,7 +107260,7 @@
           "position": 80,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about semaphores are correct?",
+          "prompt": "Which statements describe semaphore permit counts and their use for mutual exclusion?",
           "options": [
             "Wait decrements an available permit",
             "Signal increases availability or wakes a waiter",
@@ -122615,7 +122615,7 @@
           "position": 971,
           "type": "MSQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Which statements about semaphores are correct?",
+          "prompt": "Which statements distinguish semaphore permits from condition-variable notifications?",
           "options": [
             "A counting semaphore can represent multiple permits",
             "A wait operation consumes a permit when available",
@@ -128128,13 +128128,13 @@
             "B'",
             "A'C' + AC",
             "A'C + AC'",
-            "A=0 or B=0"
+            "A'B'C' + A'B'C + AB'C' + AB'C"
           ],
           "answer": [
             "B'",
-            "A=0 or B=0"
+            "A'B'C' + A'B'C + AB'C' + AB'C"
           ],
-          "explanation": "Indices 000,001,100,101 share B=0 while A and C vary, so the function is B'. The expression ?A=0 or B=0? is not equivalent."
+          "explanation": "The listed minterms are 000, 001, 100, and 101, so B=0 while A and C take every value. Thus the function is B prime. Its canonical SOP is A prime B prime C prime + A prime B prime C + A B prime C prime + A B prime C."
         },
         {
           "id": "dl-min-092",
@@ -129285,12 +129285,12 @@
           "position": 264,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What decimal value does the corrected ones digit have for 4+7? Answer 1 for yes and 0 for no.",
+          "prompt": "What is the corrected BCD ones digit for 4+7?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The corrected BCD ones digit is 1; its 4-bit representation is 0001."
+          "explanation": "The decimal sum is 11. The tens carry is 1 and the corrected ones digit is 11 mod 10 = 1."
         },
         {
           "id": "dl-add-066",
@@ -129365,12 +129365,12 @@
           "position": 269,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the 4-bit sum nibble after BCD correction for 9+2? Answer 1 for yes and 0 for no.",
+          "prompt": "What is the 4-bit corrected BCD ones nibble for 9+2?",
           "options": [],
           "answer": [
-            "1"
+            "0001"
           ],
-          "explanation": "Correction, when needed, leaves the corrected ones digit 1, encoded as 0001."
+          "explanation": "The digit sum is 11, so add 0110 to the raw binary sum 1011. This produces 1 0001: carry 1 to the tens digit and corrected ones nibble 0001."
         },
         {
           "id": "dl-add-071",
@@ -129848,7 +129848,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 1."
+          "explanation": "In an 8:1 MUX, select index 0 chooses D0. The word D7..D0=00000011 has D0=1, so Y=1."
         },
         {
           "id": "dl-comp-002",
@@ -129866,7 +129866,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 3."
+          "explanation": "Data input D3 has decimal index 3. Its 3-bit select code is 011."
         },
         {
           "id": "dl-comp-003",
@@ -129884,7 +129884,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 3."
+          "explanation": "The word 00001101 contains three 1 bits, so three data inputs are asserted."
         },
         {
           "id": "dl-comp-004",
@@ -129897,7 +129897,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+          "explanation": "The word 00010010 contains two 1 bits, an even count. It is not odd parity, so the indicator is 0."
         },
         {
           "id": "dl-comp-005",
@@ -129905,7 +129905,7 @@
           "position": 304,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "An 8:1 MUX selects a data input whose value is 1. What is the complemented output Y??",
+          "prompt": "An 8:1 MUX selects a data input whose value is 1. What is the complemented output (NOT Y)?",
           "options": [
             "0",
             "1",
@@ -129915,7 +129915,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The selected data bit is Y=1. Therefore the complemented output is Y?=NOT(1)=0."
+          "explanation": "The selected data bit gives Y=1. Complementing it gives NOT Y=0."
         },
         {
           "id": "dl-comp-006",
@@ -129923,12 +129923,12 @@
           "position": 305,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "In data word 00011100, what value is on the input immediately above selected D7 (wrap D7 to D0)? Answer 1 for yes and 0 for no.",
+          "prompt": "For D7..D0=00011100, the select index is 7. What value is on the next cyclic input D0?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+          "explanation": "The word assigns D0=0. Wrapping from D7 to D0 therefore gives a value of 0."
         },
         {
           "id": "dl-comp-007",
@@ -129936,12 +129936,12 @@
           "position": 306,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "In data word 00100001, what value is on the input immediately below selected D2 (wrap D0 to D7)? Answer 1 for yes and 0 for no.",
+          "prompt": "For D7..D0=00100001 and select index 2, what value is on the preceding cyclic input D1?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+          "explanation": "The word assigns D1=0. The input immediately preceding D2 is D1, so its value is 0."
         },
         {
           "id": "dl-comp-008",
@@ -129954,7 +129954,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+          "explanation": "Reading D7..D0=00100110 gives D5=1 and D7=0. They are unequal, so the answer is 0."
         },
         {
           "id": "dl-comp-009",
@@ -129967,7 +129967,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 0."
+          "explanation": "The 3-bit code for index 0 is 000, which has zero 1 bits. Its parity is even, not odd, so the answer is 0."
         },
         {
           "id": "dl-comp-010",
@@ -129985,7 +129985,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Read the relevant bit(s) from the stated data word. For this case, the requested value evaluates to 2."
+          "explanation": "Reading D7..D0=00110000, the inputs D7 through D3 are 0,0,1,1,0. Two of them are high."
         },
         {
           "id": "dl-comp-011",
@@ -130125,12 +130125,12 @@
           "position": 319,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "How many 1-bits are in the selector word 0001? Answer 1 for yes and 0 for no.",
+          "prompt": "Does the 4-bit selector word 0001 contain exactly one 1 bit? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Decode 0001 as 1 and evaluate the requested selector property; it is 1."
+          "explanation": "The selector word 0001 contains one asserted bit, so the answer is 1."
         },
         {
           "id": "dl-comp-021",
@@ -130156,12 +130156,12 @@
           "position": 321,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "How many outputs are asserted by an enabled active-high 3-to-8 decoder at address 010? Answer 1 for yes and 0 for no.",
+          "prompt": "At address 010, does an enabled active-high 3-to-8 decoder assert exactly one output? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Address 010 is decimal 2. A decoder asserts only Y2; the requested address/output property is 1."
+          "explanation": "An enabled decoder asserts only the output selected by its address. At 010, exactly Y2 is high, so the answer is 1."
         },
         {
           "id": "dl-comp-023",
@@ -130215,7 +130215,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "A decoder with 8 outputs needs log?(8)=3 address bits."
+          "explanation": "A decoder with 8 outputs needs log2(8)=3 address bits."
         },
         {
           "id": "dl-comp-026",
@@ -130275,9 +130275,9 @@
           "prompt": "What is the high-order address bit for address 011? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
-            "1"
+            "0"
           ],
-          "explanation": "Address 011 is decimal 3. A decoder asserts only Y3; the requested address/output property is 1."
+          "explanation": "Address 011 has most-significant bit 0. Therefore its high-order address bit is 0."
         },
         {
           "id": "dl-comp-030",
@@ -130308,7 +130308,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "The input word is 00010001. Its highest active request is I4, and it contains 2 active lines; the requested property is 4."
+          "explanation": "The highest asserted request in I7..I0=00010001 is I4, so the encoder outputs index 4."
         },
         {
           "id": "dl-comp-032",
@@ -130326,7 +130326,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "The input word is 00101110. Its highest active request is I5, and it contains 4 active lines; the requested property is 4."
+          "explanation": "The bitmap 00101110 contains four asserted request lines. Its highest-priority asserted line is I5."
         },
         {
           "id": "dl-comp-033",
@@ -130339,7 +130339,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The input word is 01001011. Its highest active request is I6, and it contains 4 active lines; the requested property is 1."
+          "explanation": "The bitmap 01001011 contains asserted requests, including I6, so at least one request is active. The answer is 1."
         },
         {
           "id": "dl-comp-034",
@@ -130352,7 +130352,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The input word is 01101000. Its highest active request is I6, and it contains 3 active lines; the requested property is 0."
+          "explanation": "In 01101000, the I7 bit is 0. Therefore the highest-priority input I7 is not asserted."
         },
         {
           "id": "dl-comp-035",
@@ -130365,7 +130365,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The input word is 10000101. Its highest active request is I7, and it contains 3 active lines; the requested property is 1."
+          "explanation": "In 10000101, the least-significant bit I0 is 1, so the lowest-priority request is asserted."
         },
         {
           "id": "dl-comp-036",
@@ -130383,7 +130383,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "The input word is 10100010. Its highest active request is I7, and it contains 3 active lines; the requested property is 3."
+          "explanation": "The highest asserted request in 10100010 is I7. Encoding an index from 0 to 7 requires 3 bits."
         },
         {
           "id": "dl-comp-037",
@@ -130396,7 +130396,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The input word is 10111111. Its highest active request is I7, and it contains 7 active lines; the requested property is 0."
+          "explanation": "I7 is the highest index in an 8-input encoder. There are no input positions above I7, so the count is 0."
         },
         {
           "id": "dl-comp-038",
@@ -130409,7 +130409,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The input word is 11011100. Its highest active request is I7, and it contains 5 active lines; the requested property is 1."
+          "explanation": "The bitmap 11011100 contains five asserted request lines, so multiple requests are active."
         },
         {
           "id": "dl-comp-039",
@@ -130417,12 +130417,12 @@
           "position": 338,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the encoded request among I4 through I7? Answer 1 for yes and 0 for no.",
+          "prompt": "A priority encoder receives I7..I0=11111001, with I7 highest priority. Is the encoded request among I4 through I7? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The input word is 11111001. Its highest active request is I7, and it contains 6 active lines; the requested property is 1."
+          "explanation": "The highest asserted request in 11111001 is I7. Since 7 lies in the range 4 through 7, the answer is 1."
         },
         {
           "id": "dl-comp-040",
@@ -130440,7 +130440,7 @@
           "answer": [
             "22"
           ],
-          "explanation": "The input word is 00010110. Its highest active request is I4, and it contains 3 active lines; the requested property is 22."
+          "explanation": "The bitmap value is 16+4+2=22 in decimal."
         },
         {
           "id": "dl-comp-041",
@@ -130541,12 +130541,12 @@
           "position": 346,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Are the two PLA masks disjoint? Answer 1 if they share no connected row.",
+          "prompt": "For PLA row masks A=0001 and B=0011, are the masks disjoint? Answer 1 if they share no connected row.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Convert the masks to values 1 and 3; the requested bitwise/count operation gives 0."
+          "explanation": "The bitwise intersection is 0001 AND 0011 = 0001, so they share a connected row and are not disjoint. The answer is 0."
         },
         {
           "id": "dl-comp-048",
@@ -130554,12 +130554,12 @@
           "position": 347,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Do both masks connect all four product rows? Answer 1 for yes and 0 for no.",
+          "prompt": "For PLA masks A=1110 and B=1010, do both masks connect all four product rows? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Convert the masks to values 14 and 10; the requested bitwise/count operation gives 0."
+          "explanation": "Mask A=1110 omits one row and mask B=1010 omits two rows. Neither connects all four rows, so the answer is 0."
         },
         {
           "id": "dl-comp-049",
@@ -130805,12 +130805,12 @@
           "position": 364,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "How many output indices are greater than the selected index 6? Answer 1 for yes and 0 for no.",
+          "prompt": "Among decoder output indices 0 through 7, how many are greater than the selected index 6?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The address 110 is decimal 6. It selects the one-hot line Y6; the requested address/decoder quantity is 1."
+          "explanation": "Only output index 7 is greater than 6, so exactly one output index meets the condition."
         },
         {
           "id": "dl-comp-066",
@@ -130893,7 +130893,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+          "explanation": "Select word 01 is decimal 1, so the MUX chooses D1. Since D1=1, the output Y is 1."
         },
         {
           "id": "dl-comp-072",
@@ -130901,12 +130901,12 @@
           "position": 371,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Which decimal data index is addressed by select word 00? Answer 1 for yes and 0 for no.",
+          "prompt": "Which decimal data index is addressed by the 4:1 MUX select word 00?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+          "explanation": "The binary select word 00 is decimal 0, so it addresses data input D0."
         },
         {
           "id": "dl-comp-073",
@@ -130914,12 +130914,12 @@
           "position": 372,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "For the stated mux, what is the complemented output Y-bar at select 3? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4:1 MUX has D0..D3=0,1,1,0. What is the complemented output (NOT Y) for select 3?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Select 3 routes D3 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+          "explanation": "Select 3 chooses D3=0. Its complement is NOT Y=1."
         },
         {
           "id": "dl-comp-074",
@@ -130927,12 +130927,12 @@
           "position": 373,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the value on the next cyclic data input after selected D2? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4:1 MUX has D0..D3=0,1,1,0. What value is on the next cyclic input D3 after selected D2?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Select 2 routes D2 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+          "explanation": "With cyclic ordering D0,D1,D2,D3, the input after D2 is D3. The stated value D3=0."
         },
         {
           "id": "dl-comp-075",
@@ -130940,12 +130940,12 @@
           "position": 374,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What value is on the preceding cyclic data input before selected D1? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4:1 MUX has D0..D3=0,1,1,0. What value is on the preceding cyclic input D0 before selected D1?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Select 1 routes D1 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+          "explanation": "The input immediately before D1 is D0, whose stated value is 0."
         },
         {
           "id": "dl-comp-076",
@@ -130958,7 +130958,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Select 0 routes D0 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+          "explanation": "A binary MUX select value of 0 addresses data input D0 by definition."
         },
         {
           "id": "dl-comp-077",
@@ -130971,7 +130971,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Select 3 routes D3 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 1."
+          "explanation": "A binary MUX select value of 3 addresses data input D3 by definition."
         },
         {
           "id": "dl-comp-078",
@@ -130984,7 +130984,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Select 2 routes D2 to the output. The data vector is [0,1,1,0]; the requested output, address, or local property evaluates to 0."
+          "explanation": "Select 2 is binary 10. Its least-significant bit is 0."
         },
         {
           "id": "dl-comp-079",
@@ -131033,7 +131033,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The word 0011 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+          "explanation": "The word 0011 contains two 1 bits. Even parity already holds, so the parity generator appends 0; the count requested is 2."
         },
         {
           "id": "dl-comp-082",
@@ -131046,7 +131046,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 1100 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+          "explanation": "The data 1100 has two 1 bits, so it already has even parity. The appended parity bit is 0."
         },
         {
           "id": "dl-comp-083",
@@ -131059,7 +131059,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 0101 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+          "explanation": "The XOR reduction is 0 XOR 1 XOR 0 XOR 1 = 0, because the word contains an even number of 1 bits."
         },
         {
           "id": "dl-comp-084",
@@ -131072,7 +131072,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 1110 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
+          "explanation": "The data 1110 has three 1 bits, so its even-parity bit must be 1. It is not zero; the answer is 0."
         },
         {
           "id": "dl-comp-085",
@@ -131085,7 +131085,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 0111 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
+          "explanation": "The rightmost bit of 0111 is 1, so the least-significant data bit is 1."
         },
         {
           "id": "dl-comp-086",
@@ -131098,7 +131098,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 0000 contains 0 ones. The XOR reduction is 0; appending that bit makes the total count even."
+          "explanation": "The most-significant bit is the leftmost bit of 0000, which is 0."
         },
         {
           "id": "dl-comp-087",
@@ -131116,7 +131116,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The word 1001 contains 2 ones. The XOR reduction is 0; appending that bit makes the total count even."
+          "explanation": "The word 1001 has two 1 bits out of four. The remaining two bits are zero."
         },
         {
           "id": "dl-comp-088",
@@ -131129,7 +131129,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 0010 contains 1 ones. The XOR reduction is 1; appending that bit makes the total count even."
+          "explanation": "The word 0010 contains a 1 in the second bit position, so it is not an all-zero word. The answer is 0."
         },
         {
           "id": "dl-comp-089",
@@ -131142,7 +131142,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 1011 contains 3 ones. The XOR reduction is 1; appending that bit makes the total count even."
+          "explanation": "The word 1011 contains a zero in its second bit from the left, so it is not all ones. The answer is 0."
         },
         {
           "id": "dl-comp-090",
@@ -131155,7 +131155,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 0100 contains 1 ones. The XOR reduction is 1; appending that bit makes the total count even."
+          "explanation": "The word 0100 has one 1 bit, so an even-parity generator appends 1 to make the total count even."
         },
         {
           "id": "dl-comp-091",
@@ -131168,7 +131168,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The word 0010 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 0."
+          "explanation": "For D3..D0=0010, D0=0. Select 00 chooses index 0 and routes D0, so Y=0."
         },
         {
           "id": "dl-comp-092",
@@ -131176,12 +131176,12 @@
           "position": 391,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What decimal data index does select 01 choose? Answer 1 for yes and 0 for no.",
+          "prompt": "What decimal data index does the 4:1 MUX select word 01 choose?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The word 1001 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 1."
+          "explanation": "The binary select word 01 represents decimal 1, so it chooses data input D1."
         },
         {
           "id": "dl-comp-093",
@@ -131194,7 +131194,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 0000 assigns the stated bit values to D3..D0. Selector 2 chooses D2=0; the requested field/output is 1."
+          "explanation": "For D3..D0=0000, the selected D2 is 0. Its complemented output is NOT Y=1."
         },
         {
           "id": "dl-comp-094",
@@ -131207,7 +131207,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 0111 assigns the stated bit values to D3..D0. Selector 3 chooses D3=0; the requested field/output is 1."
+          "explanation": "In D3..D0=0111, D0=1. The next cyclic input after D3 is D0, so the value is 1."
         },
         {
           "id": "dl-comp-095",
@@ -131220,7 +131220,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 1110 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 1."
+          "explanation": "In D3..D0=1110, D3=1. The previous cyclic input before D0 is D3, so the value is 1."
         },
         {
           "id": "dl-comp-096",
@@ -131238,7 +131238,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The word 0101 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 2."
+          "explanation": "The data word 0101 has 1 bits in the 2 and 0 positions, for a total of two."
         },
         {
           "id": "dl-comp-097",
@@ -131246,12 +131246,12 @@
           "position": 396,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the selected mux output high for selector 2? Answer 1 for yes and 0 for no.",
+          "prompt": "A 4:1 MUX has D3..D0=1100. Is the selected output high for selector 2? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The word 1100 assigns the stated bit values to D3..D0. Selector 2 chooses D2=1; the requested field/output is 1."
+          "explanation": "Selector 2 chooses D2. In D3..D0=1100, D2=1, so the selected output is high and the answer is 1."
         },
         {
           "id": "dl-comp-098",
@@ -131264,7 +131264,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 0011 assigns the stated bit values to D3..D0. Selector 3 chooses D3=0; the requested field/output is 1."
+          "explanation": "The integer 3 is odd because it is not divisible by 2. Therefore the answer is 1."
         },
         {
           "id": "dl-comp-099",
@@ -131277,7 +131277,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 1010 assigns the stated bit values to D3..D0. Selector 0 chooses D0=0; the requested field/output is 1."
+          "explanation": "Reading D3..D0=1010 from left to right gives D3=1, so the requested bit is 1."
         },
         {
           "id": "dl-comp-100",
@@ -131290,7 +131290,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The word 0001 assigns the stated bit values to D3..D0. Selector 1 chooses D1=0; the requested field/output is 1."
+          "explanation": "Reading D3..D0=0001 from left to right gives D0=1, so the requested bit is 1."
         },
         {
           "id": "dl-fixed-001",
@@ -131638,7 +131638,7 @@
           "answer": [
             "-16"
           ],
-          "explanation": "The signed integer interval is [-2^(5-1),2^(5-1)-1]. Scaling by 2^-0 gives [-16,15] with step 1; requested value=-16."
+          "explanation": "The signed integer interval is [-2^(5-1),2^(5-1)-1]. Scaling by 2^-0 gives [-16,15] with step 1"
         },
         {
           "id": "dl-fixed-022",
@@ -131656,7 +131656,7 @@
           "answer": [
             "15.5"
           ],
-          "explanation": "The signed integer interval is [-2^(6-1),2^(6-1)-1]. Scaling by 2^-1 gives [-16,15.5] with step 0.5; requested value=15.5."
+          "explanation": "The signed integer interval is [-2^(6-1),2^(6-1)-1]. Scaling by 2^-1 gives [-16,15.5] with step 0.5"
         },
         {
           "id": "dl-fixed-023",
@@ -131674,7 +131674,7 @@
           "answer": [
             "0.25"
           ],
-          "explanation": "The signed integer interval is [-2^(7-1),2^(7-1)-1]. Scaling by 2^-2 gives [-16,15.75] with step 0.25; requested value=0.25."
+          "explanation": "The signed integer interval is [-2^(7-1),2^(7-1)-1]. Scaling by 2^-2 gives [-16,15.75] with step 0.25"
         },
         {
           "id": "dl-fixed-024",
@@ -131692,7 +131692,7 @@
           "answer": [
             "255"
           ],
-          "explanation": "The signed integer interval is [-2^(8-1),2^(8-1)-1]. Scaling by 2^-0 gives [-128,127] with step 1; requested value=255."
+          "explanation": "The signed integer interval is [-2^(8-1),2^(8-1)-1]. Scaling by 2^-0 gives [-128,127] with step 1"
         },
         {
           "id": "dl-fixed-025",
@@ -131710,7 +131710,7 @@
           "answer": [
             "512"
           ],
-          "explanation": "The signed integer interval is [-2^(9-1),2^(9-1)-1]. Scaling by 2^-1 gives [-128,127.5] with step 0.5; requested value=512."
+          "explanation": "The signed integer interval is [-2^(9-1),2^(9-1)-1]. Scaling by 2^-1 gives [-128,127.5] with step 0.5"
         },
         {
           "id": "dl-fixed-026",
@@ -131728,7 +131728,7 @@
           "answer": [
             "16"
           ],
-          "explanation": "The signed integer interval is [-2^(5-1),2^(5-1)-1]. Scaling by 2^-2 gives [-4,3.75] with step 0.25; requested value=16."
+          "explanation": "The signed integer interval is [-2^(5-1),2^(5-1)-1]. Scaling by 2^-2 gives [-4,3.75] with step 0.25"
         },
         {
           "id": "dl-fixed-027",
@@ -131741,7 +131741,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The signed integer interval is [-2^(6-1),2^(6-1)-1]. Scaling by 2^-0 gives [-32,31] with step 1; requested value=0."
+          "explanation": "The signed integer interval is [-2^(6-1),2^(6-1)-1]. Scaling by 2^-0 gives [-32,31] with step 1"
         },
         {
           "id": "dl-fixed-028",
@@ -131754,7 +131754,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The signed integer interval is [-2^(7-1),2^(7-1)-1]. Scaling by 2^-1 gives [-32,31.5] with step 0.5; requested value=1."
+          "explanation": "The signed integer interval is [-2^(7-1),2^(7-1)-1]. Scaling by 2^-1 gives [-32,31.5] with step 0.5"
         },
         {
           "id": "dl-fixed-029",
@@ -131772,7 +131772,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "The signed integer interval is [-2^(8-1),2^(8-1)-1]. Scaling by 2^-2 gives [-32,31.75] with step 0.25; requested value=8."
+          "explanation": "The signed integer interval is [-2^(8-1),2^(8-1)-1]. Scaling by 2^-2 gives [-32,31.75] with step 0.25"
         },
         {
           "id": "dl-fixed-030",
@@ -131790,7 +131790,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "The signed integer interval is [-2^(9-1),2^(9-1)-1]. Scaling by 2^-0 gives [-256,255] with step 1; requested value=3."
+          "explanation": "The signed integer interval is [-2^(9-1),2^(9-1)-1]. Scaling by 2^-0 gives [-256,255] with step 1"
         },
         {
           "id": "dl-fixed-031",
@@ -131808,7 +131808,7 @@
           "answer": [
             "0.375"
           ],
-          "explanation": "The signed six-bit integer is 3; dividing by 2^3 gives 0.375. Raw word=3; requested property=0.375."
+          "explanation": "The signed six-bit integer is 3; dividing by 2^3 gives 0.375. Raw word=3"
         },
         {
           "id": "dl-fixed-032",
@@ -131826,7 +131826,7 @@
           "answer": [
             "10"
           ],
-          "explanation": "The signed six-bit integer is 10; dividing by 2^3 gives 1.25. Raw word=10; requested property=10."
+          "explanation": "The signed six-bit integer is 10; dividing by 2^3 gives 1.25. Raw word=10"
         },
         {
           "id": "dl-fixed-033",
@@ -131844,7 +131844,7 @@
           "answer": [
             "17"
           ],
-          "explanation": "The signed six-bit integer is 17; dividing by 2^3 gives 2.125. Raw word=17; requested property=17."
+          "explanation": "The signed six-bit integer is 17; dividing by 2^3 gives 2.125. Raw word=17"
         },
         {
           "id": "dl-fixed-034",
@@ -131857,7 +131857,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The signed six-bit integer is 24; dividing by 2^3 gives 3. Raw word=24; requested property=0."
+          "explanation": "The signed six-bit integer is 24; dividing by 2^3 gives 3. Raw word=24"
         },
         {
           "id": "dl-fixed-035",
@@ -131875,7 +131875,7 @@
           "answer": [
             "7"
           ],
-          "explanation": "The signed six-bit integer is 31; dividing by 2^3 gives 3.875. Raw word=31; requested property=7."
+          "explanation": "The signed six-bit integer is 31; dividing by 2^3 gives 3.875. Raw word=31"
         },
         {
           "id": "dl-fixed-036",
@@ -131893,7 +131893,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "The signed six-bit integer is -26; dividing by 2^3 gives -3.25. Raw word=38; requested property=3."
+          "explanation": "The signed six-bit integer is -26; dividing by 2^3 gives -3.25. Raw word=38"
         },
         {
           "id": "dl-fixed-037",
@@ -131911,7 +131911,7 @@
           "answer": [
             "2.375"
           ],
-          "explanation": "The signed six-bit integer is -19; dividing by 2^3 gives -2.375. Raw word=45; requested property=2.375."
+          "explanation": "The signed six-bit integer is -19; dividing by 2^3 gives -2.375. Raw word=45"
         },
         {
           "id": "dl-fixed-038",
@@ -131924,7 +131924,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The 6-bit two?s-complement word 110100 represents the signed integer ?12. With 3 fractional bits, its value is ?12/2?=?1.5, which is negative, so the answer is 1."
+          "explanation": "The 6-bit two's-complement word 110100 represents signed integer -12. With 3 fractional bits, its value is -12/8=-1.5, which is negative, so the answer is 1."
         },
         {
           "id": "dl-fixed-039",
@@ -131942,7 +131942,7 @@
           "answer": [
             "-0.625"
           ],
-          "explanation": "The signed six-bit integer is -5; dividing by 2^3 gives -0.625. Raw word=59; requested property=-0.625."
+          "explanation": "The signed six-bit integer is -5; dividing by 2^3 gives -0.625. Raw word=59"
         },
         {
           "id": "dl-fixed-040",
@@ -131955,7 +131955,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The signed six-bit integer is 2; dividing by 2^3 gives 0.25. Raw word=2; requested property=0."
+          "explanation": "The signed six-bit integer is 2; dividing by 2^3 gives 0.25. Raw word=2"
         },
         {
           "id": "dl-fixed-041",
@@ -131973,7 +131973,7 @@
           "answer": [
             "-78"
           ],
-          "explanation": "Exact sum=-34+-44=-78. The signed 8-bit range is [-128,127]; wrapped result=-78, overflow=0. Requested property=-78."
+          "explanation": "Exact sum=-34+-44=-78. The signed 8-bit range is [-128,127]; wrapped result=-78, overflow=0"
         },
         {
           "id": "dl-fixed-042",
@@ -131986,7 +131986,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Exact sum=-21+-27=-48. The signed 8-bit range is [-128,127]; wrapped result=-48, overflow=0. Requested property=0."
+          "explanation": "Exact sum=-21+-27=-48. The signed 8-bit range is [-128,127]; wrapped result=-48, overflow=0"
         },
         {
           "id": "dl-fixed-043",
@@ -132004,7 +132004,7 @@
           "answer": [
             "18"
           ],
-          "explanation": "Exact sum=-8+-10=-18. The signed 8-bit range is [-128,127]; wrapped result=-18, overflow=0. Requested property=18."
+          "explanation": "Exact sum=-8+-10=-18. The signed 8-bit range is [-128,127]; wrapped result=-18, overflow=0"
         },
         {
           "id": "dl-fixed-044",
@@ -132017,7 +132017,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Exact sum=5+7=12. The signed 8-bit range is [-128,127]; wrapped result=12, overflow=0. Requested property=0."
+          "explanation": "Exact sum=5+7=12. The signed 8-bit range is [-128,127]; wrapped result=12, overflow=0"
         },
         {
           "id": "dl-fixed-045",
@@ -132030,7 +132030,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Exact sum=18+24=42. The signed 8-bit range is [-128,127]; wrapped result=42, overflow=0. Requested property=0."
+          "explanation": "Exact sum=18+24=42. The signed 8-bit range is [-128,127]; wrapped result=42, overflow=0"
         },
         {
           "id": "dl-fixed-046",
@@ -132043,7 +132043,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Exact sum=31+41=72. The signed 8-bit range is [-128,127]; wrapped result=72, overflow=0. Requested property=0."
+          "explanation": "Exact sum=31+41=72. The signed 8-bit range is [-128,127]; wrapped result=72, overflow=0"
         },
         {
           "id": "dl-fixed-047",
@@ -132061,7 +132061,7 @@
           "answer": [
             "102"
           ],
-          "explanation": "Exact sum=44+58=102. The signed 8-bit range is [-128,127]; wrapped result=102, overflow=0. Requested property=102."
+          "explanation": "Exact sum=44+58=102. The signed 8-bit range is [-128,127]; wrapped result=102, overflow=0"
         },
         {
           "id": "dl-fixed-048",
@@ -132074,7 +132074,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Exact sum=57+-53=4. The signed 8-bit range is [-128,127]; wrapped result=4, overflow=0. Requested property=1."
+          "explanation": "Exact sum=57+-53=4. The signed 8-bit range is [-128,127]; wrapped result=4, overflow=0"
         },
         {
           "id": "dl-fixed-049",
@@ -132092,7 +132092,7 @@
           "answer": [
             "-94"
           ],
-          "explanation": "Exact sum=-58+-36=-94. The signed 8-bit range is [-128,127]; wrapped result=-94, overflow=0. Requested property=-94."
+          "explanation": "Exact sum=-58+-36=-94. The signed 8-bit range is [-128,127]; wrapped result=-94, overflow=0"
         },
         {
           "id": "dl-fixed-050",
@@ -132110,7 +132110,7 @@
           "answer": [
             "-64"
           ],
-          "explanation": "Exact sum=-45+-19=-64. The signed 8-bit range is [-128,127]; wrapped result=-64, overflow=0. Requested property=-64."
+          "explanation": "Exact sum=-45+-19=-64. The signed 8-bit range is [-128,127]; wrapped result=-64, overflow=0"
         },
         {
           "id": "dl-fixed-051",
@@ -132128,7 +132128,7 @@
           "answer": [
             "-23"
           ],
-          "explanation": "Scale by 16: -1.453125*16=-23.25. Truncate toward zero gives code -23, quantized value -1.4375, and absolute error 0.015625. Requested quantity=-23."
+          "explanation": "Scale by 16: -1.453125*16=-23.25. Truncate toward zero gives code -23, quantized value -1.4375, and absolute error 0.015625"
         },
         {
           "id": "dl-fixed-052",
@@ -132146,7 +132146,7 @@
           "answer": [
             "-1.125"
           ],
-          "explanation": "Scale by 16: -1.09375*16=-17.5. Round to nearest, with ties to even gives code -18, quantized value -1.125, and absolute error 0.03125. Requested quantity=-1.125."
+          "explanation": "Scale by 16: -1.09375*16=-17.5. Round to nearest, with ties to even gives code -18, quantized value -1.125, and absolute error 0.03125"
         },
         {
           "id": "dl-fixed-053",
@@ -132164,7 +132164,7 @@
           "answer": [
             "0.015625"
           ],
-          "explanation": "Scale by 16: -0.703125*16=-11.25. Truncate toward zero gives code -11, quantized value -0.6875, and absolute error 0.015625. Requested quantity=0.015625."
+          "explanation": "Scale by 16: -0.703125*16=-11.25. Truncate toward zero gives code -11, quantized value -0.6875, and absolute error 0.015625"
         },
         {
           "id": "dl-fixed-054",
@@ -132182,7 +132182,7 @@
           "answer": [
             "-5.5"
           ],
-          "explanation": "Scale by 16: -0.34375*16=-5.5. Round to nearest, with ties to even gives code -6, quantized value -0.375, and absolute error 0.03125. Requested quantity=-5.5."
+          "explanation": "Scale by 16: -0.34375*16=-5.5. Round to nearest, with ties to even gives code -6, quantized value -0.375, and absolute error 0.03125"
         },
         {
           "id": "dl-fixed-055",
@@ -132195,7 +132195,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Scale by 16: 0.046875*16=0.75. Truncate toward zero gives code 0, quantized value 0, and absolute error 0.046875. Requested quantity=0."
+          "explanation": "Scale by 16: 0.046875*16=0.75. Truncate toward zero gives code 0, quantized value 0, and absolute error 0.046875"
         },
         {
           "id": "dl-fixed-056",
@@ -132213,7 +132213,7 @@
           "answer": [
             "6"
           ],
-          "explanation": "Scale by 16: 0.40625*16=6.5. Round to nearest, with ties to even gives code 6, quantized value 0.375, and absolute error 0.03125. Requested quantity=6."
+          "explanation": "Scale by 16: 0.40625*16=6.5. Round to nearest, with ties to even gives code 6, quantized value 0.375, and absolute error 0.03125"
         },
         {
           "id": "dl-fixed-057",
@@ -132231,7 +132231,7 @@
           "answer": [
             "13"
           ],
-          "explanation": "Scale by 16: 0.796875*16=12.75. Truncate toward zero gives code 12, quantized value 0.75, and absolute error 0.046875. Requested quantity=13."
+          "explanation": "Scale by 16: 0.796875*16=12.75. Truncate toward zero gives code 12, quantized value 0.75, and absolute error 0.046875"
         },
         {
           "id": "dl-fixed-058",
@@ -132244,7 +132244,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Scale by 16: 1.15625*16=18.5. Round to nearest, with ties to even gives code 18, quantized value 1.125, and absolute error 0.03125. Requested quantity=1."
+          "explanation": "Scale by 16: 1.15625*16=18.5. Round to nearest, with ties to even gives code 18, quantized value 1.125, and absolute error 0.03125"
         },
         {
           "id": "dl-fixed-059",
@@ -132262,7 +132262,7 @@
           "answer": [
             "1.546875"
           ],
-          "explanation": "Scale by 16: 1.546875*16=24.75. Truncate toward zero gives code 24, quantized value 1.5, and absolute error 0.046875. Requested quantity=1.546875."
+          "explanation": "Scale by 16: 1.546875*16=24.75. Truncate toward zero gives code 24, quantized value 1.5, and absolute error 0.046875"
         },
         {
           "id": "dl-fixed-060",
@@ -132280,7 +132280,7 @@
           "answer": [
             "0.0625"
           ],
-          "explanation": "Scale by 16: 1.90625*16=30.5. Round to nearest, with ties to even gives code 30, quantized value 1.875, and absolute error 0.03125. Requested quantity=0.0625."
+          "explanation": "Scale by 16: 1.90625*16=30.5. Round to nearest, with ties to even gives code 30, quantized value 1.875, and absolute error 0.03125"
         },
         {
           "id": "dl-fixed-061",
@@ -132298,7 +132298,7 @@
           "answer": [
             "0.03125"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0.03125."
+          "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125"
         },
         {
           "id": "dl-fixed-062",
@@ -132316,7 +132316,7 @@
           "answer": [
             "25"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=25."
+          "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625"
         },
         {
           "id": "dl-fixed-063",
@@ -132334,7 +132334,7 @@
           "answer": [
             "24"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=6*4=24; with eight fractional bits its real value is 24/256=0.09375. Requested property=24."
+          "explanation": "Each operand represents raw/16. Product raw code=6*4=24; with eight fractional bits its real value is 24/256=0.09375"
         },
         {
           "id": "dl-fixed-064",
@@ -132342,12 +132342,12 @@
           "position": 463,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the upper nibble of raw product 21? Answer 1 for yes and 0 for no.",
+          "prompt": "For Q4.4 operands with raw codes 7 and 3, what is the upper nibble of their full 8-bit raw product?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1."
+          "explanation": "The raw product is 7*3=21, which is 00010101 in 8-bit binary. Its upper nibble is 0001, whose value is 1."
         },
         {
           "id": "dl-fixed-065",
@@ -132360,7 +132360,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=0."
+          "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125"
         },
         {
           "id": "dl-fixed-066",
@@ -132378,7 +132378,7 @@
           "answer": [
             "0.3125"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=0.3125."
+          "explanation": "A Q4.4 raw code represents raw/16. Thus raw code 5 represents 5/16=0.3125."
         },
         {
           "id": "dl-fixed-067",
@@ -132396,7 +132396,7 @@
           "answer": [
             "0.25"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=6*4=24; with eight fractional bits its real value is 24/256=0.09375. Requested property=0.25."
+          "explanation": "A Q4.4 raw code represents raw/16. Thus raw code 4 represents 4/16=0.25."
         },
         {
           "id": "dl-fixed-068",
@@ -132404,7 +132404,7 @@
           "position": 467,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What value results if the product is mistakenly scaled by 1/16?",
+          "prompt": "For Q4.4 operands with raw codes 7 and 3, what real value results if their raw product is incorrectly scaled by 1/16 instead of 1/256?",
           "options": [
             "1.3125",
             "2.625",
@@ -132414,7 +132414,7 @@
           "answer": [
             "1.3125"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=7*3=21; with eight fractional bits its real value is 21/256=0.08203125. Requested property=1.3125."
+          "explanation": "The raw product is 7*3=21. Incorrect scaling by 1/16 gives 21/16=1.3125."
         },
         {
           "id": "dl-fixed-069",
@@ -132432,7 +132432,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=4*2=8; with eight fractional bits its real value is 8/256=0.03125. Requested property=8."
+          "explanation": "The raw product is explicitly 8. Its low four bits are 1000, whose unsigned nibble value is 8."
         },
         {
           "id": "dl-fixed-070",
@@ -132450,7 +132450,7 @@
           "answer": [
             "5"
           ],
-          "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625. Requested property=5."
+          "explanation": "Each operand represents raw/16. Product raw code=5*5=25; with eight fractional bits its real value is 25/256=0.09765625"
         },
         {
           "id": "dl-fixed-071",
@@ -132468,7 +132468,7 @@
           "answer": [
             "5"
           ],
-          "explanation": "Word 001011 represents signed integer 11. Arithmetic shift replicates the sign bit and gives 5; logical shift gives 5. Requested quantity=5."
+          "explanation": "Word 001011 represents signed integer 11. Arithmetic shift replicates the sign bit and gives 5; logical shift gives 5"
         },
         {
           "id": "dl-fixed-072",
@@ -132486,7 +132486,7 @@
           "answer": [
             "14"
           ],
-          "explanation": "Word 0011100 represents signed integer 28. Arithmetic shift replicates the sign bit and gives 14; logical shift gives 14. Requested quantity=14."
+          "explanation": "Word 0011100 represents signed integer 28. Arithmetic shift replicates the sign bit and gives 14; logical shift gives 14"
         },
         {
           "id": "dl-fixed-073",
@@ -132499,7 +132499,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Word 00101101 represents signed integer 45. Arithmetic shift replicates the sign bit and gives 22; logical shift gives 22. Requested quantity=1."
+          "explanation": "Word 00101101 represents signed integer 45. Arithmetic shift replicates the sign bit and gives 22; logical shift gives 22"
         },
         {
           "id": "dl-fixed-074",
@@ -132517,7 +132517,7 @@
           "answer": [
             "-2"
           ],
-          "explanation": "Word 111110 represents signed integer -2. Arithmetic shift replicates the sign bit and gives -1; logical shift gives 31. Requested quantity=-2."
+          "explanation": "Word 111110 represents signed integer -2. Arithmetic shift replicates the sign bit and gives -1; logical shift gives 31"
         },
         {
           "id": "dl-fixed-075",
@@ -132530,7 +132530,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Word 1001111 represents signed integer -49. Arithmetic shift replicates the sign bit and gives -25; logical shift gives 39. Requested quantity=1."
+          "explanation": "Word 1001111 represents signed integer -49. Arithmetic shift replicates the sign bit and gives -25; logical shift gives 39"
         },
         {
           "id": "dl-fixed-076",
@@ -132543,7 +132543,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Word 01100000 represents signed integer 96. Arithmetic shift replicates the sign bit and gives 48; logical shift gives 48. Requested quantity=1."
+          "explanation": "Word 01100000 represents signed integer 96. Arithmetic shift replicates the sign bit and gives 48; logical shift gives 48"
         },
         {
           "id": "dl-fixed-077",
@@ -132561,7 +132561,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "Word 110001 represents signed integer -15. Arithmetic shift replicates the sign bit and gives -8; logical shift gives 24. Requested quantity=8."
+          "explanation": "Word 110001 represents signed integer -15. Arithmetic shift replicates the sign bit and gives -8; logical shift gives 24"
         },
         {
           "id": "dl-fixed-078",
@@ -132574,7 +132574,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Word 0000010 represents signed integer 2. Arithmetic shift replicates the sign bit and gives 1; logical shift gives 1. Requested quantity=1."
+          "explanation": "Word 0000010 represents signed integer 2. Arithmetic shift replicates the sign bit and gives 1; logical shift gives 1"
         },
         {
           "id": "dl-fixed-079",
@@ -132587,7 +132587,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Word 10010011 represents signed integer -109. Arithmetic shift replicates the sign bit and gives -55; logical shift gives 73. Requested quantity=1."
+          "explanation": "Word 10010011 represents signed integer -109. Arithmetic shift replicates the sign bit and gives -55; logical shift gives 73"
         },
         {
           "id": "dl-fixed-080",
@@ -132605,7 +132605,7 @@
           "answer": [
             "36"
           ],
-          "explanation": "Word 100100 represents signed integer -28. Arithmetic shift replicates the sign bit and gives -14; logical shift gives 18. Requested quantity=36."
+          "explanation": "The 6-bit word 100100 is unsigned 32+4=36. This is its raw value before any shift."
         },
         {
           "id": "dl-fixed-081",
@@ -132623,7 +132623,7 @@
           "answer": [
             "0.25"
           ],
-          "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.25."
+          "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4"
         },
         {
           "id": "dl-fixed-082",
@@ -132641,7 +132641,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=8."
+          "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8"
         },
         {
           "id": "dl-fixed-083",
@@ -132659,7 +132659,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16. Requested quantity=4."
+          "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16"
         },
         {
           "id": "dl-fixed-084",
@@ -132677,7 +132677,7 @@
           "answer": [
             "0.015625"
           ],
-          "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32. Requested quantity=0.015625."
+          "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32"
         },
         {
           "id": "dl-fixed-085",
@@ -132695,7 +132695,7 @@
           "answer": [
             "0.5"
           ],
-          "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.5."
+          "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4"
         },
         {
           "id": "dl-fixed-086",
@@ -132708,7 +132708,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=0."
+          "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8"
         },
         {
           "id": "dl-fixed-087",
@@ -132726,7 +132726,7 @@
           "answer": [
             "0.9375"
           ],
-          "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16. Requested quantity=0.9375."
+          "explanation": "Adjacent values differ by 2^-4=0.0625; reciprocal step is 16"
         },
         {
           "id": "dl-fixed-088",
@@ -132744,7 +132744,7 @@
           "answer": [
             "-5"
           ],
-          "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32. Requested quantity=-5."
+          "explanation": "Adjacent values differ by 2^-5=0.03125; reciprocal step is 32"
         },
         {
           "id": "dl-fixed-089",
@@ -132762,7 +132762,7 @@
           "answer": [
             "0.25"
           ],
-          "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4. Requested quantity=0.25."
+          "explanation": "Adjacent values differ by 2^-2=0.25; reciprocal step is 4"
         },
         {
           "id": "dl-fixed-090",
@@ -132780,7 +132780,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8. Requested quantity=8."
+          "explanation": "Adjacent values differ by 2^-3=0.125; reciprocal step is 8"
         },
         {
           "id": "dl-fixed-091",
@@ -132798,7 +132798,7 @@
           "answer": [
             "6"
           ],
-          "explanation": "Truncating 12/2 gives q=6; remainder r=12-6*2=0. Requested value=6."
+          "explanation": "Truncating 12/2 gives q=6; remainder r=12-6*2=0"
         },
         {
           "id": "dl-fixed-092",
@@ -132811,7 +132811,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Truncating 15/3 gives q=5; remainder r=15-5*3=0. Requested value=0."
+          "explanation": "Truncating 15/3 gives q=5; remainder r=15-5*3=0"
         },
         {
           "id": "dl-fixed-093",
@@ -132829,7 +132829,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Truncating 18/4 gives q=4; remainder r=18-4*4=2. Requested value=4."
+          "explanation": "Truncating 18/4 gives q=4; remainder r=18-4*4=2"
         },
         {
           "id": "dl-fixed-094",
@@ -132842,7 +132842,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Truncating 21/5 gives q=4; remainder r=21-4*5=1. Requested value=1."
+          "explanation": "Truncating 21/5 gives q=4; remainder r=21-4*5=1"
         },
         {
           "id": "dl-fixed-095",
@@ -132860,7 +132860,7 @@
           "answer": [
             "24"
           ],
-          "explanation": "Truncating 24/6 gives q=4; remainder r=24-4*6=0. Requested value=24."
+          "explanation": "Truncating 24/6 gives q=4; remainder r=24-4*6=0"
         },
         {
           "id": "dl-fixed-096",
@@ -132878,7 +132878,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Truncating 27/2 gives q=13; remainder r=27-13*2=1. Requested value=2."
+          "explanation": "Truncating 27/2 gives q=13; remainder r=27-13*2=1"
         },
         {
           "id": "dl-fixed-097",
@@ -132891,7 +132891,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Truncating 30/3 gives q=10; remainder r=30-10*3=0. Requested value=1."
+          "explanation": "Truncating 30/3 gives q=10; remainder r=30-10*3=0"
         },
         {
           "id": "dl-fixed-098",
@@ -132909,7 +132909,7 @@
           "answer": [
             "9"
           ],
-          "explanation": "Truncating 33/4 gives q=8; remainder r=33-8*4=1. Requested value=9."
+          "explanation": "Truncating 33/4 gives q=8; remainder r=33-8*4=1"
         },
         {
           "id": "dl-fixed-099",
@@ -132922,7 +132922,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Truncating 36/5 gives q=7; remainder r=36-7*5=1. Requested value=1."
+          "explanation": "Truncating 36/5 gives q=7; remainder r=36-7*5=1"
         },
         {
           "id": "dl-fixed-100",
@@ -132940,7 +132940,7 @@
           "answer": [
             "7"
           ],
-          "explanation": "Truncating 39/6 gives q=6; remainder r=39-6*6=3. Requested value=7."
+          "explanation": "Truncating 39/6 gives q=6; remainder r=39-6*6=3"
         },
         {
           "id": "dl-ff-001",
@@ -133026,12 +133026,12 @@
           "position": 506,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is Q+ high after this NOR SR latch event? Answer 1 for yes and 0 for no.",
+          "prompt": "A NOR SR latch starts with Q=1. S=0 and R=1 are applied. Is the next Q high? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is reset; the requested indicator/state is 0."
+          "explanation": "For a NOR SR latch, S=0 and R=1 select reset, so the next Q is 0. It is not high; therefore the answer is 0."
         },
         {
           "id": "dl-ff-008",
@@ -133039,12 +133039,12 @@
           "position": 507,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "For the NOR SR latch inputs in this case, is the input combination forbidden? Answer 1 for yes and 0 for no.",
+          "prompt": "For a NOR SR latch, S=1 and R=1 are applied. Is this the forbidden input combination? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A NOR SR latch forbids simultaneous assertion of S and R. This input pair is S=1 and R=1, so the condition is invalid and no defined next state exists."
+          "explanation": "A NOR SR latch forbids simultaneous assertion of S and R. Since both inputs are 1, the combination is forbidden and the answer is 1."
         },
         {
           "id": "dl-ff-009",
@@ -133052,12 +133052,12 @@
           "position": 508,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the set input S asserted in this SR latch case? Answer 1 for yes and 0 for no.",
+          "prompt": "For a NOR SR latch with S=0 and R=0, is the set input asserted? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is hold; the requested indicator/state is 0."
+          "explanation": "The set input is S, and its stated value is 0. Therefore it is not asserted and the answer is 0."
         },
         {
           "id": "dl-ff-010",
@@ -133065,12 +133065,12 @@
           "position": 509,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the reset input R asserted in this SR latch case? Answer 1 for yes and 0 for no.",
+          "prompt": "For a NOR SR latch with S=1 and R=0, is the reset input asserted? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "For an active-high NOR SR latch, 00 holds, 10 sets, 01 resets, and 11 is forbidden. Here the input condition is set; the requested indicator/state is 0."
+          "explanation": "The reset input is R, and its stated value is 0. Therefore reset is not asserted and the answer is 0."
         },
         {
           "id": "dl-ff-011",
@@ -133083,7 +133083,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=0."
+          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0"
         },
         {
           "id": "dl-ff-012",
@@ -133091,12 +133091,12 @@
           "position": 511,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "With E=1, does the latch retain its prior state? Answer 1 for yes and 0 for no.",
+          "prompt": "For a level-sensitive D latch, when E=1, is the prior Q value guaranteed to be retained for every possible D input? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=0."
+          "explanation": "When E=1, the latch is transparent and Q follows D. Since D may differ from the prior Q, retention is not guaranteed; the answer is 0."
         },
         {
           "id": "dl-ff-013",
@@ -133104,12 +133104,12 @@
           "position": 512,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What value is presented at D=1, independent of the enable? Answer 1 for yes and 0 for no.",
+          "prompt": "A level-sensitive D latch has E=1 and D=1. What is Q after it settles?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=1, so next Q=1; requested value=1."
+          "explanation": "With enable E=1, a D latch is transparent and follows D. Since D=1, the settled output Q is 1."
         },
         {
           "id": "dl-ff-014",
@@ -133117,12 +133117,12 @@
           "position": 513,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What was Q before this latch interval?",
+          "prompt": "A D latch has prior state Q=1, E=1, and D=0 during an interval. What was Q before the interval?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=1, so next Q=0; requested value=1."
+          "explanation": "The question asks for the prior state, which is explicitly given as Q=1. The later transparent interval changes Q to 0, but not its earlier value."
         },
         {
           "id": "dl-ff-015",
@@ -133130,12 +133130,12 @@
           "position": 514,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the post-interval Q high? Answer 1 for yes and 0 for no.",
+          "prompt": "A D latch has E=0, D=1, and prior Q=0. Is Q high after the interval? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=0."
+          "explanation": "With E=0 the latch holds its prior state Q=0, regardless of D. Therefore Q is not high and the answer is 0."
         },
         {
           "id": "dl-ff-016",
@@ -133143,12 +133143,12 @@
           "position": 515,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does the latch state change during this interval? Answer 1 for yes and 0 for no.",
+          "prompt": "A D latch has E=1, D=0, and prior Q=0. Does its state change during the interval? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=0."
+          "explanation": "With E=1 the latch follows D. Since both D and prior Q are 0, its state remains 0 and does not change."
         },
         {
           "id": "dl-ff-017",
@@ -133156,12 +133156,12 @@
           "position": 516,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the enable level for this D latch case? Answer 1 for yes and 0 for no.",
+          "prompt": "For a D latch with E=0, D=1, and prior Q=1, what is the enable level?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=1, so next Q=1; requested value=0."
+          "explanation": "The enable is explicitly specified as E=0. With E low the latch holds its prior state, but the requested enable value is 0."
         },
         {
           "id": "dl-ff-018",
@@ -133169,12 +133169,12 @@
           "position": 517,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the complement of E=1? Answer 1 for yes and 0 for no.",
+          "prompt": "What is the complement of the Boolean value E=1?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=1, so next Q=0; requested value=0."
+          "explanation": "Boolean complementation reverses the bit: NOT 1 = 0."
         },
         {
           "id": "dl-ff-019",
@@ -133187,7 +133187,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0; requested value=1."
+          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=0, D=1, prior Q=0, so next Q=0"
         },
         {
           "id": "dl-ff-020",
@@ -133195,12 +133195,12 @@
           "position": 519,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the post-interval Q low? Answer 1 for yes and 0 for no.",
+          "prompt": "A D latch has E=1, D=0, and prior Q=0. Is Q low after settling? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A level-sensitive D latch follows D when E=1 and retains Q when E=0. Here E=1, D=0, prior Q=0, so next Q=0; requested value=1."
+          "explanation": "With E=1 the latch follows D. Thus Q settles to 0, which is low, so the answer is 1."
         },
         {
           "id": "dl-ff-021",
@@ -133213,7 +133213,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0; requested value=0."
+          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0"
         },
         {
           "id": "dl-ff-022",
@@ -133226,7 +133226,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1; requested value=0."
+          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1"
         },
         {
           "id": "dl-ff-023",
@@ -133239,7 +133239,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=0, operation=reset, Q+=0; requested value=0."
+          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=0, operation=reset, Q+=0"
         },
         {
           "id": "dl-ff-024",
@@ -133252,7 +133252,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=0, operation=toggle, Q+=1; requested value=0."
+          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=0, operation=toggle, Q+=1"
         },
         {
           "id": "dl-ff-025",
@@ -133265,7 +133265,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=1, operation=hold, Q+=1; requested value=0."
+          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=1, operation=hold, Q+=1"
         },
         {
           "id": "dl-ff-026",
@@ -133273,12 +133273,12 @@
           "position": 525,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the resulting Q+ high for the current state 1? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=1, K=0, and current Q=1. Is the next state Q+ high? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=1, operation=set, Q+=1; requested value=1."
+          "explanation": "JK inputs 10 select the set operation, so Q+=1 regardless of the prior state. The next state is high and the answer is 1."
         },
         {
           "id": "dl-ff-027",
@@ -133286,12 +133286,12 @@
           "position": 526,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Will the state transition from 1 to a different value?",
+          "prompt": "A JK flip-flop has J=0, K=1, and current Q=1. Does the state change at the active edge? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=1, Q=1, operation=reset, Q+=0; requested value=1."
+          "explanation": "JK inputs 01 select reset, so Q+ becomes 0. The state changes from 1 to 0; the answer is 1."
         },
         {
           "id": "dl-ff-028",
@@ -133299,12 +133299,12 @@
           "position": 527,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What value is applied to J in this case? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=1, K=1, and current Q=1. What is the J input value?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=1, Q=1, operation=toggle, Q+=0; requested value=1."
+          "explanation": "The stated input pair is J=1 and K=1. The requested J input value is therefore 1."
         },
         {
           "id": "dl-ff-029",
@@ -133312,12 +133312,12 @@
           "position": 528,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What value is applied to K in this case? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=0, K=0, and current Q=0. What is the K input value?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=0, K=0, Q=0, operation=hold, Q+=0; requested value=0."
+          "explanation": "The stated input pair is J=0 and K=0. The requested K input value is therefore 0."
         },
         {
           "id": "dl-ff-030",
@@ -133325,12 +133325,12 @@
           "position": 529,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the state sampled before the active edge? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=1, K=0, and current Q=0 before the active edge. What is the present state?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The JK characteristic table gives 00 hold, 01 reset, 10 set, and 11 toggle. For J=1, K=0, Q=0, operation=set, Q+=1; requested value=0."
+          "explanation": "The present state before the edge is explicitly Q=0. The set command affects only the next state."
         },
         {
           "id": "dl-ff-031",
@@ -133343,7 +133343,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
+          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0"
         },
         {
           "id": "dl-ff-032",
@@ -133351,12 +133351,12 @@
           "position": 531,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What control value T is supplied to this flip-flop? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has T=1 and Q=0. What value is supplied to T?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1."
+          "explanation": "The T input is explicitly given as 1. With Q=0 this would toggle the next state to 1."
         },
         {
           "id": "dl-ff-033",
@@ -133364,12 +133364,12 @@
           "position": 532,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the T input a hold command in this case? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has T=0 and Q=1. Does it hold its state at the active edge? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1."
+          "explanation": "For a T flip-flop, T=0 selects hold. The next state remains Q+=1, so the answer is 1."
         },
         {
           "id": "dl-ff-034",
@@ -133377,12 +133377,12 @@
           "position": 533,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the T input a toggle command in this case? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has T=1 and Q=1. Does it toggle at the active edge? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=1."
+          "explanation": "For a T flip-flop, T=1 selects toggle. Thus Q changes from 1 to 0 and the answer is 1."
         },
         {
           "id": "dl-ff-035",
@@ -133390,12 +133390,12 @@
           "position": 534,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the next state high after this clock edge? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has T=0 and Q=0. Is the next state high? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
+          "explanation": "The T flip-flop holds when T=0, so Q+=Q=0. The next state is not high; the answer is 0."
         },
         {
           "id": "dl-ff-036",
@@ -133403,12 +133403,12 @@
           "position": 535,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does this clock edge change Q? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has T=1 and Q=0. Does Q change at the active edge? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=1."
+          "explanation": "T=1 toggles the state. Q changes from 0 to 1, so the answer is 1."
         },
         {
           "id": "dl-ff-037",
@@ -133416,12 +133416,12 @@
           "position": 536,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the present state before the edge? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has Q=1 before the edge and T=0. What is its present state?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=0, next state is 1; requested property=1."
+          "explanation": "The present state before the edge is explicitly Q=1. T=0 holds that value for the next state."
         },
         {
           "id": "dl-ff-038",
@@ -133429,12 +133429,12 @@
           "position": 537,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the complement of Q=1? Answer 1 for yes and 0 for no.",
+          "prompt": "What is the Boolean complement of Q=1?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=1, T=1, next state is 0; requested property=0."
+          "explanation": "Boolean complementation maps 1 to 0. Therefore the complement of Q=1 is Q-bar=0."
         },
         {
           "id": "dl-ff-039",
@@ -133447,7 +133447,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0; requested property=0."
+          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=0, next state is 0"
         },
         {
           "id": "dl-ff-040",
@@ -133455,12 +133455,12 @@
           "position": 539,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the next state low? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop has T=1 and Q=0. Is its next state low? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A T flip-flop obeys Q+=Q XOR T. With Q=0, T=1, next state is 1; requested property=0."
+          "explanation": "T=1 toggles Q=0 to Q+=1. The next state is high, not low, so the answer is 0."
         },
         {
           "id": "dl-ff-041",
@@ -133473,7 +133473,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0; requested value=0."
+          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0"
         },
         {
           "id": "dl-ff-042",
@@ -133486,7 +133486,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1; requested value=0."
+          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1"
         },
         {
           "id": "dl-ff-043",
@@ -133499,7 +133499,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=0, operation=reset and Q+=0; requested value=1."
+          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=0, operation=reset and Q+=0"
         },
         {
           "id": "dl-ff-044",
@@ -133512,7 +133512,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=0, operation=toggle and Q+=1; requested value=0."
+          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=0, operation=toggle and Q+=1"
         },
         {
           "id": "dl-ff-045",
@@ -133525,7 +133525,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=1, operation=hold and Q+=1; requested value=0."
+          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=1, operation=hold and Q+=1"
         },
         {
           "id": "dl-ff-046",
@@ -133538,7 +133538,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=1, operation=set and Q+=1; requested value=1."
+          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=1, operation=set and Q+=1"
         },
         {
           "id": "dl-ff-047",
@@ -133546,12 +133546,12 @@
           "position": 546,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does the state change after this JK edge? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=0, K=1, and Q=1. Does its state change at the active edge? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=1,Q=1, operation=reset and Q+=0; requested value=1."
+          "explanation": "JK inputs 01 reset the flip-flop, making Q+=0. Since the prior Q was 1, the state changes and the answer is 1."
         },
         {
           "id": "dl-ff-048",
@@ -133559,12 +133559,12 @@
           "position": 547,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the J input in the stated transition? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=1, K=1, and Q=1. What is the J input value?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=1,Q=1, operation=toggle and Q+=0; requested value=1."
+          "explanation": "The stated input pair gives J=1 directly. With K=1 the flip-flop toggles, but the requested J value remains 1."
         },
         {
           "id": "dl-ff-049",
@@ -133572,12 +133572,12 @@
           "position": 548,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the K input in the stated transition? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=0, K=0, and Q=0. What is the K input value?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=0,K=0,Q=0, operation=hold and Q+=0; requested value=0."
+          "explanation": "The stated JK inputs are J=0 and K=0. Therefore the requested K input value is 0."
         },
         {
           "id": "dl-ff-050",
@@ -133585,12 +133585,12 @@
           "position": 549,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the current state before this edge? Answer 1 for yes and 0 for no.",
+          "prompt": "A JK flip-flop has J=1, K=0, and Q=0 before the active edge. What is its current state?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The JK table maps 00 to hold, 01 to reset, 10 to set, and 11 to toggle. For J=1,K=0,Q=0, operation=set and Q+=1; requested value=0."
+          "explanation": "The current state before the edge is explicitly Q=0. The JK set operation determines the following state."
         },
         {
           "id": "dl-ff-051",
@@ -133603,7 +133603,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=1."
+          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1"
         },
         {
           "id": "dl-ff-052",
@@ -133611,12 +133611,12 @@
           "position": 551,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does the requested transition retain the same state? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop is to transition from Q=0 to Q+=0. Does this transition retain the same state? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+          "explanation": "The initial and next states are both 0, so the transition retains the state. From Q+=Q XOR T, it uses T=0."
         },
         {
           "id": "dl-ff-053",
@@ -133624,12 +133624,12 @@
           "position": 552,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does the requested transition change the state? Answer 1 for yes and 0 for no.",
+          "prompt": "A T flip-flop is to transition from Q=1 to Q+=1. Does this transition change the state? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 1=0. Requested transition property=0."
+          "explanation": "The initial and next states are both 1, so the state does not change. The required T input is 1 XOR 1 = 0."
         },
         {
           "id": "dl-ff-054",
@@ -133637,12 +133637,12 @@
           "position": 553,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the target next state for 1 to 0? Answer 1 for yes and 0 for no.",
+          "prompt": "For a T flip-flop transition from Q=1 to Q+=0, what is the target next-state value Q+?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 0=1. Requested transition property=0."
+          "explanation": "The target next state is specified as Q+=0. This transition requires T=Q XOR Q+=1 XOR 0=1."
         },
         {
           "id": "dl-ff-055",
@@ -133650,12 +133650,12 @@
           "position": 554,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the present state in transition 0 to 1? Answer 1 for yes and 0 for no.",
+          "prompt": "For a T flip-flop transition from Q=0 to Q+=1, what is the present-state value Q?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=0."
+          "explanation": "The present state is specified as Q=0. The required T input is Q XOR Q+=0 XOR 1=1."
         },
         {
           "id": "dl-ff-056",
@@ -133668,7 +133668,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0"
         },
         {
           "id": "dl-ff-057",
@@ -133676,12 +133676,12 @@
           "position": 556,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does this transition require toggling T=1? Answer 1 for yes and 0 for no.",
+          "prompt": "For a T flip-flop transition from Q=1 to Q+=1, is toggling with T=1 required? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 1=0. Requested transition property=0."
+          "explanation": "The state is unchanged, so T=Q XOR Q+=1 XOR 1=0. Toggling with T=1 is not required; the answer is 0."
         },
         {
           "id": "dl-ff-058",
@@ -133689,12 +133689,12 @@
           "position": 557,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is Q XOR Q+ for transition 1 to 0? Answer 1 for yes and 0 for no.",
+          "prompt": "For a T flip-flop transition from Q=1 to Q+=0, what is Q XOR Q+?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=1 XOR 0=1. Requested transition property=1."
+          "explanation": "Substituting the two states gives Q XOR Q+=1 XOR 0=1. This is also the required T input for the transition."
         },
         {
           "id": "dl-ff-059",
@@ -133702,12 +133702,12 @@
           "position": 558,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the target state zero? Answer 1 for yes and 0 for no.",
+          "prompt": "For a T flip-flop transition from Q=0 to Q+=1, is the target state zero? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 1=1. Requested transition property=0."
+          "explanation": "The target state is Q+=1, so it is not zero. The required T input is 0 XOR 1=1."
         },
         {
           "id": "dl-ff-060",
@@ -133715,12 +133715,12 @@
           "position": 559,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is T zero for the requested transition? Answer 1 for yes and 0 for no.",
+          "prompt": "For a T flip-flop transition from Q=0 to Q+=0, is the required T input zero? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "T flip-flop characteristic equation is Q+=Q XOR T, hence T=Q XOR Q+=0 XOR 0=0. Requested transition property=1."
+          "explanation": "For a T flip-flop, T=Q XOR Q+. Here T=0 XOR 0=0, so the required input is zero and the answer is 1."
         },
         {
           "id": "dl-ff-061",
@@ -133728,12 +133728,12 @@
           "position": 560,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "For a positive-edge D flip-flop, D=1; what is Q+? Answer 1 for yes and 0 for no.",
+          "prompt": "A positive-edge D flip-flop has D=1 at the active edge. What next-state value Q+ is loaded?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 1."
+          "explanation": "At the active edge a D flip-flop loads its D input. Since D=1, the next state Q+ is 1."
         },
         {
           "id": "dl-ff-062",
@@ -133767,12 +133767,12 @@
           "position": 563,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the present Q before this active edge? Answer 1 for yes and 0 for no.",
+          "prompt": "A positive-edge D flip-flop has D=0 and present Q=0 before the active edge. What is the present Q value?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+          "explanation": "The present state before the active edge is explicitly Q=0. The D input determines the next state, not the present state."
         },
         {
           "id": "dl-ff-065",
@@ -133793,12 +133793,12 @@
           "position": 565,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is D high for this clock event? Answer 1 for yes and 0 for no.",
+          "prompt": "A positive-edge D flip-flop has D=0 at the stated clock event. Is D high? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+          "explanation": "The stated D input is 0, so it is not high. The answer is 0."
         },
         {
           "id": "dl-ff-067",
@@ -133806,12 +133806,12 @@
           "position": 566,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is D low for this clock event? Answer 1 for yes and 0 for no.",
+          "prompt": "A positive-edge D flip-flop has D=1 at the stated clock event. Is D low? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=1; present Q=1, and the requested input/state relation is 0."
+          "explanation": "The stated D input is 1, so it is not low. The answer is 0."
         },
         {
           "id": "dl-ff-068",
@@ -133845,12 +133845,12 @@
           "position": 569,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the present state Q high? Answer 1 for yes and 0 for no.",
+          "prompt": "A positive-edge D flip-flop has present state Q=0 before the active edge. Is its present state high? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "A positive-edge D flip-flop loads D at the active edge. Thus Q+=0; present Q=0, and the requested input/state relation is 0."
+          "explanation": "The present state is Q=0, which is low. Therefore it is not high and the answer is 0."
         },
         {
           "id": "dl-ff-071",
@@ -133868,7 +133868,7 @@
           "answer": [
             "6"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+3+1+0=6 ns. Requested timing value=6."
+          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+3+1+0=6 ns"
         },
         {
           "id": "dl-ff-072",
@@ -133886,7 +133886,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+5+2+1=11 ns. Requested timing value=8."
+          "explanation": "The requested sum is clock-to-Q plus logic delay: 3+5=8 ns."
         },
         {
           "id": "dl-ff-073",
@@ -133904,7 +133904,7 @@
           "answer": [
             "10"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+7+3+0=14 ns. Requested timing value=10."
+          "explanation": "The requested sum is logic delay plus setup time: 7+3=10 ns."
         },
         {
           "id": "dl-ff-074",
@@ -133922,7 +133922,7 @@
           "answer": [
             "6"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+4+1+1=11 ns. Requested timing value=6."
+          "explanation": "The requested sum is clock-to-Q plus setup time: 5+1=6 ns."
         },
         {
           "id": "dl-ff-075",
@@ -133930,12 +133930,12 @@
           "position": 574,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What adverse skew is included in this timing path? Answer 1 for yes and 0 for no.",
+          "prompt": "For the stated timing path, the adverse clock skew is 0 ns. What is the skew value in ns?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+6+2+0=10 ns. Requested timing value=0."
+          "explanation": "The adverse skew is explicitly given as 0 ns, so the requested numeric value is 0."
         },
         {
           "id": "dl-ff-076",
@@ -133948,7 +133948,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns. Requested timing value=1."
+          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+3+3+1=10 ns"
         },
         {
           "id": "dl-ff-077",
@@ -133966,7 +133966,7 @@
           "answer": [
             "11"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+5+1+0=10 ns. Requested timing value=11."
+          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=4+5+1+0=10 ns"
         },
         {
           "id": "dl-ff-078",
@@ -133984,7 +133984,7 @@
           "answer": [
             "14"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+7+2+1=15 ns. Requested timing value=14."
+          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=5+7+2+1=15 ns"
         },
         {
           "id": "dl-ff-079",
@@ -134002,7 +134002,7 @@
           "answer": [
             "111.11111111111111"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+4+3+0=9 ns. Requested timing value=111.11111111111111."
+          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=2+4+3+0=9 ns"
         },
         {
           "id": "dl-ff-080",
@@ -134020,7 +134020,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+6+1+1=11 ns. Requested timing value=3."
+          "explanation": "The minimum period is tCQ+tlogic+tsetup+skew=3+6+1+1=11 ns"
         },
         {
           "id": "dl-ff-081",
@@ -134038,7 +134038,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Arrival=2+1=3 ns; requirement=1+0=1 ns. Slack=arrival-requirement=2 ns; requested value=2."
+          "explanation": "Arrival=2+1=3 ns; requirement=1+0=1 ns. Slack=arrival-requirement=2 ns"
         },
         {
           "id": "dl-ff-082",
@@ -134056,7 +134056,7 @@
           "answer": [
             "7"
           ],
-          "explanation": "Arrival=3+4=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns; requested value=7."
+          "explanation": "Arrival=3+4=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns"
         },
         {
           "id": "dl-ff-083",
@@ -134069,7 +134069,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Arrival=4+2=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=1."
+          "explanation": "Arrival=4+2=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns"
         },
         {
           "id": "dl-ff-084",
@@ -134082,7 +134082,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Arrival=2+5=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns; requested value=1."
+          "explanation": "Arrival=2+5=7 ns; requirement=2+1=3 ns. Slack=arrival-requirement=4 ns"
         },
         {
           "id": "dl-ff-085",
@@ -134095,7 +134095,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Arrival=3+3=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=0."
+          "explanation": "Arrival=3+3=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns"
         },
         {
           "id": "dl-ff-086",
@@ -134113,7 +134113,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Arrival=4+1=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=4."
+          "explanation": "Arrival=4+1=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns"
         },
         {
           "id": "dl-ff-087",
@@ -134131,7 +134131,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Arrival=2+4=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns; requested value=4."
+          "explanation": "Arrival=2+4=6 ns; requirement=1+0=1 ns. Slack=arrival-requirement=5 ns"
         },
         {
           "id": "dl-ff-088",
@@ -134149,7 +134149,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Arrival=3+2=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=2."
+          "explanation": "Arrival=3+2=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns"
         },
         {
           "id": "dl-ff-089",
@@ -134162,7 +134162,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Arrival=4+5=9 ns; requirement=1+0=1 ns. Slack=arrival-requirement=8 ns; requested value=0."
+          "explanation": "Arrival=4+5=9 ns; requirement=1+0=1 ns. Slack=arrival-requirement=8 ns"
         },
         {
           "id": "dl-ff-090",
@@ -134178,9 +134178,9 @@
             "3"
           ],
           "answer": [
-            "5"
+            "3"
           ],
-          "explanation": "Arrival=2+3=5 ns; requirement=2+1=3 ns. Slack=arrival-requirement=2 ns; requested value=5."
+          "explanation": "Zero hold slack requires arrival delay to equal the hold requirement. The requirement is tHold+captureSkew=2+1=3 ns, so the arrival delay must be 3 ns."
         },
         {
           "id": "dl-ff-091",
@@ -134198,7 +134198,7 @@
           "answer": [
             "250"
           ],
-          "explanation": "Tmin=1+2+1=4 ns; fmax=1000/4=250.0000 MHz. Requested timing quantity=250."
+          "explanation": "Tmin=1+2+1=4 ns; fmax=1000/4=250.0000 MHz"
         },
         {
           "id": "dl-ff-092",
@@ -134216,7 +134216,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "Tmin=2+4+2=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=8."
+          "explanation": "Tmin=2+4+2=8 ns; fmax=1000/8=125.0000 MHz"
         },
         {
           "id": "dl-ff-093",
@@ -134234,7 +134234,7 @@
           "answer": [
             "9"
           ],
-          "explanation": "Tmin=3+6+1=10 ns; fmax=1000/10=100.0000 MHz. Requested timing quantity=9."
+          "explanation": "Tmin=3+6+1=10 ns; fmax=1000/10=100.0000 MHz"
         },
         {
           "id": "dl-ff-094",
@@ -134252,7 +134252,7 @@
           "answer": [
             "5"
           ],
-          "explanation": "Tmin=1+3+2=6 ns; fmax=1000/6=166.6667 MHz. Requested timing quantity=5."
+          "explanation": "Tmin=1+3+2=6 ns; fmax=1000/6=166.6667 MHz"
         },
         {
           "id": "dl-ff-095",
@@ -134270,7 +134270,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Tmin=2+5+1=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=3."
+          "explanation": "Tmin=2+5+1=8 ns; fmax=1000/8=125.0000 MHz"
         },
         {
           "id": "dl-ff-096",
@@ -134283,7 +134283,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Tmin=3+2+2=7 ns; fmax=1000/7=142.8571 MHz. Requested timing quantity=0."
+          "explanation": "Tmin=3+2+2=7 ns; fmax=1000/7=142.8571 MHz"
         },
         {
           "id": "dl-ff-097",
@@ -134301,7 +134301,7 @@
           "answer": [
             "142.85714285714286"
           ],
-          "explanation": "Tmin=1+4+1=6 ns; fmax=1000/6=166.6667 MHz. Requested timing quantity=142.85714285714286."
+          "explanation": "The setup minimum is 1+4+1=6 ns. One ns longer is 7 ns, whose frequency is 1000/7=142.857 MHz."
         },
         {
           "id": "dl-ff-098",
@@ -134319,7 +134319,7 @@
           "answer": [
             "111.11111111111111"
           ],
-          "explanation": "Tmin=2+6+2=10 ns; fmax=1000/10=100.0000 MHz. Requested timing quantity=111.11111111111111."
+          "explanation": "The setup minimum is 2+6+2=10 ns. One ns shorter is 9 ns, whose reciprocal frequency is 1000/9=111.111 MHz."
         },
         {
           "id": "dl-ff-099",
@@ -134337,7 +134337,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Tmin=3+3+1=7 ns; fmax=1000/7=142.8571 MHz. Requested timing quantity=3."
+          "explanation": "The register clock-to-Q delay is explicitly given as 3 ns. The other path delays do not change the requested tCQ value."
         },
         {
           "id": "dl-ff-100",
@@ -134355,7 +134355,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Tmin=1+5+2=8 ns; fmax=1000/8=125.0000 MHz. Requested timing quantity=2."
+          "explanation": "The register setup time is explicitly given as 2 ns. It is the setup term in the timing path."
         },
         {
           "id": "dl-float-001",
@@ -134688,7 +134688,7 @@
           "answer": [
             "1023410176"
           ],
-          "explanation": "The binary32 word is 0x3D000000. Its fields are sign 0, exponent 122, fraction 0; requested value=1023410176."
+          "explanation": "The binary32 word is 0x3D000000. Its fields are sign 0, exponent 122, fraction 0"
         },
         {
           "id": "dl-float-022",
@@ -134706,7 +134706,7 @@
           "answer": [
             "-4"
           ],
-          "explanation": "The binary32 word is 0x3D800000. Its fields are sign 0, exponent 123, fraction 0; requested value=-4."
+          "explanation": "The binary32 word is 0x3D800000. Its fields are sign 0, exponent 123, fraction 0"
         },
         {
           "id": "dl-float-023",
@@ -134719,7 +134719,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The binary32 word is 0x3E000000. Its fields are sign 0, exponent 124, fraction 0; requested value=0."
+          "explanation": "The binary32 word is 0x3E000000. Its fields are sign 0, exponent 124, fraction 0"
         },
         {
           "id": "dl-float-024",
@@ -134732,7 +134732,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The binary32 word is 0x3E800000. Its fields are sign 0, exponent 125, fraction 0; requested value=0."
+          "explanation": "The binary32 word is 0x3E800000. Its fields are sign 0, exponent 125, fraction 0"
         },
         {
           "id": "dl-float-025",
@@ -134745,7 +134745,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The binary32 word is 0x3F000000. Its fields are sign 0, exponent 126, fraction 0; requested value=1."
+          "explanation": "The binary32 word is 0x3F000000. Its fields are sign 0, exponent 126, fraction 0"
         },
         {
           "id": "dl-float-026",
@@ -134758,7 +134758,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The binary32 word is 0x3F800000. Its fields are sign 0, exponent 127, fraction 0; requested value=1."
+          "explanation": "The binary32 word is 0x3F800000. Its fields are sign 0, exponent 127, fraction 0"
         },
         {
           "id": "dl-float-027",
@@ -134771,7 +134771,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The binary32 word is 0x40000000. Its fields are sign 0, exponent 128, fraction 0; requested value=1."
+          "explanation": "The binary32 word is 0x40000000. Its fields are sign 0, exponent 128, fraction 0"
         },
         {
           "id": "dl-float-028",
@@ -134779,7 +134779,7 @@
           "position": 627,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is floor(log2 4)?",
+          "prompt": "What is the unbiased exponent of the binary32 value 4.0?",
           "options": [
             "2",
             "3",
@@ -134789,7 +134789,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The binary32 word is 0x40800000. Its fields are sign 0, exponent 129, fraction 0; requested value=2."
+          "explanation": "The value 4.0 is 1.0*2^2, so its unbiased binary exponent is 2."
         },
         {
           "id": "dl-float-029",
@@ -134802,7 +134802,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The binary32 word is 0x41000000. Its fields are sign 0, exponent 130, fraction 0; requested value=0."
+          "explanation": "The binary32 word is 0x41000000. Its fields are sign 0, exponent 130, fraction 0"
         },
         {
           "id": "dl-float-030",
@@ -134820,7 +134820,7 @@
           "answer": [
             "131"
           ],
-          "explanation": "The binary32 word is 0x41800000. Its fields are sign 0, exponent 131, fraction 0; requested value=131."
+          "explanation": "The binary32 word is 0x41800000. Its fields are sign 0, exponent 131, fraction 0"
         },
         {
           "id": "dl-float-031",
@@ -135008,7 +135008,7 @@
           "answer": [
             "3.725290284584126e-10"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.02500000037252903. Absolute error is |0.025-0.02500000037252903|=3.725290284584126e-10; relative error=1.4901161138336505e-8. Requested quantity=3.725290284584126e-10."
+          "explanation": "Binary32 round-to-nearest-even gives 0.02500000037252903. Absolute error is |0.025-0.02500000037252903|=3.725290284584126e-10; relative error=1.4901161138336505e-8"
         },
         {
           "id": "dl-float-042",
@@ -135026,7 +135026,7 @@
           "answer": [
             "0.07941176742315292"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.07941176742315292. Absolute error is |0.07941176470588235-0.07941176742315292|=2.7172705752143145e-9; relative error=3.4217481317513595e-8. Requested quantity=0.07941176742315292."
+          "explanation": "Binary32 round-to-nearest-even gives 0.07941176742315292. Absolute error is |0.07941176470588235-0.07941176742315292|=2.7172705752143145e-9; relative error=3.4217481317513595e-8"
         },
         {
           "id": "dl-float-043",
@@ -135044,7 +135044,7 @@
           "answer": [
             "0.21764705882352942"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.21764706075191498. Absolute error is |0.21764705882352942-0.21764706075191498|=1.9283855623442037e-9; relative error=8.860149881040935e-9. Requested quantity=0.21764705882352942."
+          "explanation": "Binary32 round-to-nearest-even gives 0.21764706075191498. Absolute error is |0.21764705882352942-0.21764706075191498|=1.9283855623442037e-9; relative error=8.860149881040935e-9"
         },
         {
           "id": "dl-float-044",
@@ -135062,7 +135062,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.5529412031173706. Absolute error is |0.5529411764705883-0.5529412031173706|=2.664678233621487e-8; relative error=4.819098933145242e-8. Requested quantity=0."
+          "explanation": "Binary32 round-to-nearest-even gives 0.5529412031173706. Absolute error is |0.5529411764705883-0.5529412031173706|=2.664678233621487e-8; relative error=4.819098933145242e-8"
         },
         {
           "id": "dl-float-045",
@@ -135080,7 +135080,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 1.3411765098571777. Absolute error is |1.3411764705882354-1.3411765098571777|=3.926894232009204e-8; relative error=2.9279474536910726e-8. Requested quantity=0."
+          "explanation": "Binary32 round-to-nearest-even gives 1.3411765098571777. Absolute error is |1.3411764705882354-1.3411765098571777|=3.926894232009204e-8; relative error=2.9279474536910726e-8"
         },
         {
           "id": "dl-float-046",
@@ -135098,7 +135098,7 @@
           "answer": [
             "1.577769997984646e-9"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.09852941334247589. Absolute error is |0.0985294117647059-0.09852941334247589|=1.577769997984646e-9; relative error=1.6013188039247152e-8. Requested quantity=1.577769997984646e-9."
+          "explanation": "Binary32 round-to-nearest-even gives 0.09852941334247589. Absolute error is |0.0985294117647059-0.09852941334247589|=1.577769997984646e-9; relative error=1.6013188039247152e-8"
         },
         {
           "id": "dl-float-047",
@@ -135116,7 +135116,7 @@
           "answer": [
             "1899773"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.22647058963775635. Absolute error is |0.22647058823529415-0.22647058963775635|=1.4024622019270794e-9; relative error=6.1926902422754145e-9. Requested quantity=1899773."
+          "explanation": "Binary32 round-to-nearest-even gives 0.22647058963775635. Absolute error is |0.22647058823529415-0.22647058963775635|=1.4024622019270794e-9; relative error=6.1926902422754145e-9"
         },
         {
           "id": "dl-float-048",
@@ -135134,7 +135134,7 @@
           "answer": [
             "4292993"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 0.5117647051811218. Absolute error is |0.5117647058823529-0.5117647051811218|=7.012310732079641e-10; relative error=1.3702216373029184e-9. Requested quantity=4292993."
+          "explanation": "Binary32 round-to-nearest-even gives 0.5117647051811218. Absolute error is |0.5117647058823529-0.5117647051811218|=7.012310732079641e-10; relative error=1.3702216373029184e-9"
         },
         {
           "id": "dl-float-049",
@@ -135152,7 +135152,7 @@
           "answer": [
             "9572883"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 1.141176462173462. Absolute error is |1.1411764705882352-1.141176462173462|=8.414773322584779e-9; relative error=7.373770437316559e-9. Requested quantity=9572883."
+          "explanation": "Binary32 round-to-nearest-even gives 1.141176462173462. Absolute error is |1.1411764705882352-1.141176462173462|=8.414773322584779e-9; relative error=7.373770437316559e-9"
         },
         {
           "id": "dl-float-050",
@@ -135170,7 +135170,7 @@
           "answer": [
             "1.2255160583122042e-8"
           ],
-          "explanation": "Binary32 round-to-nearest-even gives 2.5176470279693604. Absolute error is |2.5176470588235293-2.5176470279693604|=3.085416899750726e-8; relative error=1.2255160583122042e-8. Requested quantity=1.2255160583122042e-8."
+          "explanation": "Binary32 round-to-nearest-even gives 2.5176470279693604. Absolute error is |2.5176470588235293-2.5176470279693604|=3.085416899750726e-8; relative error=1.2255160583122042e-8"
         },
         {
           "id": "dl-float-051",
@@ -135188,7 +135188,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "The exponents match, so add significands: 1+1=2. Exact sum=2*2^1=4; normalized form is 1*2^2. Requested quantity=4."
+          "explanation": "The exponents match, so add significands: 1+1=2. Exact sum=2*2^1=4; normalized form is 1*2^2"
         },
         {
           "id": "dl-float-052",
@@ -135206,7 +135206,7 @@
           "answer": [
             "2.375"
           ],
-          "explanation": "The exponents match, so add significands: 1.25+1.125=2.375. Exact sum=2.375*2^2=9.5; normalized form is 1.1875*2^3. Requested quantity=2.375."
+          "explanation": "The exponents match, so add significands: 1.25+1.125=2.375. Exact sum=2.375*2^2=9.5; normalized form is 1.1875*2^3"
         },
         {
           "id": "dl-float-053",
@@ -135224,7 +135224,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "The exponents match, so add significands: 1.5+1.25=2.75. Exact sum=2.75*2^3=22; normalized form is 1.375*2^4. Requested quantity=4."
+          "explanation": "The exponents match, so add significands: 1.5+1.25=2.75. Exact sum=2.75*2^3=22; normalized form is 1.375*2^4"
         },
         {
           "id": "dl-float-054",
@@ -135242,7 +135242,7 @@
           "answer": [
             "1.375"
           ],
-          "explanation": "The exponents match, so add significands: 1.75+1=2.75. Exact sum=2.75*2^4=44; normalized form is 1.375*2^5. Requested quantity=1.375."
+          "explanation": "The exponents match, so add significands: 1.75+1=2.75. Exact sum=2.75*2^4=44; normalized form is 1.375*2^5"
         },
         {
           "id": "dl-float-055",
@@ -135255,7 +135255,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The exponents match, so add significands: 1+1.125=2.125. Exact sum=2.125*2^5=68; normalized form is 1.0625*2^6. Requested quantity=1."
+          "explanation": "The exponents match, so add significands: 1+1.125=2.125. Exact sum=2.125*2^5=68; normalized form is 1.0625*2^6"
         },
         {
           "id": "dl-float-056",
@@ -135273,7 +135273,7 @@
           "answer": [
             "80"
           ],
-          "explanation": "The exponents match, so add significands: 1.25+1.25=2.5. Exact sum=2.5*2^6=160; normalized form is 1.25*2^7. Requested quantity=80."
+          "explanation": "The exponents match, so add significands: 1.25+1.25=2.5. Exact sum=2.5*2^6=160; normalized form is 1.25*2^7"
         },
         {
           "id": "dl-float-057",
@@ -135291,7 +135291,7 @@
           "answer": [
             "128"
           ],
-          "explanation": "The exponents match, so add significands: 1.5+1=2.5. Exact sum=2.5*2^7=320; normalized form is 1.25*2^8. Requested quantity=128."
+          "explanation": "The exponents match, so add significands: 1.5+1=2.5. Exact sum=2.5*2^7=320; normalized form is 1.25*2^8"
         },
         {
           "id": "dl-float-058",
@@ -135309,7 +135309,7 @@
           "answer": [
             "160"
           ],
-          "explanation": "The exponents match, so add significands: 1.75+1.125=2.875. Exact sum=2.875*2^8=736; normalized form is 1.4375*2^9. Requested quantity=160."
+          "explanation": "The exponents match, so add significands: 1.75+1.125=2.875. Exact sum=2.875*2^8=736; normalized form is 1.4375*2^9"
         },
         {
           "id": "dl-float-059",
@@ -135327,7 +135327,7 @@
           "answer": [
             "1152"
           ],
-          "explanation": "The exponents match, so add significands: 1+1.25=2.25. Exact sum=2.25*2^9=1152; normalized form is 1.125*2^10. Requested quantity=1152."
+          "explanation": "The exponents match, so add significands: 1+1.25=2.25. Exact sum=2.25*2^9=1152; normalized form is 1.125*2^10"
         },
         {
           "id": "dl-float-060",
@@ -135345,7 +135345,7 @@
           "answer": [
             "2304"
           ],
-          "explanation": "The exponents match, so add significands: 1.25+1=2.25. Exact sum=2.25*2^10=2304; normalized form is 1.125*2^11. Requested quantity=2304."
+          "explanation": "The exponents match, so add significands: 1.25+1=2.25. Exact sum=2.25*2^10=2304; normalized form is 1.125*2^11"
         },
         {
           "id": "dl-float-061",
@@ -135538,7 +135538,7 @@
           "answer": [
             "1.401298464324817e-45"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=1, value=1.401298464324817e-45; requested property=1.401298464324817e-45."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=1, value=1.401298464324817e-45"
         },
         {
           "id": "dl-float-072",
@@ -135556,7 +135556,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=2, value=2.802596928649634e-45; requested property=2."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=2, value=2.802596928649634e-45"
         },
         {
           "id": "dl-float-073",
@@ -135574,7 +135574,7 @@
           "answer": [
             "-126"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=3, value=4.203895392974451e-45; requested property=-126."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=3, value=4.203895392974451e-45"
         },
         {
           "id": "dl-float-074",
@@ -135592,7 +135592,7 @@
           "answer": [
             "23"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=4, value=5.605193857299268e-45; requested property=23."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=4, value=5.605193857299268e-45"
         },
         {
           "id": "dl-float-075",
@@ -135610,7 +135610,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=5, value=7.006492321624085e-45; requested property=2."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=5, value=7.006492321624085e-45"
         },
         {
           "id": "dl-float-076",
@@ -135623,7 +135623,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=6, value=8.407790785948902e-45; requested property=0."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=6, value=8.407790785948902e-45"
         },
         {
           "id": "dl-float-077",
@@ -135641,7 +135641,7 @@
           "answer": [
             "8.344650268554688e-7"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=7, value=9.80908925027372e-45; requested property=8.344650268554688e-7."
+          "explanation": "The fraction field contribution is M/2^23. With M=7, this is 7/8,388,608 = 8.344650268554688e-7."
         },
         {
           "id": "dl-float-078",
@@ -135659,7 +135659,7 @@
           "answer": [
             "1.401298464324817e-45"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=8, value=1.1210387714598537e-44; requested property=1.401298464324817e-45."
+          "explanation": "The smallest positive subnormal has M=1, so its value is 1*2^-149, approximately 1.401298464324817e-45."
         },
         {
           "id": "dl-float-079",
@@ -135690,7 +135690,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=10, value=1.401298464324817e-44; requested property=1."
+          "explanation": "For exponent field zero, binary32 value is (M/2^23)*2^-126=M*2^-149. With M=10, value=1.401298464324817e-44"
         },
         {
           "id": "dl-float-081",
@@ -135843,7 +135843,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Input exponent is about 120; multiplying by 2^10 gives magnitude 2^130. The largest finite binary32 value is below 2^128, so this product overflows; requested property=1."
+          "explanation": "The input is 2^120. Multiplication by 2^10 gives 2^130, which exceeds the binary32 finite range and rounds to positive infinity."
         },
         {
           "id": "dl-float-092",
@@ -135861,7 +135861,7 @@
           "answer": [
             "121"
           ],
-          "explanation": "Input exponent is about 121; multiplying by 2^10 gives magnitude 2^131. The largest finite binary32 value is below 2^128, so this product overflows; requested property=121."
+          "explanation": "2.658455991569832e36 is 2^121. Therefore its base-2 logarithm is 121 and its floor is 121."
         },
         {
           "id": "dl-float-093",
@@ -135879,7 +135879,7 @@
           "answer": [
             "249"
           ],
-          "explanation": "Input exponent is about 122; multiplying by 2^10 gives magnitude 2^132. The largest finite binary32 value is below 2^128, so this product overflows; requested property=249."
+          "explanation": "The input is 2^122, so its unbiased exponent is 122. Binary32 stores the exponent with bias 127: 122+127=249."
         },
         {
           "id": "dl-float-094",
@@ -135887,12 +135887,12 @@
           "position": 693,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What fraction field is stored for input 1.0633823966279327e+37? Answer 1 for yes and 0 for no.",
+          "prompt": "For binary32 input 1.0633823966279327e+37, what fraction-field integer is stored?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Input exponent is about 123; multiplying by 2^10 gives magnitude 2^133. The largest finite binary32 value is below 2^128, so this product overflows; requested property=0."
+          "explanation": "The input is exactly 2^123. Its normalized significand is 1.0, so every stored fraction bit is zero."
         },
         {
           "id": "dl-float-095",
@@ -135910,7 +135910,7 @@
           "answer": [
             "2105540608"
           ],
-          "explanation": "Input exponent is about 124; multiplying by 2^10 gives magnitude 2^134. The largest finite binary32 value is below 2^128, so this product overflows; requested property=2105540608."
+          "explanation": "The input is 2^124. Its sign bit is 0, biased exponent is 124+127=251, and fraction is 0, giving word 0x7D800000 = 2105540608."
         },
         {
           "id": "dl-float-096",
@@ -135923,7 +135923,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Input exponent is about 125; multiplying by 2^10 gives magnitude 2^135. The largest finite binary32 value is below 2^128, so this product overflows; requested property=1."
+          "explanation": "The input is a positive number, so its sign bit is 0 and the positivity indicator is 1."
         },
         {
           "id": "dl-float-097",
@@ -135941,7 +135941,7 @@
           "answer": [
             "136"
           ],
-          "explanation": "Input exponent is about 126; multiplying by 2^10 gives magnitude 2^136. The largest finite binary32 value is below 2^128, so this product overflows; requested property=136."
+          "explanation": "The input is 2^126. Multiplying by 2^10 gives 2^136, whose base-2 logarithm is 136."
         },
         {
           "id": "dl-float-098",
@@ -135949,12 +135949,12 @@
           "position": 697,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Does round-to-nearest binary32 produce positive infinity for this product? Answer 1 for yes and 0 for no.",
+          "prompt": "Does multiplying binary32 input 1.329227995784916e+36 by 2^10 produce positive infinity under round-to-nearest? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Input exponent is about 120; multiplying by 2^10 gives magnitude 2^130. The largest finite binary32 value is below 2^128, so this product overflows; requested property=1."
+          "explanation": "The input is 2^120, so the exact product is 2^130. This exceeds the binary32 finite range; round-to-nearest produces positive infinity."
         },
         {
           "id": "dl-float-099",
@@ -135962,17 +135962,17 @@
           "position": 698,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the input value before scaling?",
+          "prompt": "What biased exponent field is stored for binary32 value 2.658455991569832e+36?",
           "options": [
-            "2.658455991569832e+36",
-            "1",
-            "-2.658455991569832e+36",
-            "5.316911983139664e+36"
+            "248",
+            "249",
+            "247",
+            "250"
           ],
           "answer": [
-            "2.658455991569832e+36"
+            "248"
           ],
-          "explanation": "Input exponent is about 121; multiplying by 2^10 gives magnitude 2^131. The largest finite binary32 value is below 2^128, so this product overflows; requested property=2.658455991569832e+36."
+          "explanation": "The value is 2^121, so its unbiased exponent is 121. Adding the binary32 bias gives 121+127=248."
         },
         {
           "id": "dl-float-100",
@@ -135980,7 +135980,7 @@
           "position": 699,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the exact product exponent after multiplication by 2^10?",
+          "prompt": "What is the exact product exponent when binary32 value 5.316911983139664e+36 is multiplied by 2^10?",
           "options": [
             "132",
             "133",
@@ -135990,7 +135990,7 @@
           "answer": [
             "132"
           ],
-          "explanation": "Input exponent is about 122; multiplying by 2^10 gives magnitude 2^132. The largest finite binary32 value is below 2^128, so this product overflows; requested property=132."
+          "explanation": "The input is 2^122. Multiplication by 2^10 gives 2^132, so the exact product exponent is 132."
         },
         {
           "id": "dl-num-001",
@@ -137703,7 +137703,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0. Requested quantity=0."
+          "explanation": "The counter advances modulo 2: state=(1+1) mod 2=0"
         },
         {
           "id": "dl-seq-002",
@@ -137765,7 +137765,7 @@
           "position": 804,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many increments from state 0 reach wraparound?",
+          "prompt": "How many increments does a modulo-2 counter need to move from state 0 through wraparound back to state 0?",
           "options": [
             "2",
             "3",
@@ -137775,7 +137775,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The counter advances modulo 2: state=(1+5) mod 2=0. Requested quantity=2."
+          "explanation": "A modulo-2 counter has states 0 and 1. Two increments take it from 0 to 1 and then wrap to 0."
         },
         {
           "id": "dl-seq-006",
@@ -137783,12 +137783,12 @@
           "position": 805,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is the counter at zero after 6 edges? Answer 1 for yes and 0 for no.",
+          "prompt": "A modulo-3 counter starts at state 1. Is it at state 0 after six increments? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The counter advances modulo 3: state=(1+6) mod 3=1. Requested quantity=0."
+          "explanation": "The state is (1+6) mod 3=1. It is not zero, so the answer is 0."
         },
         {
           "id": "dl-seq-007",
@@ -137796,12 +137796,12 @@
           "position": 806,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is state 2 the maximum valid modulo-4 state? Answer 1 for yes and 0 for no.",
+          "prompt": "A modulo-4 counter has valid states 0 through 3. Is state 2 its maximum valid state? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "The counter advances modulo 4: state=(3+7) mod 4=2. Requested quantity=0."
+          "explanation": "The maximum valid modulo-4 state is 3. State 2 is not the maximum, so the answer is 0."
         },
         {
           "id": "dl-seq-008",
@@ -137819,7 +137819,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The counter advances modulo 5: state=(2+8) mod 5=0. Requested quantity=2."
+          "explanation": "The counter advances modulo 5: state=(2+8) mod 5=0"
         },
         {
           "id": "dl-seq-009",
@@ -137832,7 +137832,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The cycle is 0?1?0, so state 1 immediately precedes state 0."
+          "explanation": "The modulo-2 cycle is 0, then 1, then 0. Therefore state 1 immediately precedes state 0."
         },
         {
           "id": "dl-seq-010",
@@ -137850,7 +137850,7 @@
           "answer": [
             "11"
           ],
-          "explanation": "The counter advances modulo 3: state=(1+10) mod 3=2. Requested quantity=11."
+          "explanation": "The counter advances modulo 3: state=(1+10) mod 3=2"
         },
         {
           "id": "dl-seq-011",
@@ -137868,7 +137868,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused. Requested value=2."
+          "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused"
         },
         {
           "id": "dl-seq-012",
@@ -137881,7 +137881,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused. Requested value=0."
+          "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused"
         },
         {
           "id": "dl-seq-013",
@@ -137899,7 +137899,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused. Requested value=8."
+          "explanation": "b=ceil(log2 5)=3; this encoding provides 8 codes, uses 5, and leaves 3 unused"
         },
         {
           "id": "dl-seq-014",
@@ -137930,7 +137930,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused. Requested value=0."
+          "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused"
         },
         {
           "id": "dl-seq-016",
@@ -137938,7 +137938,7 @@
           "position": 815,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Bits required if one extra state is added to modulo-3?",
+          "prompt": "A modulo-3 counter is expanded to include one additional state. What is the minimum number of bits required to encode all four states?",
           "options": [
             "2",
             "3",
@@ -137948,7 +137948,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "b=ceil(log2 3)=2; this encoding provides 4 codes, uses 3, and leaves 1 unused. Requested value=2."
+          "explanation": "Adding one state gives four states total. Two bits provide 2^2=4 encodings, so two bits are sufficient."
         },
         {
           "id": "dl-seq-017",
@@ -137961,7 +137961,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused. Requested value=1."
+          "explanation": "b=ceil(log2 4)=2; this encoding provides 4 codes, uses 4, and leaves 0 unused"
         },
         {
           "id": "dl-seq-018",
@@ -137987,7 +137987,7 @@
           "position": 818,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Maximum code with 3 bits?",
+          "prompt": "What is the maximum unsigned value representable by a 3-bit code?",
           "options": [
             "7",
             "6",
@@ -137997,7 +137997,7 @@
           "answer": [
             "7"
           ],
-          "explanation": "b=ceil(log2 6)=3; this encoding provides 8 codes, uses 6, and leaves 2 unused. Requested value=7."
+          "explanation": "A 3-bit unsigned code ranges from 0 through 2^3-1=7."
         },
         {
           "id": "dl-seq-020",
@@ -138015,7 +138015,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused. Requested value=2."
+          "explanation": "b=ceil(log2 7)=3; this encoding provides 8 codes, uses 7, and leaves 1 unused"
         },
         {
           "id": "dl-seq-021",
@@ -138033,7 +138033,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The counter increments modulo 4: 1+1 gives 2, encoded as 10. Requested derived value=2."
+          "explanation": "The counter increments modulo 4: 1+1 gives 2, encoded as 10"
         },
         {
           "id": "dl-seq-022",
@@ -138046,7 +138046,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The counter increments modulo 8: 0+1 gives 1, encoded as 001. Requested derived value=0."
+          "explanation": "The counter increments modulo 8: 0+1 gives 1, encoded as 001"
         },
         {
           "id": "dl-seq-023",
@@ -138059,7 +138059,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The counter increments modulo 16: 15+1 gives 0, encoded as 0000. Requested derived value=0."
+          "explanation": "The counter increments modulo 16: 15+1 gives 0, encoded as 0000"
         },
         {
           "id": "dl-seq-024",
@@ -138072,7 +138072,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The counter increments modulo 32: 22+1 gives 23, encoded as 10111. Requested derived value=1."
+          "explanation": "The counter increments modulo 32: 22+1 gives 23, encoded as 10111"
         },
         {
           "id": "dl-seq-025",
@@ -138085,7 +138085,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The counter increments modulo 64: 29+1 gives 30, encoded as 011110. Requested derived value=0."
+          "explanation": "The counter increments modulo 64: 29+1 gives 30, encoded as 011110"
         },
         {
           "id": "dl-seq-026",
@@ -138098,7 +138098,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "The counter increments modulo 4: 0+1 gives 1, encoded as 01. Requested derived value=1."
+          "explanation": "The counter increments modulo 4: 0+1 gives 1, encoded as 01"
         },
         {
           "id": "dl-seq-027",
@@ -138106,7 +138106,7 @@
           "position": 826,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "Population count of present state 011?",
+          "prompt": "What is the population count (number of 1 bits) in the binary word 011?",
           "options": [
             "2",
             "3",
@@ -138116,7 +138116,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "The counter increments modulo 8: 3+1 gives 4, encoded as 100. Requested derived value=2."
+          "explanation": "The word 011 contains two 1 bits, so its population count is 2."
         },
         {
           "id": "dl-seq-028",
@@ -138134,7 +138134,7 @@
           "answer": [
             "13"
           ],
-          "explanation": "It takes 16?3=13 increments to move from state 3 through state 15 and wrap to 0."
+          "explanation": "It takes 16-3=13 increments to move from state 3 through state 15 and wrap to state 0."
         },
         {
           "id": "dl-seq-029",
@@ -138152,7 +138152,7 @@
           "answer": [
             "25"
           ],
-          "explanation": "The counter increments modulo 32: 25+1 gives 26, encoded as 11010. Requested derived value=25."
+          "explanation": "The counter increments modulo 32: 25+1 gives 26, encoded as 11010"
         },
         {
           "id": "dl-seq-030",
@@ -138165,7 +138165,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "The counter increments modulo 64: 0+1 gives 1, encoded as 000001. Requested derived value=0."
+          "explanation": "The counter increments modulo 64: 0+1 gives 1, encoded as 000001"
         },
         {
           "id": "dl-seq-031",
@@ -138178,7 +138178,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1. Requested derived value=1."
+          "explanation": "An 2-bit counter advances modulo 4; from zero, state after 1 edges is 1"
         },
         {
           "id": "dl-seq-032",
@@ -138196,7 +138196,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "An 3-bit counter advances modulo 8; from zero, state after 2 edges is 2. Requested derived value=8."
+          "explanation": "An 3-bit counter advances modulo 8; from zero, state after 2 edges is 2"
         },
         {
           "id": "dl-seq-033",
@@ -138214,7 +138214,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "An 4-bit counter advances modulo 16; from zero, state after 3 edges is 3. Requested derived value=4."
+          "explanation": "An 4-bit counter advances modulo 16; from zero, state after 3 edges is 3"
         },
         {
           "id": "dl-seq-034",
@@ -138222,7 +138222,7 @@
           "position": 833,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many bits encode the integer width 5?",
+          "prompt": "What is the minimum number of bits needed to represent the unsigned integer 5?",
           "options": [
             "3",
             "2",
@@ -138232,7 +138232,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "An 5-bit counter advances modulo 32; from zero, state after 4 edges is 4. Requested derived value=3."
+          "explanation": "Two unsigned bits represent only 0 through 3. Three bits represent 0 through 7, so the minimum width for 5 is 3."
         },
         {
           "id": "dl-seq-035",
@@ -138245,7 +138245,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5. Requested derived value=0."
+          "explanation": "An 6-bit counter advances modulo 64; from zero, state after 5 edges is 5"
         },
         {
           "id": "dl-seq-036",
@@ -138258,7 +138258,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2. Requested derived value=1."
+          "explanation": "An 2-bit counter advances modulo 4; from zero, state after 6 edges is 2"
         },
         {
           "id": "dl-seq-037",
@@ -138276,7 +138276,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "An 3-bit counter advances modulo 8; from zero, state after 7 edges is 7. Requested derived value=3."
+          "explanation": "An 3-bit counter advances modulo 8; from zero, state after 7 edges is 7"
         },
         {
           "id": "dl-seq-038",
@@ -138289,7 +138289,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8. Requested derived value=0."
+          "explanation": "An 4-bit counter advances modulo 16; from zero, state after 8 edges is 8"
         },
         {
           "id": "dl-seq-039",
@@ -138302,7 +138302,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9. Requested derived value=1."
+          "explanation": "An 5-bit counter advances modulo 32; from zero, state after 9 edges is 9"
         },
         {
           "id": "dl-seq-040",
@@ -138320,7 +138320,7 @@
           "answer": [
             "53"
           ],
-          "explanation": "The maximum 6-bit unsigned state is 2^6?1=63. The distance from 10 to 63 is 63?10=53 increments."
+          "explanation": "The maximum 6-bit unsigned state is 2^6-1=63. The distance from 10 to 63 is 63-10=53 increments."
         },
         {
           "id": "dl-seq-041",
@@ -138333,7 +138333,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused; requested value=1."
+          "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused"
         },
         {
           "id": "dl-seq-042",
@@ -138351,7 +138351,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Three states require ceil(log?3)=2 bits. Two bits provide 2?=4 codes."
+          "explanation": "Three states require ceil(log2(3))=2 bits. Two bits provide 2^2=4 distinct codes."
         },
         {
           "id": "dl-seq-043",
@@ -138364,7 +138364,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused; requested value=0."
+          "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused"
         },
         {
           "id": "dl-seq-044",
@@ -138395,7 +138395,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 6)=3 bits, for 8 codes. 6 are used and 2 remain unused; requested value=0."
+          "explanation": "Binary state encoding needs b=ceil(log2 6)=3 bits, for 8 codes. 6 are used and 2 remain unused"
         },
         {
           "id": "dl-seq-046",
@@ -138421,12 +138421,12 @@
           "position": 846,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "One less than the minimum state width?",
+          "prompt": "What is the minimum number of bits needed to encode two distinct states?",
           "options": [],
           "answer": [
-            "0"
+            "1"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 2)=1 bits, for 2 codes. 2 are used and 0 remain unused; requested value=0."
+          "explanation": "One bit has two distinct codewords, 0 and 1, so it is sufficient and minimal for two states."
         },
         {
           "id": "dl-seq-048",
@@ -138444,7 +138444,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused; requested value=3."
+          "explanation": "Binary state encoding needs b=ceil(log2 3)=2 bits, for 4 codes. 3 are used and 1 remain unused"
         },
         {
           "id": "dl-seq-049",
@@ -138452,7 +138452,7 @@
           "position": 848,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "What is floor(log2 4)?",
+          "prompt": "What is the minimum number of bits needed to encode four distinct states?",
           "options": [
             "2",
             "3",
@@ -138462,7 +138462,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 4)=2 bits, for 4 codes. 4 are used and 0 remain unused; requested value=2."
+          "explanation": "Four distinct states require ceil(log2(4))=2 binary bits."
         },
         {
           "id": "dl-seq-050",
@@ -138480,7 +138480,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused; requested value=4."
+          "explanation": "Binary state encoding needs b=ceil(log2 5)=3 bits, for 8 codes. 5 are used and 3 remain unused"
         },
         {
           "id": "dl-seq-051",
@@ -138498,7 +138498,7 @@
           "answer": [
             "6"
           ],
-          "explanation": "Rotating 011 left gives 110; rotating right gives 101. Requested derived value=6."
+          "explanation": "Rotating 011 left gives 110; rotating right gives 101"
         },
         {
           "id": "dl-seq-052",
@@ -138511,7 +138511,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100. Requested derived value=0."
+          "explanation": "Rotating 1000 left gives 0001; rotating right gives 0100"
         },
         {
           "id": "dl-seq-053",
@@ -138524,7 +138524,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110. Requested derived value=0."
+          "explanation": "Rotating 01101 left gives 11010; rotating right gives 10110"
         },
         {
           "id": "dl-seq-054",
@@ -138532,12 +138532,12 @@
           "position": 853,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "How many bits are high in current register word 010? Answer 1 for yes and 0 for no.",
+          "prompt": "How many 1 bits are present in the register word 010?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Rotating 010 left gives 100; rotating right gives 001. Requested derived value=1."
+          "explanation": "Only the middle bit of 010 is 1, so the word contains one high bit."
         },
         {
           "id": "dl-seq-055",
@@ -138555,7 +138555,7 @@
           "answer": [
             "11"
           ],
-          "explanation": "Rotating 0111 left gives 1110; rotating right gives 1011. Requested derived value=11."
+          "explanation": "Rotating 0111 left gives 1110; rotating right gives 1011"
         },
         {
           "id": "dl-seq-056",
@@ -138573,7 +138573,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Rotating 11100 left gives 11001; rotating right gives 01110. Requested derived value=2."
+          "explanation": "Rotating 11100 left gives 11001; rotating right gives 01110"
         },
         {
           "id": "dl-seq-057",
@@ -138586,7 +138586,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Rotating 001 left gives 010; rotating right gives 100. Requested derived value=0."
+          "explanation": "Rotating 001 left gives 010; rotating right gives 100"
         },
         {
           "id": "dl-seq-058",
@@ -138599,7 +138599,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011. Requested derived value=0."
+          "explanation": "Rotating 0110 left gives 1100; rotating right gives 0011"
         },
         {
           "id": "dl-seq-059",
@@ -138617,7 +138617,7 @@
           "answer": [
             "29"
           ],
-          "explanation": "A left rotation gives 10110? (22). Its reflected Gray code is 22 XOR floor(22/2)=22 XOR 11=29."
+          "explanation": "A left rotation gives 10110 (decimal 22). Its reflected Gray code is 22 XOR floor(22/2)=22 XOR 11=29."
         },
         {
           "id": "dl-seq-060",
@@ -138625,12 +138625,12 @@
           "position": 859,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What unsigned value does the present shift-register word 000 represent? Answer 1 for yes and 0 for no.",
+          "prompt": "What unsigned decimal value is represented by the binary word 000?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Binary word 000 contains no asserted bits, so its unsigned value is 0. A circular shift does not change the stored word?s numerical interpretation."
+          "explanation": "The unsigned binary value is 0*4+0*2+0*1=0."
         },
         {
           "id": "dl-seq-061",
@@ -138684,7 +138684,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "An n-stage Johnson counter has a standard cycle of 2n states. For n=4, it visits 8 of the 2?=16 possible patterns, leaving 16?8=8 unused."
+          "explanation": "A 4-stage Johnson counter visits 2*4=8 states in its standard cycle. There are 2^4=16 possible patterns, so 16-8=8 are unused."
         },
         {
           "id": "dl-seq-064",
@@ -138715,7 +138715,7 @@
           "answer": [
             "13"
           ],
-          "explanation": "A 7-stage Johnson counter has cycle length 2?7=14. One less than 14 is 13."
+          "explanation": "A 7-stage Johnson counter has cycle length 2*7=14. One less than 14 is 13."
         },
         {
           "id": "dl-seq-066",
@@ -138813,7 +138813,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Mealy output depends on current state and input; Moore output depends on state only. This is Mealy, so requested property=1."
+          "explanation": "A Mealy output depends on both the current state and current input. Because the input is one of its arguments, the answer is 1."
         },
         {
           "id": "dl-seq-072",
@@ -138948,7 +138948,7 @@
           "answer": [
             "8"
           ],
-          "explanation": "A 3-bit binary counter has 2?=8 states, so its modulus is 8."
+          "explanation": "A 3-bit binary counter has 2^3=8 states, so its modulus is 8."
         },
         {
           "id": "dl-seq-082",
@@ -139002,7 +139002,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "Two bits encode only four states. Three bits encode eight, so the minimum is ceil(log?6)=3."
+          "explanation": "Two bits encode only four states. Three bits encode eight, so the minimum is ceil(log2(6))=3."
         },
         {
           "id": "dl-seq-085",
@@ -139046,7 +139046,7 @@
           "answer": [
             "3"
           ],
-          "explanation": "After seven edges the state is 0111?, which contains three 1s."
+          "explanation": "After seven edges the state is 0111, which contains three 1s."
         },
         {
           "id": "dl-seq-088",
@@ -139059,7 +139059,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "After eight edges the state is 1000?, whose least-significant bit is 0."
+          "explanation": "After eight edges the state is 1000, whose least-significant bit is 0."
         },
         {
           "id": "dl-seq-089",
@@ -139072,7 +139072,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "After nine edges the state is 1001?. Its bit of weight 2 is 0."
+          "explanation": "After nine edges the state is 1001. Its bit of weight 2 is 0."
         },
         {
           "id": "dl-seq-090",
@@ -139090,7 +139090,7 @@
           "answer": [
             "117"
           ],
-          "explanation": "The maximum 7-bit state is 127, so the distance from 10 is 127?10=117."
+          "explanation": "The maximum 7-bit state is 127, so the distance from 10 is 127-10=117."
         },
         {
           "id": "dl-seq-091",
@@ -139103,7 +139103,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=1."
+          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01)"
         },
         {
           "id": "dl-seq-092",
@@ -139116,7 +139116,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110); requested value=1."
+          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110)"
         },
         {
           "id": "dl-seq-093",
@@ -139129,7 +139129,7 @@
           "answer": [
             "0"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=7, g=4 (0100); requested value=0."
+          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=7, g=4 (0100)"
         },
         {
           "id": "dl-seq-094",
@@ -139137,7 +139137,7 @@
           "position": 893,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many ones are in binary state 01010?",
+          "prompt": "How many 1 bits are present in the binary word 01010?",
           "options": [
             "2",
             "3",
@@ -139147,7 +139147,7 @@
           "answer": [
             "2"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=10, g=15 (01111); requested value=2."
+          "explanation": "The word 01010 has 1s in the 2 and 8 positions, for a population count of 2."
         },
         {
           "id": "dl-seq-095",
@@ -139160,7 +139160,7 @@
           "answer": [
             "1"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=1."
+          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01)"
         },
         {
           "id": "dl-seq-096",
@@ -139168,12 +139168,12 @@
           "position": 895,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What decimal value does binary word 000 represent? Answer 1 for yes and 0 for no.",
+          "prompt": "What unsigned decimal value does the binary word 000 represent?",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=0, g=0 (000); requested value=0."
+          "explanation": "All three bits are zero, so the unsigned value is 0."
         },
         {
           "id": "dl-seq-097",
@@ -139181,12 +139181,12 @@
           "position": 896,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "What is the numerical difference between binary index 3 and Gray value 2? Answer 1 for yes and 0 for no.",
+          "prompt": "What is the absolute numerical difference between the unsigned binary value 3 and the Gray-code value 2?",
           "options": [],
           "answer": [
             "1"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=3, g=2 (0010); requested value=1."
+          "explanation": "The absolute numerical difference is |3-2|=1."
         },
         {
           "id": "dl-seq-098",
@@ -139204,7 +139204,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=22, g=29 (11101); requested value=4."
+          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=22, g=29 (11101)"
         },
         {
           "id": "dl-seq-099",
@@ -139212,7 +139212,7 @@
           "position": 898,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "How many codes exist in a 2-bit Gray assignment?",
+          "prompt": "How many distinct codewords are available in a 2-bit Gray-code assignment?",
           "options": [
             "4",
             "5",
@@ -139222,7 +139222,7 @@
           "answer": [
             "4"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=1, g=1 (01); requested value=4."
+          "explanation": "A 2-bit code has 2^2=4 distinct patterns; Gray coding changes their order, not their count."
         },
         {
           "id": "dl-seq-100",
@@ -139230,12 +139230,12 @@
           "position": 899,
           "type": "NAT",
           "difficulty": "CHALLENGING",
-          "prompt": "Is binary state 100 zero? Answer 1 for yes and 0 for no.",
+          "prompt": "Is the unsigned binary word 100 equal to zero? Answer 1 for yes and 0 for no.",
           "options": [],
           "answer": [
             "0"
           ],
-          "explanation": "Reflected Gray code is g=x XOR floor(x/2). For x=4, g=6 (110); requested value=0."
+          "explanation": "The word 100 has unsigned value 4, so it is not zero. The answer is 0."
         }
       ]
     },
@@ -163049,17 +163049,17 @@
           "position": 414,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "A forest has n vertices and c connected components. How many edges does it have?",
+          "prompt": "A forest has 12 vertices and 4 connected tree components. How many edges does it contain?",
           "options": [
-            "n-c",
-            "n-1",
-            "n+c",
-            "c-1"
+            "8",
+            "11",
+            "16",
+            "4"
           ],
           "answer": [
-            "n-c"
+            "8"
           ],
-          "explanation": "Each tree component with ni vertices has ni-1 edges; summing gives total vertices minus number of components."
+          "explanation": "Each tree component with vi vertices has vi-1 edges. Across c components the total is n-c, so here it is 12-4=8."
         },
         {
           "id": "em-graph-009",
@@ -164975,17 +164975,17 @@
           "position": 521,
           "type": "MCQ",
           "difficulty": "MODERATE",
-          "prompt": "How many distinct arrangements are there of the letters in BANANA?",
+          "prompt": "How many distinct permutations can be formed from the multiset of letters in MISSISSIPPI?",
           "options": [
-            "60",
-            "120",
-            "180",
-            "720"
+            "34650",
+            "69300",
+            "39916800",
+            "11550"
           ],
           "answer": [
-            "60"
+            "34650"
           ],
-          "explanation": "There are six letters with A repeated three times and N twice. The number of arrangements is 6!/(3!2!)=60."
+          "explanation": "MISSISSIPPI has 11 letters: I occurs 4 times, S occurs 4 times, and P occurs 2 times. The distinct arrangements are 11!/(4!4!2!)=34650."
         },
         {
           "id": "em-count-003",
@@ -174191,7 +174191,7 @@
           "position": 1033,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "A card is drawn from a standard deck. Given that it is a face card, what is the probability it is a king?",
+          "prompt": "A face card is selected uniformly from a standard deck. What is the probability that the card is a king?",
           "options": [
             "1/3",
             "1/13",
@@ -174201,7 +174201,7 @@
           "answer": [
             "1/3"
           ],
-          "explanation": "There are 12 face cards (J,Q,K in four suits), of which four are kings. Thus the conditional probability is 4/12=1/3."
+          "explanation": "There are 12 face cards: J, Q, and K in each of four suits. Four are kings, so the conditional probability is 4/12=1/3."
         },
         {
           "id": "em-prob-019",
@@ -175181,7 +175181,7 @@
           "position": 1088,
           "type": "MCQ",
           "difficulty": "CHALLENGING",
-          "prompt": "A fair die is rolled twice. What is the probability the product is even?",
+          "prompt": "Two independent fair die rolls are made. What is the probability that at least one roll is even?",
           "options": [
             "3/4",
             "1/2",
@@ -175191,7 +175191,7 @@
           "answer": [
             "3/4"
           ],
-          "explanation": "The product is odd only if both rolls are odd. That probability is (1/2)^2=1/4, so the complement is 3/4."
+          "explanation": "The complement is that both rolls are odd, with probability (3/6)^2=1/4. Therefore the probability of at least one even result is 1-1/4=3/4."
         },
         {
           "id": "em-prob-074",
